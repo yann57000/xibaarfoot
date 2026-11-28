@@ -42,8 +42,17 @@ def clean(s):
     return re.sub(r"\s+", " ", s).strip()
 
 
+_RX = {}
+
+
 def has(x, words):
-    return any(w in x for w in words)
+    """Vrai si un des mots apparaît comme mot entier (début/fin de mot)."""
+    # « foot » trouve aussi « football » ; un mot écrit avec une espace finale (« can ») doit être entier.
+    key = tuple(words)
+    if key not in _RX:
+        parts = [re.escape(w.strip()) + (r"(?![a-z0-9])" if w.endswith(" ") else "") for w in words]
+        _RX[key] = re.compile(r"(?<![a-z0-9])(" + "|".join(parts) + ")")
+    return bool(_RX[key].search(x))
 
 
 # ---------------------------------------------------------------- mots-clés
@@ -51,7 +60,7 @@ LOCAL_CLUBS = ["jaraaf", "diaraf", "teungueth", "tfc", "goree", "casa sport", "g
                "generation foot", "diambars", "ajel", "ouakam", "linguere", "pikine", "stade de mbour",
                "wallydaan", "wally daan", "essamaye", "hlm", "sacre-coeur", "sacre coeur", "dakar sc",
                "dsc", "sonacos", "guelwaar", "jamono", "port autonome", "ngb", "niary tally", "us gorée",
-               "cneps", "amitie fc", "aigles de la medina", "asfa", "oslo fa", "mbour petite cote", "zone 6", "camberene"]
+               "cneps", "amitie fc", "aigles de la medina", "bamba kane", "asfa", "oslo fa", "mbour petite cote", "zone 6", "camberene"]
 PLAYERS = ["jackson", "sadio mane", "koulibaly", "ismaila sarr", "mamadou sarr", "pape gueye",
            "pape matar sarr", "idrissa gueye", "gana gueye", "krepin diatta", "abdallah sima",
            "edouard mendy", "nobel mendy", "paul mendy", "iliman ndiaye", "cherif ndiaye", "habib diarra",
@@ -82,23 +91,40 @@ FOOT = ["foot", "ligue 1", "ligue 2", "ligue des champions", "ligue europa", "co
         "navetane", "lsfp", "fsf", "entraineur", "gardien", "attaquant", "milieu", "defenseur", "stade",
         "derby", "journee", "ballon d'or", "amical", "eliminatoires", "qualif", "championnat", "club",
         "equipe nationale", "international", "sur le banc"]
+FOOT_STRONG = ["foot", "football", "footballeur", "ligue 1", "ligue 2", "mercato", "caf", "fifa", "can 2025",
+               "can 2027", "beach soccer", "navetane", "lsfp", "fsf", "buteur", "selectionneur", "lions de la teranga",
+               "lionceaux", "lionnes", "lioncelles", "ballon d'or", "coupe du monde", "mondial u17", "entraineur",
+               "premier league", "ligue des champions", "ligue europa", "bundesliga", "serie a", "liga", "match"]
+COUNTRIES = ["australie", "tadjikistan", "cuba", "croatie", "ghana", "malawi", "maroc", "cote d'ivoire", "mali",
+             "mozambique", "soudan", "ethiopie", "gambie", "guinee", "mauritanie", "burkina", "cameroun", "nigeria",
+             "egypte", "algerie", "tunisie", "kenya", "ouganda", "tanzanie", "angola", "bresil", "france", "espagne"]
 SN = ["senegal", "senegalais", "lions", "lionceaux", "lionnes", "lioncelles", "teranga", "dakar", "lsfp",
       "fsf", "navetane", "taniere", "vieira", "saly", "casamance", "thies", "rufisque", "ziguinchor",
       "saint-louis", "kaolack", "mbour", "equipe nationale"]
-AFRICA = ["caf", "can 20", "can ", "coupe d'afrique", "afrique", "africain", "cosafa", "ufoa", "wafu", "chan"]
+AFRICA = ["caf ", "can 20", "can ", "coupe d'afrique", "afrique", "africain", "cosafa", "ufoa", "wafu"]
+SURNAMES = ["ndiaye", "diallo", "sarr", "gueye", "mendy", "diouf", "diop", "faye", "cisse", "sane", "camara",
+            "seck", "fall", "niang", "ndoye", "thiam", "sow", "badji", "diatta", "sagna", "kouyate", "mbaye", "dieng",
+            "diagne", "ndour", "sy", "ba", "kane", "toure", "diedhiou", "coly", "sylla", "konate", "goudiaby"]
 
 
-def relevant(title, sport_source):
+def relevant(title, sport_source, sn_only=False):
+    """sport_source : média 100 % sport. sn_only : média panafricain, on n'y prend que le Sénégal."""
     x = " " + norm(title) + " "
     if has(x, NONFOOT):
         return False
-    football = has(x, FOOT) or has(x, LOCAL_CLUBS) or has(x, PLAYERS)
+    if sport_source:
+        football = has(x, FOOT) or has(x, LOCAL_CLUBS) or has(x, PLAYERS)
+    else:  # site généraliste : il faut un vrai mot de foot
+        football = has(x, FOOT_STRONG)
     if not football:
         return False
-    if has(x, SN) or has(x, LOCAL_CLUBS) or has(x, PLAYERS):
+    if has(x, SN) or has(x, LOCAL_CLUBS) or has(x, PLAYERS) or re.search(r"ligue [12] \(\d", x):
+        return True
+    # Médias sénégalais 100 % sport : un nom de famille sénégalais suffit (« Bara Sapoko Ndiaye… »)
+    if sport_source and not sn_only and has(x, [s + " " for s in SURNAMES]):
         return True
     # Foot africain (CAF, CAN...) : accepté s'il vient d'un média sénégalais 100 % sport
-    return sport_source and (has(x, AFRICA) or "beach soccer" in x)
+    return sport_source and not sn_only and (has(x, AFRICA) or "beach soccer" in x)
 
 
 def classify(title):
@@ -109,6 +135,9 @@ def classify(title):
         return "Jeunes"
     if re.search(r"lionnes|feminin|\(f\)|feminine|football des femmes", x):
         return "Féminin"
+    if has(x, ["mercato", "transfert", "signe ", "rejoint", "recrue", "dans le viseur", "courtise", "piste"]) \
+            or re.search(r"prolong\w* (de |son )?contrat", x):
+        return "Mercato"
     if (has(x, LOCAL_CLUBS) or has(x, ["ligue 2", "navetane", "lsfp", "coupe du senegal", "ligue 1 senegal",
                                        "ligue 1 sn", "championnat national", "zone "])
             or re.search(r"ligue 1 \(\d+e? ?j", x)) and not has(x, EURO):
@@ -118,8 +147,8 @@ def classify(title):
     if has(x, ["lions", "tas ", "vieira", "equipe nationale", "selection", "taniere", "fsf", "classement fifa",
                "finale de la can", "can 2025", "avec le senegal", "deuxieme etoile"]):
         return "Lions"
-    if has(x, ["mercato", "transfert", "signe ", "rejoint", "quitter", "recrue"]) or re.search(r"prolong\w* (de |son )?contrat", x):
-        return "Mercato"
+    if has(x, ["ligue des champions caf", "coupe de la caf", "caf"]) and not has(x, PLAYERS):
+        return "CAF & Afrique"
     if has(x, EURO) or has(x, PLAYERS):
         return "Sénégalais d'Europe"
     if "senegal" in x:
@@ -202,9 +231,12 @@ def tokens(t):
             if (len(w) >= 4 or (len(w) == 3 and any(c.isdigit() for c in w))) and w not in STOP}
 
 
+ENTITIES = LOCAL_CLUBS + PLAYERS + COUNTRIES
+
+
 def entities(t):
     x = " " + norm(t) + " "
-    return {w for w in LOCAL_CLUBS + PLAYERS if w in x}
+    return {w for w in ENTITIES if re.search(r"(?<![a-z0-9])" + re.escape(w) + r"(?![a-z0-9])", x)}
 
 
 def is_dup(a, b):
@@ -215,6 +247,12 @@ def is_dup(a, b):
     if ea and eb and not (ea & eb):
         return False  # deux clubs/joueurs différents : histoires différentes
     ta, tb = tokens(a), tokens(b)
+    if ea & eb:
+        ent = set().union(*(tokens(w) for w in ea | eb))
+        na, nb = ta - ent, tb - ent
+        common = len(na & nb)
+        if common >= 2 or (common >= 1 and min(len(na), len(nb)) <= 4):
+            return True
     if len(ta) < 3 or len(tb) < 3:
         return norm(a) == norm(b)
     inter = len(ta & tb)
@@ -255,7 +293,7 @@ def collect(offline=False):
             items = parse_feed(raw)
             kept = 0
             for t, l, d in items:
-                if l in known or not relevant(t, sport):
+                if l in known or not relevant(t, sport, f.get("sn_only", False)):
                     continue
                 d = d or NOW
                 if d > NOW + dt.timedelta(hours=1):
@@ -269,14 +307,22 @@ def collect(offline=False):
             status.append({"source": name, "ok": True, "items": len(items), "new": kept})
         except Exception as e:  # une source en panne ne bloque pas les autres
             status.append({"source": name, "ok": False, "error": f"{type(e).__name__}: {e}"[:200]})
-    # dédoublonnage : un nouvel article est écarté s'il raconte la même histoire
-    # qu'un article déjà gardé dans les 3 jours
-    for n in sorted(fresh, key=lambda n: n["date"]):
-        d = dt.datetime.fromisoformat(n["date"])
-        if any(abs((dt.datetime.fromisoformat(o["date"]) - d).days) <= 3 and is_dup(o["title"], n["title"])
-               for o in store):
-            continue
-        store.append(n)
+    # Repasse sur tout l'historique : filtres et onglets à jour, puis dédoublonnage.
+    # Les articles saisis à la main ("manual") sont gardés tels quels.
+    flags = {f["name"]: (f.get("sport", True), f.get("sn_only", False)) for f in feeds}
+    kept = []
+    for n in sorted(store + fresh, key=lambda n: (not n.get("manual"), n.get("seen", ""), n["date"])):
+        if not n.get("manual"):
+            sport, sn_only = flags.get(n["src"], (True, False))
+            if not relevant(n["title"], sport, sn_only):
+                continue
+            n["cat"] = classify(n["title"])
+            d = dt.datetime.fromisoformat(n["date"])
+            if any(abs((dt.datetime.fromisoformat(o["date"]) - d).days) <= 3 and is_dup(o["title"], n["title"])
+                   for o in kept):
+                continue
+        kept.append(n)
+    store = kept
     limit = NOW - dt.timedelta(days=KEEP_DAYS)
     store = [n for n in store if dt.datetime.fromisoformat(n["date"]) >= limit]
     store.sort(key=lambda n: n["date"], reverse=True)

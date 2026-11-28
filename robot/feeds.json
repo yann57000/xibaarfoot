@@ -1,22 +1,66 @@
 {
-  "_note": "Flux RSS lus par le robot. 'sport': true = site 100 % sport ; false = site généraliste (le robot ne garde que le foot). Pour ajouter une source, copier une ligne.",
-  "feeds": [
-    {"name": "WIWSPORT",     "url": "https://wiwsport.com/feed/",                          "sport": true},
-    {"name": "DSPORTS",      "url": "https://dsports.sn/feed/",                            "sport": true},
-    {"name": "SUNUSPORT",    "url": "https://sunusport.com/feed/",                         "sport": true},
-    {"name": "GALSENFOOT",   "url": "https://galsenfoot.sn/feed/",                         "sport": true},
-    {"name": "SPORT221",     "url": "https://www.sport221.com/xml/syndication.rss",        "sport": true},
-    {"name": "RECORD",       "url": "https://www.record.sn/feed",                          "sport": true},
-    {"name": "TOTALSPORT",   "url": "https://www.totalsportsn.com/feed/",                  "sport": true},
-    {"name": "SENEGO",       "url": "https://senego.com/feed",                             "sport": false},
-    {"name": "SENEWEB",      "url": "https://www.seneweb.com/fr/rss",                      "sport": false},
-    {"name": "SENENEWS",     "url": "https://www.senenews.com/feed",                       "sport": false},
-    {"name": "DAKARACTU",    "url": "https://www.dakaractu.com/xml/syndication.rss",       "sport": false},
-    {"name": "XALIMA",       "url": "https://xalimasn.com/feed/",                          "sport": false},
-    {"name": "APS",          "url": "https://aps.sn/feed/",                                "sport": false},
-    {"name": "LE SOLEIL",    "url": "https://lesoleil.sn/feed/",                           "sport": false},
-    {"name": "ENQUÊTE+",     "url": "https://www.enqueteplus.com/rss.xml",                 "sport": false},
-    {"name": "FOOT AFRICA",  "url": "https://foot-africa.com/feed/",                       "sport": true},
-    {"name": "AFRICA TOP SPORTS", "url": "https://www.africatopsports.com/feed/",          "sport": true}
-  ]
+ "_note": "Flux RSS lus par le robot. 'sport': true = site 100 % sport ; false = site généraliste (le robot ne garde que le foot). Pour ajouter une source, copier une ligne. 'sn_only': true = média panafricain, on ne garde que ce qui parle du Sénégal.",
+ "feeds": [
+  {
+   "name": "WIWSPORT",
+   "url": "https://wiwsport.com/feed/",
+   "sport": true
+  },
+  {
+   "name": "DSPORTS",
+   "url": "https://dsports.sn/feed/",
+   "sport": true
+  },
+  {
+   "name": "SUNUSPORT",
+   "url": "https://sunusport.com/feed/",
+   "sport": true
+  },
+  {
+   "name": "GALSENFOOT",
+   "url": "https://galsenfoot.sn/feed/",
+   "sport": true
+  },
+  {
+   "name": "SPORT221",
+   "url": "https://www.sport221.com/xml/syndication.rss",
+   "sport": true
+  },
+  {
+   "name": "SENEGO",
+   "url": "https://senego.com/feed",
+   "sport": false
+  },
+  {
+   "name": "SENENEWS",
+   "url": "https://www.senenews.com/feed",
+   "sport": false
+  },
+  {
+   "name": "DAKARACTU",
+   "url": "https://www.dakaractu.com/xml/syndication.rss",
+   "sport": false
+  },
+  {
+   "name": "XALIMA",
+   "url": "https://xalimasn.com/feed/",
+   "sport": false
+  },
+  {
+   "name": "LE SOLEIL",
+   "url": "https://lesoleil.sn/feed/",
+   "sport": false
+  },
+  {
+   "name": "ENQUÊTE+",
+   "url": "https://www.enqueteplus.com/rss.xml",
+   "sport": false
+  },
+  {
+   "name": "AFRICA TOP SPORTS",
+   "url": "https://www.africatopsports.com/feed/",
+   "sport": true,
+   "sn_only": true
+  }
+ ]
 }
