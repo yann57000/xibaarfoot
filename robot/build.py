@@ -239,7 +239,12 @@ def entities(t):
     return {w for w in ENTITIES if re.search(r"(?<![a-z0-9])" + re.escape(w) + r"(?![a-z0-9])", x)}
 
 
+FUSION = False  # False : tous les articles sont affichés, même sur le même sujet (seul un titre identique est écarté)
+
+
 def is_dup(a, b):
+    if not FUSION:
+        return re.sub(r"[^a-z0-9]", "", norm(a)) == re.sub(r"[^a-z0-9]", "", norm(b))
     sa, sb = re.search(r"\d+ ?- ?\d+", a), re.search(r"\d+ ?- ?\d+", b)
     if bool(sa) != bool(sb):
         preview = a if not sa else b
