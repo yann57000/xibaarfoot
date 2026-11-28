@@ -1,5 +1,5 @@
 {
- "run": "2026-11-28T21:03:02+00:00",
+ "run": "2026-11-28T21:05:24+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -35,7 +35,7 @@
    "source": "SENEGO",
    "ok": true,
    "items": 40,
-   "new": 19
+   "new": 1
   },
   {
    "source": "SENENEWS",
@@ -77,49 +77,49 @@
    "source": "13FOOTBALL",
    "ok": true,
    "items": 10,
-   "new": 7
+   "new": 0
   },
   {
    "source": "PRESSAFRIK",
    "ok": true,
    "items": 20,
-   "new": 1
+   "new": 0
   },
   {
    "source": "SENEPLUS",
    "ok": true,
    "items": 10,
-   "new": 3
+   "new": 0
   },
   {
    "source": "LE QUOTIDIEN",
    "ok": true,
    "items": 10,
-   "new": 2
+   "new": 0
   },
   {
    "source": "EMEDIA",
    "ok": true,
    "items": 10,
-   "new": 2
+   "new": 0
   },
   {
    "source": "KEWOULO",
    "ok": true,
    "items": 10,
-   "new": 2
+   "new": 0
   },
   {
    "source": "LERAL",
    "ok": true,
    "items": 20,
-   "new": 1
+   "new": 0
   },
   {
    "source": "REWMI",
    "ok": true,
    "items": 10,
-   "new": 1
+   "new": 0
   },
   {
    "source": "DAKARMATIN",
@@ -149,31 +149,31 @@
    "source": "ALLAFRICA",
    "ok": true,
    "items": 30,
-   "new": 2
+   "new": 1
   },
   {
    "source": "AFRIK-FOOT",
    "ok": true,
    "items": 20,
-   "new": 3
+   "new": 0
   },
   {
    "source": "FOOT MERCATO",
    "ok": true,
    "items": 46,
-   "new": 3
+   "new": 0
   },
   {
    "source": "RFI",
    "ok": true,
    "items": 15,
-   "new": 1
+   "new": 0
   },
   {
    "source": "BBC AFRIQUE",
    "ok": true,
    "items": 35,
-   "new": 1
+   "new": 0
   },
   {
    "source": "SCORE.SN (scores)",
