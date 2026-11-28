@@ -150,6 +150,54 @@
    "url": "https://www.bbc.com/afrique/index.xml",
    "sport": false,
    "sn_only": true
+  },
+  {
+   "name": "L'ÉQUIPE",
+   "url": "https://dwh.lequipe.fr/api/edito/rss?path=/Football/",
+   "sport": true,
+   "sn_only": true
+  },
+  {
+   "name": "RMC SPORT",
+   "url": "https://rmcsport.bfmtv.com/rss/football/",
+   "sport": true,
+   "sn_only": true
+  },
+  {
+   "name": "SO FOOT",
+   "url": "https://www.sofoot.com/rss",
+   "sport": true,
+   "sn_only": true
+  },
+  {
+   "name": "LE PARISIEN",
+   "url": "https://www.leparisien.fr/sports/football/rss.xml",
+   "sport": true,
+   "sn_only": true
+  },
+  {
+   "name": "20 MINUTES",
+   "url": "https://www.20minutes.fr/feeds/rss-football.xml",
+   "sport": true,
+   "sn_only": true
+  },
+  {
+   "name": "LE 10 SPORT",
+   "url": "https://le10sport.com/feed",
+   "sport": true,
+   "sn_only": true
+  },
+  {
+   "name": "BUT!",
+   "url": "https://www.butfootballclub.fr/feed/",
+   "sport": true,
+   "sn_only": true
+  },
+  {
+   "name": "OUEST-FRANCE",
+   "url": "https://www.ouest-france.fr/rss-en-continu.xml",
+   "sport": false,
+   "sn_only": true
   }
  ]
 }
