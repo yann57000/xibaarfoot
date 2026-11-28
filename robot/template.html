@@ -142,14 +142,19 @@ footer{background:var(--deep);color:#cfe6d6;font-size:14px;border-top:6px solid 
 footer .wrap{padding-top:22px;padding-bottom:26px;display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
 footer a{color:#fff}
 .hero{position:relative;background:#04301a;overflow:hidden}
-.hero img{display:block;width:100%;height:clamp(150px,22vw,300px);object-fit:cover;object-position:62% 30%}
+.hero img{display:block;width:100%;height:clamp(110px,16vw,220px);object-fit:cover;object-position:62% 30%}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#000a 0%,#0006 35%,#0000 60%)}
 .hero-txt{position:absolute;inset:0;display:flex;align-items:center;z-index:1;pointer-events:none}
 .hero-txt p{margin:0;color:#fff;max-width:46%}
 .hero-txt b{display:block;font:800 clamp(28px,5vw,56px)/1 "Barlow Condensed",sans-serif;color:#fdef42;text-shadow:0 2px 12px #0008}
 .hero-txt span{display:block;margin-top:6px;font-size:clamp(13px,1.6vw,18px);text-shadow:0 1px 8px #000a}
-@media(max-width:700px){.hero img{height:170px;object-position:70% 35%}.hero::after{background:linear-gradient(90deg,#000c 0%,#0006 40%,#0000 62%)}.hero-txt{align-items:flex-end;padding-bottom:14px}.hero-txt p{max-width:52%}.hero-txt b{font-size:26px;white-space:nowrap}.hero-txt span{display:none}}
+@media(max-width:700px){.hero img{height:110px;object-position:70% 35%}.hero::after{background:linear-gradient(90deg,#000c 0%,#0006 40%,#0000 62%)}.hero-txt{align-items:flex-end;padding-bottom:14px}.hero-txt p{max-width:52%}.hero-txt b{font-size:24px;white-space:nowrap}.hero-txt span{display:none}}
 @media(max-width:900px){main.wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.top{padding:12px 0 10px;gap:10px}.logo small{display:none}.logo{font-size:34px}.logo .mark{width:40px}
+.search input{height:40px}nav.scroll{padding-bottom:12px}nav button{height:36px;font-size:14px;padding:0 13px}
+.scores .wrap{padding-top:8px;padding-bottom:8px}.m{padding:6px 10px}
+main.wrap{padding-top:14px}h1{font-size:26px}.intro{display:none}.sub{margin-bottom:6px}.day{margin-top:10px}}
+
 @media(max-width:600px){.item h3{font-size:16px}.m{min-width:180px}}
 @media(prefers-reduced-motion:no-preference){.item{animation:in .35s ease both}@keyframes in{from{opacity:0;transform:translateY(4px)}}}
 </style>
