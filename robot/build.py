@@ -624,7 +624,8 @@ def write_site(page, n, store=()):
     os.makedirs(OUT)
     with open(os.path.join(OUT, "index.html"), "w", encoding="utf-8") as f:
         f.write(page)
-    shutil.copy(os.path.join(ROOT, "static", "og.png"), OUT)
+    for f in os.listdir(os.path.join(ROOT, "static")):
+        shutil.copy(os.path.join(ROOT, "static", f), OUT)
     with open(os.path.join(OUT, "CNAME"), "w") as f:
         f.write(DOMAIN + "\n")
     with open(os.path.join(OUT, "robots.txt"), "w") as f:

@@ -141,6 +141,14 @@ aside{display:flex;flex-direction:column;gap:18px}
 footer{background:var(--deep);color:#cfe6d6;font-size:14px;border-top:6px solid var(--yellow)}
 footer .wrap{padding-top:22px;padding-bottom:26px;display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
 footer a{color:#fff}
+.hero{position:relative;background:#04301a;overflow:hidden}
+.hero img{display:block;width:100%;height:clamp(150px,22vw,300px);object-fit:cover;object-position:62% 30%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#000a 0%,#0006 35%,#0000 60%)}
+.hero-txt{position:absolute;inset:0;display:flex;align-items:center;z-index:1;pointer-events:none}
+.hero-txt p{margin:0;color:#fff;max-width:46%}
+.hero-txt b{display:block;font:800 clamp(28px,5vw,56px)/1 "Barlow Condensed",sans-serif;color:#fdef42;text-shadow:0 2px 12px #0008}
+.hero-txt span{display:block;margin-top:6px;font-size:clamp(13px,1.6vw,18px);text-shadow:0 1px 8px #000a}
+@media(max-width:700px){.hero img{height:170px;object-position:70% 35%}.hero::after{background:linear-gradient(90deg,#000c 0%,#0006 40%,#0000 62%)}.hero-txt{align-items:flex-end;padding-bottom:14px}.hero-txt p{max-width:52%}.hero-txt b{font-size:26px;white-space:nowrap}.hero-txt span{display:none}}
 @media(max-width:900px){main.wrap{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.item h3{font-size:16px}.m{min-width:180px}}
 @media(prefers-reduced-motion:no-preference){.item{animation:in .35s ease both}@keyframes in{from{opacity:0;transform:translateY(4px)}}}
@@ -156,6 +164,15 @@ footer a{color:#fff}
     <nav class="scroll" id="cats" aria-label="Rubriques">%%CATS%%</nav>
   </div>
 </header>
+<section class="hero" aria-label="Allez les Lions">
+  <picture>
+    <source media="(max-width:700px)" srcset="banner-m.webp" type="image/webp">
+    <source media="(max-width:700px)" srcset="banner-m.jpg">
+    <source srcset="banner.webp" type="image/webp">
+    <img src="banner.jpg" width="1800" height="600" alt="Supporters du Sénégal dans une tribune : une supportrice brandit le drapeau, un batteur joue du tambour, un tifo lion aux couleurs du pays" fetchpriority="high">
+  </picture>
+  <div class="wrap hero-txt"><p><b>Allez les Lions !</b><span>Tout le foot sénégalais, en direct</span></p></div>
+</section>
 <section class="scores" aria-label="Scores et programme" %%HIDE_SCORES%%><div class="wrap" id="scores">%%SCORES%%</div></section>
 
 <main class="wrap">
