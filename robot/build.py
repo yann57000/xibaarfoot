@@ -439,6 +439,29 @@ def get_scores(offline=False):
     return load(path, {"matches": [], "table": []}), status
 
 
+# ---------------------------------------------------------------- à la une
+TOPICS = ["tas ", "can 2025", "can 2027", "beach soccer", "mondial u17", "ballon d'or"]
+
+
+def headline(store):
+    """Sujet le plus repris par des sources différentes sur les 12 dernières heures (min. 3)."""
+    recent = [n for n in store if dt.datetime.fromisoformat(n["date"]) >= NOW - dt.timedelta(hours=12)]
+    srcs = {}
+    for n in recent:
+        x = " " + norm(n["title"]) + " "
+        keys = entities(n["title"]) | {k.strip() for k in TOPICS if k in x}
+        for k in keys - set(COUNTRIES):
+            srcs.setdefault(k, set()).add(n["src"])
+    if not srcs:
+        return None, 0
+    best = max(srcs, key=lambda k: len(srcs[k]))
+    if len(srcs[best]) < 3:
+        return None, 0
+    hits = [n for n in recent if best in entities(n["title"]) or best in " " + norm(n["title"]) + " "]
+    pick = sorted(hits, key=lambda n: (len(n["title"]) > 90, -dt.datetime.fromisoformat(n["date"]).timestamp()))[0]
+    return pick, len(srcs[best])
+
+
 # ---------------------------------------------------------------- rendu
 def e(s):
     return html.escape(str(s), quote=True)
@@ -542,7 +565,14 @@ def render(store, sc=None):
     cdays = max(0, (dt.date(2027, 6, 19) - NOW.date()).days)
 
     page = open(os.path.join(ROBOT, "template.html"), encoding="utf-8").read()
-    rep = {"SITE": SITE, "JSONLD": js(ld), "CATS": cats, "SCORES": scores, "LIONS": lions, "FEED": feed,
+    une, nsrc = headline(store)
+    unes = {"UNE_M": "", "UNE_D": ""}
+    if une:
+        card = (f'<span class="kick">À la une · {nsrc} sources</span>'
+                f'<a href="{e(une["url"])}" target="_blank" rel="noopener">{e(une["title"])}</a>'
+                f'<span class="by">{e(une["src"])} · {e(dt.datetime.fromisoformat(une["date"]).strftime("%H:%M"))}</span>')
+        unes = {"UNE_M": f'<div class="une une-m">{card}</div>', "UNE_D": f'<div class="box une une-d">{card}</div>'}
+    rep = {**unes, "SITE": SITE, "JSONLD": js(ld), "CATS": cats, "SCORES": scores, "LIONS": lions, "FEED": feed,
            "COUNT": e(f"{len(news)} articles · {upd}"), "AFFICHE": affiche, "CDAYS": cdays, "TABLE": table,
            "TABLE_TITLE": e(table_title), "SOURCES": e(", ".join(srcs)), "DATA": js(data),
            "HIDE_SCORES": "" if scores else "hidden", "HIDE_AFFICHE": "" if affiche else "hidden"}
