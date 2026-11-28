@@ -338,6 +338,71 @@ def collect(offline=False):
     return store, status
 
 
+# ---------------------------------------------------------------- scores Ligue 1 (Score.sn)
+SCORESN = "https://www.score.sn/competitions/ligue-1"
+TEAM_NAMES = {"US GORÉE": "US Gorée", "HLM DE DAKAR": "HLM Dakar", "ASC JARAAF": "Jaraaf", "AJEL": "AJEL Rufisque",
+              "GÉNÉRATION FOOT": "Génération Foot", "GUEDIAWAYE FC": "Guédiawaye FC", "DIAMBARS FC": "Diambars",
+              "US OUAKAM": "US Ouakam", "ESSAMAYE FC": "Essamaye", "LA LINGUERE": "Linguère", "WALLYDAAN FC": "Wallydaan",
+              "AS PIKINE": "AS Pikine", "STADE DE MBOUR": "Stade de Mbour", "TEUNGUETH FC": "Teungueth FC",
+              "DAKAR SACRÉ COEUR": "Dakar Sacré-Cœur", "CASA SPORTS": "Casa Sports"}
+
+
+def team(n):
+    n = (n or "").strip()
+    return TEAM_NAMES.get(n.upper(), n.title())
+
+
+def parse_scoresn(raw):
+    """Extrait matchs et classement des données intégrées à la page Next.js de Score.sn."""
+    text = raw.decode("utf-8", "replace") if isinstance(raw, bytes) else raw
+    chunks = re.findall(r'self\.__next_f\.push\(\[1,"(.*?)"\]\)</script>', text, re.S)
+    data = "".join(json.loads('"' + c + '"') for c in chunks)
+    dec = json.JSONDecoder()
+
+    def arrays(key):
+        for m in re.finditer(r'"%s":\[' % key, data):
+            try:
+                yield dec.raw_decode(data, m.end() - 1)[0]
+            except ValueError:
+                pass
+    matches = {}
+    for arr in arrays("matches"):
+        for x in arr:
+            if isinstance(x, dict) and "homeTeam" in x and x.get("date"):
+                matches[x["id"]] = {"comp": "Ligue 1 SN · " + x.get("stage", "").replace("Journée ", "J"),
+                                    "date": f'{x["date"]}T{x.get("time") or "16:30"}',
+                                    "home": team(x["homeTeam"]["name"]), "away": team(x["awayTeam"]["name"]),
+                                    "status": x.get("status", ""),
+                                    "score": (f'{x["homeScore"]} – {x["awayScore"]}'
+                                              if x.get("homeScore") is not None and x.get("awayScore") is not None else "")}
+    table = []
+    for arr in arrays("standings"):
+        rows = [r for r in arr if isinstance(r, dict) and "points" in r]
+        if len(rows) > len(table):
+            table = rows
+    table = [[team(r["team"]["name"]), r.get("played", 0), r.get("points", 0), r.get("goalDifference", 0)]
+             for r in sorted(table, key=lambda r: r.get("rank", 99))]
+    if not matches or not table:
+        raise ValueError("Score.sn : données introuvables")
+    return {"matches": list(matches.values()), "table": table, "fetched": NOW.isoformat()}
+
+
+def get_scores(offline=False):
+    """Score.sn en direct ; sinon la dernière version enregistrée (data/scores.json)."""
+    path = os.path.join(DATA, "scores.json")
+    status = {"source": "SCORE.SN (scores)", "ok": False}
+    if not offline:
+        try:
+            s = parse_scoresn(fetch(SCORESN))
+            with open(path, "w", encoding="utf-8") as f:
+                json.dump(s, f, ensure_ascii=False, indent=0)
+            status = {"source": "SCORE.SN (scores)", "ok": True, "items": len(s["matches"]), "new": 0}
+            return s, status
+        except Exception as e:
+            status["error"] = f"{type(e).__name__}: {e}"[:200]
+    return load(path, {"matches": [], "table": []}), status
+
+
 # ---------------------------------------------------------------- rendu
 def e(s):
     return html.escape(str(s), quote=True)
@@ -351,8 +416,9 @@ CATS = ["Tout", "CAN 2027", "Lions", "Ligue 1 & foot local", "Sénégalais d'Eur
         "Jeunes", "Féminin", "Beach soccer", "CAF & Afrique"]
 
 
-def render(store):
+def render(store, sc=None):
     manual = load(os.path.join(ROBOT, "manual.json"), {})
+    sc = sc or {"matches": [], "table": []}
     shown = [n for n in store if dt.datetime.fromisoformat(n["date"]) >= NOW - dt.timedelta(days=SHOW_DAYS)]
     news, days = [], []
     for n in shown:
@@ -365,26 +431,43 @@ def render(store):
 
     # scores : à venir (jusqu'à 3 h après le coup d'envoi) et résultats des 8 derniers jours
     rows, aff = [], None
-    for m in sorted(manual.get("matches", []), key=lambda m: m["date"]):
+    auto = sc.get("matches", [])
+    manual_m = [m for m in manual.get("matches", []) if not (auto and m["comp"].startswith("Ligue 1 SN"))]
+    for m in sorted(auto + manual_m, key=lambda m: m["date"]):
         d = dt.datetime.fromisoformat(m["date"]).replace(tzinfo=dt.timezone.utc)
+        if m.get("status") == "scheduled" and d > NOW + dt.timedelta(days=8):
+            continue
         played = bool(m.get("score"))
         if played and d < NOW - dt.timedelta(days=3):
             continue
         if not played and d < NOW - dt.timedelta(hours=3):
             continue
-        when = f"{JCOURT[d.weekday()]} {d:%H:%M}" if not played else f"{d.day} {MOIS[d.month - 1]}"
+        when = (f"{JCOURT[d.weekday()]} {d.day} {MOIS[d.month - 1]} · {d:%H:%M}" if not played
+                else f"{d.day} {MOIS[d.month - 1]}")
         rows.append((not played, d, m, when))
-        if not played and (aff is None or (m.get("affiche") and not aff[0].get("affiche"))):
-            aff = (m, when)
-    rows.sort(key=lambda r: (not r[0], r[1] if r[0] else -r[1].timestamp()))
+        if not played:
+            rank = {r[0]: i for i, r in enumerate(sc.get("table", []))}
+            weight = -1000 if m.get("affiche") else rank.get(m["home"], 20) + rank.get(m["away"], 20)
+            if aff is None or weight < aff[2]:
+                aff = (m, when, weight)
+    # ordre : résultats des dernières 48 h, puis matchs à venir, puis résultats plus anciens
+    def order(r):
+        upcoming, d = r[0], r[1]
+        if not upcoming and d >= NOW - dt.timedelta(hours=48):
+            return (0, -d.timestamp())
+        return (1, d.timestamp()) if upcoming else (2, -d.timestamp())
+    rows.sort(key=order)
     scores = "".join(
         f'<div class="m"><div class="c"><span>{e(m["comp"])}</span><span>{e(w)}</span></div>'
         f'<div class="t"><span>{e(m["home"])} – {e(m["away"])}</span><span>{e(m.get("score") or "–")}</span></div></div>'
         for _, _, m, w in rows)
     affiche = (f'<p class="af">{e(aff[0]["comp"])} · {e(aff[1])}</p><div class="teams"><b>{e(aff[0]["home"])}</b>'
                f'<span class="vs">VS</span><b>{e(aff[0]["away"])}</b></div>') if aff else ""
-    table = "".join(f"<tr><td>{i + 1}. {e(n)}</td><td>{j}</td><td>{p}</td></tr>"
-                    for i, (n, j, p) in enumerate(manual.get("table", [])))
+    trows = sc.get("table") or [r + [""] for r in manual.get("table", [])]
+    table = "".join(f"<tr><td>{i + 1}. {e(r[0])}</td><td>{r[1]}</td><td>{r[2]}</td></tr>" for i, r in enumerate(trows))
+    jmax = max((r[1] for r in trows), default=0)
+    table_title = (f"Après la {jmax}e journée · source Score.sn" if sc.get("table")
+                   else manual.get("table_title", ""))
 
     euro = [n for n in shown if n["cat"] == "Sénégalais d'Europe"][:6]
     lions = "".join(
@@ -418,7 +501,7 @@ def render(store):
     page = open(os.path.join(ROBOT, "template.html"), encoding="utf-8").read()
     rep = {"SITE": SITE, "JSONLD": js(ld), "CATS": cats, "SCORES": scores, "LIONS": lions, "FEED": feed,
            "COUNT": e(f"{len(news)} articles · {upd}"), "AFFICHE": affiche, "CDAYS": cdays, "TABLE": table,
-           "TABLE_TITLE": e(manual.get("table_title", "")), "SOURCES": e(", ".join(srcs)), "DATA": js(data),
+           "TABLE_TITLE": e(table_title), "SOURCES": e(", ".join(srcs)), "DATA": js(data),
            "HIDE_SCORES": "" if scores else "hidden", "HIDE_AFFICHE": "" if affiche else "hidden"}
     for k, v in rep.items():
         page = page.replace(f"%%{k}%%", str(v))
@@ -475,7 +558,11 @@ def main():
         json.dump(store, f, ensure_ascii=False, indent=0)
     with open(os.path.join(DATA, "status.json"), "w", encoding="utf-8") as f:
         json.dump({"run": NOW.isoformat(), "sources": status}, f, ensure_ascii=False, indent=1)
-    page, n = render(store)
+    scores, sst = get_scores(offline)
+    status.append(sst)
+    with open(os.path.join(DATA, "status.json"), "w", encoding="utf-8") as f:
+        json.dump({"run": NOW.isoformat(), "sources": status}, f, ensure_ascii=False, indent=1)
+    page, n = render(store, scores)
     write_site(page, n)
     ok = sum(1 for s in status if s["ok"])
     new = sum(s.get("new", 0) for s in status)
