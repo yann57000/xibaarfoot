@@ -243,7 +243,9 @@ main.wrap{padding-top:14px}h1{font-size:26px}.intro{display:none}.sub{margin-bot
 <script>
 {
 const D=%%DATA%%;
-const {CATS,NEWS,SCORES,PLAYERS,LIONS,DAYS,COUNT}=D;
+const {CATS,NEWS,SCORES,PLAYERS,LIONS,DAYS,UPD}=D;
+const COUNT_STATIC=D.COUNT;
+function upd(){const m=Math.round((Date.now()-new Date(UPD))/60000);if(isNaN(m)||m<0||m>180)return COUNT_STATIC;if(m<1)return"mis à jour à l'instant";if(m<60)return`mis à jour il y a ${m} min`;const h=Math.floor(m/60);return`mis à jour il y a ${h} h`}
 const norm=s=>String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 NEWS.sort((a,b)=>DAYS.indexOf(a[0])-DAYS.indexOf(b[0])||(b[1]||"00:00").localeCompare(a[1]||"00:00"));
@@ -282,7 +284,7 @@ function render(){
   const web=k?`<a class="inl" href="https://news.google.com/search?q=${encodeURIComponent(q.trim()+" football")}&hl=fr" target="_blank" rel="noopener"><span>Chercher « ${esc(q.trim())} » sur tout le web</span><span>Google Actus ›</span></a>`:"";
   $("feed").innerHTML=cards+web+(html||(best.length?"":`<p class="empty">Aucune actu pour « ${esc(q)} » sur les 60 derniers jours.</p>`));
   $("title").textContent=cat==="Tout"?"Le fil du foot sénégalais":cat;
-  $("count").textContent=k?`${list.length} article${list.length>1?"s":""} pour « ${q.trim()} » · toutes rubriques`:`${list.length} articles · ${COUNT}`;
+  $("count").textContent=k?`${list.length} article${list.length>1?"s":""} pour « ${q.trim()} » · toutes rubriques`:`${list.length} articles · ${upd()}`;
   $("more").style.display=list.length>shown?"":"none";
 }
 $("cdays").textContent=Math.max(0,Math.ceil((new Date("2027-06-19T00:00:00Z")-Date.now())/864e5));
@@ -314,6 +316,7 @@ qi.addEventListener("input",loadFull);qi.addEventListener("focus",loadFull);
 qi.addEventListener("keydown",e=>{if(e.key==="Enter"&&sug.hidden){e.preventDefault();qi.blur();$("title").scrollIntoView({behavior:"smooth",block:"start"})}});
 // Rafraîchissement automatique : recharge la page toutes les 5 min si l'onglet est visible et qu'on ne cherche rien
 setInterval(()=>{if(document.visibilityState==="visible"&&!qi.value&&window.scrollY<400)location.reload()},300000);
+setInterval(()=>{const c=$("count");if(!qi.value)c.textContent=c.textContent.replace(/· [^·]*$/,"· "+upd())},60000);
 render();
 }
 </script>

@@ -550,7 +550,7 @@ def render(store, sc=None):
                  f'rel="noopener">{e(h)}</a></h3><div class="meta"><span class="src">{e(s)}</span>'
                  f'<span class="tag">{e(c)}</span></div></div></article>')
 
-    upd = f"mis à jour {JCOURT[NOW.weekday()].lower()} {NOW.day} {MOIS[NOW.month - 1]} à {NOW:%H:%M} (heure de Dakar)"
+    upd = f"mis à jour {JCOURT[NOW.weekday()].lower()} {NOW.day} {MOIS[NOW.month - 1]} à {NOW:%H:%M}"
     srcs = sorted({n["src"] for n in shown}, key=lambda s: -sum(1 for n in shown if n["src"] == s))
     cats = "".join(f'<button type="button" data-c="{e(c)}" aria-pressed="{"true" if c == "Tout" else "false"}">{e(c)}</button>'
                    for c in CATS)
@@ -561,7 +561,7 @@ def render(store, sc=None):
          "isPartOf": {"@id": SITE + "#site"}, "dateModified": NOW.isoformat(),
          "mainEntity": {"@type": "ItemList", "itemListElement": [
              {"@type": "ListItem", "position": i + 1, "url": n[5], "name": n[2]} for i, n in enumerate(news[:20])]}}]}
-    data = {"CATS": CATS, "NEWS": news, "PLAYERS": PLAYERS_DIR, "LIONS": [], "DAYS": days, "COUNT": upd}
+    data = {"CATS": CATS, "NEWS": news, "PLAYERS": PLAYERS_DIR, "LIONS": [], "DAYS": days, "COUNT": upd, "UPD": NOW.isoformat()}
     cdays = max(0, (dt.date(2027, 6, 19) - NOW.date()).days)
 
     page = open(os.path.join(ROBOT, "template.html"), encoding="utf-8").read()
