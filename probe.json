@@ -1,0 +1,104 @@
+{
+ "L'EQUIPE": {
+  "url": "https://dwh.lequipe.fr/api/edito/rss?path=/Football/",
+  "items": 50,
+  "sn": 6,
+  "ex": [
+   "Tony Kurbos, Jean-François Beltramini, Carlos Eduardo : avant Abdallah Sima, ils ont aussi marqué cinq buts (ou plus) en Ligue 1",
+   "Les statistiques historiques pour situer le quintuplé fou d'Abdallah Sima avec Lens à Angers",
+   "Auteur de 6 buts à Nîmes en 1984, Tony Kurbos a gardé son record, menacé par le quintuplé d'Abdallah Sima",
+   "Abdallah Sima a bien mérité son 10 : les notes d'Angers-Lens"
+  ]
+ },
+ "RMC SPORT": {
+  "url": "https://rmcsport.bfmtv.com/rss/football/",
+  "items": 30,
+  "sn": 3,
+  "ex": [
+   "Angers 2-5 Lens : Un quintuplé contre son ancien club… \"C'est spécial\" savoure Abdallah Sima",
+   "Une première en Ligue 1 depuis 12 ans: en vidéo, le quintuplé historique d'Abdallah Sima avec Lens à Angers",
+   "Angers-Lens: les Lensois retrouvent le sourire grâce à un très grand Abdallah Sima"
+  ]
+ },
+ "MAXIFOOT": {
+  "url": "https://news.maxifoot.fr/rss.xml",
+  "error": "HTTP Error 404: Not Found"
+ },
+ "SO FOOT": {
+  "url": "https://www.sofoot.com/rss",
+  "items": 50,
+  "sn": 1,
+  "ex": [
+   "Ligue 1 : Grâce au quintuplé d’Abdallah Sima, Lens renverse Angers et se relance en championnat"
+  ]
+ },
+ "FRANCE FOOTBALL": {
+  "url": "https://www.francefootball.fr/rss",
+  "error": "HTTP Error 404: Not Found"
+ },
+ "20 MINUTES": {
+  "url": "https://www.20minutes.fr/feeds/rss-football.xml",
+  "items": 20,
+  "sn": 0,
+  "ex": []
+ },
+ "LE PARISIEN": {
+  "url": "https://www.leparisien.fr/sports/football/rss.xml",
+  "items": 100,
+  "sn": 4,
+  "ex": [
+   "Ligue 1 : qui est Abdallah Sima, l’attaquant sénégalais de Lens auteur d’un quintuplé historique à Angers ?",
+   "Le Sénégal désigné vainqueur de la CAN 2025 : pourquoi la décision du TAS va coûter cher au Maroc",
+   "« C’est archi faux » : le président de la fédération sénégalaise répond aux soupçons du Maroc sur un contact téléphonique avec un arbitre du TAS",
+   "Football : nouveau duel Maroc-Sénégal pour le titre de joueur africain de l’année"
+  ]
+ },
+ "FOOT01": {
+  "url": "https://www.foot01.com/feed",
+  "error": "HTTP Error 404: Not Found"
+ },
+ "LE 10 SPORT": {
+  "url": "https://le10sport.com/feed",
+  "items": 20,
+  "sn": 0,
+  "ex": []
+ },
+ "BUT!": {
+  "url": "https://www.butfootballclub.fr/feed/",
+  "items": 20,
+  "sn": 0,
+  "ex": []
+ },
+ "FOOTMERCATO": {
+  "url": "https://www.footmercato.net/flux-rss",
+  "items": 46,
+  "sn": 3,
+  "ex": [
+   "RC Lens : la réaction inattendue d’Abdallah Sima après son quintuplé légendaire",
+   "Ligue 1 : grâce à un quintuplé historique d’Abdallah Sima, le RC Lens écrase Angers",
+   "Lens : l’incroyable quintuplé d’Abdallah Sima contre Angers"
+  ]
+ },
+ "OUEST-FRANCE": {
+  "url": "https://www.ouest-france.fr/rss-en-continu.xml",
+  "items": 10,
+  "sn": 0,
+  "ex": []
+ },
+ "LA VOIX DU NORD": {
+  "url": "https://www.lavoixdunord.fr/sports/football/rc-lens/rss",
+  "error": "HTTP Error 404: Not Found"
+ },
+ "EUROSPORT": {
+  "url": "https://www.eurosport.fr/football/rss.xml",
+  "error": "HTTP Error 404: Not Found"
+ },
+ "GOAL FR": {
+  "url": "https://www.goal.com/feeds/fr/news",
+  "error": "HTTP Error 404: Not Found"
+ },
+ "ONZE MONDIAL": {
+  "url": "https://www.onzemondial.com/feed",
+  "error": "HTTP Error 404: Not Found"
+ }
+}
