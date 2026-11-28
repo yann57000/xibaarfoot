@@ -28,8 +28,8 @@
   },
   {
    "name": "SENEGO",
-   "url": "https://senego.com/feed",
-   "sport": false
+   "url": "https://senego.com/category/sport/feed",
+   "sport": true
   },
   {
    "name": "SENENEWS",
@@ -60,6 +60,95 @@
    "name": "AFRICA TOP SPORTS",
    "url": "https://www.africatopsports.com/feed/",
    "sport": true,
+   "sn_only": true
+  },
+  {
+   "name": "13FOOTBALL",
+   "url": "https://13football.com/feed/",
+   "sport": true
+  },
+  {
+   "name": "PRESSAFRIK",
+   "url": "https://www.pressafrik.com/xml/syndication.rss",
+   "sport": false
+  },
+  {
+   "name": "SENEPLUS",
+   "url": "https://www.seneplus.com/rss.xml",
+   "sport": false
+  },
+  {
+   "name": "LE QUOTIDIEN",
+   "url": "https://lequotidien.sn/feed/",
+   "sport": false
+  },
+  {
+   "name": "EMEDIA",
+   "url": "https://emedia.sn/feed/",
+   "sport": false
+  },
+  {
+   "name": "KEWOULO",
+   "url": "https://www.kewoulo.info/feed/",
+   "sport": false
+  },
+  {
+   "name": "LERAL",
+   "url": "https://www.leral.net/xml/syndication.rss",
+   "sport": false
+  },
+  {
+   "name": "REWMI",
+   "url": "https://www.rewmi.com/feed/",
+   "sport": false
+  },
+  {
+   "name": "DAKARMATIN",
+   "url": "https://www.dakarmatin.com/feed/",
+   "sport": false
+  },
+  {
+   "name": "NDARINFO",
+   "url": "https://www.ndarinfo.com/xml/syndication.rss",
+   "sport": false
+  },
+  {
+   "name": "THIESINFO",
+   "url": "https://www.thiesinfo.com/xml/syndication.rss",
+   "sport": false
+  },
+  {
+   "name": "ACTUSEN",
+   "url": "https://actusen.sn/feed/",
+   "sport": false
+  },
+  {
+   "name": "ALLAFRICA",
+   "url": "https://fr.allafrica.com/tools/headlines/rdf/senegal/headlines.rdf",
+   "sport": false
+  },
+  {
+   "name": "AFRIK-FOOT",
+   "url": "https://www.afrik-foot.com/feed",
+   "sport": true,
+   "sn_only": true
+  },
+  {
+   "name": "FOOT MERCATO",
+   "url": "https://www.footmercato.net/flux-rss",
+   "sport": true,
+   "sn_only": true
+  },
+  {
+   "name": "RFI",
+   "url": "https://www.rfi.fr/fr/sports/rss",
+   "sport": true,
+   "sn_only": true
+  },
+  {
+   "name": "BBC AFRIQUE",
+   "url": "https://www.bbc.com/afrique/index.xml",
+   "sport": false,
    "sn_only": true
   }
  ]
