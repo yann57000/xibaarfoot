@@ -198,6 +198,37 @@
    "url": "https://www.ouest-france.fr/rss-en-continu.xml",
    "sport": false,
    "sn_only": true
+  },
+  {
+   "name": "LIVEFOOT",
+   "url": "https://www.livefoot.fr/afrique/senegal.php",
+   "sport": true,
+   "type": "livefoot",
+   "_note": "Page Sénégal de Livefoot : récupère des médias illisibles en direct (Foot Africa, Goal, Onze Mondial…), avec leur lien d'origine"
+  },
+  {
+   "name": "LENSOIS",
+   "url": "https://www.lensois.com/feed/",
+   "sport": true,
+   "sn_only": true
+  },
+  {
+   "name": "FRANCETVINFO",
+   "url": "https://www.francetvinfo.fr/sports/foot.rss",
+   "sport": true,
+   "sn_only": true
+  },
+  {
+   "name": "MORNING FOOT",
+   "url": "https://www.morning-foot.com/feed/",
+   "sport": true,
+   "sn_only": true
+  },
+  {
+   "name": "MIDI LIBRE",
+   "url": "https://www.midilibre.fr/sport/football/rss.xml",
+   "sport": true,
+   "sn_only": true
   }
  ]
 }

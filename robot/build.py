@@ -219,6 +219,32 @@ def parse_feed(raw):
     return out
 
 
+from zoneinfo import ZoneInfo
+PARIS = ZoneInfo("Europe/Paris")
+LIVEFOOT_NAMES = {"RMCSPORT.BFMTV": "RMC SPORT", "LEQUIPE": "L'ÉQUIPE", "OUEST FRANCE": "OUEST-FRANCE",
+                  "ONZEMONDIAL": "ONZE MONDIAL", "HUFFINGTONPOST": "HUFFPOST", "MIDILIBRE": "MIDI LIBRE",
+                  "AFRIK FOOT": "AFRIK-FOOT", "SPORT.LE360": "LE360", "LEFASO": "LEFASO.NET"}
+
+
+def parse_livefoot(raw):
+    """Page Sénégal de Livefoot : [(titre, lien d'origine, date, nom du média d'origine)]."""
+    text = raw.decode("utf-8", "replace") if isinstance(raw, bytes) else raw
+    out = []
+    for m in re.finditer(r'<span class="hre">(\d\d):(\d\d)</span>\s*-\s*<h3><a[^>]*?href="(https?://[^"]+)"[^>]*>(.*?)</a></h3>'
+                         r'\s*-\s*<span class="source\d*">([^<]+)</span>', text, re.S):
+        hh, mm, url, title, src = m.groups()
+        # Livefoot affiche l'heure de Paris
+        now_paris = NOW.astimezone(PARIS)
+        d = now_paris.replace(hour=int(hh), minute=int(mm), second=0)
+        if d > now_paris + dt.timedelta(minutes=5):
+            d -= dt.timedelta(days=1)  # heure « future » = article de la veille
+        d = d.astimezone(dt.timezone.utc)
+        src = re.sub(r"^www\.|\.(com|fr|net|org|sn|ma)$", "", src.strip().lower()).upper().replace("-", " ")
+        src = LIVEFOOT_NAMES.get(src, src)
+        out.append((clean(title), url.strip(), d, src))
+    return out
+
+
 # ---------------------------------------------------------------- dédoublonnage
 STOP = set("""les des une pour avec dans sur par aux est sont pas plus face apres avant entre contre
 leur leurs ses son sa cette celui elle elles ils nous vous qui que quoi dont tout tous toute toutes
@@ -299,9 +325,9 @@ def collect(offline=False):
             raw = open(f["file"], "rb").read() if offline and f.get("file") else (None if offline else fetch(url))
             if raw is None:
                 continue
-            items = parse_feed(raw)
+            items = parse_livefoot(raw) if f.get("type") == "livefoot" else [x + (name,) for x in parse_feed(raw)]
             kept = 0
-            for t, l, d in items:
+            for t, l, d, src in items:
                 if l in known or not relevant(t, sport, f.get("sn_only", False)):
                     continue
                 d = d or NOW
@@ -309,7 +335,7 @@ def collect(offline=False):
                     d = NOW
                 if d < NOW - dt.timedelta(days=KEEP_DAYS):
                     continue
-                fresh.append({"url": l, "title": t, "src": name, "cat": classify(t),
+                fresh.append({"url": l, "title": t, "src": src, "cat": classify(t),
                               "date": d.isoformat(), "seen": NOW.isoformat()})
                 known.add(l)
                 kept += 1
