@@ -1,35 +1,35 @@
 {
- "run": "2026-11-28T17:23:53+00:00",
+ "run": "2026-11-28T17:27:08+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
    "ok": true,
    "items": 20,
-   "new": 9
+   "new": 4
   },
   {
    "source": "DSPORTS",
    "ok": true,
    "items": 20,
-   "new": 8
+   "new": 3
   },
   {
    "source": "SUNUSPORT",
    "ok": true,
    "items": 10,
-   "new": 6
+   "new": 5
   },
   {
    "source": "GALSENFOOT",
    "ok": true,
    "items": 10,
-   "new": 8
+   "new": 2
   },
   {
    "source": "SPORT221",
    "ok": true,
    "items": 5,
-   "new": 4
+   "new": 0
   },
   {
    "source": "RECORD",
@@ -45,7 +45,7 @@
    "source": "SENEGO",
    "ok": true,
    "items": 40,
-   "new": 2
+   "new": 0
   },
   {
    "source": "SENEWEB",
@@ -56,19 +56,19 @@
    "source": "SENENEWS",
    "ok": true,
    "items": 32,
-   "new": 3
+   "new": 2
   },
   {
    "source": "DAKARACTU",
    "ok": true,
    "items": 20,
-   "new": 2
+   "new": 0
   },
   {
    "source": "XALIMA",
    "ok": true,
    "items": 10,
-   "new": 1
+   "new": 0
   },
   {
    "source": "APS",
@@ -79,13 +79,13 @@
    "source": "LE SOLEIL",
    "ok": true,
    "items": 24,
-   "new": 2
+   "new": 1
   },
   {
    "source": "ENQUÊTE+",
    "ok": true,
    "items": 10,
-   "new": 2
+   "new": 1
   },
   {
    "source": "FOOT AFRICA",
@@ -96,7 +96,7 @@
    "source": "AFRICA TOP SPORTS",
    "ok": true,
    "items": 10,
-   "new": 10
+   "new": 3
   }
  ]
 }
