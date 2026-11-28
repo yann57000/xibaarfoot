@@ -227,7 +227,8 @@ function render(){
   const toks=k.split(/\s+/).filter(Boolean);
   const terms=best.flatMap(p=>[norm(p.n),norm(p.n.split(" ").slice(-1)[0]),...p.a.filter(x=>x.length>3)]);
   const hit=t=>{const x=norm(t);return toks.every(w=>x.includes(w))||terms.some(w=>x.includes(w))};
-  const list=NEWS.filter(n=>(k||cat==="Tout"||n[4]===cat||(cat==="CAN 2027"&&isCAN(n[2])))&&(!k||hit(n[2])));
+  const src=k&&FULL?FULL:NEWS;
+  const list=src.filter(n=>(k||cat==="Tout"||n[4]===cat||(cat==="CAN 2027"&&isCAN(n[2])))&&(!k||hit(n[2])));
   const vis=list.slice(0,shown);
   let html="",day="";
   vis.forEach(([d,t,h,s,c,u],i)=>{
@@ -238,8 +239,9 @@ function render(){
     return `<div class="pcard"><b>${esc(p.n)}</b><span class="pc">${p.p?esc(p.p)+" · ":""}${esc(p.c)}</span>`+
     (l?`<p>Cette semaine : ${l.m?esc(l.m)+" · ":""}${esc(l.l)} · <strong>${esc(l.b)}</strong></p>`:"")+
     `<p class="note">${list.length?list.length+" article"+(list.length>1?"s":"")+" dans le fil.":"Aucun article dans le fil en ce moment : il apparaîtra ici dès qu'une source en parle."}</p>`+
-    `<div class="pl"><a href="https://news.google.com/search?q=${encodeURIComponent(p.n+" "+p.c)}&hl=fr" target="_blank" rel="noopener">Toutes ses actus sur le web</a></div></div>`}).join("");
-  $("feed").innerHTML=cards+(html||(best.length?"":`<p class="empty">Aucune actu pour « ${esc(q)} ». Essayez un nom de joueur ou de club.</p>`));
+    `<div class="pl"><a href="https://news.google.com/search?q=${encodeURIComponent((p.n+" "+p.c).trim())}&hl=fr" target="_blank" rel="noopener">Toutes ses actus sur le web</a></div></div>`}).join("");
+  const web=k?`<a class="inl" href="https://news.google.com/search?q=${encodeURIComponent(q.trim()+" football")}&hl=fr" target="_blank" rel="noopener"><span>Chercher « ${esc(q.trim())} » sur tout le web</span><span>Google Actus ›</span></a>`:"";
+  $("feed").innerHTML=cards+web+(html||(best.length?"":`<p class="empty">Aucune actu pour « ${esc(q)} » sur les 60 derniers jours.</p>`));
   $("title").textContent=cat==="Tout"?"Le fil du foot sénégalais":cat;
   $("count").textContent=k?`${list.length} article${list.length>1?"s":""} pour « ${q.trim()} » · toutes rubriques`:`${list.length} articles · ${COUNT}`;
   $("more").style.display=list.length>shown?"":"none";
@@ -256,7 +258,7 @@ function showSug(){const k=norm(qi.value.trim());
   if(!opts.length){sug.hidden=true;return}
   sel=-1;sug.innerHTML=`<div class="h">${k?"Joueurs":"Lions les plus suivis"}</div>`+opts.map((p,i)=>`<button type="button" role="option" data-i="${i}">${esc(p.n)}<span>${esc(p.c)}</span></button>`).join("");
   sug.hidden=false}
-function pick(i){const p=opts[i];if(!p)return;qi.value=p.n;q=p.n;sug.hidden=true;render();qi.blur()}
+function pick(i){const p=opts[i];if(!p)return;qi.value=p.n;q=p.n;sug.hidden=true;render();qi.blur();$("title").scrollIntoView({behavior:"smooth",block:"start"})}
 sug.addEventListener("mousedown",e=>{const b=e.target.closest("button");if(b){e.preventDefault();pick(+b.dataset.i)}});
 qi.addEventListener("focus",showSug);
 qi.addEventListener("blur",()=>setTimeout(()=>sug.hidden=true,150));
@@ -265,6 +267,12 @@ qi.addEventListener("keydown",e=>{if(sug.hidden)return;const bs=[...sug.querySel
   if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();sel=(sel+(e.key==="ArrowDown"?1:-1)+bs.length)%bs.length;bs.forEach((b,i)=>b.classList.toggle("on",i===sel))}
   else if(e.key==="Enter"){e.preventDefault();pick(sel>=0?sel:0)}else if(e.key==="Escape")sug.hidden=true});
 $("more").addEventListener("click",()=>{shown+=30;render()});
+// Recherche sur 60 jours : l'historique complet est chargé au premier caractère tapé
+let FULL=null,loading=false;
+function loadFull(){if(FULL||loading)return;loading=true;fetch("search.json").then(r=>r.json()).then(d=>{FULL=d;if(q.trim())render()}).catch(()=>{loading=false})}
+qi.addEventListener("input",loadFull);qi.addEventListener("focus",loadFull);
+// Entrée : on ferme le clavier et on montre les résultats
+qi.addEventListener("keydown",e=>{if(e.key==="Enter"&&sug.hidden){e.preventDefault();qi.blur();$("title").scrollIntoView({behavior:"smooth",block:"start"})}});
 // Rafraîchissement automatique : recharge la page toutes les 5 min si l'onglet est visible et qu'on ne cherche rien
 setInterval(()=>{if(document.visibilityState==="visible"&&!qi.value&&window.scrollY<400)location.reload()},300000);
 render();

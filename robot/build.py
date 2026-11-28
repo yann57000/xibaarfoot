@@ -23,9 +23,10 @@ SITE = "https://xibaarfoot.live/"
 DOMAIN = "xibaarfoot.live"
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) "
       "Chrome/124.0 Safari/537.36 XibaarFootBot/1.0 (+https://xibaarfoot.live)")
-KEEP_DAYS = 21      # historique conservé
+KEEP_DAYS = 60      # historique conservé (et cherchable)
 SHOW_DAYS = 14      # articles affichés
-MAX_ITEMS = 400
+MAX_ITEMS = 8000
+PAGE_ITEMS = 300    # articles intégrés à la page ; les autres sont dans search.json
 NOW = dt.datetime.now(dt.timezone.utc).replace(microsecond=0)
 if os.environ.get("XF_NOW"):  # pour les tests
     NOW = dt.datetime.fromisoformat(os.environ["XF_NOW"]).replace(tzinfo=dt.timezone.utc)
@@ -454,7 +455,7 @@ CATS = ["Tout", "CAN 2027", "Lions", "Ligue 1 & foot local", "Sénégalais d'Eur
 def render(store, sc=None):
     manual = load(os.path.join(ROBOT, "manual.json"), {})
     sc = sc or {"matches": [], "table": []}
-    shown = [n for n in store if dt.datetime.fromisoformat(n["date"]) >= NOW - dt.timedelta(days=SHOW_DAYS)]
+    shown = [n for n in store if dt.datetime.fromisoformat(n["date"]) >= NOW - dt.timedelta(days=SHOW_DAYS)][:PAGE_ITEMS]
     news, days = [], []
     for n in shown:
         d = dt.datetime.fromisoformat(n["date"])
@@ -552,29 +553,72 @@ def render(store, sc=None):
 
 
 PLAYERS_DIR = [
-    {"n": "Nicolas Jackson", "c": "Aston Villa", "p": "Attaquant", "a": ["jackson"]},
-    {"n": "Sadio Mané", "c": "Al-Nassr", "p": "Attaquant", "a": ["mane", "sadio"]},
-    {"n": "Ismaïla Sarr", "c": "Crystal Palace", "p": "Ailier", "a": ["ismaila", "isma"]},
-    {"n": "Iliman Ndiaye", "c": "", "p": "Attaquant", "a": ["iliman"]},
-    {"n": "Tidiam Gomis", "c": "RB Leipzig", "p": "Attaquant", "a": ["gomis"]},
-    {"n": "Abdallah Sima", "c": "RC Lens", "p": "Attaquant", "a": ["sima"]},
-    {"n": "Krépin Diatta", "c": "Watford", "p": "Ailier", "a": ["diatta", "krepin"]},
-    {"n": "Mamadou Sarr", "c": "Real Sociedad", "p": "Défenseur", "a": ["mamadou sarr"]},
-    {"n": "Assane Diao", "c": "Como", "p": "Ailier", "a": ["diao"]},
-    {"n": "Pathé Mboup", "c": "Stade Brestois", "p": "Attaquant", "a": ["mboup"]},
-    {"n": "Paul Mendy", "c": "Cagliari", "p": "Attaquant", "a": ["paul mendy"]},
-    {"n": "Nobel Mendy", "c": "Hull City", "p": "Défenseur", "a": ["nobel"]},
-    {"n": "Édouard Mendy", "c": "Al-Ahli", "p": "Gardien", "a": ["edouard mendy", "edou"]},
-    {"n": "Boulaye Dia", "c": "Stade Rennais", "p": "Attaquant", "a": ["boulaye"]},
-    {"n": "Pape Gueye", "c": "Villarreal", "p": "Milieu", "a": ["gueye"]},
-    {"n": "Lamine Camara", "c": "AS Monaco", "p": "Milieu", "a": ["camara"]},
+    {"n": "Nicolas Jackson", "c": "Aston Villa", "p": "", "a": ["jackson"]},
+    {"n": "Sadio Mané", "c": "Al-Nassr", "p": "", "a": ["mane", "sadio"]},
+    {"n": "Ismaïla Sarr", "c": "Crystal Palace", "p": "", "a": ["ismaila", "isma"]},
+    {"n": "Iliman Ndiaye", "c": "", "p": "", "a": ["iliman"]},
+    {"n": "Kalidou Koulibaly", "c": "", "p": "", "a": ["koulibaly", "kalidou"]},
+    {"n": "Édouard Mendy", "c": "Al-Ahli", "p": "", "a": ["edouard mendy", "edou"]},
+    {"n": "Idrissa Gana Gueye", "c": "", "p": "", "a": ["gana", "idrissa gueye"]},
+    {"n": "Pape Matar Sarr", "c": "", "p": "", "a": ["pape matar"]},
+    {"n": "Lamine Camara", "c": "AS Monaco", "p": "", "a": ["lamine camara"]},
+    {"n": "Habib Diarra", "c": "", "p": "", "a": ["habib diarra"]},
+    {"n": "Krépin Diatta", "c": "Watford", "p": "", "a": ["diatta", "krepin"]},
+    {"n": "Abdou Diallo", "c": "", "p": "", "a": ["abdou diallo"]},
+    {"n": "Moussa Niakhaté", "c": "", "p": "", "a": ["niakhate"]},
+    {"n": "Formose Mendy", "c": "", "p": "", "a": ["formose"]},
+    {"n": "Antoine Mendy", "c": "", "p": "", "a": ["antoine mendy"]},
+    {"n": "El Hadji Malick Diouf", "c": "", "p": "", "a": ["malick diouf", "el hadji malick"]},
+    {"n": "Ismail Jakobs", "c": "", "p": "", "a": ["jakobs"]},
+    {"n": "Moussa Ndiaye", "c": "", "p": "", "a": ["moussa ndiaye"]},
+    {"n": "Abdoulaye Seck", "c": "", "p": "", "a": ["abdoulaye seck"]},
+    {"n": "Mory Diaw", "c": "", "p": "", "a": ["mory diaw"]},
+    {"n": "Yehvann Diouf", "c": "", "p": "", "a": ["yehvann"]},
+    {"n": "Seny Dieng", "c": "", "p": "", "a": ["seny dieng"]},
+    {"n": "Pape Gueye", "c": "", "p": "", "a": ["pape gueye"]},
+    {"n": "Pathé Ciss", "c": "", "p": "", "a": ["pathe ciss"]},
+    {"n": "Nampalys Mendy", "c": "", "p": "", "a": ["nampalys"]},
+    {"n": "Cheikhou Kouyaté", "c": "", "p": "", "a": ["kouyate", "cheikhou"]},
+    {"n": "Pape Alassane Gueye", "c": "", "p": "", "a": ["pape alassane"]},
+    {"n": "Dion Lopy", "c": "", "p": "", "a": ["lopy"]},
+    {"n": "Boulaye Dia", "c": "Stade Rennais", "p": "", "a": ["boulaye"]},
+    {"n": "Habib Diallo", "c": "", "p": "", "a": ["habib diallo"]},
+    {"n": "Bamba Dieng", "c": "", "p": "", "a": ["bamba dieng"]},
+    {"n": "Chérif Ndiaye", "c": "", "p": "", "a": ["cherif ndiaye"]},
+    {"n": "Abdallah Sima", "c": "RC Lens", "p": "", "a": ["sima"]},
+    {"n": "Assane Diao", "c": "Como", "p": "", "a": ["diao"]},
+    {"n": "Amara Diouf", "c": "", "p": "", "a": ["amara diouf"]},
+    {"n": "Mamadou Sarr", "c": "Real Sociedad", "p": "", "a": ["mamadou sarr"]},
+    {"n": "Pathé Mboup", "c": "Stade Brestois", "p": "", "a": ["mboup"]},
+    {"n": "Paul Mendy", "c": "Cagliari", "p": "", "a": ["paul mendy"]},
+    {"n": "Tidiam Gomis", "c": "RB Leipzig", "p": "", "a": ["gomis"]},
+    {"n": "Bara Sapoko Ndiaye", "c": "", "p": "", "a": ["sapoko"]},
     {"n": "Lamine Sy", "c": "AJ Auxerre", "p": "", "a": ["lamine sy"]},
     {"n": "Adama Boiro", "c": "West Ham", "p": "", "a": ["boiro"]},
-    {"n": "Abdou Aziz Ndiaye", "c": "Midtjylland", "p": "", "a": ["aziz"]},
+    {"n": "Abdou Aziz Ndiaye", "c": "Midtjylland", "p": "", "a": ["aziz ndiaye"]},
+    {"n": "Ibrahim Mbaye", "c": "", "p": "", "a": ["ibrahim mbaye"]},
+    {"n": "Nobel Mendy", "c": "Hull City", "p": "", "a": ["nobel"]},
+    {"n": "Massiré Sylla", "c": "", "p": "", "a": ["massire"]},
+    {"n": "Ibrahima Ba", "c": "Sporting CP", "p": "", "a": ["ibrahima ba"]},
+    {"n": "Mbaye Diagne", "c": "", "p": "", "a": ["mbaye diagne"]},
+    {"n": "Pape Abdou Cissé", "c": "", "p": "", "a": ["pape abdou cisse"]},
+    {"n": "Alfred Gomis", "c": "", "p": "", "a": ["alfred gomis"]},
+    {"n": "Mikayil Faye", "c": "", "p": "", "a": ["mikayil"]},
+    {"n": "Pape Moussa Fall", "c": "", "p": "", "a": ["pape moussa fall", "moussa fall"]},
+    {"n": "Sidy Barhama Ndiaye", "c": "", "p": "", "a": ["barhama"]},
+    {"n": "Pape Daouda Diong", "c": "", "p": "", "a": ["diong"]},
 ]
 
 
-def write_site(page, n):
+def search_index(store):
+    out = []
+    for n in store:
+        d = dt.datetime.fromisoformat(n["date"])
+        out.append([day_label(d), "" if n.get("notime") else d.strftime("%H:%M"), n["title"], n["src"], n["cat"], n["url"]])
+    return out
+
+
+def write_site(page, n, store=()):
     if os.path.isdir(OUT):
         shutil.rmtree(OUT)
     os.makedirs(OUT)
@@ -590,6 +634,8 @@ def write_site(page, n):
                 f"  <url><loc>{SITE}</loc><lastmod>{NOW.isoformat()}</lastmod><changefreq>hourly</changefreq>"
                 "<priority>1.0</priority></url>\n</urlset>\n")
     open(os.path.join(OUT, ".nojekyll"), "w").close()
+    with open(os.path.join(OUT, "search.json"), "w", encoding="utf-8") as f:
+        json.dump(search_index(store), f, ensure_ascii=False, separators=(",", ":"))
 
 
 def main():
@@ -605,7 +651,7 @@ def main():
     with open(os.path.join(DATA, "status.json"), "w", encoding="utf-8") as f:
         json.dump({"run": NOW.isoformat(), "sources": status}, f, ensure_ascii=False, indent=1)
     page, n = render(store, scores)
-    write_site(page, n)
+    write_site(page, n, store)
     ok = sum(1 for s in status if s["ok"])
     new = sum(s.get("new", 0) for s in status)
     print(f"{NOW:%Y-%m-%d %H:%M} · {ok}/{len(status)} sources OK · {new} nouveaux · {n} articles affichés")
