@@ -1,5 +1,5 @@
 {
- "run": "2026-11-28T22:50:42+00:00",
+ "run": "2026-11-28T23:00:48+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -113,7 +113,7 @@
    "source": "LERAL",
    "ok": true,
    "items": 20,
-   "new": 0
+   "new": 1
   },
   {
    "source": "REWMI",
@@ -214,7 +214,7 @@
   {
    "source": "BUT!",
    "ok": true,
-   "items": 0,
+   "items": 20,
    "new": 0
   },
   {
