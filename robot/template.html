@@ -145,10 +145,12 @@ footer a{color:#fff}
 .hero img{display:block;width:100%;height:clamp(110px,16vw,220px);object-fit:cover;object-position:62% 30%}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#000a 0%,#0006 35%,#0000 60%)}
 .hero-txt{position:absolute;inset:0;display:flex;align-items:center;z-index:1;pointer-events:none}
-.hero-txt p{margin:0;color:#fff;max-width:46%}
-.hero-txt b{display:block;font:800 clamp(28px,5vw,56px)/1 "Barlow Condensed",sans-serif;color:#fdef42;text-shadow:0 2px 12px #0008}
-.hero-txt span{display:block;margin-top:6px;font-size:clamp(13px,1.6vw,18px);text-shadow:0 1px 8px #000a}
-@media(max-width:700px){.hero img{height:110px;object-position:70% 35%}.hero::after{background:linear-gradient(90deg,#000c 0%,#0006 40%,#0000 62%)}.hero-txt{align-items:flex-end;padding-bottom:14px}.hero-txt p{max-width:52%}.hero-txt b{font-size:24px;white-space:nowrap}.hero-txt span{display:none}}
+.hero-txt p{margin:0;color:#fff;max-width:52%;pointer-events:auto}
+.hero-txt .kick{display:inline-block;background:#e31b23;color:#fff;font:700 12px/1 Inter,sans-serif;letter-spacing:.04em;text-transform:uppercase;padding:5px 8px;border-radius:4px;margin-bottom:8px}
+.hero-txt a{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;color:#fff;text-decoration:none;font:700 clamp(22px,3vw,38px)/1.08 "Barlow Condensed",sans-serif;text-shadow:0 2px 12px #000a}
+.hero-txt a:hover{text-decoration:underline;text-decoration-color:#fdef42}
+.hero-txt .by{display:block;margin-top:6px;font-size:13px;color:#fdef42;font-weight:700;text-shadow:0 1px 8px #000a}
+@media(max-width:700px){.hero img{height:110px;object-position:70% 35%}.hero::after{background:linear-gradient(90deg,#000c 0%,#0006 40%,#0000 62%)}.hero-txt{align-items:center}.hero-txt p{max-width:58%}.hero-txt .kick{font-size:10px;padding:3px 6px;margin-bottom:4px}.hero-txt a{font-size:18px;-webkit-line-clamp:3}.hero-txt .by{display:none}}
 @media(max-width:900px){main.wrap{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.top{padding:12px 0 10px;gap:10px}.logo small{display:none}.logo{font-size:34px}.logo .mark{width:40px}
 .search input{height:40px}nav.scroll{padding-bottom:12px}nav button{height:36px;font-size:14px;padding:0 13px}
@@ -176,7 +178,7 @@ main.wrap{padding-top:14px}h1{font-size:26px}.intro{display:none}.sub{margin-bot
     <source srcset="banner.webp" type="image/webp">
     <img src="banner.jpg" width="1800" height="600" alt="Supporters du Sénégal dans une tribune : une supportrice brandit le drapeau, un batteur joue du tambour, un tifo lion aux couleurs du pays" fetchpriority="high">
   </picture>
-  <div class="wrap hero-txt"><p><b>Allez les Lions !</b><span>Tout le foot sénégalais, en direct</span></p></div>
+  <div class="wrap hero-txt">%%HERO%%</div>
 </section>
 <section class="scores" aria-label="Scores et programme" %%HIDE_SCORES%%><div class="wrap" id="scores">%%SCORES%%</div></section>
 
