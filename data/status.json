@@ -1,5 +1,5 @@
 {
- "run": "2026-11-28T21:05:24+00:00",
+ "run": "2026-11-28T21:08:40+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -173,6 +173,54 @@
    "source": "BBC AFRIQUE",
    "ok": true,
    "items": 35,
+   "new": 0
+  },
+  {
+   "source": "L'ÉQUIPE",
+   "ok": true,
+   "items": 50,
+   "new": 6
+  },
+  {
+   "source": "RMC SPORT",
+   "ok": true,
+   "items": 30,
+   "new": 3
+  },
+  {
+   "source": "SO FOOT",
+   "ok": true,
+   "items": 50,
+   "new": 1
+  },
+  {
+   "source": "LE PARISIEN",
+   "ok": true,
+   "items": 100,
+   "new": 4
+  },
+  {
+   "source": "20 MINUTES",
+   "ok": true,
+   "items": 20,
+   "new": 0
+  },
+  {
+   "source": "LE 10 SPORT",
+   "ok": true,
+   "items": 20,
+   "new": 0
+  },
+  {
+   "source": "BUT!",
+   "ok": true,
+   "items": 20,
+   "new": 0
+  },
+  {
+   "source": "OUEST-FRANCE",
+   "ok": true,
+   "items": 10,
    "new": 0
   },
   {
