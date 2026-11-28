@@ -1,0 +1,434 @@
+#!/usr/bin/env python3
+"""Robot XibaarFoot : lit les flux RSS, garde le foot sénégalais, dédoublonne,
+classe par onglet et génère le site statique dans _site/.
+Aucune dépendance externe (bibliothèque standard Python uniquement)."""
+import datetime as dt
+import email.utils
+import html
+import json
+import os
+import re
+import shutil
+import sys
+import unicodedata
+import urllib.request
+import xml.etree.ElementTree as ET
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROBOT = os.path.join(ROOT, "robot")
+DATA = os.path.join(ROOT, "data")
+OUT = os.path.join(ROOT, "_site")
+SITE = "https://xibaarfoot.live/"
+DOMAIN = "xibaarfoot.live"
+UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) "
+      "Chrome/124.0 Safari/537.36 XibaarFootBot/1.0 (+https://xibaarfoot.live)")
+KEEP_DAYS = 21      # historique conservé
+SHOW_DAYS = 14      # articles affichés
+MAX_ITEMS = 400
+NOW = dt.datetime.now(dt.timezone.utc).replace(microsecond=0)
+if os.environ.get("XF_NOW"):  # pour les tests
+    NOW = dt.datetime.fromisoformat(os.environ["XF_NOW"]).replace(tzinfo=dt.timezone.utc)
+
+
+# ---------------------------------------------------------------- texte
+def norm(s):
+    s = unicodedata.normalize("NFD", str(s).lower())
+    s = "".join(c for c in s if unicodedata.category(c) != "Mn")
+    return re.sub(r"[’`´]", "'", s)
+
+
+def clean(s):
+    s = html.unescape(re.sub(r"<[^>]+>", " ", s or ""))
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def has(x, words):
+    return any(w in x for w in words)
+
+
+# ---------------------------------------------------------------- mots-clés
+LOCAL_CLUBS = ["jaraaf", "diaraf", "teungueth", "tfc", "goree", "casa sport", "guediawaye", "gfc",
+               "generation foot", "diambars", "ajel", "ouakam", "linguere", "pikine", "stade de mbour",
+               "wallydaan", "wally daan", "essamaye", "hlm", "sacre-coeur", "sacre coeur", "dakar sc",
+               "dsc", "sonacos", "guelwaar", "jamono", "port autonome", "ngb", "niary tally", "us gorée",
+               "cneps", "amitie fc", "aigles de la medina", "asfa", "oslo fa", "mbour petite cote", "zone 6", "camberene"]
+PLAYERS = ["jackson", "sadio mane", "koulibaly", "ismaila sarr", "mamadou sarr", "pape gueye",
+           "pape matar sarr", "idrissa gueye", "gana gueye", "krepin diatta", "abdallah sima",
+           "edouard mendy", "nobel mendy", "paul mendy", "iliman ndiaye", "cherif ndiaye", "habib diarra",
+           "lamine camara", "yehvann diouf", "malick diouf", "niakhate", "tidiam gomis", "boulaye dia",
+           "bamba dieng", "ibrahim mbaye", "assane diao", "pathe mboup", "massire sylla", "ibrahima ba",
+           "lamine sy", "adama boiro", "abdou aziz ndiaye", "mbaye diagne", "nampalys mendy",
+           "pape abdou cisse", "moussa niakhate", "formose mendy", "antoine mendy", "mory diaw",
+           "seny dieng", "alfred gomis", "sadibou sane", "el hadji malick diouf", "modou keba cisse"]
+EURO = ["premier league", "liga", "serie a", "bundesliga", "ligue europa", "europa league",
+        "ligue des champions", "champions league", "ligue conference", "conference league", "eredivisie",
+        "psg", "paris sg", "marseille", "rc lens", "lyon", "monaco", "rennes", "brest", "ogc nice",
+        "lille", "auxerre", "toulouse", "nantes", "strasbourg", "metz", "lorient", "chelsea", "arsenal",
+        "liverpool", "manchester", "aston villa", "west ham", "crystal palace", "tottenham", "everton",
+        "newcastle", "brighton", "fulham", "wolves", "watford", "hull", "leeds", "sunderland", "barcelone",
+        "barca", "real madrid", "atletico", "villarreal", "real sociedad", "seville", "betis", "juventus",
+        "inter milan", "ac milan", "naples", "roma", "lazio", "atalanta", "cagliari", "como", "leipzig",
+        "bayern", "dortmund", "union berlin", "sporting", "benfica", "porto", "galatasaray", "fenerbahce",
+        "besiktas", "midtjylland", "al-nassr", "al nassr", "al-hilal", "al hilal", "al-ahli", "al ahli",
+        "angleterre", "espagne", "italie", "allemagne", "europe"]
+NONFOOT = ["lutte", "lamb ", "lamb:", "basket", "afrobasket", "nba", " bal ", "road to bal", "handball",
+           "volley", "judo", "taekwondo", "athlet", "tennis", "rugby", "cyclisme", "tour du senegal",
+           "natation", "gymnast", "mma", "boxe", "karate", "escrime", "golf", "formule 1", " f1 ",
+           "lutteur", "arene nationale", "combat royal", "kankourang"]
+FOOT = ["foot", "ligue 1", "ligue 2", "ligue des champions", "ligue europa", "conference", "premier league",
+        "liga", "serie a", "bundesliga", "can ", "can-", "coupe d'afrique", "caf", "fifa", "mondial",
+        "coupe du monde", "mercato", "transfert", "but ", "buteur", "passeur", "penalty", "match", "lions",
+        "lionceaux", "lionnes", "lioncelles", "selection", "selectionneur", "vieira", "tas ", "beach soccer",
+        "navetane", "lsfp", "fsf", "entraineur", "gardien", "attaquant", "milieu", "defenseur", "stade",
+        "derby", "journee", "ballon d'or", "amical", "eliminatoires", "qualif", "championnat", "club",
+        "equipe nationale", "international", "sur le banc"]
+SN = ["senegal", "senegalais", "lions", "lionceaux", "lionnes", "lioncelles", "teranga", "dakar", "lsfp",
+      "fsf", "navetane", "taniere", "vieira", "saly", "casamance", "thies", "rufisque", "ziguinchor",
+      "saint-louis", "kaolack", "mbour", "equipe nationale"]
+AFRICA = ["caf", "can 20", "can ", "coupe d'afrique", "afrique", "africain", "cosafa", "ufoa", "wafu", "chan"]
+
+
+def relevant(title, sport_source):
+    x = " " + norm(title) + " "
+    if has(x, NONFOOT):
+        return False
+    football = has(x, FOOT) or has(x, LOCAL_CLUBS) or has(x, PLAYERS)
+    if not football:
+        return False
+    if has(x, SN) or has(x, LOCAL_CLUBS) or has(x, PLAYERS):
+        return True
+    # Foot africain (CAF, CAN...) : accepté s'il vient d'un média sénégalais 100 % sport
+    return sport_source and (has(x, AFRICA) or "beach soccer" in x)
+
+
+def classify(title):
+    x = " " + norm(title) + " "
+    if "beach" in x:
+        return "Beach soccer"
+    if re.search(r"\bu ?(15|17|20|23)\b|lionceaux|lioncelles|mondial u|ufoa|cadets|juniors|\bjoj\b|jeunes", x):
+        return "Jeunes"
+    if re.search(r"lionnes|feminin|\(f\)|feminine|football des femmes", x):
+        return "Féminin"
+    if (has(x, LOCAL_CLUBS) or has(x, ["ligue 2", "navetane", "lsfp", "coupe du senegal", "ligue 1 senegal",
+                                       "ligue 1 sn", "championnat national", "zone "])
+            or re.search(r"ligue 1 \(\d+e? ?j", x)) and not has(x, EURO):
+        return "Ligue 1 & foot local"
+    if "lions en europe" in x or "week-end des lions" in x:
+        return "Sénégalais d'Europe"
+    if has(x, ["lions", "tas ", "vieira", "equipe nationale", "selection", "taniere", "fsf", "classement fifa",
+               "finale de la can", "can 2025", "avec le senegal", "deuxieme etoile"]):
+        return "Lions"
+    if has(x, ["mercato", "transfert", "signe ", "rejoint", "quitter", "recrue"]) or re.search(r"prolong\w* (de |son )?contrat", x):
+        return "Mercato"
+    if has(x, EURO) or has(x, PLAYERS):
+        return "Sénégalais d'Europe"
+    if "senegal" in x:
+        return "Lions"
+    if has(x, AFRICA) or "fifa" in x:
+        return "CAF & Afrique"
+    return "Ligue 1 & foot local"
+
+
+# ---------------------------------------------------------------- flux
+def fetch(url):
+    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/rss+xml, application/xml, text/xml, */*"})
+    with urllib.request.urlopen(req, timeout=25) as r:
+        return r.read()
+
+
+def parse_date(s):
+    if not s:
+        return None
+    s = s.strip()
+    try:
+        d = email.utils.parsedate_to_datetime(s)
+    except (TypeError, ValueError, IndexError):
+        d = None
+    if d is None:
+        try:
+            d = dt.datetime.fromisoformat(s.replace("Z", "+00:00"))
+        except ValueError:
+            return None
+    if d.tzinfo is None:
+        d = d.replace(tzinfo=dt.timezone.utc)
+    return d.astimezone(dt.timezone.utc)
+
+
+def parse_feed(raw):
+    """Renvoie [(titre, lien, date)] pour un flux RSS 2.0 ou Atom."""
+    text = raw.decode("utf-8", "replace") if isinstance(raw, bytes) else raw
+    text = re.sub(r"^[^<]+", "", text)  # BOM / blancs avant <?xml
+    items = []
+    try:
+        root = ET.fromstring(text.encode("utf-8"))
+        for el in root.iter():
+            el.tag = el.tag.split("}", 1)[-1]
+        for it in root.iter("item"):
+            items.append((it.findtext("title"), it.findtext("link"),
+                          it.findtext("pubDate") or it.findtext("date")))
+        for it in root.iter("entry"):
+            link = None
+            for l in it.findall("link"):
+                if l.get("rel", "alternate") == "alternate":
+                    link = l.get("href")
+            items.append((it.findtext("title"), link, it.findtext("published") or it.findtext("updated")))
+    except ET.ParseError:
+        # XML mal formé : extraction tolérante
+        for m in re.finditer(r"<item\b.*?</item>", text, re.S):
+            b = m.group(0)
+            g = lambda t: (re.search(rf"<{t}[^>]*>(.*?)</{t}>", b, re.S) or [None, None])[1]
+            t = g("title")
+            if t:
+                t = re.sub(r"<!\[CDATA\[(.*?)\]\]>", r"\1", t, flags=re.S)
+            items.append((t, g("link"), g("pubDate")))
+    out = []
+    for t, l, d in items:
+        t, l = clean(t), (l or "").strip()
+        if t and l.startswith("http"):
+            out.append((t, l, parse_date(d)))
+    return out
+
+
+# ---------------------------------------------------------------- dédoublonnage
+STOP = set("""les des une pour avec dans sur par aux est sont pas plus face apres avant entre contre
+leur leurs ses son sa cette celui elle elles ils nous vous qui que quoi dont tout tous toute toutes
+comme mais donc car encore deja tres bien fait faire ete etre avoir sous vers chez lors depuis
+ligue journee match mondial finale coupe senegal senegalais lions football deux trois programme samedi
+dimanche lundi mardi mercredi jeudi vendredi semaine week video officiel""".split())
+
+
+def tokens(t):
+    return {w[:6] for w in re.findall(r"[a-z0-9]+", norm(t))
+            if (len(w) >= 4 or (len(w) == 3 and any(c.isdigit() for c in w))) and w not in STOP}
+
+
+def entities(t):
+    x = " " + norm(t) + " "
+    return {w for w in LOCAL_CLUBS + PLAYERS if w in x}
+
+
+def is_dup(a, b):
+    sa, sb = re.search(r"\d+ ?- ?\d+", a), re.search(r"\d+ ?- ?\d+", b)
+    if bool(sa) != bool(sb):
+        return False  # un avant-match et un résultat ne sont pas des doublons
+    ea, eb = entities(a), entities(b)
+    if ea and eb and not (ea & eb):
+        return False  # deux clubs/joueurs différents : histoires différentes
+    ta, tb = tokens(a), tokens(b)
+    if len(ta) < 3 or len(tb) < 3:
+        return norm(a) == norm(b)
+    inter = len(ta & tb)
+    return inter >= 3 and (inter / len(ta | tb) >= 0.4 or inter / min(len(ta), len(tb)) >= 0.6)
+
+
+# ---------------------------------------------------------------- dates FR
+JOURS = ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"]
+MOIS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."]
+JCOURT = ["Lun.", "Mar.", "Mer.", "Jeu.", "Ven.", "Sam.", "Dim."]
+
+
+def day_label(d):
+    return f"{JOURS[d.weekday()]} {d.day} {MOIS[d.month - 1]}"
+
+
+# ---------------------------------------------------------------- collecte
+def load(path, default):
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return default
+
+
+def collect(offline=False):
+    feeds = load(os.path.join(ROBOT, "feeds.json"), {"feeds": []})["feeds"]
+    store = load(os.path.join(DATA, "news.json"), [])
+    known = {n["url"] for n in store}
+    status = []
+    fresh = []
+    for f in feeds:
+        name, url, sport = f["name"], f["url"], f.get("sport", True)
+        try:
+            raw = open(f["file"], "rb").read() if offline and f.get("file") else (None if offline else fetch(url))
+            if raw is None:
+                continue
+            items = parse_feed(raw)
+            kept = 0
+            for t, l, d in items:
+                if l in known or not relevant(t, sport):
+                    continue
+                d = d or NOW
+                if d > NOW + dt.timedelta(hours=1):
+                    d = NOW
+                if d < NOW - dt.timedelta(days=KEEP_DAYS):
+                    continue
+                fresh.append({"url": l, "title": t, "src": name, "cat": classify(t),
+                              "date": d.isoformat(), "seen": NOW.isoformat()})
+                known.add(l)
+                kept += 1
+            status.append({"source": name, "ok": True, "items": len(items), "new": kept})
+        except Exception as e:  # une source en panne ne bloque pas les autres
+            status.append({"source": name, "ok": False, "error": f"{type(e).__name__}: {e}"[:200]})
+    # dédoublonnage : un nouvel article est écarté s'il raconte la même histoire
+    # qu'un article déjà gardé dans les 3 jours
+    for n in sorted(fresh, key=lambda n: n["date"]):
+        d = dt.datetime.fromisoformat(n["date"])
+        if any(abs((dt.datetime.fromisoformat(o["date"]) - d).days) <= 3 and is_dup(o["title"], n["title"])
+               for o in store):
+            continue
+        store.append(n)
+    limit = NOW - dt.timedelta(days=KEEP_DAYS)
+    store = [n for n in store if dt.datetime.fromisoformat(n["date"]) >= limit]
+    store.sort(key=lambda n: n["date"], reverse=True)
+    store = store[:MAX_ITEMS]
+    return store, status
+
+
+# ---------------------------------------------------------------- rendu
+def e(s):
+    return html.escape(str(s), quote=True)
+
+
+def js(o):
+    return json.dumps(o, ensure_ascii=False).replace("</", "<\\/")
+
+
+CATS = ["Tout", "CAN 2027", "Lions", "Ligue 1 & foot local", "Sénégalais d'Europe", "Mercato",
+        "Jeunes", "Féminin", "Beach soccer", "CAF & Afrique"]
+
+
+def render(store):
+    manual = load(os.path.join(ROBOT, "manual.json"), {})
+    shown = [n for n in store if dt.datetime.fromisoformat(n["date"]) >= NOW - dt.timedelta(days=SHOW_DAYS)]
+    news, days = [], []
+    for n in shown:
+        d = dt.datetime.fromisoformat(n["date"])
+        lab = day_label(d)
+        if lab not in days:
+            days.append(lab)
+        t = "" if n.get("notime") else d.strftime("%H:%M")
+        news.append([lab, t, n["title"], n["src"], n["cat"], n["url"]])
+
+    # scores : à venir (jusqu'à 3 h après le coup d'envoi) et résultats des 8 derniers jours
+    rows, aff = [], None
+    for m in sorted(manual.get("matches", []), key=lambda m: m["date"]):
+        d = dt.datetime.fromisoformat(m["date"]).replace(tzinfo=dt.timezone.utc)
+        played = bool(m.get("score"))
+        if played and d < NOW - dt.timedelta(days=8):
+            continue
+        if not played and d < NOW - dt.timedelta(hours=3):
+            continue
+        when = f"{JCOURT[d.weekday()]} {d:%H:%M}" if not played else f"{d.day} {MOIS[d.month - 1]}"
+        rows.append((not played, d, m, when))
+        if not played and (aff is None or (m.get("affiche") and not aff[0].get("affiche"))):
+            aff = (m, when)
+    rows.sort(key=lambda r: (not r[0], r[1] if r[0] else -r[1].timestamp()))
+    scores = "".join(
+        f'<div class="m"><div class="c"><span>{e(m["comp"])}</span><span>{e(w)}</span></div>'
+        f'<div class="t"><span>{e(m["home"])} – {e(m["away"])}</span><span>{e(m.get("score") or "–")}</span></div></div>'
+        for _, _, m, w in rows)
+    affiche = (f'<p class="af">{e(aff[0]["comp"])} · {e(aff[1])}</p><div class="teams"><b>{e(aff[0]["home"])}</b>'
+               f'<span class="vs">VS</span><b>{e(aff[0]["away"])}</b></div>') if aff else ""
+    table = "".join(f"<tr><td>{i + 1}. {e(n)}</td><td>{j}</td><td>{p}</td></tr>"
+                    for i, (n, j, p) in enumerate(manual.get("table", [])))
+
+    euro = [n for n in shown if n["cat"] == "Sénégalais d'Europe"][:6]
+    lions = "".join(
+        f'<a class="lion" href="{e(n["url"])}" target="_blank" rel="noopener"><div class="lm">{e(n["title"])}</div>'
+        f'<div class="meta"><span class="src">{e(n["src"])}</span><span>{e(day_label(dt.datetime.fromisoformat(n["date"])))}</span></div></a>'
+        for n in euro) or '<p class="note">Pas de nouvelles cette semaine.</p>'
+
+    feed, day = "", ""
+    for i, (d, t, h, s, c, u) in enumerate(news[:30]):
+        if d != day:
+            day = d
+            feed += f'<h2 class="day">{e(d)}</h2>'
+        feed += (f'<article class="item"><time>{e(t) if t else "·"}</time><div><h3><a href="{e(u)}" target="_blank" '
+                 f'rel="noopener">{e(h)}</a></h3><div class="meta"><span class="src">{e(s)}</span>'
+                 f'<span class="tag">{e(c)}</span></div></div></article>')
+
+    upd = f"mis à jour {JCOURT[NOW.weekday()].lower()} {NOW.day} {MOIS[NOW.month - 1]} à {NOW:%H:%M} (heure de Dakar)"
+    srcs = sorted({n["src"] for n in shown}, key=lambda s: -sum(1 for n in shown if n["src"] == s))
+    cats = "".join(f'<button type="button" data-c="{e(c)}" aria-pressed="{"true" if c == "Tout" else "false"}">{e(c)}</button>'
+                   for c in CATS)
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "WebSite", "@id": SITE + "#site", "name": "XibaarFoot", "url": SITE, "inLanguage": "fr",
+         "description": "Agrégateur d'actualité du football sénégalais : Lions, Ligue 1 sénégalaise, Sénégalais d'Europe, mercato."},
+        {"@type": "CollectionPage", "name": "Le fil du foot sénégalais", "url": SITE, "inLanguage": "fr",
+         "isPartOf": {"@id": SITE + "#site"}, "dateModified": NOW.isoformat(),
+         "mainEntity": {"@type": "ItemList", "itemListElement": [
+             {"@type": "ListItem", "position": i + 1, "url": n[5], "name": n[2]} for i, n in enumerate(news[:20])]}}]}
+    data = {"CATS": CATS, "NEWS": news, "PLAYERS": PLAYERS_DIR, "LIONS": [], "DAYS": days, "COUNT": upd}
+    cdays = max(0, (dt.date(2027, 6, 19) - NOW.date()).days)
+
+    page = open(os.path.join(ROBOT, "template.html"), encoding="utf-8").read()
+    rep = {"SITE": SITE, "JSONLD": js(ld), "CATS": cats, "SCORES": scores, "LIONS": lions, "FEED": feed,
+           "COUNT": e(f"{len(news)} articles · {upd}"), "AFFICHE": affiche, "CDAYS": cdays, "TABLE": table,
+           "TABLE_TITLE": e(manual.get("table_title", "")), "SOURCES": e(", ".join(srcs)), "DATA": js(data),
+           "HIDE_SCORES": "" if scores else "hidden", "HIDE_AFFICHE": "" if affiche else "hidden"}
+    for k, v in rep.items():
+        page = page.replace(f"%%{k}%%", str(v))
+    assert "%%" not in page, "placeholder restant"
+    return page, len(news)
+
+
+PLAYERS_DIR = [
+    {"n": "Nicolas Jackson", "c": "Aston Villa", "p": "Attaquant", "a": ["jackson"]},
+    {"n": "Sadio Mané", "c": "Al-Nassr", "p": "Attaquant", "a": ["mane", "sadio"]},
+    {"n": "Ismaïla Sarr", "c": "Crystal Palace", "p": "Ailier", "a": ["ismaila", "isma"]},
+    {"n": "Iliman Ndiaye", "c": "", "p": "Attaquant", "a": ["iliman"]},
+    {"n": "Tidiam Gomis", "c": "RB Leipzig", "p": "Attaquant", "a": ["gomis"]},
+    {"n": "Abdallah Sima", "c": "RC Lens", "p": "Attaquant", "a": ["sima"]},
+    {"n": "Krépin Diatta", "c": "Watford", "p": "Ailier", "a": ["diatta", "krepin"]},
+    {"n": "Mamadou Sarr", "c": "Real Sociedad", "p": "Défenseur", "a": ["mamadou sarr"]},
+    {"n": "Assane Diao", "c": "Como", "p": "Ailier", "a": ["diao"]},
+    {"n": "Pathé Mboup", "c": "Stade Brestois", "p": "Attaquant", "a": ["mboup"]},
+    {"n": "Paul Mendy", "c": "Cagliari", "p": "Attaquant", "a": ["paul mendy"]},
+    {"n": "Nobel Mendy", "c": "Hull City", "p": "Défenseur", "a": ["nobel"]},
+    {"n": "Édouard Mendy", "c": "Al-Ahli", "p": "Gardien", "a": ["edouard mendy", "edou"]},
+    {"n": "Boulaye Dia", "c": "Stade Rennais", "p": "Attaquant", "a": ["boulaye"]},
+    {"n": "Pape Gueye", "c": "Villarreal", "p": "Milieu", "a": ["gueye"]},
+    {"n": "Lamine Camara", "c": "AS Monaco", "p": "Milieu", "a": ["camara"]},
+    {"n": "Lamine Sy", "c": "AJ Auxerre", "p": "", "a": ["lamine sy"]},
+    {"n": "Adama Boiro", "c": "West Ham", "p": "", "a": ["boiro"]},
+    {"n": "Abdou Aziz Ndiaye", "c": "Midtjylland", "p": "", "a": ["aziz"]},
+]
+
+
+def write_site(page, n):
+    if os.path.isdir(OUT):
+        shutil.rmtree(OUT)
+    os.makedirs(OUT)
+    with open(os.path.join(OUT, "index.html"), "w", encoding="utf-8") as f:
+        f.write(page)
+    shutil.copy(os.path.join(ROOT, "static", "og.png"), OUT)
+    with open(os.path.join(OUT, "CNAME"), "w") as f:
+        f.write(DOMAIN + "\n")
+    with open(os.path.join(OUT, "robots.txt"), "w") as f:
+        f.write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\n")
+    with open(os.path.join(OUT, "sitemap.xml"), "w") as f:
+        f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                f"  <url><loc>{SITE}</loc><lastmod>{NOW.isoformat()}</lastmod><changefreq>hourly</changefreq>"
+                "<priority>1.0</priority></url>\n</urlset>\n")
+    open(os.path.join(OUT, ".nojekyll"), "w").close()
+
+
+def main():
+    offline = "--offline" in sys.argv
+    store, status = collect(offline)
+    os.makedirs(DATA, exist_ok=True)
+    with open(os.path.join(DATA, "news.json"), "w", encoding="utf-8") as f:
+        json.dump(store, f, ensure_ascii=False, indent=0)
+    with open(os.path.join(DATA, "status.json"), "w", encoding="utf-8") as f:
+        json.dump({"run": NOW.isoformat(), "sources": status}, f, ensure_ascii=False, indent=1)
+    page, n = render(store)
+    write_site(page, n)
+    ok = sum(1 for s in status if s["ok"])
+    new = sum(s.get("new", 0) for s in status)
+    print(f"{NOW:%Y-%m-%d %H:%M} · {ok}/{len(status)} sources OK · {new} nouveaux · {n} articles affichés")
+    for s in status:
+        print("  ", "OK " if s["ok"] else "ERR", s["source"], s.get("new", s.get("error", "")))
+
+
+if __name__ == "__main__":
+    main()
