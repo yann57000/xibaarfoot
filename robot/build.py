@@ -242,7 +242,10 @@ def entities(t):
 def is_dup(a, b):
     sa, sb = re.search(r"\d+ ?- ?\d+", a), re.search(r"\d+ ?- ?\d+", b)
     if bool(sa) != bool(sb):
-        return False  # un avant-match et un résultat ne sont pas des doublons
+        preview = a if not sa else b
+        if re.search(r"defie|affiche|programme|choc|avant|ce (samedi|dimanche|soir|week)|aujourd|face a .* ce|j-\d|a suivre|compo",
+                     norm(preview)):
+            return False  # un avant-match et un résultat ne sont pas des doublons
     ea, eb = entities(a), entities(b)
     if ea and eb and not (ea & eb):
         return False  # deux clubs/joueurs différents : histoires différentes
