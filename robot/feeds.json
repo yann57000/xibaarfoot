@@ -219,12 +219,6 @@
    "sn_only": true
   },
   {
-   "name": "MORNING FOOT",
-   "url": "https://www.morning-foot.com/feed/",
-   "sport": true,
-   "sn_only": true
-  },
-  {
    "name": "MIDI LIBRE",
    "url": "https://www.midilibre.fr/sport/football/rss.xml",
    "sport": true,

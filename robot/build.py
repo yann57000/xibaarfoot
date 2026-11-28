@@ -11,6 +11,7 @@ import re
 import shutil
 import sys
 import unicodedata
+import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
 
@@ -161,9 +162,16 @@ def classify(title):
 
 # ---------------------------------------------------------------- flux
 def fetch(url):
-    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/rss+xml, application/xml, text/xml, */*"})
-    with urllib.request.urlopen(req, timeout=25) as r:
-        return r.read()
+    headers = {"User-Agent": UA, "Accept": "application/rss+xml, application/xml, text/xml, */*"}
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=25) as r:
+            return r.read()
+    except urllib.error.HTTPError as e:
+        if e.code not in (406, 415):
+            raise
+        del headers["Accept"]  # certains sites refusent l'en-tête Accept : on réessaie sans
+        with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=25) as r:
+            return r.read()
 
 
 def parse_date(s):
