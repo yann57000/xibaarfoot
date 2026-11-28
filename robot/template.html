@@ -264,6 +264,8 @@ qi.addEventListener("keydown",e=>{if(sug.hidden)return;const bs=[...sug.querySel
   if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();sel=(sel+(e.key==="ArrowDown"?1:-1)+bs.length)%bs.length;bs.forEach((b,i)=>b.classList.toggle("on",i===sel))}
   else if(e.key==="Enter"){e.preventDefault();pick(sel>=0?sel:0)}else if(e.key==="Escape")sug.hidden=true});
 $("more").addEventListener("click",()=>{shown+=30;render()});
+// Rafraîchissement automatique : recharge la page toutes les 5 min si l'onglet est visible et qu'on ne cherche rien
+setInterval(()=>{if(document.visibilityState==="visible"&&!qi.value&&window.scrollY<400)location.reload()},300000);
 render();
 }
 </script>

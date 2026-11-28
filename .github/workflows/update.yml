@@ -2,7 +2,7 @@ name: Mise à jour XibaarFoot
 
 on:
   schedule:
-    - cron: "*/30 * * * *"   # toutes les 30 minutes
+    - cron: "*/10 * * * *"   # toutes les 10 minutes (GitHub peut retarder ; un déclencheur externe complète)
   workflow_dispatch:          # bouton « Run workflow » pour lancer à la main
   push:
     branches: [main]
@@ -14,7 +14,7 @@ permissions:
 
 concurrency:
   group: xibaarfoot
-  cancel-in-progress: false
+  cancel-in-progress: false  # un passage attend la fin du précédent
 
 jobs:
   build:

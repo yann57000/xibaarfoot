@@ -437,13 +437,17 @@ def render(store, sc=None):
         d = dt.datetime.fromisoformat(m["date"]).replace(tzinfo=dt.timezone.utc)
         if m.get("status") == "scheduled" and d > NOW + dt.timedelta(days=8):
             continue
-        played = bool(m.get("score"))
+        live = m.get("status") not in (None, "", "scheduled", "completed", "finished", "postponed", "cancelled") \
+            or (not m.get("status") and False)
+        played = bool(m.get("score")) and not live
         if played and d < NOW - dt.timedelta(days=3):
             continue
-        if not played and d < NOW - dt.timedelta(hours=3):
+        if not played and not live and d < NOW - dt.timedelta(hours=3):
             continue
         when = (f"{JCOURT[d.weekday()]} {d.day} {MOIS[d.month - 1]} · {d:%H:%M}" if not played
                 else f"{d.day} {MOIS[d.month - 1]}")
+        if live:
+            when = "EN DIRECT"
         rows.append((not played, d, m, when))
         if not played:
             rank = {r[0]: i for i, r in enumerate(sc.get("table", []))}
@@ -453,12 +457,15 @@ def render(store, sc=None):
     # ordre : résultats des dernières 48 h, puis matchs à venir, puis résultats plus anciens
     def order(r):
         upcoming, d = r[0], r[1]
+        if r[3] == "EN DIRECT":
+            return (-1, 0)
         if not upcoming and d >= NOW - dt.timedelta(hours=48):
             return (0, -d.timestamp())
         return (1, d.timestamp()) if upcoming else (2, -d.timestamp())
     rows.sort(key=order)
     scores = "".join(
-        f'<div class="m"><div class="c"><span>{e(m["comp"])}</span><span>{e(w)}</span></div>'
+        f'<div class="m"><div class="c"><span>{e(m["comp"])}</span>'
+        + (f'<span class="live">{e(w)}</span>' if w == "EN DIRECT" else f'<span>{e(w)}</span>') + '</div>'
         f'<div class="t"><span>{e(m["home"])} – {e(m["away"])}</span><span>{e(m.get("score") or "–")}</span></div></div>'
         for _, _, m, w in rows)
     affiche = (f'<p class="af">{e(aff[0]["comp"])} · {e(aff[1])}</p><div class="teams"><b>{e(aff[0]["home"])}</b>'
