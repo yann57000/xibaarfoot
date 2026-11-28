@@ -368,7 +368,7 @@ def render(store):
     for m in sorted(manual.get("matches", []), key=lambda m: m["date"]):
         d = dt.datetime.fromisoformat(m["date"]).replace(tzinfo=dt.timezone.utc)
         played = bool(m.get("score"))
-        if played and d < NOW - dt.timedelta(days=8):
+        if played and d < NOW - dt.timedelta(days=3):
             continue
         if not played and d < NOW - dt.timedelta(hours=3):
             continue

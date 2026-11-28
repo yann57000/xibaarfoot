@@ -1,23 +1,42 @@
 {
-  "_note": "Données saisies à la main (en attendant une source de résultats automatique). Heures en GMT = heure de Dakar. Un match sans score disparaît 3 h après le coup d'envoi ; un résultat reste affiché 8 jours.",
-  "matches": [
-    {"comp": "CAN Beach Soccer · Saly", "date": "2026-11-28T16:30", "home": "Sénégal",          "score": "", "away": "Ghana"},
-    {"comp": "Ligue 1 SN · J7",         "date": "2026-11-28T16:15", "home": "Génération Foot",  "score": "", "away": "Guédiawaye FC"},
-    {"comp": "Ligue 1 SN · J7",         "date": "2026-11-28T16:30", "home": "Diambars",         "score": "", "away": "Jaraaf"},
-    {"comp": "Ligue 1 SN · J7",         "date": "2026-11-28T16:30", "home": "AJEL Rufisque",    "score": "", "away": "US Ouakam"},
-    {"comp": "Ligue 1 SN · J7",         "date": "2026-11-28T16:30", "home": "Essamaye",         "score": "", "away": "Linguère"},
-    {"comp": "Ligue 1 SN · J7",         "date": "2026-11-28T16:30", "home": "ASC HLM",          "score": "", "away": "Wallydaan"},
-    {"comp": "Ligue 1 SN · J7",         "date": "2026-11-28T16:30", "home": "AS Pikine",        "score": "", "away": "Stade de Mbour"},
-    {"comp": "Ligue 1 SN · J7",         "date": "2026-11-28T16:30", "home": "Dakar Sacré-Cœur", "score": "", "away": "Casa Sports"},
-    {"comp": "Ligue 1 SN · J7",         "date": "2026-11-28T17:00", "home": "US Gorée",         "score": "", "away": "Teungueth FC", "affiche": true},
-    {"comp": "Ligue 1 SN · J6",         "date": "2026-11-22T16:30", "home": "US Gorée",         "score": "0 – 0", "away": "Wallydaan"},
-    {"comp": "Ligue 1 SN · J6",         "date": "2026-11-22T16:30", "home": "Guédiawaye FC",    "score": "1 – 0", "away": "Jaraaf"},
-    {"comp": "Ligue 1 SN · J6",         "date": "2026-11-22T16:30", "home": "US Ouakam",        "score": "0 – 1", "away": "ASC HLM"},
-    {"comp": "Ligue 1 SN · J6",         "date": "2026-11-22T16:30", "home": "Casa Sports",      "score": "0 – 1", "away": "Essamaye"},
-    {"comp": "Ligue 1 SN · J6",         "date": "2026-11-22T16:30", "home": "Linguère",         "score": "0 – 1", "away": "AS Pikine"},
-    {"comp": "Ligue 1 SN · J6",         "date": "2026-11-22T16:30", "home": "Stade de Mbour",   "score": "0 – 1", "away": "AJEL Rufisque"},
-    {"comp": "Ligue 1 SN · J6",         "date": "2026-11-21T16:30", "home": "Dakar Sacré-Cœur", "score": "1 – 1", "away": "Génération Foot"}
+ "_note": "Données saisies à la main. Heures en GMT = heure de Dakar. Un match sans score disparaît 3 h après le coup d'envoi ; un résultat reste affiché 3 jours.",
+ "matches": [
+  {
+   "comp": "CAN Beach Soccer · Saly",
+   "date": "2026-11-28T18:30",
+   "home": "Sénégal",
+   "score": "4 – 2",
+   "away": "Ghana"
+  },
+  {
+   "comp": "Ligue 1 SN · J7",
+   "date": "2026-11-28T17:00",
+   "home": "US Gorée",
+   "score": "1 – 1",
+   "away": "Teungueth FC"
+  }
+ ],
+ "table_title": "Après la 7e journée · source Score.sn",
+ "table": [
+  [
+   "US Gorée",
+   7,
+   15
   ],
-  "table_title": "Après la 6e journée · 16 clubs",
-  "table": [["US Gorée", 6, 14], ["ASC HLM", 6, 13], ["AJEL Rufisque", 6, 12], ["Jaraaf", 6, 11], ["Guédiawaye FC", 6, 11], ["Diambars", 6, 9], ["AS Pikine", 6, 9]]
+  [
+   "ASC HLM",
+   7,
+   14
+  ],
+  [
+   "Jaraaf",
+   7,
+   12
+  ],
+  [
+   "AJEL Rufisque",
+   7,
+   12
+  ]
+ ]
 }
