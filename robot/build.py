@@ -135,7 +135,8 @@ def classify(title):
         return "Jeunes"
     if re.search(r"lionnes|feminin|\(f\)|feminine|football des femmes", x):
         return "Féminin"
-    if has(x, ["mercato", "transfert", "signe ", "rejoint", "recrue", "dans le viseur", "courtise", "piste"]) \
+    if has(x, ["mercato", "transfert", "rejoint", "recrue", "dans le viseur", "courtise", "piste"]) \
+            or re.search(r"\bsigne (a|au|pour|avec|chez|jusqu|son|un contrat|officiellement)\b", x) \
             or re.search(r"prolong\w* (de |son )?contrat", x):
         return "Mercato"
     if (has(x, LOCAL_CLUBS) or has(x, ["ligue 2", "navetane", "lsfp", "coupe du senegal", "ligue 1 senegal",
