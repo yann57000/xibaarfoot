@@ -1,4 +1,77 @@
 {
- "run": "2026-11-28T20:25:33+00:00",
- "sources": []
+ "run": "2026-11-28T20:25:49+00:00",
+ "sources": [
+  {
+   "source": "WIWSPORT",
+   "ok": true,
+   "items": 20,
+   "new": 8
+  },
+  {
+   "source": "DSPORTS",
+   "ok": true,
+   "items": 20,
+   "new": 6
+  },
+  {
+   "source": "SUNUSPORT",
+   "ok": true,
+   "items": 10,
+   "new": 5
+  },
+  {
+   "source": "GALSENFOOT",
+   "ok": true,
+   "items": 10,
+   "new": 5
+  },
+  {
+   "source": "SPORT221",
+   "ok": true,
+   "items": 5,
+   "new": 2
+  },
+  {
+   "source": "SENEGO",
+   "ok": true,
+   "items": 40,
+   "new": 2
+  },
+  {
+   "source": "SENENEWS",
+   "ok": true,
+   "items": 32,
+   "new": 4
+  },
+  {
+   "source": "DAKARACTU",
+   "ok": true,
+   "items": 20,
+   "new": 1
+  },
+  {
+   "source": "XALIMA",
+   "ok": true,
+   "items": 10,
+   "new": 0
+  },
+  {
+   "source": "LE SOLEIL",
+   "ok": true,
+   "items": 24,
+   "new": 1
+  },
+  {
+   "source": "ENQUÊTE+",
+   "ok": true,
+   "items": 10,
+   "new": 2
+  },
+  {
+   "source": "AFRICA TOP SPORTS",
+   "ok": true,
+   "items": 10,
+   "new": 0
+  }
+ ]
 }
