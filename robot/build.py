@@ -568,9 +568,10 @@ def render(store, sc=None):
     une, nsrc = headline(store)
     unes = {"UNE_M": "", "UNE_D": ""}
     if une:
-        card = (f'<span class="kick">À la une · {nsrc} sources</span>'
-                f'<a href="{e(une["url"])}" target="_blank" rel="noopener">{e(une["title"])}</a>'
-                f'<span class="by">{e(une["src"])} · {e(dt.datetime.fromisoformat(une["date"]).strftime("%H:%M"))}</span>')
+        card = (f'<a href="{e(une["url"])}" target="_blank" rel="noopener">'
+                f'<span class="top"><span class="kick"><i></i>À la une</span><span class="n">{nsrc} médias en parlent</span></span>'
+                f'<span class="t">{e(une["title"])}</span>'
+                f'<span class="by">{e(une["src"])} · {e(dt.datetime.fromisoformat(une["date"]).strftime("%H:%M"))}</span></a>')
         unes = {"UNE_M": f'<div class="une une-m">{card}</div>', "UNE_D": f'<div class="box une une-d">{card}</div>'}
     rep = {**unes, "SITE": SITE, "JSONLD": js(ld), "CATS": cats, "SCORES": scores, "LIONS": lions, "FEED": feed,
            "COUNT": e(f"{len(news)} articles · {upd}"), "AFFICHE": affiche, "CDAYS": cdays, "TABLE": table,
