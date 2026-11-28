@@ -34,7 +34,14 @@ jobs:
           git config user.name "xibaarfoot-robot"
           git config user.email "robot@xibaarfoot.live"
           git add data/
-          git diff --cached --quiet || (git commit -m "Actus $(date -u +'%d/%m %H:%M') [skip ci]" && git push)
+          git diff --cached --quiet && exit 0
+          git commit -m "Actus $(date -u +'%d/%m %H:%M') [skip ci]"
+          for i in 1 2 3; do
+            git push && exit 0
+            git pull --rebase -X theirs origin main || git rebase --abort
+            sleep 3
+          done
+          echo "::warning::historique non sauvegardé, le site est quand même publié"
 
       - uses: actions/configure-pages@v5
 
