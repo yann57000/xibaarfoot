@@ -1,5 +1,5 @@
 {
- "run": "2026-11-28T21:08:40+00:00",
+ "run": "2026-11-28T21:10:42+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -21,9 +21,8 @@
   },
   {
    "source": "GALSENFOOT",
-   "ok": true,
-   "items": 10,
-   "new": 1
+   "ok": false,
+   "error": "URLError: <urlopen error timed out>"
   },
   {
    "source": "SPORT221",
@@ -179,25 +178,25 @@
    "source": "L'ÉQUIPE",
    "ok": true,
    "items": 50,
-   "new": 6
+   "new": 0
   },
   {
    "source": "RMC SPORT",
    "ok": true,
    "items": 30,
-   "new": 3
+   "new": 0
   },
   {
    "source": "SO FOOT",
    "ok": true,
    "items": 50,
-   "new": 1
+   "new": 0
   },
   {
    "source": "LE PARISIEN",
    "ok": true,
    "items": 100,
-   "new": 4
+   "new": 0
   },
   {
    "source": "20 MINUTES",
@@ -213,9 +212,8 @@
   },
   {
    "source": "BUT!",
-   "ok": true,
-   "items": 20,
-   "new": 0
+   "ok": false,
+   "error": "HTTPError: HTTP Error 415: Unsupported Media Type"
   },
   {
    "source": "OUEST-FRANCE",
