@@ -1,0 +1,80 @@
+{
+ "ONZE MONDIAL": {
+  "url": "https://www.onzemondial.com/rss/une.xml",
+  "error": "HTTP Error 404: Not Found"
+ },
+ "LENSOIS": {
+  "url": "https://www.lensois.com/feed/",
+  "items": 10,
+  "sn": 3,
+  "ex": [
+   "Abdallah Sima après Ahmed Oudjani, tous les chiffres fous d’un quintuplé historique !",
+   "Abdallah Sima pour un quintuplé « gravé à vie »",
+   "Angers – RC Lens (2-5) : Le show Abdallah Sima électrise le Racing !"
+  ]
+ },
+ "TV5MONDE": {
+  "url": "https://information.tv5monde.com/rss.xml",
+  "items": 100,
+  "sn": 0,
+  "ex": []
+ },
+ "FRANCETVINFO": {
+  "url": "https://www.francetvinfo.fr/sports/foot.rss",
+  "items": 18,
+  "sn": 1,
+  "ex": [
+   "Face à Angers, le Lensois Abdallah Sima devient le premier joueur à inscrire un quintuplé en Ligue 1 depuis douze ans"
+  ]
+ },
+ "MORNING FOOT": {
+  "url": "https://www.morning-foot.com/feed/",
+  "items": 30,
+  "sn": 1,
+  "ex": [
+   "RC Lens : Abdallah Sima signe un incroyable exploit en Ligue 1"
+  ]
+ },
+ "FOOTBALL.FR": {
+  "url": "https://www.football.fr/rss",
+  "items": 10,
+  "sn": 0,
+  "ex": []
+ },
+ "SPORTS.FR": {
+  "url": "https://www.sports.fr/football/feed/",
+  "items": 50,
+  "sn": 0,
+  "ex": []
+ },
+ "LE360 SPORT": {
+  "url": "https://fr.le360.ma/rss",
+  "error": "HTTP Error 404: Not Found"
+ },
+ "LEFASO": {
+  "url": "https://lefaso.net/spip.php?page=backend",
+  "error": "The read operation timed out"
+ },
+ "HUFFPOST": {
+  "url": "https://www.huffingtonpost.fr/sports/rss_headline.xml",
+  "items": 0,
+  "sn": 0,
+  "ex": []
+ },
+ "MIDI LIBRE": {
+  "url": "https://www.midilibre.fr/sport/football/rss.xml",
+  "items": 25,
+  "sn": 1,
+  "ex": [
+   "Un quintuplé historique en Ligue 1, une première depuis douze ans : l’exploit XXL d’Abdallah Sima pour relancer le RC Lens à Angers"
+  ]
+ },
+ "GOAL": {
+  "url": "https://www.goal.com/feeds/fr/news?fmt=rss",
+  "error": "HTTP Error 404: Not Found"
+ },
+ "FOOT AFRICA": {
+  "url": "https://foot-africa.com/rss",
+  "error": "HTTP Error 403: Forbidden"
+ }
+}
