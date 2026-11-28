@@ -1,0 +1,743 @@
+{
+"matches": [
+{
+"comp": "Ligue 1 SN · J10",
+"date": "2026-12-20T16:30",
+"home": "Guédiawaye FC",
+"away": "Diambars",
+"status": "scheduled",
+"score": ""
+},
+{
+"comp": "Ligue 1 SN · J10",
+"date": "2026-12-20T16:30",
+"home": "Teungueth FC",
+"away": "Essamaye",
+"status": "scheduled",
+"score": ""
+},
+{
+"comp": "Ligue 1 SN · J10",
+"date": "2026-12-20T16:30",
+"home": "HLM Dakar",
+"away": "Génération Foot",
+"status": "scheduled",
+"score": ""
+},
+{
+"comp": "Ligue 1 SN · J10",
+"date": "2026-12-20T16:30",
+"home": "AS Pikine",
+"away": "US Gorée",
+"status": "scheduled",
+"score": ""
+},
+{
+"comp": "Ligue 1 SN · J10",
+"date": "2026-12-20T16:30",
+"home": "US Ouakam",
+"away": "Stade de Mbour",
+"status": "scheduled",
+"score": ""
+},
+{
+"comp": "Ligue 1 SN · J10",
+"date": "2026-12-20T16:30",
+"home": "Casa Sports",
+"away": "Jaraaf",
+"status": "scheduled",
+"score": ""
+},
+{
+"comp": "Ligue 1 SN · J10",
+"date": "2026-12-19T16:30",
+"home": "Linguère",
+"away": "AJEL Rufisque",
+"status": "scheduled",
+"score": ""
+},
+{
+"comp": "Ligue 1 SN · J10",
+"date": "2026-12-19T16:30",
+"home": "Dakar Sacré-Cœur",
+"away": "Wallydaan",
+"status": "scheduled",
+"score": ""
+},
+{
+"comp": "Ligue 1 SN · J9",
+"date": "2026-12-13T16:30",
+"home": "HLM Dakar",
+"away": "AS Pikine",
+"status": "scheduled",
+"score": ""
+},
+{
+"comp": "Ligue 1 SN · J9",
+"date": "2026-12-13T16:30",
+"home": "AJEL Rufisque",
+"away": "Teungueth FC",
+"status": "scheduled",
+"score": ""
+},
+{
+"comp": "Ligue 1 SN · J9",
+"date": "2026-12-13T16:30",
+"home": "Jaraaf",
+"away": "Dakar Sacré-Cœur",
+"status": "scheduled",
+"score": ""
+},
+{
+"comp": "Ligue 1 SN · J9",
+"date": "2026-12-12T17:00",
+"home": "US Gorée",
+"away": "Casa Sports",
+"status": "scheduled",
+"score": ""
+},
+{
+"comp": "Ligue 1 SN · J9",
+"date": "2026-12-12T17:00",
+"home": "Wallydaan",
+"away": "Guédiawaye FC",
+"status": "scheduled",
+"score": ""
+},
+{
+"comp": "Ligue 1 SN · J9",
+"date": "2026-12-12T16:30",
+"home": "Diambars",
+"away": "Linguère",
+"status": "scheduled",
+"score": ""
+},
+{
+"comp": "Ligue 1 SN · J9",
+"date": "2026-12-12T16:30",
+"home": "Essamaye",
+"away": "US Ouakam",
+"status": "scheduled",
+"score": ""
+},
+{
+"comp": "Ligue 1 SN · J9",
+"date": "2026-12-12T16:00",
+"home": "Génération Foot",
+"away": "Stade de Mbour",
+"status": "scheduled",
+"score": ""
+},
+{
+"comp": "Ligue 1 SN · J8",
+"date": "2026-12-06T17:00",
+"home": "Jaraaf",
+"away": "US Gorée",
+"status": "scheduled",
+"score": ""
+},
+{
+"comp": "Ligue 1 SN · J8",
+"date": "2026-12-06T16:30",
+"home": "Stade de Mbour",
+"away": "Essamaye",
+"status": "scheduled",
+"score": ""
+},
+{
+"comp": "Ligue 1 SN · J8",
+"date": "2026-12-06T16:30",
+"home": "US Ouakam",
+"away": "Diambars",
+"status": "scheduled",
+"score": ""
+},
+{
+"comp": "Ligue 1 SN · J8",
+"date": "2026-12-06T16:30",
+"home": "Guédiawaye FC",
+"away": "HLM Dakar",
+"status": "scheduled",
+"score": ""
+},
+{
+"comp": "Ligue 1 SN · J8",
+"date": "2026-12-06T16:30",
+"home": "Casa Sports",
+"away": "AJEL Rufisque",
+"status": "scheduled",
+"score": ""
+},
+{
+"comp": "Ligue 1 SN · J8",
+"date": "2026-12-05T17:00",
+"home": "Wallydaan",
+"away": "AS Pikine",
+"status": "scheduled",
+"score": ""
+},
+{
+"comp": "Ligue 1 SN · J8",
+"date": "2026-12-05T16:30",
+"home": "Linguère",
+"away": "Dakar Sacré-Cœur",
+"status": "scheduled",
+"score": ""
+},
+{
+"comp": "Ligue 1 SN · J8",
+"date": "2026-12-05T16:30",
+"home": "Teungueth FC",
+"away": "Guédiawaye FC",
+"status": "scheduled",
+"score": ""
+},
+{
+"comp": "Ligue 1 SN · J7",
+"date": "2026-11-28T17:00",
+"home": "AS Pikine",
+"away": "Stade de Mbour",
+"status": "completed",
+"score": "0 – 0"
+},
+{
+"comp": "Ligue 1 SN · J7",
+"date": "2026-11-28T17:00",
+"home": "US Gorée",
+"away": "Teungueth FC",
+"status": "completed",
+"score": "1 – 1"
+},
+{
+"comp": "Ligue 1 SN · J7",
+"date": "2026-11-28T17:00",
+"home": "Dakar Sacré-Cœur",
+"away": "Casa Sports",
+"status": "completed",
+"score": "3 – 1"
+},
+{
+"comp": "Ligue 1 SN · J7",
+"date": "2026-11-28T16:30",
+"home": "AJEL Rufisque",
+"away": "US Ouakam",
+"status": "completed",
+"score": "2 – 4"
+},
+{
+"comp": "Ligue 1 SN · J7",
+"date": "2026-11-28T16:30",
+"home": "Essamaye",
+"away": "Linguère",
+"status": "completed",
+"score": "0 – 1"
+},
+{
+"comp": "Ligue 1 SN · J7",
+"date": "2026-11-28T16:30",
+"home": "Diambars",
+"away": "Jaraaf",
+"status": "completed",
+"score": "0 – 0"
+},
+{
+"comp": "Ligue 1 SN · J7",
+"date": "2026-11-28T16:30",
+"home": "HLM Dakar",
+"away": "Wallydaan",
+"status": "completed",
+"score": "1 – 1"
+},
+{
+"comp": "Ligue 1 SN · J7",
+"date": "2026-11-28T16:15",
+"home": "Génération Foot",
+"away": "Guédiawaye FC",
+"status": "completed",
+"score": "3 – 0"
+},
+{
+"comp": "Ligue 1 SN · J6",
+"date": "2026-11-22T17:00",
+"home": "Guédiawaye FC",
+"away": "Jaraaf",
+"status": "completed",
+"score": "1 – 0"
+},
+{
+"comp": "Ligue 1 SN · J6",
+"date": "2026-11-22T16:30",
+"home": "Teungueth FC",
+"away": "Diambars",
+"status": "completed",
+"score": "0 – 0"
+},
+{
+"comp": "Ligue 1 SN · J6",
+"date": "2026-11-22T16:30",
+"home": "Linguère",
+"away": "AS Pikine",
+"status": "completed",
+"score": "0 – 1"
+},
+{
+"comp": "Ligue 1 SN · J6",
+"date": "2026-11-22T16:30",
+"home": "US Ouakam",
+"away": "HLM Dakar",
+"status": "completed",
+"score": "0 – 1"
+},
+{
+"comp": "Ligue 1 SN · J6",
+"date": "2026-11-22T16:30",
+"home": "Casa Sports",
+"away": "Essamaye",
+"status": "completed",
+"score": "0 – 1"
+},
+{
+"comp": "Ligue 1 SN · J6",
+"date": "2026-11-22T16:30",
+"home": "Stade de Mbour",
+"away": "AJEL Rufisque",
+"status": "completed",
+"score": "0 – 1"
+},
+{
+"comp": "Ligue 1 SN · J6",
+"date": "2026-11-21T17:00",
+"home": "Dakar Sacré-Cœur",
+"away": "Génération Foot",
+"status": "completed",
+"score": "1 – 1"
+},
+{
+"comp": "Ligue 1 SN · J6",
+"date": "2026-11-21T17:00",
+"home": "Wallydaan",
+"away": "US Gorée",
+"status": "completed",
+"score": "0 – 0"
+},
+{
+"comp": "Ligue 1 SN · J2",
+"date": "2026-11-19T16:30",
+"home": "Linguère",
+"away": "Teungueth FC",
+"status": "completed",
+"score": "1 – 1"
+},
+{
+"comp": "Ligue 1 SN · J5",
+"date": "2026-11-15T17:00",
+"home": "Jaraaf",
+"away": "Teungueth FC",
+"status": "completed",
+"score": "1 – 0"
+},
+{
+"comp": "Ligue 1 SN · J5",
+"date": "2026-11-15T16:30",
+"home": "Linguère",
+"away": "Casa Sports",
+"status": "completed",
+"score": "1 – 0"
+},
+{
+"comp": "Ligue 1 SN · J5",
+"date": "2026-11-15T16:30",
+"home": "AS Pikine",
+"away": "US Ouakam",
+"status": "completed",
+"score": "2 – 1"
+},
+{
+"comp": "Ligue 1 SN · J5",
+"date": "2026-11-14T17:00",
+"home": "HLM Dakar",
+"away": "US Gorée",
+"status": "completed",
+"score": "0 – 1"
+},
+{
+"comp": "Ligue 1 SN · J5",
+"date": "2026-11-14T16:30",
+"home": "Diambars",
+"away": "Stade de Mbour",
+"status": "completed",
+"score": "4 – 1"
+},
+{
+"comp": "Ligue 1 SN · J5",
+"date": "2026-11-14T16:30",
+"home": "AJEL Rufisque",
+"away": "Dakar Sacré-Cœur",
+"status": "completed",
+"score": "1 – 0"
+},
+{
+"comp": "Ligue 1 SN · J5",
+"date": "2026-11-14T16:30",
+"home": "Essamaye",
+"away": "Guédiawaye FC",
+"status": "completed",
+"score": "2 – 1"
+},
+{
+"comp": "Ligue 1 SN · J5",
+"date": "2026-11-14T16:00",
+"home": "Génération Foot",
+"away": "Wallydaan",
+"status": "completed",
+"score": "1 – 3"
+},
+{
+"comp": "Ligue 1 SN · J4",
+"date": "2026-11-08T17:00",
+"home": "Guédiawaye FC",
+"away": "Linguère",
+"status": "completed",
+"score": "1 – 0"
+},
+{
+"comp": "Ligue 1 SN · J4",
+"date": "2026-11-08T16:30",
+"home": "Teungueth FC",
+"away": "HLM Dakar",
+"status": "completed",
+"score": "1 – 2"
+},
+{
+"comp": "Ligue 1 SN · J4",
+"date": "2026-11-08T16:30",
+"home": "US Ouakam",
+"away": "Génération Foot",
+"status": "completed",
+"score": "1 – 0"
+},
+{
+"comp": "Ligue 1 SN · J4",
+"date": "2026-11-08T16:30",
+"home": "Stade de Mbour",
+"away": "Jaraaf",
+"status": "completed",
+"score": "0 – 0"
+},
+{
+"comp": "Ligue 1 SN · J4",
+"date": "2026-11-08T16:30",
+"home": "Casa Sports",
+"away": "Diambars",
+"status": "completed",
+"score": "1 – 1"
+},
+{
+"comp": "Ligue 1 SN · J4",
+"date": "2026-11-07T17:00",
+"home": "Dakar Sacré-Cœur",
+"away": "AS Pikine",
+"status": "completed",
+"score": "1 – 1"
+},
+{
+"comp": "Ligue 1 SN · J4",
+"date": "2026-11-07T17:00",
+"home": "Wallydaan",
+"away": "AJEL Rufisque",
+"status": "completed",
+"score": "0 – 1"
+},
+{
+"comp": "Ligue 1 SN · J4",
+"date": "2026-11-07T16:30",
+"home": "US Gorée",
+"away": "Essamaye",
+"status": "completed",
+"score": "1 – 0"
+},
+{
+"comp": "Ligue 1 SN · J1",
+"date": "2026-11-05T16:30",
+"home": "Teungueth FC",
+"away": "US Ouakam",
+"status": "completed",
+"score": "1 – 0"
+},
+{
+"comp": "Ligue 1 SN · J3",
+"date": "2026-11-01T17:00",
+"home": "Jaraaf",
+"away": "Wallydaan",
+"status": "completed",
+"score": "1 – 0"
+},
+{
+"comp": "Ligue 1 SN · J3",
+"date": "2026-11-01T17:00",
+"home": "AS Pikine",
+"away": "Teungueth FC",
+"status": "completed",
+"score": "1 – 1"
+},
+{
+"comp": "Ligue 1 SN · J3",
+"date": "2026-11-01T16:30",
+"home": "Essamaye",
+"away": "Dakar Sacré-Cœur",
+"status": "completed",
+"score": "0 – 0"
+},
+{
+"comp": "Ligue 1 SN · J3",
+"date": "2026-11-01T16:30",
+"home": "US Gorée",
+"away": "US Ouakam",
+"status": "completed",
+"score": "2 – 0"
+},
+{
+"comp": "Ligue 1 SN · J3",
+"date": "2026-11-01T16:30",
+"home": "AJEL Rufisque",
+"away": "Diambars",
+"status": "completed",
+"score": "0 – 0"
+},
+{
+"comp": "Ligue 1 SN · J3",
+"date": "2026-11-01T16:30",
+"home": "Guédiawaye FC",
+"away": "Casa Sports",
+"status": "completed",
+"score": "0 – 0"
+},
+{
+"comp": "Ligue 1 SN · J3",
+"date": "2026-11-01T16:00",
+"home": "Génération Foot",
+"away": "Linguère",
+"status": "completed",
+"score": "0 – 0"
+},
+{
+"comp": "Ligue 1 SN · J3",
+"date": "2026-10-30T17:00",
+"home": "HLM Dakar",
+"away": "Stade de Mbour",
+"status": "completed",
+"score": "3 – 2"
+},
+{
+"comp": "Ligue 1 SN · J2",
+"date": "2026-10-25T17:00",
+"home": "AS Pikine",
+"away": "Essamaye",
+"status": "completed",
+"score": "0 – 0"
+},
+{
+"comp": "Ligue 1 SN · J2",
+"date": "2026-10-25T17:00",
+"home": "US Ouakam",
+"away": "Jaraaf",
+"status": "completed",
+"score": "1 – 3"
+},
+{
+"comp": "Ligue 1 SN · J2",
+"date": "2026-10-25T17:00",
+"home": "Casa Sports",
+"away": "Wallydaan",
+"status": "completed",
+"score": "0 – 2"
+},
+{
+"comp": "Ligue 1 SN · J2",
+"date": "2026-10-25T17:00",
+"home": "Stade de Mbour",
+"away": "Guédiawaye FC",
+"status": "completed",
+"score": "0 – 0"
+},
+{
+"comp": "Ligue 1 SN · J2",
+"date": "2026-10-24T17:00",
+"home": "Diambars",
+"away": "HLM Dakar",
+"status": "completed",
+"score": "0 – 1"
+},
+{
+"comp": "Ligue 1 SN · J2",
+"date": "2026-10-24T16:30",
+"home": "AJEL Rufisque",
+"away": "Génération Foot",
+"status": "completed",
+"score": "0 – 0"
+},
+{
+"comp": "Ligue 1 SN · J2",
+"date": "2026-10-24T16:30",
+"home": "Dakar Sacré-Cœur",
+"away": "US Gorée",
+"status": "completed",
+"score": "0 – 0"
+},
+{
+"comp": "Ligue 1 SN · J1",
+"date": "2026-10-17T17:00",
+"home": "Jaraaf",
+"away": "AJEL Rufisque",
+"status": "completed",
+"score": "1 – 1"
+},
+{
+"comp": "Ligue 1 SN · J1",
+"date": "2026-10-17T17:00",
+"home": "Génération Foot",
+"away": "AS Pikine",
+"status": "completed",
+"score": "3 – 0"
+},
+{
+"comp": "Ligue 1 SN · J1",
+"date": "2026-10-17T17:00",
+"home": "Guédiawaye FC",
+"away": "Dakar Sacré-Cœur",
+"status": "completed",
+"score": "2 – 1"
+},
+{
+"comp": "Ligue 1 SN · J1",
+"date": "2026-10-17T17:00",
+"home": "Essamaye",
+"away": "Diambars",
+"status": "completed",
+"score": "0 – 1"
+},
+{
+"comp": "Ligue 1 SN · J1",
+"date": "2026-10-17T17:00",
+"home": "HLM Dakar",
+"away": "Casa Sports",
+"status": "completed",
+"score": "2 – 2"
+},
+{
+"comp": "Ligue 1 SN · J1",
+"date": "2026-10-17T17:00",
+"home": "Wallydaan",
+"away": "Stade de Mbour",
+"status": "completed",
+"score": "0 – 0"
+},
+{
+"comp": "Ligue 1 SN · J1",
+"date": "2026-10-17T17:00",
+"home": "US Gorée",
+"away": "Linguère",
+"status": "completed",
+"score": "2 – 0"
+}
+],
+"table": [
+[
+"US Gorée",
+7,
+15,
+6
+],
+[
+"HLM Dakar",
+7,
+14,
+3
+],
+[
+"Jaraaf",
+7,
+12,
+3
+],
+[
+"AJEL Rufisque",
+7,
+12,
+1
+],
+[
+"Guédiawaye FC",
+7,
+11,
+-1
+],
+[
+"Diambars",
+7,
+10,
+3
+],
+[
+"AS Pikine",
+7,
+10,
+-1
+],
+[
+"Génération Foot",
+7,
+9,
+3
+],
+[
+"Wallydaan",
+7,
+9,
+2
+],
+[
+"Essamaye",
+7,
+8,
+-1
+],
+[
+"Linguère",
+7,
+8,
+-2
+],
+[
+"Dakar Sacré-Cœur",
+7,
+7,
+0
+],
+[
+"Teungueth FC",
+7,
+7,
+-1
+],
+[
+"US Ouakam",
+7,
+6,
+-4
+],
+[
+"Stade de Mbour",
+7,
+4,
+-5
+],
+[
+"Casa Sports",
+7,
+3,
+-6
+]
+],
+"fetched": "2026-11-28T20:35:31+00:00"
+}
