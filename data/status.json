@@ -1,11 +1,10 @@
 {
- "run": "2026-11-29T18:40:37+00:00",
+ "run": "2026-11-29T18:50:44+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
-   "ok": true,
-   "items": 20,
-   "new": 0
+   "ok": false,
+   "error": "HTTPError: HTTP Error 403: Forbidden"
   },
   {
    "source": "DSPORTS",
@@ -160,7 +159,7 @@
   {
    "source": "FOOT MERCATO",
    "ok": true,
-   "items": 45,
+   "items": 46,
    "new": 0
   },
   {
@@ -214,7 +213,7 @@
   {
    "source": "BUT!",
    "ok": true,
-   "items": 20,
+   "items": 0,
    "new": 0
   },
   {
