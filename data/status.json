@@ -1,5 +1,5 @@
 {
- "run": "2026-11-29T20:00:58+00:00",
+ "run": "2026-11-29T20:10:37+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -11,7 +11,7 @@
    "source": "DSPORTS",
    "ok": true,
    "items": 20,
-   "new": 1
+   "new": 0
   },
   {
    "source": "SUNUSPORT",
@@ -167,7 +167,7 @@
    "source": "RFI",
    "ok": true,
    "items": 15,
-   "new": 1
+   "new": 0
   },
   {
    "source": "BBC AFRIQUE",
