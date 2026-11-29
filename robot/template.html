@@ -334,8 +334,8 @@ render();
 </script>
 <script>{const h=document.querySelector(".hero"),L=JSON.parse(h.dataset.banners||"[]");if(L.length>1){const b=L[Math.floor(Math.random()*L.length)],s=h.querySelectorAll("source");s[0].srcset=b+"-m.webp";s[1].srcset=b+"-m.jpg";s[2].srcset=b+".webp";document.getElementById("heroimg").src=b+".jpg"}}</script>
 <div id="cookie" role="dialog" aria-label="Statistiques"><p>XibaarFoot mesure son audience (Google Analytics) pour améliorer le site. Tu acceptes ?</p><button class="no" type="button">Refuser</button><button class="ok" type="button">Accepter</button></div>
-<script>{const GA="GTM-PCMDXVKF",box=document.getElementById("cookie");let c=null;try{c=localStorage.getItem("xf_consent")}catch(e){}
-const load=()=>{window.dataLayer=window.dataLayer||[];window.dataLayer.push({"gtm.start":Date.now(),event:"gtm.js"});const s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtm.js?id="+GA;document.head.appendChild(s)};
+<script>{const GA="G-DK4P33PS21",box=document.getElementById("cookie");let c=null;try{c=localStorage.getItem("xf_consent")}catch(e){}
+const load=()=>{window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag("js",new Date());gtag("config",GA);const s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id="+GA;document.head.appendChild(s)};
 const set=v=>{try{localStorage.setItem("xf_consent",v)}catch(e){}box.style.display="none";if(v==="yes")load()};
 if(c==="yes")load();else if(c!=="no")box.style.display="flex";
 box.querySelector(".ok").onclick=()=>set("yes");box.querySelector(".no").onclick=()=>set("no")}</script>
