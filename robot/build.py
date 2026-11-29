@@ -64,6 +64,10 @@ LOCAL_CLUBS = ["jaraaf", "diaraf", "teungueth", "tfc", "goree", "casa sport", "g
                "wallydaan", "wally daan", "essamaye", "hlm", "sacre-coeur", "sacre coeur", "dakar sc",
                "dsc", "sonacos", "guelwaar", "jamono", "port autonome", "ngb", "niary tally", "us gorée",
                "cneps", "amitie fc", "aigles de la medina", "bamba kane", "asfa", "oslo fa", "mbour petite cote", "zone 6", "camberene"]
+# Noms de quartiers qui sont aussi des clubs : seuls, ils ne suffisent pas (lutte, faits divers...)
+PLACE_CLUBS = ["guediawaye", "ouakam", "pikine", "hlm", "camberene", "zone 6"]
+CLUB_NAMES = [c for c in LOCAL_CLUBS if c not in PLACE_CLUBS] + [
+    "guediawaye fc", "as pikine", "us ouakam", "hlm dakar", "as hlm", "asc hlm"]
 PLAYERS = ["jackson", "sadio mane", "koulibaly", "ismaila sarr", "mamadou sarr", "pape gueye",
            "pape matar sarr", "idrissa gueye", "gana gueye", "krepin diatta", "abdallah sima",
            "edouard mendy", "nobel mendy", "paul mendy", "iliman ndiaye", "cherif ndiaye", "habib diarra",
@@ -116,7 +120,7 @@ def relevant(title, sport_source, sn_only=False):
     if has(x, NONFOOT):
         return False
     if sport_source:
-        football = has(x, FOOT) or has(x, LOCAL_CLUBS) or has(x, PLAYERS)
+        football = has(x, FOOT) or has(x, CLUB_NAMES) or has(x, PLAYERS)
     else:  # site généraliste : il faut un vrai mot de foot
         football = has(x, FOOT_STRONG)
     if not football:
@@ -138,7 +142,8 @@ def classify(title):
         return "Jeunes"
     if re.search(r"lionnes|feminin|\(f\)|feminine|football des femmes", x):
         return "Féminin"
-    if has(x, ["mercato", "transfert", "rejoint", "recrue", "dans le viseur", "courtise", "piste"]) \
+    if has(x, ["mercato", "transfert", "recrue", "dans le viseur", "courtise", "piste"]) \
+            or re.search(r"\brejoint (?!le cercle|un cercle|la liste|le club des|le top|l'histoire|le palmares)", x) \
             or re.search(r"\bsigne (a|au|pour|avec|chez|jusqu|son|un contrat|officiellement)\b", x) \
             or re.search(r"prolong\w* (de |son )?contrat", x):
         return "Mercato"
