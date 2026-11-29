@@ -24,7 +24,7 @@
 <meta name="twitter:image" content="%%SITE%%og.png">
 <script type="application/ld+json">%%JSONLD%%</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600&family=Inter+Tight:ital,wght@0,800;1,500&display=swap" rel="stylesheet">
 <style>
 /*
 VOICE: tribune de stade, rapide et populaire, comme un fil d'info qu'on rafraîchit à la mi-temps
@@ -149,12 +149,12 @@ footer a{color:#fff}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#000a 0%,#0006 35%,#0000 60%)}
 .hero-txt{position:absolute;inset:0;display:flex;align-items:center;z-index:1;pointer-events:none}
 .hero-txt p{margin:0;color:#fff;max-width:58%}
-.hero-txt b{display:block;font:800 clamp(26px,3.6vw,46px)/1.02 "Barlow Condensed",sans-serif;color:#fdef42;text-shadow:0 2px 12px #0008}
+.hero-txt b{display:block;font:800 clamp(24px,3vw,40px)/1.08 "Inter Tight",Inter,sans-serif;letter-spacing:-.025em;color:#fdef42;text-shadow:0 2px 14px #0009}
 .hero-txt span{display:block;margin-top:6px;font-size:clamp(13px,1.6vw,18px);text-shadow:0 1px 8px #000a}
 .hero-txt b em{display:block;font-style:normal;white-space:nowrap}
 .brm{display:none}
-.hero-txt .wo{display:block;margin-bottom:4px;font:italic 600 clamp(13px,1.5vw,18px)/1.2 Inter,sans-serif;color:#fff;text-shadow:0 1px 8px #000a}
-@media(max-width:700px){.hero img{height:110px;object-position:70% 35%}.hero::after{background:linear-gradient(90deg,#000c 0%,#0006 40%,#0000 62%)}.hero-txt{align-items:center}.hero-txt p{max-width:52%}.hero-txt b{font-size:20px;line-height:1.02}.brm{display:inline}.hero-txt p{max-width:none}.hero-txt span{display:none}} .hero-txt .wo{font-size:12px;margin-bottom:2px}
+.hero-txt .wo{display:block;margin-bottom:8px;font:italic 500 clamp(13px,1.4vw,17px)/1.2 "Inter Tight",Inter,sans-serif;letter-spacing:.01em;opacity:.92;color:#fff;text-shadow:0 1px 8px #000a}
+@media(max-width:700px){.hero img{height:110px;object-position:70% 35%}.hero::after{background:linear-gradient(90deg,#000c 0%,#0006 40%,#0000 62%)}.hero-txt{align-items:center}.hero-txt p{max-width:52%}.hero-txt b{font-size:18px;line-height:1.1}.brm{display:inline}.hero-txt p{max-width:none}.hero-txt span{display:none}} .hero-txt .wo{font-size:12px;margin-bottom:2px}
 main .une a{display:block;color:var(--ink);text-decoration:none}
 .une .top{display:flex;align-items:center;gap:10px;font:600 12px/1 Inter,sans-serif}
 .une .kick{display:inline-flex;align-items:center;gap:6px;color:#e31b23;text-transform:uppercase;letter-spacing:.08em;font-weight:800;font-size:11px}
@@ -188,12 +188,12 @@ main.wrap{padding-top:14px}h1{font-size:26px}.intro{display:none}.sub{margin-bot
     <nav class="scroll" id="cats" aria-label="Rubriques">%%CATS%%</nav>
   </div>
 </header>
-<section class="hero" aria-label="Allez les Lions">
+<section class="hero" aria-label="Allez les Lions" data-banners='%%BANNERS%%'>
   <picture>
     <source media="(max-width:700px)" srcset="banner-m.webp" type="image/webp">
     <source media="(max-width:700px)" srcset="banner-m.jpg">
     <source srcset="banner.webp" type="image/webp">
-    <img src="banner.jpg" width="1800" height="600" alt="Supporters du Sénégal dans une tribune : une supportrice brandit le drapeau, un batteur joue du tambour, un tifo lion aux couleurs du pays" fetchpriority="high">
+    <img id="heroimg" src="banner.jpg" width="1800" height="600" alt="Supporters du Sénégal dans une tribune : une supportrice brandit le drapeau, un batteur joue du tambour, un tifo lion aux couleurs du pays" fetchpriority="high">
   </picture>
   <div class="wrap hero-txt"><p><i class="wo" lang="wo">Xibaar yépp ci benn bérab</i><b><em>Toute l'actu <br class="brm">du foot sénégalais,</em> <em>au même endroit</em></b><span>Lions, Ligue 1, mercato, Sénégalais d'Europe</span></p></div>
 </section>
@@ -329,5 +329,6 @@ setInterval(()=>{const c=$("count");if(!qi.value)c.textContent=c.textContent.rep
 render();
 }
 </script>
+<script>{const h=document.querySelector(".hero"),L=JSON.parse(h.dataset.banners||"[]");if(L.length>1){const b=L[Math.floor(Math.random()*L.length)],s=h.querySelectorAll("source");s[0].srcset=b+"-m.webp";s[1].srcset=b+"-m.jpg";s[2].srcset=b+".webp";document.getElementById("heroimg").src=b+".jpg"}}</script>
 </body>
 </html>

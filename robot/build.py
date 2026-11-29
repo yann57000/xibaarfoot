@@ -574,7 +574,10 @@ def render(store, sc=None):
                 f'<span class="t">{e(une["title"])}</span>'
                 f'<span class="by">{e(une["src"])} · {e(dt.datetime.fromisoformat(une["date"]).strftime("%H:%M"))}</span></a>')
         unes = {"UNE_M": f'<div class="une une-m">{card}</div>', "UNE_D": f'<div class="box une une-d">{card}</div>'}
-    rep = {**unes, "SITE": SITE, "JSONLD": js(ld), "CATS": cats, "SCORES": scores, "LIONS": lions, "FEED": feed,
+    sdir = os.path.join(ROOT, "static")
+    banners = sorted(f[:-5] for f in os.listdir(sdir) if re.fullmatch(r"banner(-\d+)?\.webp", f)
+                     and os.path.exists(os.path.join(sdir, f[:-5] + "-m.webp")))
+    rep = {**unes, "BANNERS": json.dumps(banners or ["banner"]), "SITE": SITE, "JSONLD": js(ld), "CATS": cats, "SCORES": scores, "LIONS": lions, "FEED": feed,
            "COUNT": e(f"{len(news)} articles · {upd}"), "AFFICHE": affiche, "CDAYS": cdays, "TABLE": table,
            "TABLE_TITLE": e(table_title), "SOURCES": e(", ".join(srcs)), "DATA": js(data),
            "HIDE_SCORES": "" if scores else "hidden", "HIDE_AFFICHE": "" if affiche else "hidden"}
