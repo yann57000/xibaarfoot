@@ -763,7 +763,88 @@ def player_news(offline):
     return out
 
 
-def write_site(page, n, store=(), pnews=None):
+# ---------------------------------------------------------------- messages WhatsApp prêts à copier
+WA_PAGE = "wa-x7k2q9.html"          # page privée (non listée, noindex)
+CAT_EMOJI = {"Lions": "🦁", "Sénégalais d'Europe": "🌍", "Ligue 1 & foot local": "🇸🇳", "Mercato": "🔁",
+             "Jeunes": "🌱", "Féminin": "👩", "Beach soccer": "🏖️", "CAF & Afrique": "🌍"}
+CAT_W = {"Lions": 5, "Sénégalais d'Europe": 4, "Mercato": 4, "Ligue 1 & foot local": 3, "Jeunes": 2,
+         "Beach soccer": 2, "Féminin": 2, "CAF & Afrique": 1}
+GOAL_RE = re.compile(r"(?i)buteur|marque|doubl[ée]|tripl[ée]|quintupl|pass(e|eur) d[ée]cisi|d[ée]cisif|but ")
+
+
+def wa_page(store, sc):
+    now_d = NOW
+    recent = [n for n in store if dt.datetime.fromisoformat(n["date"]) >= now_d - dt.timedelta(hours=20)]
+    # popularité d'un sujet = nb de médias différents qui en parlent
+    srcs = {}
+    for n in recent:
+        for k in entities(n["title"]) - set(COUNTRIES):
+            srcs.setdefault(k, set()).add(n["src"])
+    def score(n):
+        pop = max([len(srcs.get(k, ())) for k in entities(n["title"])] or [1])
+        return pop * 2 + CAT_W.get(n["cat"], 1)
+    top, used = [], set()
+    for n in sorted(recent, key=score, reverse=True):
+        ks = entities(n["title"]) - set(COUNTRIES)
+        if ks & used or len(n["title"]) > 120:
+            continue
+        used |= ks
+        top.append(n)
+        if len(top) == 5:
+            break
+    jour = f"{JOURS[now_d.weekday()].lower()} {now_d.day} {MOIS[now_d.month - 1]}"
+    blocks = []
+    if top:
+        lines = "\n".join(f"{CAT_EMOJI.get(n['cat'], '⚽')} {n['title']}" for n in top)
+        blocks.append(("☀️ Le réveil", "À publier le matin (8 h – 9 h)",
+                       f"☀️ *Le réveil XibaarFoot* · {jour}\n\n{lines}\n\n👉 Tout le fil : xibaarfoot.live"))
+    une, nsrc = headline(store)
+    if une:
+        blocks.append(("🔥 À la une", "À publier en milieu de journée (13 h – 14 h)",
+                       f"🔥 *À LA UNE*\n\n{une['title']}\n\n📰 {nsrc} médias en parlent\n👉 xibaarfoot.live"))
+    res = []
+    for m in sorted((sc or {}).get("matches", []), key=lambda m: m["date"]):
+        d = dt.datetime.fromisoformat(m["date"]).replace(tzinfo=dt.timezone.utc)
+        if m.get("score") and m.get("status") in ("completed", "finished", None, "") and d >= now_d - dt.timedelta(hours=30):
+            res.append(f"• {m['home']} {m['score']} {m['away']}")
+    goals, gused = [], set()
+    for n in recent:
+        ks = entities(n["title"]) - set(COUNTRIES)
+        if n["cat"] == "Sénégalais d'Europe" and GOAL_RE.search(n["title"]) and not ks & gused and len(n["title"]) <= 110:
+            gused |= ks
+            goals.append(n)
+        if len(goals) == 4:
+            break
+    if res or goals:
+        txt = "🌙 *Les résultats du jour* 🇸🇳\n"
+        if res:
+            txt += "\n🏆 *Ligue 1 sénégalaise*\n" + "\n".join(res) + "\n"
+        if goals:
+            txt += "\n🌍 *Nos Lions en Europe*\n" + "\n".join(f"⚽ {n['title']}" for n in goals) + "\n"
+        txt += "\n👉 xibaarfoot.live"
+        blocks.append(("🌙 Les résultats", "À publier le soir (21 h – 22 h)", txt))
+    flash = [n for n in store if n["cat"] == "Lions" and dt.datetime.fromisoformat(n["date"]) >= now_d - dt.timedelta(hours=3)][:1]
+    if flash:
+        blocks.append(("⚡ Flash Lions", "Seulement si c'est une grosse info (liste, blessure, sélectionneur…)",
+                       f"⚡ *FLASH LIONS*\n\n{flash[0]['title']}\n\n👉 xibaarfoot.live"))
+    cards = "".join(
+        f'<section><h2>{e(t)}</h2><p class="when">{e(w)}</p><pre id="m{i}">{e(x.replace(chr(8203), ""))}</pre>'
+        f'<button onclick="cp({i},this)">Copier</button></section>' for i, (t, w, x) in enumerate(blocks))
+    return f"""<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Messages WhatsApp · XibaarFoot</title>
+<style>body{{margin:0;background:#f3f5ef;font:16px/1.45 -apple-system,Inter,sans-serif;color:#13201a}}header{{background:#00592a;color:#fff;padding:16px}}
+header b{{font-size:20px}}header small{{display:block;opacity:.8;margin-top:4px}}main{{padding:12px;max-width:640px;margin:auto}}
+section{{background:#fff;border-radius:14px;padding:14px;margin:12px 0;box-shadow:0 1px 3px #0001}}h2{{margin:0;font-size:18px}}.when{{margin:2px 0 10px;color:#5d6b62;font-size:14px}}
+pre{{white-space:pre-wrap;font:15px/1.45 -apple-system,Inter,sans-serif;background:#e7f6ec;border-radius:10px;padding:12px;margin:0 0 10px}}
+button{{width:100%;border:0;border-radius:22px;background:#25d366;color:#fff;font:700 16px Inter,sans-serif;padding:12px;cursor:pointer}}button.ok{{background:#00592a}}
+.empty{{color:#5d6b62}}</style></head><body><header><b>Messages WhatsApp du jour</b><small>Mis à jour automatiquement · {NOW:%d/%m à %H:%M} (Dakar)</small></header>
+<main>{cards or '<p class="empty">Pas encore assez d’actu aujourd’hui, reviens un peu plus tard.</p>'}
+<p class="empty">Copie un message, ouvre la chaîne XibaarFoot dans WhatsApp, colle et envoie. 2 à 3 messages par jour suffisent.</p></main>
+<script>function cp(i,b){{const t=document.getElementById("m"+i).innerText;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{{b.textContent="Copié ✓";b.className="ok";setTimeout(()=>{{b.textContent="Copier";b.className=""}},2000)}}).catch(()=>{{const r=document.createRange();r.selectNodeContents(document.getElementById("m"+i));getSelection().removeAllRanges();getSelection().addRange(r);b.textContent="Texte sélectionné : Copier"}})}}</script>
+</body></html>"""
+
+
+def write_site(page, n, store=(), pnews=None, wa=""):
     if os.path.isdir(OUT):
         shutil.rmtree(OUT)
     os.makedirs(OUT)
@@ -784,6 +865,9 @@ def write_site(page, n, store=(), pnews=None):
         json.dump(search_index(store), f, ensure_ascii=False, separators=(",", ":"))
     with open(os.path.join(OUT, "players.json"), "w", encoding="utf-8") as f:
         json.dump(pnews or {}, f, ensure_ascii=False, separators=(",", ":"))
+    if wa:
+        with open(os.path.join(OUT, WA_PAGE), "w", encoding="utf-8") as f:
+            f.write(wa)
 
 
 def main():
@@ -801,7 +885,7 @@ def main():
     global CLUBS
     CLUBS = club_lookup(offline)
     page, n = render(store, scores)
-    write_site(page, n, store, player_news(offline))
+    write_site(page, n, store, player_news(offline), wa_page(store, scores))
     ok = sum(1 for s in status if s["ok"])
     new = sum(s.get("new", 0) for s in status)
     print(f"{NOW:%Y-%m-%d %H:%M} · {ok}/{len(status)} sources OK · {new} nouveaux · {n} articles affichés")
