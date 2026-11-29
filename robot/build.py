@@ -472,8 +472,8 @@ def js(o):
     return json.dumps(o, ensure_ascii=False).replace("</", "<\\/")
 
 
-CATS = ["Tout", "CAN 2027", "Lions", "Ligue 1 & foot local", "Sénégalais d'Europe", "Mercato",
-        "Jeunes", "Féminin", "Beach soccer", "CAF & Afrique"]
+CATS = ["Tout", "Lions", "Sénégalais d'Europe", "Ligue 1 & foot local", "Mercato",
+        "Jeunes", "Féminin", "Beach soccer", "CAF & Afrique", "CAN 2027"]
 
 
 def render(store, sc=None):
