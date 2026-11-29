@@ -13,6 +13,7 @@ import sys
 import unicodedata
 import urllib.error
 import urllib.request
+import urllib.parse
 import xml.etree.ElementTree as ET
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -645,11 +646,61 @@ def search_index(store):
     out = []
     for n in store:
         d = dt.datetime.fromisoformat(n["date"])
-        out.append([day_label(d), "" if n.get("notime") else d.strftime("%H:%M"), n["title"], n["src"], n["cat"], n["url"]])
+        out.append([day_label(d), "" if n.get("notime") else d.strftime("%H:%M"), n["title"], n["src"], n["cat"], n["url"], n["date"][:16]])
     return out
 
 
-def write_site(page, n, store=()):
+# ---------------------------------------------------------------- actus par joueur (Google Actualités)
+PN_PER_RUN = 8      # joueurs interrogés à chaque passage (rotation : ~1 h pour faire le tour)
+PN_KEEP = 25
+
+
+def player_news(offline):
+    """Pour chaque joueur de l'annuaire, ses derniers articles trouvés sur Google Actualités."""
+    path = os.path.join(DATA, "players_news.json")
+    try:
+        pn = json.load(open(path, encoding="utf-8"))
+    except (OSError, ValueError):
+        pn = {}
+    if not offline:
+        todo = sorted(PLAYERS_DIR, key=lambda p: pn.get(p["n"], {}).get("ts", ""))[:PN_PER_RUN]
+        for p in todo:
+            q = urllib.parse.quote(f'"{p["n"]}"')
+            url = f"https://news.google.com/rss/search?q={q}&hl=fr&gl=FR&ceid=FR:fr"
+            entry = pn.setdefault(p["n"], {"items": []})
+            entry["ts"] = NOW.isoformat()
+            try:
+                raw = fetch(url)
+            except Exception:
+                continue
+            seen = {i[3] for i in entry["items"]}
+            for title, link, d in parse_feed(raw):
+                if not d or link in seen:
+                    continue
+                src = ""
+                m = re.match(r"(.*\S)\s+-\s+([^-]{2,40})$", title)
+                if m:
+                    title, src = m.group(1), m.group(2).strip()
+                entry["items"].append([d.isoformat(), title, src.upper() or "WEB", link])
+    cutoff = NOW - dt.timedelta(days=KEEP_DAYS)
+    for e in pn.values():
+        e["items"] = sorted((i for i in e["items"] if dt.datetime.fromisoformat(i[0]) >= cutoff),
+                            key=lambda i: i[0], reverse=True)[:PN_KEEP]
+    os.makedirs(DATA, exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(pn, f, ensure_ascii=False, separators=(",", ":"))
+    out = {}
+    for name, e in pn.items():
+        rows = []
+        for d, title, src, url in e["items"]:
+            d = dt.datetime.fromisoformat(d)
+            rows.append([day_label(d), d.strftime("%H:%M"), title, src, "Sur le web", url, d.isoformat()[:16]])
+        if rows:
+            out[name] = rows
+    return out
+
+
+def write_site(page, n, store=(), pnews=None):
     if os.path.isdir(OUT):
         shutil.rmtree(OUT)
     os.makedirs(OUT)
@@ -668,6 +719,8 @@ def write_site(page, n, store=()):
     open(os.path.join(OUT, ".nojekyll"), "w").close()
     with open(os.path.join(OUT, "search.json"), "w", encoding="utf-8") as f:
         json.dump(search_index(store), f, ensure_ascii=False, separators=(",", ":"))
+    with open(os.path.join(OUT, "players.json"), "w", encoding="utf-8") as f:
+        json.dump(pnews or {}, f, ensure_ascii=False, separators=(",", ":"))
 
 
 def main():
@@ -683,7 +736,7 @@ def main():
     with open(os.path.join(DATA, "status.json"), "w", encoding="utf-8") as f:
         json.dump({"run": NOW.isoformat(), "sources": status}, f, ensure_ascii=False, indent=1)
     page, n = render(store, scores)
-    write_site(page, n, store)
+    write_site(page, n, store, player_news(offline))
     ok = sum(1 for s in status if s["ok"])
     new = sum(s.get("new", 0) for s in status)
     print(f"{NOW:%Y-%m-%d %H:%M} · {ok}/{len(status)} sources OK · {new} nouveaux · {n} articles affichés")
