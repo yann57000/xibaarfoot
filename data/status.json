@@ -1,5 +1,5 @@
 {
- "run": "2026-11-29T22:51:54+00:00",
+ "run": "2026-11-29T23:01:07+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -89,7 +89,7 @@
    "source": "SENEPLUS",
    "ok": true,
    "items": 10,
-   "new": 1
+   "new": 0
   },
   {
    "source": "LE QUOTIDIEN",
@@ -185,13 +185,13 @@
    "source": "RMC SPORT",
    "ok": true,
    "items": 30,
-   "new": 1
+   "new": 0
   },
   {
    "source": "SO FOOT",
    "ok": true,
    "items": 50,
-   "new": 0
+   "new": 1
   },
   {
    "source": "LE PARISIEN",
