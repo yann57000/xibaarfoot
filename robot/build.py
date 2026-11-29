@@ -562,7 +562,7 @@ def render(store, sc=None):
          "isPartOf": {"@id": SITE + "#site"}, "dateModified": NOW.isoformat(),
          "mainEntity": {"@type": "ItemList", "itemListElement": [
              {"@type": "ListItem", "position": i + 1, "url": n[5], "name": n[2]} for i, n in enumerate(news[:20])]}}]}
-    data = {"CATS": CATS, "NEWS": news, "PLAYERS": PLAYERS_DIR, "LIONS": [], "DAYS": days, "COUNT": upd, "UPD": NOW.isoformat()}
+    data = {"CATS": CATS, "NEWS": news, "PLAYERS": [{**p, "c": CLUBS.get(p["n"]) or p["c"]} for p in PLAYERS_DIR], "LIONS": [], "DAYS": days, "COUNT": upd, "UPD": NOW.isoformat()}
     cdays = max(0, (dt.date(2027, 6, 19) - NOW.date()).days)
 
     page = open(os.path.join(ROBOT, "template.html"), encoding="utf-8").read()
@@ -584,6 +584,7 @@ def render(store, sc=None):
     return page, len(news)
 
 
+CLUBS = {}
 PLAYERS_DIR = [
     {"n": "Nicolas Jackson", "c": "Aston Villa", "p": "", "a": ["jackson"]},
     {"n": "Sadio Mané", "c": "Al-Nassr", "p": "", "a": ["mane", "sadio"]},
@@ -648,6 +649,57 @@ def search_index(store):
         d = dt.datetime.fromisoformat(n["date"])
         out.append([day_label(d), "" if n.get("notime") else d.strftime("%H:%M"), n["title"], n["src"], n["cat"], n["url"], n["date"][:16]])
     return out
+
+
+# ---------------------------------------------------------------- clubs actuels (Wikidata)
+CLUB_TTL_H = 24
+
+
+def club_lookup(offline):
+    """Club actuel de chaque joueur d'après Wikidata (prêts compris), rafraîchi une fois par jour."""
+    path = os.path.join(DATA, "clubs.json")
+    try:
+        cache = json.load(open(path, encoding="utf-8"))
+    except (OSError, ValueError):
+        cache = {}
+    fresh = cache.get("ts") and NOW - dt.datetime.fromisoformat(cache["ts"]) < dt.timedelta(hours=CLUB_TTL_H)
+    if offline or fresh:
+        return cache.get("clubs", {})
+    names = " ".join('"%s"@fr "%s"@en' % (p["n"], p["n"]) for p in PLAYERS_DIR)
+    alias = " ".join('"%s"@fr' % a for p in PLAYERS_DIR for a in [p["n"].replace("Idrissa Gana Gueye", "Idrissa Gueye")])
+    q = """SELECT ?name ?teamLabel ?start WHERE {
+  VALUES ?name { %s %s }
+  { ?p rdfs:label ?name } UNION { ?p skos:altLabel ?name }
+  ?p wdt:P27 wd:Q1041 ; wdt:P106 wd:Q937857 ; p:P54 ?st .
+  ?st ps:P54 ?team . FILTER NOT EXISTS { ?st pq:P582 ?end }
+  OPTIONAL { ?st pq:P580 ?start }
+  FILTER NOT EXISTS { ?team wdt:P31/wdt:P279* wd:Q6979593 }
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "fr,en". }
+}""" % (names, alias)
+    url = "https://query.wikidata.org/sparql?format=json&query=" + urllib.parse.quote(q)
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": UA + " xibaarfoot.live", "Accept": "application/sparql-results+json"})
+        with urllib.request.urlopen(req, timeout=60) as r:
+            rows = json.load(r)["results"]["bindings"]
+    except Exception as ex:
+        print("   clubs Wikidata :", ex)
+        return cache.get("clubs", {})
+    best = {}
+    for b in rows:
+        nm = b["name"]["value"].replace("Idrissa Gueye", "Idrissa Gana Gueye")
+        team = b["teamLabel"]["value"]
+        if re.match(r"Q\d+$", team) or re.search(r"(?i)s[ée]n[ée]gal|national|olympique du s", team):
+            continue
+        start = b.get("start", {}).get("value", "")
+        if nm not in best or start > best[nm][1]:
+            best[nm] = (team, start)
+    clubs = {k: v[0] for k, v in best.items()}
+    if clubs:
+        cache = {"ts": NOW.isoformat(), "clubs": clubs}
+        os.makedirs(DATA, exist_ok=True)
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump(cache, f, ensure_ascii=False, indent=0)
+    return clubs or cache.get("clubs", {})
 
 
 # ---------------------------------------------------------------- actus par joueur (Google Actualités)
@@ -735,6 +787,8 @@ def main():
     status.append(sst)
     with open(os.path.join(DATA, "status.json"), "w", encoding="utf-8") as f:
         json.dump({"run": NOW.isoformat(), "sources": status}, f, ensure_ascii=False, indent=1)
+    global CLUBS
+    CLUBS = club_lookup(offline)
     page, n = render(store, scores)
     write_site(page, n, store, player_news(offline))
     ok = sum(1 for s in status if s["ok"])
