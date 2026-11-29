@@ -562,7 +562,7 @@ def render(store, sc=None):
          "isPartOf": {"@id": SITE + "#site"}, "dateModified": NOW.isoformat(),
          "mainEntity": {"@type": "ItemList", "itemListElement": [
              {"@type": "ListItem", "position": i + 1, "url": n[5], "name": n[2]} for i, n in enumerate(news[:20])]}}]}
-    data = {"CATS": CATS, "NEWS": news, "PLAYERS": [{**p, "c": CLUBS.get(p["n"]) or p["c"]} for p in PLAYERS_DIR], "LIONS": [], "DAYS": days, "COUNT": upd, "UPD": NOW.isoformat()}
+    data = {"CATS": CATS, "NEWS": news, "PLAYERS": [{**p, "c": p["c"] or CLUBS.get(p["n"], "")} for p in PLAYERS_DIR], "LIONS": [], "DAYS": days, "COUNT": upd, "UPD": NOW.isoformat()}
     cdays = max(0, (dt.date(2027, 6, 19) - NOW.date()).days)
 
     page = open(os.path.join(ROBOT, "template.html"), encoding="utf-8").read()
@@ -655,6 +655,12 @@ def search_index(store):
 CLUB_TTL_H = 24
 
 
+def short_club(name):
+    s = re.sub(r"(?i)\b(football club|club de f[uú]tbol|futbol kul[uü]b[uü]|sporting club|f\.?c\.?|s\.?c\.?|s\.?f\.?c\.?|a\.?f\.?c\.?|calcio|s\.?p\.?a\.?)\b\.?", "", name)
+    s = re.sub(r"\s{2,}", " ", s).strip(" .-")
+    return {"Stade rennais": "Stade Rennais", "Olympique lyonnais": "Lyon", "Betis Balompié": "Real Betis"}.get(s, s) or name
+
+
 def club_lookup(offline):
     """Club actuel de chaque joueur d'après Wikidata (prêts compris), rafraîchi une fois par jour."""
     path = os.path.join(DATA, "clubs.json")
@@ -691,8 +697,10 @@ def club_lookup(offline):
         if re.match(r"Q\d+$", team) or re.search(r"(?i)s[ée]n[ée]gal|national|olympique du s", team):
             continue
         start = b.get("start", {}).get("value", "")
+        if not start:          # passage sans date : souvent un ancien club jamais clôturé, on l'ignore
+            continue
         if nm not in best or start > best[nm][1]:
-            best[nm] = (team, start)
+            best[nm] = (short_club(team), start)
     clubs = {k: v[0] for k, v in best.items()}
     if clubs:
         cache = {"ts": NOW.isoformat(), "clubs": clubs}
