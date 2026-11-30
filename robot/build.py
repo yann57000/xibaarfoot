@@ -64,6 +64,8 @@ LOCAL_CLUBS = ["jaraaf", "diaraf", "teungueth", "tfc", "goree", "casa sport", "g
                "wallydaan", "wally daan", "essamaye", "hlm", "sacre-coeur", "sacre coeur", "dakar sc",
                "dsc", "sonacos", "guelwaar", "jamono", "port autonome", "ngb", "niary tally", "us gorée",
                "cneps", "amitie fc", "aigles de la medina", "bamba kane", "asfa", "oslo fa", "mbour petite cote", "zone 6", "camberene"]
+# Noms propres du beach soccer (titres qui ne disent pas « beach »)
+BEACH_NAMES = ["ngalla sylla", "ghannam", "baghayoko"]
 # Noms de quartiers qui sont aussi des clubs : seuls, ils ne suffisent pas (lutte, faits divers...)
 PLACE_CLUBS = ["guediawaye", "ouakam", "pikine", "hlm", "camberene", "zone 6"]
 CLUB_NAMES = [c for c in LOCAL_CLUBS if c not in PLACE_CLUBS] + [
@@ -136,7 +138,7 @@ def relevant(title, sport_source, sn_only=False):
 
 def classify(title):
     x = " " + norm(title) + " "
-    if "beach" in x:
+    if "beach" in x or has(x, BEACH_NAMES):
         return "Beach soccer"
     if re.search(r"\bu ?(15|17|20|23)\b|lionceaux|lioncelles|mondial u|ufoa|cadets|juniors|\bjoj\b|jeunes", x):
         return "Jeunes"
