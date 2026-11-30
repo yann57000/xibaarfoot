@@ -1,5 +1,5 @@
 {
- "run": "2026-11-30T20:40:44+00:00",
+ "run": "2026-11-30T20:50:44+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -91,9 +91,8 @@
   },
   {
    "source": "LE QUOTIDIEN",
-   "ok": true,
-   "items": 10,
-   "new": 0
+   "ok": false,
+   "error": "HTTPError: HTTP Error 403: Forbidden"
   },
   {
    "source": "EMEDIA",
@@ -145,9 +144,8 @@
   },
   {
    "source": "ALLAFRICA",
-   "ok": true,
-   "items": 30,
-   "new": 2
+   "ok": false,
+   "error": "URLError: <urlopen error [Errno 111] Connection refused>"
   },
   {
    "source": "AFRIK-FOOT",
@@ -225,7 +223,7 @@
    "source": "LIVEFOOT",
    "ok": true,
    "items": 30,
-   "new": 5
+   "new": 8
   },
   {
    "source": "LENSOIS",
