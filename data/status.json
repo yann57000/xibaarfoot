@@ -1,5 +1,5 @@
 {
- "run": "2026-11-30T22:20:39+00:00",
+ "run": "2026-11-30T22:30:50+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -51,8 +51,9 @@
   },
   {
    "source": "XALIMA",
-   "ok": false,
-   "error": "HTTPError: HTTP Error 403: Forbidden"
+   "ok": true,
+   "items": 10,
+   "new": 0
   },
   {
    "source": "LE SOLEIL",
@@ -62,8 +63,9 @@
   },
   {
    "source": "ENQUÊTE+",
-   "ok": false,
-   "error": "HTTPError: HTTP Error 500: Service unavailable (with message)"
+   "ok": true,
+   "items": 10,
+   "new": 0
   },
   {
    "source": "AFRICA TOP SPORTS",
