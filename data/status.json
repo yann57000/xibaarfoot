@@ -1,5 +1,5 @@
 {
- "run": "2026-11-30T22:50:36+00:00",
+ "run": "2026-11-30T23:01:03+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -190,7 +190,7 @@
   {
    "source": "SO FOOT",
    "ok": true,
-   "items": 50,
+   "items": 0,
    "new": 0
   },
   {
