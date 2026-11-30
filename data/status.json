@@ -1,5 +1,5 @@
 {
- "run": "2026-11-30T10:10:36+00:00",
+ "run": "2026-11-30T10:20:48+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -35,7 +35,7 @@
    "source": "SENEGO",
    "ok": true,
    "items": 40,
-   "new": 1
+   "new": 0
   },
   {
    "source": "SENENEWS",
@@ -237,9 +237,8 @@
   },
   {
    "source": "FRANCETVINFO",
-   "ok": true,
-   "items": 19,
-   "new": 1
+   "ok": false,
+   "error": "HTTPError: HTTP Error 403: Forbidden"
   },
   {
    "source": "MIDI LIBRE",
