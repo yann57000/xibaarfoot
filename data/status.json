@@ -1,5 +1,5 @@
 {
- "run": "2026-11-30T11:01:08+00:00",
+ "run": "2026-11-30T11:10:38+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -147,8 +147,9 @@
   },
   {
    "source": "ALLAFRICA",
-   "ok": false,
-   "error": "URLError: <urlopen error [Errno 111] Connection refused>"
+   "ok": true,
+   "items": 30,
+   "new": 0
   },
   {
    "source": "AFRIK-FOOT",
