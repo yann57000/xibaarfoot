@@ -1,5 +1,5 @@
 {
- "run": "2026-11-30T12:30:53+00:00",
+ "run": "2026-11-30T12:40:47+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -41,7 +41,7 @@
    "source": "SENENEWS",
    "ok": true,
    "items": 32,
-   "new": 1
+   "new": 0
   },
   {
    "source": "DAKARACTU",
@@ -227,7 +227,7 @@
    "source": "LIVEFOOT",
    "ok": true,
    "items": 30,
-   "new": 4
+   "new": 2
   },
   {
    "source": "LENSOIS",
