@@ -595,6 +595,66 @@
 "ville": "Kaffrine",
 "desc": "L'association sportive de Kaffrine est un club de football sénégalais basé à Kaffrine.",
 "wiki": "https://fr.wikipedia.org/wiki/Association_sportive_de_Kaffrine"
+},
+"Guelwaars FC": {
+"year": "2018",
+"stade": "Stade Massène Sène",
+"ville": "Fatick",
+"desc": "Le Guelwaars Football Club est un club de football sénégalais basé à Fatick.",
+"wiki": "https://fr.wikipedia.org/wiki/Guelwaars_Football_Club"
+},
+"UCST Port": {},
+"AS Bambey": {
+"year": "1965",
+"ville": "Bambey",
+"desc": "Association sportive de Bambey est un club de football sénégalais basé à Bambey.",
+"wiki": "https://fr.wikipedia.org/wiki/Association_sportive_de_Bambey"
+},
+"Asc Cambérène": {
+"year": "1965",
+"stade": "Stade Birane Ly",
+"ville": "Cambérène",
+"site": "https://ascamberene.sn",
+"desc": "L'Association sportive Cambérène est un club de football sénégalais de football basé à Cambérène.",
+"wiki": "https://fr.wikipedia.org/wiki/Association_sportive_Camb%C3%A9r%C3%A8ne"
+},
+"AS Douanes": {
+"year": "1980",
+"stade": "stade Demba Diop",
+"ville": "Dakar",
+"desc": "L'Association sportive des Douanes est un club omnisports sénégalais basé à Dakar dans la commune de Dakar-Plateau.",
+"wiki": "https://fr.wikipedia.org/wiki/Association_sportive_des_Douanes_(Dakar)"
+},
+"ASC Saloum": {
+"year": "1996",
+"stade": "stade Lamine-Guèye",
+"desc": "L'Association sportive et culturelle Saloum est un club de football sénégalais fondé en 1996 et basé dans la ville de Kaolack.",
+"wiki": "https://fr.wikipedia.org/wiki/Association_sportive_et_culturelle_Saloum"
+},
+"Dakar FC": {},
+"Amitié Fc": {
+"year": "1977",
+"stade": "stade Maniang-Soumaré",
+"ville": "Thiès",
+"desc": "Amitié Football Club est un club de football sénégalais basé à Thiès qui évolue en Ligue 2. Il a été créé en 1977.",
+"wiki": "https://fr.wikipedia.org/wiki/Amiti%C3%A9_Football_Club"
+},
+"ASFA": {},
+"Teranga SC": {},
+"Oslo Fa": {},
+"DUC": {},
+"NGB": {
+"year": "1981",
+"stade": "stade Demba Diop",
+"ville": "Dakar",
+"desc": "L'ASC Niarry-Tally Grand-Dakar Biscuiterie est un club de football sénégalais basé à Dakar dans la commune de Grand Dakar.",
+"wiki": "https://fr.wikipedia.org/wiki/Association_Sportive_et_Culturelle_Niarry-Tally_Grand-Dakar_Biscuiterie"
+},
+"AS Kaffrine": {
+"year": "2004",
+"ville": "Kaffrine",
+"desc": "L'association sportive de Kaffrine est un club de football sénégalais basé à Kaffrine.",
+"wiki": "https://fr.wikipedia.org/wiki/Association_sportive_de_Kaffrine"
 }
 }
 }
