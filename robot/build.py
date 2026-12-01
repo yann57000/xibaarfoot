@@ -2065,6 +2065,58 @@ h2{{font:800 20px/1.2 'Inter Tight',Inter,sans-serif;margin:24px 0 10px}}h2 smal
     return pages
 
 
+
+# ---------------------------------------------------------------- SEO : finitions appliquées à toutes les pages
+BREAD = {"clubs": ("Clubs", "clubs.html"), "joueurs": ("Buteurs Ligue 1", "ligue1-buteurs.html"), "lions": ("Lions de la semaine", None)}
+
+
+def seo_finish(h, rel):
+    """Titre ≤ 62 caractères, balises Open Graph / Twitter complètes, fil d'Ariane (BreadcrumbList)."""
+    if "noindex" in h:
+        return h
+    m = re.search(r"<title>(.*?)</title>", h, re.S)
+    if m:
+        t = html.unescape(m.group(1))
+        if len(t) > 62 and t.endswith(" | XibaarFoot"):
+            t = t[:-len(" | XibaarFoot")]
+        h = h.replace(m.group(0), f"<title>{e(t)}</title>", 1)
+    title = html.unescape(re.search(r"<title>(.*?)</title>", h, re.S).group(1)) if m else "XibaarFoot"
+    dm = re.search(r'name="description" content="([^"]*)"', h)
+    desc = html.unescape(dm.group(1)) if dm else ""
+    url = SITE + ("" if rel == "index.html" else rel)
+    tags = ""
+    if 'property="og:title"' not in h:
+        tags += f'<meta property="og:title" content="{e(title)}">'
+    if 'property="og:description"' not in h and desc:
+        tags += f'<meta property="og:description" content="{e(desc)}">'
+    if 'property="og:image"' not in h:
+        tags += f'<meta property="og:image" content="{SITE}og.png">'
+    if 'property="og:url"' not in h:
+        tags += f'<meta property="og:url" content="{url}">'
+    if 'property="og:type"' not in h:
+        tags += f'<meta property="og:type" content="{"website" if rel == "index.html" else "article"}">'
+    if 'property="og:site_name"' not in h:
+        tags += '<meta property="og:site_name" content="XibaarFoot">'
+    if 'name="twitter:card"' not in h:
+        tags += '<meta name="twitter:card" content="summary_large_image">'
+    if rel != "index.html" and '"BreadcrumbList"' not in h:
+        h1 = re.search(r"<h1[^>]*>(.*?)</h1>", h, re.S)
+        name = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", h1.group(1)))).strip() if h1 else title
+        items = [("Accueil", SITE)]
+        top = rel.split("/")[0] if "/" in rel else ""
+        if top in BREAD:
+            lab, u = BREAD[top]
+            if u:
+                items.append((lab, SITE + u))
+        elif rel.startswith("ligue1"):
+            if rel != "ligue1-actu.html":
+                items.append(("Ligue 1", SITE + "ligue1-actu.html"))
+        items.append((name, url))
+        tags += ('<script type="application/ld+json">' + js({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "name": n_, "item": u_} for i, (n_, u_) in enumerate(items)]}) + "</script>")
+    return h.replace("</head>", tags + "</head>", 1) if tags else h
+
+
 def write_site(page, n, store=(), pnews=None, wa="", sc=None, mv=None, clubs=None):
     if os.path.isdir(OUT):
         shutil.rmtree(OUT)
@@ -2105,12 +2157,22 @@ def write_site(page, n, store=(), pnews=None, wa="", sc=None, mv=None, clubs=Non
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                 f"  <url><loc>{SITE}</loc><lastmod>{NOW.isoformat()}</lastmod><changefreq>hourly</changefreq>"
                 "<priority>1.0</priority></url>\n"
-                + "".join(f"  <url><loc>{SITE}{fn}</loc><changefreq>daily</changefreq><priority>0.8</priority></url>\n" for fn in l1)
+                + "".join(f"  <url><loc>{SITE}{fn}</loc><lastmod>{NOW.date().isoformat()}</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>\n" for fn in l1)
                 + (f"  <url><loc>{SITE}clubs.html</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>\n" if cp else "")
-                + "".join(f"  <url><loc>{SITE}clubs/{sl}.html</loc><changefreq>daily</changefreq><priority>0.6</priority></url>\n" for sl in cp if sl != "__index__")
+                + "".join(f"  <url><loc>{SITE}clubs/{sl}.html</loc><lastmod>{NOW.date().isoformat()}</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>\n" for sl in cp if sl != "__index__")
                 + "".join(f"  <url><loc>{SITE}joueurs/{sl}.html</loc><changefreq>weekly</changefreq><priority>0.5</priority></url>\n" for sl in pp)
                 + "".join(f"  <url><loc>{SITE}lions/{sl}.html</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>\n" for sl in lp)
                 + "</urlset>\n")
+    for root, _, fs in os.walk(OUT):
+        for fn in fs:
+            if fn.endswith(".html"):
+                fp = os.path.join(root, fn)
+                with open(fp, encoding="utf-8") as f:
+                    h0 = f.read()
+                h1_ = seo_finish(h0, os.path.relpath(fp, OUT).replace(os.sep, "/"))
+                if h1_ != h0:
+                    with open(fp, "w", encoding="utf-8") as f:
+                        f.write(h1_)
     open(os.path.join(OUT, ".nojekyll"), "w").close()
     with open(os.path.join(OUT, "search.json"), "w", encoding="utf-8") as f:
         json.dump(search_index(store), f, ensure_ascii=False, separators=(",", ":"))
