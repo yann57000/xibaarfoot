@@ -1,0 +1,5 @@
+{
+ "_aide": "europe : forcer le Lion de la semaine (sinon automatique). local : Lion local, valable seulement pour la semaine indiquée (lundi, AAAA-MM-JJ).",
+ "europe": {},
+ "local": {}
+}

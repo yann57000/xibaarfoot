@@ -470,6 +470,136 @@ def headline(store):
     return pick, len(srcs[best])
 
 
+
+# ---------------------------------------------------------------- les Lions de la semaine
+# Lion de la semaine : choisi automatiquement chaque lundi parmi les Sénégalais d'Europe,
+# d'après les articles de la semaine précédente qui parlent de performances.
+# Lion local : désigné à la main dans robot/lions_manual.json (d'après l'équipe type LSFP).
+LION_PERF = [("quintuple", 6), ("quadruple", 5), ("triple", 4), ("double", 3), ("homme du match", 3),
+             ("equipe type", 3), ("elu", 2), ("buteur", 2), ("passe decisive", 2), ("decisif", 2),
+             ("historique", 2), ("brille", 2), ("marque", 1), ("inscrit", 1), ("but", 1), ("sauve", 1)]
+LION_GOALS = [("quintuple", 5), ("quadruple", 4), ("triple", 3), ("double", 2)]
+LION_BAD = ["blesse", "blessure", "forfait", "suspendu", "ecarte", "critique", "deces", "deuil"]
+
+
+def lion_week_start():
+    d = NOW.date() - dt.timedelta(days=NOW.weekday())
+    return dt.datetime(d.year, d.month, d.day, tzinfo=dt.timezone.utc)
+
+
+def lion_hits(p, title):
+    x = " " + norm(title) + " "
+    keys = [norm(p["n"])] + [norm(a) for a in p.get("a", [])]
+    return any(re.search(r"(?<![a-z0-9])" + re.escape(k) + r"(?![a-z0-9])", x) for k in keys)
+
+
+def lion_bio(name, offline):
+    """Année de naissance et poste d'après Wikidata (une requête par semaine)."""
+    if offline:
+        return {}
+    q = """SELECT ?birth ?posLabel WHERE {
+  { ?p rdfs:label "%s"@fr } UNION { ?p rdfs:label "%s"@en }
+  ?p wdt:P27 wd:Q1041 ; wdt:P106 wd:Q937857 .
+  OPTIONAL { ?p wdt:P569 ?birth } OPTIONAL { ?p wdt:P413 ?pos }
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "fr". }
+} LIMIT 3""" % (name, name)
+    url = "https://query.wikidata.org/sparql?format=json&query=" + urllib.parse.quote(q)
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": UA + " xibaarfoot.live", "Accept": "application/sparql-results+json"})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            rows = json.load(r)["results"]["bindings"]
+    except Exception:
+        return {}
+    out = {}
+    for r in rows:
+        if "birth" in r and "year" not in out:
+            out["year"] = r["birth"]["value"][:4]
+        pos = r.get("posLabel", {}).get("value", "")
+        if pos and not re.fullmatch(r"Q\d+", pos) and "pos" not in out:
+            out["pos"] = pos[:1].upper() + pos[1:]
+    return out
+
+
+def lions_of_week(store, offline):
+    path = os.path.join(DATA, "lions.json")
+    cur = load(path, {})
+    start = lion_week_start()
+    key = start.date().isoformat()
+    manual = load(os.path.join(ROBOT, "lions_manual.json"), {})
+    if cur.get("week") != key or (manual.get("europe") and manual["europe"].get("n") != cur.get("europe", {}).get("n")):
+        lo, hi = start - dt.timedelta(days=7), start
+        week = [n for n in store if lo <= dt.datetime.fromisoformat(n["date"]) < hi]
+        best = None
+        for p in PLAYERS_DIR:
+            arts = [n for n in week if lion_hits(p, n["title"])]
+            if not arts:
+                continue
+            score, goals, srcs, top = 0, 0, set(), None
+            for n in arts:
+                x = " " + norm(n["title"]) + " "
+                if any(b in x for b in LION_BAD):
+                    continue
+                w = sum(v for k, v in LION_PERF if re.search(r"(?<![a-z])" + k + r"s?(?![a-z])", x))
+                g = max([v for k, v in LION_GOALS if k in x] + [0])
+                goals = max(goals, g)
+                score += w
+                srcs.add(n["src"])
+                lead = any(k in x[:32] for k in [norm(p["n"])] + [norm(a) for a in p.get("a", [])])
+                r = w + (3 if lead else 0) - (2 if re.search(r"\b(comme|ces|apres|avant)\b", x[:12]) else 0)
+                if w and (top is None or r > top[0] or (r == top[0] and len(n["title"]) < len(top[1]["title"]))):
+                    top = (r, n)
+            score += 2 * len(srcs)
+            if top and (best is None or score > best["score"]):
+                best = {"score": score, "p": p, "goals": goals, "arts": len(arts), "srcs": len(srcs), "top": top[1]}
+        europe = None
+        forced = manual.get("europe") or {}
+        if forced.get("n"):
+            europe = {"n": forced["n"], "c": forced.get("c", ""), "goals": forced.get("goals", 0), "arts": forced.get("arts", 0),
+                      "srcs": forced.get("srcs", 0), "title": forced.get("txt", ""), "url": forced.get("url", ""), "src": ""}
+        elif best:
+            p = best["p"]
+            europe = {"n": p["n"], "c": p["c"] or CLUBS.get(p["n"], ""), "goals": best["goals"], "arts": best["arts"],
+                      "srcs": best["srcs"], "title": best["top"]["title"], "url": best["top"]["url"], "src": best["top"]["src"]}
+        if europe:
+            europe.update(lion_bio(europe["n"], offline))
+        cur = {"week": key, "europe": europe or {}}
+        if not offline:
+            with open(path, "w", encoding="utf-8") as f:
+                json.dump(cur, f, ensure_ascii=False, indent=1)
+    loc = manual.get("local") if manual.get("local", {}).get("week") == key else None
+    return cur.get("europe") or None, loc
+
+
+def lion_card(l, kind):
+    first, _, last = l["n"].partition(" ")
+    big = l.get("goals") or ""
+    meta = " · ".join(x for x in [l.get("c", ""), l.get("pos", "")] if x)
+    if kind == "eu":
+        stats = []
+        if l.get("goals"):
+            stats.append((l["goals"], "buts"))
+        if l.get("srcs"):
+            stats.append((l["srcs"], "médias en parlent"))
+        if l.get("arts"):
+            stats.append((l["arts"], "articles"))
+        tag, cls = "Lion de la semaine", "lion"
+        txt = f'« {e(l["title"])} »' if l.get("title") else ""
+        link = f'<a class="go" href="{e(l["url"])}" target="_blank" rel="noopener">Lire l\'article{" · " + e(l["src"]) if l.get("src") else ""} →</a>' if l.get("url") else ""
+    else:
+        stats = [tuple(x) for x in l.get("stats", [])][:3]
+        tag, cls = "Lion local · Ligue 1", "lion loc"
+        txt = e(l.get("txt", ""))
+        link = f'<a class="go" href="{e(l["url"])}" target="_blank" rel="noopener">En savoir plus →</a>' if l.get("url") else ""
+    bio = " · ".join(x for x in [f'Né en {l["year"]}' if l.get("year") else "", l.get("bio", "")] if x)
+    st = "".join(f"<div><b>{e(v)}</b><span>{e(k)}</span></div>" for v, k in stats)
+    return (f'<article class="{cls}"><div class="lt"><span class="big" aria-hidden="true">{e(big)}</span>'
+            f'<svg class="sil" viewBox="0 0 150 170" aria-hidden="true"><circle cx="75" cy="45" r="30"/><path d="M15 170c4-55 28-82 60-82s56 27 60 82z"/></svg>'
+            f'<span class="tg">{tag}</span><h3><span>{e(first)}</span> {e(last)}</h3><p class="cl">{e(meta)}</p></div>'
+            + (f'<div class="ls">{st}</div>' if st else "")
+            + (f'<p class="lx">{txt}</p>' if txt else "")
+            + (f'<p class="lb"><b>Bio</b> · {e(bio)}</p>' if bio else "")
+            + link + "</article>")
+
 # ---------------------------------------------------------------- rendu
 def e(s):
     return html.escape(str(s), quote=True)
@@ -483,7 +613,7 @@ CATS = ["Tout", "Lions", "Sénégalais d'Europe", "Ligue 1 & foot local", "Merca
         "Jeunes", "Féminin", "Beach soccer", "CAF & Afrique", "CAN 2027"]
 
 
-def render(store, sc=None):
+def render(store, sc=None, ldw=(None, None)):
     manual = load(os.path.join(ROBOT, "manual.json"), {})
     sc = sc or {"matches": [], "table": []}
     shown = [n for n in store if dt.datetime.fromisoformat(n["date"]) >= NOW - dt.timedelta(days=SHOW_DAYS)][:PAGE_ITEMS]
@@ -581,10 +711,16 @@ def render(store, sc=None):
                 f'<span class="t">{e(une["title"])}</span>'
                 f'<span class="by">{e(une["src"])} · {e(dt.datetime.fromisoformat(une["date"]).strftime("%H:%M"))}</span></a>')
         unes = {"UNE_M": f'<div class="une une-m">{card}</div>', "UNE_D": f'<div class="box une une-d">{card}</div>'}
+    eu, loc = ldw
+    cards = (lion_card(eu, "eu") if eu else "") + (lion_card(loc, "loc") if loc else "")
+    lds = {"LDS_M": "", "LDS_D": ""}
+    if cards:
+        lds = {"LDS_M": f'<section class="lds lds-m" aria-label="Les Lions de la semaine"><div class="lrow">{cards}</div></section>',
+               "LDS_D": f'<section class="box lds lds-d" aria-label="Les Lions de la semaine"><h2>Les Lions de la semaine</h2>{cards}</section>'}
     sdir = os.path.join(ROOT, "static")
     banners = sorted(f[:-5] for f in os.listdir(sdir) if re.fullmatch(r"banner(-\d+)?\.webp", f)
                      and os.path.exists(os.path.join(sdir, f[:-5] + "-m.webp")))
-    rep = {**unes, "BANNERS": json.dumps(banners or ["banner"]), "SITE": SITE, "JSONLD": js(ld), "CATS": cats, "SCORES": scores, "LIONS": lions, "FEED": feed,
+    rep = {**unes, **lds, "BANNERS": json.dumps(banners or ["banner"]), "SITE": SITE, "JSONLD": js(ld), "CATS": cats, "SCORES": scores, "LIONS": lions, "FEED": feed,
            "COUNT": e(f"{len(news)} articles · {upd}"), "AFFICHE": affiche, "CDAYS": cdays, "TABLE": table,
            "TABLE_TITLE": e(table_title), "SOURCES": e(", ".join(srcs)), "DATA": js(data),
            "HIDE_SCORES": "" if scores else "hidden", "HIDE_AFFICHE": "" if affiche else "hidden"}
@@ -891,7 +1027,7 @@ def main():
         json.dump({"run": NOW.isoformat(), "sources": status}, f, ensure_ascii=False, indent=1)
     global CLUBS
     CLUBS = club_lookup(offline)
-    page, n = render(store, scores)
+    page, n = render(store, scores, lions_of_week(store, offline))
     write_site(page, n, store, player_news(offline), wa_page(store, scores))
     ok = sum(1 for s in status if s["ok"])
     new = sum(s.get("new", 0) for s in status)
