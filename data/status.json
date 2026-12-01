@@ -1,5 +1,5 @@
 {
- "run": "2026-12-01T18:22:32+00:00",
+ "run": "2026-12-01T18:28:04+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -41,7 +41,7 @@
    "source": "SENENEWS",
    "ok": true,
    "items": 32,
-   "new": 0
+   "new": 1
   },
   {
    "source": "DAKARACTU",
@@ -51,9 +51,8 @@
   },
   {
    "source": "XALIMA",
-   "ok": true,
-   "items": 10,
-   "new": 0
+   "ok": false,
+   "error": "HTTPError: HTTP Error 503: Service Unavailable"
   },
   {
    "source": "LE SOLEIL",
