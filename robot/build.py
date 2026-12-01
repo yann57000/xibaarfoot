@@ -1329,49 +1329,132 @@ header p{{margin:10px 0 0;color:#cfe8d6;font:800 11px Inter,sans-serif;letter-sp
 
 
 # ---------------------------------------------------------------- estimations 1 N 2 (Ligue 1 sénégalaise)
-def l1_proba(sc):
-    """Modèle de Poisson simple sur les résultats de la saison : attaque/défense de chaque équipe,
-    lissées vers la moyenne (peu de matchs joués), avec l'avantage du terrain. Gratuit et automatique."""
+# Saison 2025-2026 (classement final, 30 matchs) : point de départ du modèle. [buts pour, buts contre]
+PRIOR_SEASON = {"Teungueth FC": (21, 6), "AJEL Rufisque": (27, 19), "Génération Foot": (37, 22), "US Gorée": (29, 14),
+                "Wallydaan": (29, 24), "US Ouakam": (23, 16), "Jaraaf": (21, 16), "Casa Sports": (29, 20), "AS Pikine": (22, 19),
+                "Stade de Mbour": (18, 21), "HLM Dakar": (18, 26), "Dakar Sacré-Cœur": (24, 37), "Guédiawaye FC": (29, 34),
+                "Linguère": (22, 36)}
+PRIOR_GAMES = 30
+PRIOR_PROMOTED = (0.85, 1.15)   # promus (Diambars, Essamaye) : un peu sous la moyenne
+K_PRIOR = 6.0      # la saison passée « vaut » 6 matchs : elle compte beaucoup en début de saison, peu ensuite
+K_VENUE = 8.0      # lissage domicile / extérieur vers le niveau global de l'équipe
+HALF_LIFE = 45.0   # forme récente : un match d'il y a 45 jours compte moitié moins
+DC_RHO = -0.05     # correction Dixon-Coles des petits scores (0-0, 1-0, 0-1, 1-1)
+
+
+def _team_ratings(sc):
+    import math
     played = []
     for m in sc.get("matches") or []:
         x = [t.strip() for t in (m.get("score") or "").split("–")]
         if len(x) == 2 and x[0].isdigit() and x[1].isdigit():
-            played.append((m["home"], m["away"], int(x[0]), int(x[1])))
-    if len(played) < 10:
-        return {}
-    n = len(played)
-    mh = max(sum(p[2] for p in played) / n, 0.3)
-    ma = max(sum(p[3] for p in played) / n, 0.3)
-    st = {}
-    for h, a, gh, ga in played:
-        for t, gf, ga_, home in ((h, gh, ga, True), (a, ga, gh, False)):
-            r = st.setdefault(t, [0.0, 0.0, 0.0, 0.0])   # buts pour, attendus pour, buts contre, attendus contre
-            r[0] += gf; r[1] += mh if home else ma
-            r[2] += ga_; r[3] += ma if home else mh
-    K = 4.0   # lissage : équivaut à 4 matchs « moyens » ajoutés
-    att = {t: (r[0] + K * (mh + ma) / 2) / (r[1] + K * (mh + ma) / 2) for t, r in st.items()}
-    dfn = {t: (r[2] + K * (mh + ma) / 2) / (r[3] + K * (mh + ma) / 2) for t, r in st.items()}
+            d = dt.datetime.fromisoformat(m["date"]).replace(tzinfo=dt.timezone.utc)
+            w = 0.5 ** (max((NOW - d).total_seconds() / 86400, 0) / HALF_LIFE)
+            played.append((m["home"], m["away"], int(x[0]), int(x[1]), w))
+    teams = {r[0] for r in sc.get("table") or []} | {p[0] for p in played} | {p[1] for p in played}
+    if not teams:
+        return None
+    prev_mu = sum(v[0] for v in PRIOR_SEASON.values()) / (len(PRIOR_SEASON) * PRIOR_GAMES)
+    sw = sum(p[4] for p in played)
+    cur_h = sum(p[2] * p[4] for p in played) / sw if sw else prev_mu * 1.1
+    cur_a = sum(p[3] * p[4] for p in played) / sw if sw else prev_mu * 0.9
+    # moyennes de la ligue (domicile / extérieur), lissées vers la saison passée
+    mh = (cur_h * sw + prev_mu * 1.1 * 10) / (sw + 10)
+    ma = (cur_a * sw + prev_mu * 0.9 * 10) / (sw + 10)
+    mu = (mh + ma) / 2
+    prior = {}
+    for t in teams:
+        if t in PRIOR_SEASON:
+            gf, ga = PRIOR_SEASON[t]
+            prior[t] = ((gf / PRIOR_GAMES) / prev_mu, (ga / PRIOR_GAMES) / prev_mu)
+        else:
+            prior[t] = PRIOR_PROMOTED
+    # global : buts pondérés vs buts attendus selon le lieu
+    acc = {t: {"gf": 0.0, "ef": 0.0, "ga": 0.0, "ea": 0.0, "H": [0.0, 0.0, 0.0, 0.0], "A": [0.0, 0.0, 0.0, 0.0]} for t in teams}
+    for h, a, gh, ga_, w in played:
+        acc[h]["gf"] += w * gh; acc[h]["ef"] += w * mh; acc[h]["ga"] += w * ga_; acc[h]["ea"] += w * ma
+        acc[a]["gf"] += w * ga_; acc[a]["ef"] += w * ma; acc[a]["ga"] += w * gh; acc[a]["ea"] += w * mh
+        H, A = acc[h]["H"], acc[a]["A"]
+        H[0] += w * gh; H[1] += w * mh; H[2] += w * ga_; H[3] += w * ma
+        A[0] += w * ga_; A[1] += w * ma; A[2] += w * gh; A[3] += w * mh
+    R = {}
+    for t in teams:
+        r, (pa, pd) = acc[t], prior[t]
+        att = (r["gf"] + K_PRIOR * pa * mu) / (r["ef"] + K_PRIOR * mu)
+        dfn = (r["ga"] + K_PRIOR * pd * mu) / (r["ea"] + K_PRIOR * mu)
+        H, A = r["H"], r["A"]
+        R[t] = {"att_h": (H[0] + K_VENUE * att * mh) / (H[1] + K_VENUE * mh), "def_h": (H[2] + K_VENUE * dfn * ma) / (H[3] + K_VENUE * ma),
+                "att_a": (A[0] + K_VENUE * att * ma) / (A[1] + K_VENUE * ma), "def_a": (A[2] + K_VENUE * dfn * mh) / (A[3] + K_VENUE * mh)}
+    return R, mh, ma
+
+
+def match_probs(R, mh, ma, h, a):
     import math
+    rh, ra = R.get(h), R.get(a)
+    if not rh or not ra:
+        return None
+    cl = lambda x: min(max(x, 0.55), 1.8)
+    lh = mh * cl(rh["att_h"]) * cl(ra["def_a"])
+    la = ma * cl(ra["att_a"]) * cl(rh["def_h"])
     pois = lambda l, k: math.exp(-l) * l ** k / math.factorial(k)
+
+    def tau(i, j):
+        if i == 0 and j == 0: return 1 - lh * la * DC_RHO
+        if i == 0 and j == 1: return 1 + lh * DC_RHO
+        if i == 1 and j == 0: return 1 + la * DC_RHO
+        if i == 1 and j == 1: return 1 - DC_RHO
+        return 1.0
+    p1 = pn = p2 = 0.0
+    for i in range(11):
+        for j in range(11):
+            q = pois(lh, i) * pois(la, j) * tau(i, j)
+            if i > j: p1 += q
+            elif i == j: pn += q
+            else: p2 += q
+    tot = p1 + pn + p2
+    v = [round(100 * p1 / tot), round(100 * pn / tot)]
+    v.append(100 - v[0] - v[1])
+    return v
+
+
+def l1_proba(sc):
+    """Poisson + Dixon-Coles : saison passée comme point de départ, forme récente, domicile/extérieur. Gratuit et automatique."""
+    rt = _team_ratings(sc)
+    if not rt:
+        return {}
+    R, mh, ma = rt
     out = {}
     for m in sc.get("matches") or []:
-        if m.get("score"):
-            continue
-        h, a = m["home"], m["away"]
-        lh = mh * att.get(h, 1) * dfn.get(a, 1)
-        la = ma * att.get(a, 1) * dfn.get(h, 1)
-        p1 = pn = p2 = 0.0
-        for i in range(11):
-            for j in range(11):
-                q = pois(lh, i) * pois(la, j)
-                if i > j: p1 += q
-                elif i == j: pn += q
-                else: p2 += q
-        tot = p1 + pn + p2
-        v = [round(100 * p1 / tot), round(100 * pn / tot)]
-        v.append(100 - v[0] - v[1])
-        out[(h, a)] = v
+        if not m.get("score"):
+            v = match_probs(R, mh, ma, m["home"], m["away"])
+            if v:
+                out[(m["home"], m["away"])] = v
     return out
+
+
+def track_predictions(sc, proba):
+    """Garde la dernière estimation avant le coup d'envoi, puis compare au résultat : data/predictions.json."""
+    path = os.path.join(DATA, "predictions.json")
+    st = load(path, {})
+    for m in sc.get("matches") or []:
+        k = f'{m["date"]}|{m["home"]}|{m["away"]}'
+        d = dt.datetime.fromisoformat(m["date"]).replace(tzinfo=dt.timezone.utc)
+        if not m.get("score") and d > NOW and (m["home"], m["away"]) in proba:
+            st[k] = {"p": proba[(m["home"], m["away"])]}
+        elif m.get("score") and k in st and "r" not in st[k]:
+            x = [t.strip() for t in m["score"].split("–")]
+            if len(x) == 2 and x[0].isdigit() and x[1].isdigit():
+                st[k]["r"] = 0 if int(x[0]) > int(x[1]) else (1 if x[0] == x[1] else 2)
+    try:
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump(st, f, ensure_ascii=False, indent=0)
+    except OSError:
+        pass
+    done = [v for v in st.values() if "r" in v]
+    if not done:
+        return None
+    fav = sum(1 for v in done if max(range(3), key=lambda i: v["p"][i]) == v["r"])
+    return {"n": len(done), "fav": fav}
 
 
 def ordj(j):
@@ -1397,6 +1480,28 @@ def ligue1_pages(sc, store=(), mv=None):
         return f"{JCOURT[d.weekday()]} {d.day} {MOIS[d.month - 1]}"
 
     proba = l1_proba(sc)
+    bilan = track_predictions(sc, proba)
+    pls = l1_players(sc)
+    topsc = {}
+    for pn, pp in pls.items():
+        g = len(pp["goals"])
+        if g and (pp["c"] not in topsc or g > topsc[pp["c"]][1]):
+            topsc[pp["c"]] = (pn, g)
+    arc = load(os.path.join(DATA, "lions_archive.json"), [])
+    wk = lion_week_start().date().isoformat()
+    lion_loc = next((a["l"] for a in arc if a["kind"] == "loc" and a["week"] == wk), None)
+
+    def duel(m):
+        h, a = topsc.get(m["home"]), topsc.get(m["away"])
+        lk = lambda x: f'<span><a class="pl" href="joueurs/{pslug(x[0])}.html">{e(x[0])}</a><i>{x[1]} but{"s" if x[1] > 1 else ""}</i></span>'
+        lion = ""
+        if lion_loc and lion_loc.get("c") in (m["home"], m["away"]):
+            lion = f'<div class="du lion">🦁 À suivre : <b>{e(lion_loc["n"])}</b>, Lion local de la semaine</div>'
+        if h and a:
+            return lion + f'<div class="du"><span class="dl">⚽ Duel de buteurs</span><div class="dd">{lk(h)}<b class="vs">VS</b>{lk(a).replace("<span>", "<span class=r>", 1)}</div></div>'
+        if h or a:
+            return lion + f'<div class="du"><span class="dl">⚽ À suivre</span><div class="dd one">{lk(h or a)}</div></div>'
+        return lion
 
     def row(m):
         """Match sur deux lignes (domicile / extérieur), score à droite, buteurs sous chaque équipe."""
@@ -1430,7 +1535,7 @@ def ligue1_pages(sc, store=(), mv=None):
                f'<span class="p2" style="flex:{max(pr[2], 12)}">2 · {pr[2]} %</span></div>') if pr else ""
         return (f'<li class="mx up"><div class="tms"><div class="tm"><span>{e(m["home"])}</span></div>'
                 f'<div class="tm"><span>{e(m["away"])}</span></div></div>'
-                f'<div class="hr"><b>{d:%H:%M}</b><span>{JCOURT[d.weekday()]} {d.day} {MOIS[d.month - 1]}</span></div>{bar}</li>')
+                f'<div class="hr"><b>{d:%H:%M}</b><span>{JCOURT[d.weekday()]} {d.day} {MOIS[d.month - 1]}</span></div>{bar}{duel(m)}</li>')
 
     def jblock(j, open_=False, title=None):
         l = sorted(days[j], key=lambda m: m["date"])
@@ -1457,7 +1562,7 @@ nav a{{flex:none;color:#cfe8d6;text-decoration:none;font-weight:700;font-size:14
 h2{{font:800 20px/1.2 'Inter Tight',Inter,sans-serif;margin:22px 0 10px}}
 details{{background:#fff;border-radius:14px;margin-bottom:10px;box-shadow:0 1px 2px #0000000d}}summary{{cursor:pointer;list-style:none;padding:14px 16px;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:10px}}
 summary::-webkit-details-marker{{display:none}}summary span{{font-weight:500;color:#4b5a52;font-size:13px;margin-left:auto}}summary::after{{content:"›";transform:rotate(90deg);color:#9aa59f;font-size:20px;line-height:1}}details[open] summary::after{{transform:rotate(-90deg)}}
-ul{{list-style:none;margin:0;padding:0 10px 10px}}li{{padding:12px 0;border-top:1px solid #eef0ec}}li.mx{{background:#f6f7f4;border:0;border-radius:12px;padding:12px 14px;margin-top:8px}}li.mx:first-child{{margin-top:0}}.mx .tm{{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:15px;color:#13201a}}.mx .tm+.tm{{margin-top:6px}}.mx .tm span{{min-width:0}}.mx .tm b{{flex:none;min-width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;background:#e6e9e3;font:800 16px Inter,sans-serif;font-variant-numeric:tabular-nums}}.mx .tm.w{{font-weight:700}}.mx .tm.w b{{background:#13201a;color:#fff}}.mx .tm.l{{color:#4b5a52}}.mx .gx{{margin-top:10px;padding-top:9px;border-top:1px dashed #d5dad2}}.mx .gs{{font-size:12.5px;line-height:1.55;color:#4b5a52}}.mx .gs+.gs{{margin-top:4px}}.mx .gs>b{{display:block;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:#13201a}}.mx .gs>b::before{{content:"⚽ ";font-size:10px}}.mx .gs i{{font-style:normal;color:#7a867f;white-space:nowrap}}.mx.up{{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}}.pr{{flex-basis:100%;display:flex;gap:3px;font:700 11.5px/1 Inter,sans-serif;font-variant-numeric:tabular-nums}}.pr span{{padding:6px 7px;border-radius:6px;white-space:nowrap;text-align:center}}.pr .p1{{background:#00853f;color:#fff}}.pr .pn{{background:#e3e7e1;color:#13201a}}.pr .p2{{background:#13201a;color:#fff}}.prn{{font-size:12.5px;color:#4b5a52;margin:-4px 0 10px}}.mx.up .tms{{flex:1;min-width:0}}.hr{{flex:none;text-align:center;background:#eef0ec;border-radius:10px;padding:6px 10px;min-width:64px}}.hr b{{display:block;font:800 15px/1.2 Inter,sans-serif}}.hr span{{font-size:11px;color:#4b5a52}}
+ul{{list-style:none;margin:0;padding:0 10px 10px}}li{{padding:12px 0;border-top:1px solid #eef0ec}}li.mx{{background:#f6f7f4;border:0;border-radius:12px;padding:12px 14px;margin-top:8px}}li.mx:first-child{{margin-top:0}}.mx .tm{{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:15px;color:#13201a}}.mx .tm+.tm{{margin-top:6px}}.mx .tm span{{min-width:0}}.mx .tm b{{flex:none;min-width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;background:#e6e9e3;font:800 16px Inter,sans-serif;font-variant-numeric:tabular-nums}}.mx .tm.w{{font-weight:700}}.mx .tm.w b{{background:#13201a;color:#fff}}.mx .tm.l{{color:#4b5a52}}.mx .gx{{margin-top:10px;padding-top:9px;border-top:1px dashed #d5dad2}}.mx .gs{{font-size:12.5px;line-height:1.55;color:#4b5a52}}.mx .gs+.gs{{margin-top:4px}}.mx .gs>b{{display:block;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:#13201a}}.mx .gs>b::before{{content:"⚽ ";font-size:10px}}.mx .gs i{{font-style:normal;color:#7a867f;white-space:nowrap}}.mx.up{{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}}.pr{{flex-basis:100%;display:flex;gap:3px;font:700 11.5px/1 Inter,sans-serif;font-variant-numeric:tabular-nums}}.pr span{{padding:6px 7px;border-radius:6px;white-space:nowrap;text-align:center}}.pr .p1{{background:#00853f;color:#fff}}.pr .pn{{background:#e3e7e1;color:#13201a}}.pr .p2{{background:#13201a;color:#fff}}.prn{{font-size:12.5px;color:#4b5a52;margin:-4px 0 10px}}.du{{flex-basis:100%;margin-top:2px;padding-top:10px;border-top:1px dashed #d5dad2;padding-top:8px}}.du .dl{{display:block;font:800 10.5px/1 Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#00853f;margin-bottom:7px}}.dd{{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px}}.dd.one{{grid-template-columns:1fr}}.dd>span{{display:flex;flex-direction:column;min-width:0;font-size:13.5px;line-height:1.25}}.dd>span.r{{text-align:right}}.dd a.pl{{font-weight:700;color:#13201a}}.dd i{{font-style:normal;font-size:12px;color:#7a867f;margin-top:2px}}.dd .vs{{font:800 11px Inter,sans-serif;color:#fff;background:#13201a;border-radius:6px;padding:4px 6px}}.du.lion{{font-size:13px;color:#13201a;border-top:0;padding-top:0}}.mx.up .tms{{flex:1;min-width:0}}.hr{{flex:none;text-align:center;background:#eef0ec;border-radius:10px;padding:6px 10px;min-width:64px}}.hr b{{display:block;font:800 15px/1.2 Inter,sans-serif}}.hr span{{font-size:11px;color:#4b5a52}}
 table{{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 1px 2px #0000000d;font-variant-numeric:tabular-nums;margin-top:16px}}
 th,td{{padding:10px 8px;text-align:center;border-bottom:1px solid #eef0ec}}th{{font-size:12px;color:#4b5a52;font-weight:600;background:#fafbf8}}td.tn{{text-align:left}}td small{{display:block;color:#4b5a52;font-size:12px}}
 tr:nth-child(-n+3) td:first-child{{color:#00853f;font-weight:800}}a.pl{{color:inherit;text-decoration:underline;text-decoration-color:#00853f66;text-underline-offset:3px}}a.pl:hover{{color:#00592a;text-decoration-color:#00853f}}td a.pl{{font-weight:600}}.note{{font-size:13px;color:#4b5a52;margin-top:22px}}.back{{display:inline-block;margin-top:12px;font-weight:700}}
@@ -1469,7 +1574,9 @@ tr:nth-child(-n+3) td:first-child{{color:#00853f;font-weight:800}}a.pl{{color:in
 </body></html>"""
 
     leg = ('<p class="prn">Estimations XibaarFoot (1 = victoire à domicile, N = nul, 2 = victoire à l&#39;extérieur), '
-           'calculées automatiquement à partir des résultats de la saison. Simple indication, pas un conseil de pari.</p>') if proba else ""
+           'calculées automatiquement (résultats de la saison et de la saison passée, forme récente, domicile/extérieur). Simple indication, pas un conseil de pari.'
+           + (f' <b>Bilan : le favori XibaarFoot l&#39;a emporté {bilan["fav"]} fois sur {bilan["n"]} ({round(100 * bilan["fav"] / bilan["n"])} %).</b>' if bilan and bilan["n"] >= 5 else "")
+           + '</p>') if proba else ""
     cal = (f'<h2>Prochaine journée</h2>{leg}{jblock(nxt, True, ordj(nxt)) if nxt else "<p>Calendrier à venir.</p>"}'
            + (f'<h2>Journées suivantes</h2>{"".join(jblock(j) for j in upcoming[1:])}' if len(upcoming) > 1 else "")
            + f'<h2>Résultats</h2>{"".join(jblock(j, i == 0) for i, j in enumerate(done)) or "<p>Aucun résultat pour l&#39;instant.</p>"}')
