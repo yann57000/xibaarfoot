@@ -121,6 +121,7 @@ aside{display:flex;flex-direction:column;gap:18px}
 .lt{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.lt b{font-size:16px}.lt span{color:var(--mute);font-size:14px;text-align:right}
 .lm{font-weight:600;font-size:15px;line-height:1.35}
 .eun .meta{margin-top:4px}
+.seeall{display:block;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-weight:700;font-size:14px;color:var(--green);text-decoration:none}.seeall+.seeall{border-top:0;margin-top:0;padding-top:4px}.seeall:hover{text-decoration:underline}
 .can{border-left:5px solid var(--yellow)}
 .can summary{display:flex;justify-content:space-between;align-items:center;gap:10px;cursor:pointer;list-style:none;min-height:28px;font-size:15px}
 .can summary::-webkit-details-marker{display:none}
@@ -248,12 +249,14 @@ main.wrap{padding-top:14px}h1{font-size:26px}.intro{display:none}.sub{margin-bot
     <div class="box">
       <h2>Sénégalais d'Europe</h2>
       <div id="lions">%%LIONS%%</div>
-      <p class="note" style="margin:8px 0 0">Les dernières nouvelles, mises à jour automatiquement</p>
+      <a class="seeall" href="senegalais-europe.html">Voir toute l'actu des Sénégalais d'Europe →</a>
     </div>
     <div class="box">
       <h2>Ligue 1 · classement</h2>
       <table class="gt"><thead><tr><th>Club</th><th>J</th><th>Pts</th></tr></thead><tbody>%%TABLE%%</tbody></table>
       <p class="note" style="margin:8px 0 0">%%TABLE_TITLE%%</p>
+      <a class="seeall" href="ligue1-classement.html">Classement complet →</a>
+      <a class="seeall" href="ligue1-actu.html">Toute l'actu de la Ligue 1 →</a>
     </div>
     <details class="box can" id="can"><summary><span><b>CAN 2027</b> · J-<span id="cdays">%%CDAYS%%</span> · Sénégal qualifié ✓</span><span class="chev">›</span></summary>
       <p class="sub2">Kenya · Ouganda · Tanzanie · 19 juin – 17 juillet 2027</p>

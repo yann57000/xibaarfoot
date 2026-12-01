@@ -778,7 +778,7 @@ li{{background:#fff;border-radius:12px;padding:12px 14px;margin-bottom:8px}}li s
 {f'<h2>Les autres Lions</h2><ul>{arch}</ul>' if arch else ''}
 <p class="note">Article rédigé automatiquement par XibaarFoot à partir des articles de presse cités et de Wikidata. Aucune information n'est inventée.</p>
 <a class="back" href="../">← Toute l'actu du foot sénégalais</a></main>
-<script>{{let c=null;try{{c=localStorage.getItem("xf_consent")}}catch(e){{}}if(c==="yes"){{window.dataLayer=window.dataLayer||[];window.gtag=function(){{dataLayer.push(arguments)}};gtag("js",new Date());gtag("config","G-DK4P33PS21");const s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id=G-DK4P33PS21";document.head.appendChild(s)}}}}</script>
+<script>{{let c=null;try{{c=localStorage.getItem("xf_consent")}}catch(e){{}}if(c==="yes"){{window.dataLayer=window.dataLayer||[];window.gtag=function(){{dataLayer.push(arguments)}};gtag("js",new Date());gtag("config","G-DK4P33PS21");const s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id=G-DK4P33PS21";document.head.appendChild(s)}}</script>
 </body></html>"""
 
 
@@ -931,7 +931,7 @@ def render(store, sc=None, ldw=(None, None)):
     table_title = (f"Après la {jmax}e journée · source Score.sn" if sc.get("table")
                    else manual.get("table_title", ""))
 
-    euro = [n for n in shown if n["cat"] == "Sénégalais d'Europe"][:6]
+    euro = [n for n in shown if n["cat"] == "Sénégalais d'Europe"][:4]
     lions = "".join(
         f'<a class="eun" href="{e(n["url"])}" target="_blank" rel="noopener"><div class="lm">{e(n["title"])}</div>'
         f'<div class="meta"><span class="src">{e(n["src"])}</span><span>{e(day_label(dt.datetime.fromisoformat(n["date"])))}</span></div></a>'
@@ -1245,11 +1245,56 @@ button{{width:100%;border:0;border-radius:22px;background:#25d366;color:#fff;fon
 </body></html>"""
 
 
+NEWS_CSS = (".dl{font:800 13px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#00853f;margin:22px 0 6px}"
+            ".nl{list-style:none;margin:0;padding:0;background:#fff;border-radius:14px;box-shadow:0 1px 2px #0000000d}"
+            ".nl li{display:grid;grid-template-columns:44px 1fr;gap:10px;padding:12px 14px;border-top:1px solid #eef0ec}.nl li:first-child{border-top:0}"
+            ".nl time{font-weight:700;color:#4b5a52;font-size:13px;padding-top:2px;font-variant-numeric:tabular-nums}"
+            ".nl a{color:#13201a;text-decoration:none;font-weight:600;line-height:1.35}.nl a:hover{text-decoration:underline;text-decoration-color:#00853f}"
+            ".nl small{display:block;margin-top:3px;font-size:12px;font-weight:700;color:#00853f;text-transform:uppercase;letter-spacing:.03em}")
+
+
+def news_list(items):
+    """Articles groupés par jour (titre, heure, source)."""
+    out, day = "", None
+    for n in items:
+        d = dt.datetime.fromisoformat(n["date"])
+        lab = day_label(d)
+        if lab != day:
+            out += ("</ul>" if day else "") + f'<h2 class="dl">{e(lab)}</h2><ul class="nl">'
+            day = lab
+        t = "" if n.get("notime") else d.strftime("%H:%M")
+        out += (f'<li><time>{e(t) or "·"}</time><div><a href="{e(n["url"])}" target="_blank" rel="noopener">{e(n["title"])}</a>'
+                f'<small>{e(n["src"])}</small></div></li>')
+    return (out + "</ul>") if day else '<p>Pas d&#39;article pour le moment.</p>'
+
+
+def cat_items(store, cat):
+    return [n for n in store if n["cat"] == cat and dt.datetime.fromisoformat(n["date"]) >= NOW - dt.timedelta(days=SHOW_DAYS)]
+
+
+def europe_page(store):
+    items = cat_items(store, "Sénégalais d'Europe")
+    desc = "Toute l'actu des footballeurs sénégalais qui jouent en Europe : buts, matchs, transferts, mise à jour automatiquement."
+    return f"""<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sénégalais d'Europe : l'actu des Lions expatriés | XibaarFoot</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{SITE}senegalais-europe.html"><link rel="icon" href="mark.svg">
+<meta property="og:title" content="Sénégalais d'Europe | XibaarFoot"><meta property="og:description" content="{e(desc)}"><meta property="og:image" content="{SITE}og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Inter+Tight:wght@800&display=swap" rel="stylesheet">
+<style>body{{margin:0;background:#f4f5f1;color:#13201a;font:15px/1.5 Inter,system-ui,sans-serif}}a{{color:#00592a}}
+header{{background:#00592a;padding:14px 16px 16px}}header .lg{{color:#fff;text-decoration:none;font:800 24px 'Inter Tight',Inter,sans-serif;letter-spacing:-.02em}}header .lg span{{color:#fdef42}}
+header p{{margin:10px 0 0;color:#cfe8d6;font:800 11px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase}}header h1{{margin:2px 0 0;color:#fff;font:800 28px/1.1 'Inter Tight',Inter,sans-serif;letter-spacing:-.02em}}
+.in{{max-width:760px;margin:0 auto}}main{{max-width:760px;margin:0 auto;padding:0 16px 40px}}{NEWS_CSS}
+.note{{font-size:13px;color:#4b5a52;margin-top:22px}}.back{{display:inline-block;margin-top:12px;font-weight:700}}</style></head>
+<body><header><div class="in"><a class="lg" href="./">Xibaar<span>Foot</span></a><p>{len(items)} articles · 14 derniers jours</p><h1>Sénégalais d'Europe</h1></div></header>
+<main>{news_list(items)}<p class="note">Articles repris des médias sportifs, mise à jour automatique toutes les 10 minutes.</p><a class="back" href="./">← Toute l'actu du foot sénégalais</a></main>
+<script>{{let c=null;try{{c=localStorage.getItem("xf_consent")}}catch(e){{}}if(c==="yes"){{window.dataLayer=window.dataLayer||[];window.gtag=function(){{dataLayer.push(arguments)}};gtag("js",new Date());gtag("config","G-DK4P33PS21");const s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id=G-DK4P33PS21";document.head.appendChild(s)}}}}</script>
+</body></html>"""
+
+
 def ordj(j):
     return f"{j}{'re' if j == 1 else 'e'} journée"
 
 
-def ligue1_pages(sc):
+def ligue1_pages(sc, store=()):
     """Trois pages Ligue 1 : calendrier & résultats, classement, buteurs."""
     ms = sc.get("matches") or []
     if not ms:
@@ -1290,7 +1335,7 @@ def ligue1_pages(sc):
     scor = sc.get("scorers") or []
 
     def shell(fn, title, h1, desc, active, body):
-        tabs = [("ligue1.html", "Calendrier & résultats"), ("ligue1-classement.html", "Classement")]
+        tabs = [("ligue1-actu.html", "Actu"), ("ligue1.html", "Calendrier & résultats"), ("ligue1-classement.html", "Classement")]
         if scor:
             tabs.append(("ligue1-buteurs.html", "Buteurs"))
         nav = "".join(f'<a href="{u}"{" aria-current=\"page\"" if u == active else ""}>{t}</a>' for u, t in tabs)
@@ -1312,10 +1357,11 @@ ul{{list-style:none;margin:0;padding:0 8px 8px}}li{{padding:10px 6px;border-top:
 table{{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 1px 2px #0000000d;font-variant-numeric:tabular-nums;margin-top:16px}}
 th,td{{padding:10px 8px;text-align:center;border-bottom:1px solid #eef0ec}}th{{font-size:12px;color:#4b5a52;font-weight:600;background:#fafbf8}}td.tn{{text-align:left}}td small{{display:block;color:#4b5a52;font-size:12px}}
 tr:nth-child(-n+3) td:first-child{{color:#00853f;font-weight:800}}.note{{font-size:13px;color:#4b5a52;margin-top:22px}}.back{{display:inline-block;margin-top:12px;font-weight:700}}
-@media(max-width:520px){{.mt{{font-size:14px;gap:6px}}.gs{{gap:6px;grid-template-columns:1fr 40px 1fr}}}}</style></head>
+{NEWS_CSS}
+@media(max-width:520px){{.mt{{font-size:14px;gap:6px}}.gs{{gap:6px;grid-template-columns:1fr 40px 1fr}}</style></head>
 <body><header><div class="in"><a class="lg" href="./">Xibaar<span>Foot</span></a><p>Sénégal · Ligue 1 · 2026-2027</p><h1>{e(h1)}</h1><nav>{nav}</nav></div></header>
-<main>{body}<p class="note">Données : Score.sn · mise à jour automatique toutes les 10 minutes.</p><a class="back" href="./">← Toute l'actu du foot sénégalais</a></main>
-<script>{{let c=null;try{{c=localStorage.getItem("xf_consent")}}catch(e){{}}if(c==="yes"){{window.dataLayer=window.dataLayer||[];window.gtag=function(){{dataLayer.push(arguments)}};gtag("js",new Date());gtag("config","G-DK4P33PS21");const s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id=G-DK4P33PS21";document.head.appendChild(s)}}}}</script>
+<main>{body}<p class="note">{"Articles repris des médias sportifs" if active == "ligue1-actu.html" else "Données : Score.sn"} · mise à jour automatique toutes les 10 minutes.</p><a class="back" href="./">← Toute l'actu du foot sénégalais</a></main>
+<script>{{let c=null;try{{c=localStorage.getItem("xf_consent")}}catch(e){{}}if(c==="yes"){{window.dataLayer=window.dataLayer||[];window.gtag=function(){{dataLayer.push(arguments)}};gtag("js",new Date());gtag("config","G-DK4P33PS21");const s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id=G-DK4P33PS21";document.head.appendChild(s)}}</script>
 </body></html>"""
 
     cal = (f'<h2>Prochaine journée</h2>{jblock(nxt, True, ordj(nxt)) if nxt else "<p>Calendrier à venir.</p>"}'
@@ -1326,6 +1372,9 @@ tr:nth-child(-n+3) td:first-child{{color:#00853f;font-weight:800}}.note{{font-si
     cla = (f'<h2>{"Après la " + ordj(jmax) if jmax else "Classement"}</h2>'
            f'<table><thead><tr><th>#</th><th style="text-align:left">Équipe</th><th>J</th><th>Diff</th><th>Pts</th></tr></thead><tbody>{trows}</tbody></table>')
     pages = {
+        "ligue1-actu.html": shell("ligue1-actu.html", "Ligue 1 sénégalaise : toute l'actu", "Actu de la Ligue 1",
+                                  "Toute l'actualité de la Ligue 1 sénégalaise et du foot local : clubs, joueurs, matchs, mise à jour automatiquement.",
+                                  "ligue1-actu.html", news_list(cat_items(store, "Ligue 1 & foot local"))),
         "ligue1.html": shell("ligue1.html", "Ligue 1 sénégalaise : calendrier et résultats", "Calendrier & résultats",
                              "Programme de la prochaine journée et résultats de toutes les journées de la Ligue 1 sénégalaise, avec les buteurs.", "ligue1.html", cal),
         "ligue1-classement.html": shell("ligue1-classement.html", "Classement de la Ligue 1 sénégalaise", "Classement",
@@ -1350,7 +1399,8 @@ def write_site(page, n, store=(), pnews=None, wa="", sc=None):
         f.write(DOMAIN + "\n")
     with open(os.path.join(OUT, "robots.txt"), "w") as f:
         f.write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\n")
-    l1 = ligue1_pages(sc or {})
+    l1 = ligue1_pages(sc or {}, store)
+    l1["senegalais-europe.html"] = europe_page(store)
     for fn, html_ in l1.items():
         with open(os.path.join(OUT, fn), "w", encoding="utf-8") as f:
             f.write(html_)
