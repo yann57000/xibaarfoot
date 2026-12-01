@@ -417,6 +417,8 @@ def parse_scoresn(raw):
                                     "date": f'{x["date"]}T{x.get("time") or "16:30"}',
                                     "home": team(x["homeTeam"]["name"]), "away": team(x["awayTeam"]["name"]),
                                     "status": x.get("status", ""),
+                                    "goals": [[str(ev.get("time", "")), team(ev.get("team", "")), " ".join(w[:1].upper() + w[1:] for w in str(ev.get("player", "")).split())]
+                                              for ev in (x.get("events") or []) if isinstance(ev, dict) and ev.get("type") == "goal" and ev.get("player")],
                                     "score": (f'{x["homeScore"]} – {x["awayScore"]}'
                                               if x.get("homeScore") is not None and x.get("awayScore") is not None else "")}
     table = []
@@ -429,16 +431,6 @@ def parse_scoresn(raw):
     if not matches or not table:
         raise ValueError("Score.sn : données introuvables")
     scorers = parse_scorers(data, dec)
-    if not scorers:
-        try:
-            low = data.lower()
-            hits = [m.start() for m in re.finditer("badiane", low)]
-            with open(os.path.join(DATA, "scorers_debug.txt"), "w", encoding="utf-8") as f:
-                f.write(f"{len(hits)} occurrences\n")
-                for i in hits:
-                    f.write("\n=====\n" + data[max(0, i - 600): i + 400])
-        except OSError:
-            pass
     return {"matches": list(matches.values()), "table": table, "scorers": scorers, "fetched": NOW.isoformat()}
 
 
@@ -460,7 +452,7 @@ def parse_scorers(data, dec):
             pl = x.get("player") if isinstance(x.get("player"), dict) else {}
             name = (x.get("playerName") or x.get("name") or pl.get("name")
                     or " ".join(v for v in [pl.get("firstName"), pl.get("lastName")] if v) or "")
-            tm = x.get("team") or x.get("club") or pl.get("team") or x.get("teamName") or ""
+            tm = x.get("team") or x.get("club") or pl.get("team") or x.get("teamName") or pl.get("teamName") or ""
             tname = tm.get("name", "") if isinstance(tm, dict) else str(tm)
             if name and isinstance(name, str) and tname:
                 nm = " ".join(w[:1].upper() + w[1:] for w in name.strip().split())
@@ -1257,11 +1249,11 @@ def ordj(j):
     return f"{j}{'re' if j == 1 else 'e'} journée"
 
 
-def ligue1_page(sc):
-    """Page Ligue 1 : prochaine journée, résultats de toutes les journées, classement, buteurs."""
+def ligue1_pages(sc):
+    """Trois pages Ligue 1 : calendrier & résultats, classement, buteurs."""
     ms = sc.get("matches") or []
     if not ms:
-        return ""
+        return {}
     jn = lambda m: int(re.search(r"J(\d+)", m["comp"]).group(1)) if re.search(r"J(\d+)", m["comp"]) else 0
     days = {}
     for m in ms:
@@ -1271,66 +1263,80 @@ def ligue1_page(sc):
     done = sorted((j for j, l in days.items() if any(played(m) for m in l)), reverse=True)
     nxt = upcoming[0] if upcoming else None
 
-    def when(m):
+    def dlabel(m):
         d = dt.datetime.fromisoformat(m["date"])
-        return f"{JCOURT[d.weekday()]} {d.day} {MOIS[d.month - 1]} · {d:%H:%M}"
+        return f"{JCOURT[d.weekday()]} {d.day} {MOIS[d.month - 1]}"
 
     def row(m):
         sc_ = [x.strip() for x in (m.get("score") or "").split("–")]
+        d = dt.datetime.fromisoformat(m["date"])
         if played(m) and len(sc_) == 2 and sc_[0].isdigit() and sc_[1].isdigit():
             a, b = int(sc_[0]), int(sc_[1])
-            return (f'<li class="mt"><span class="h{" w" if a > b else ""}">{e(m["home"])}</span>'
-                    f'<b class="s">{a} – {b}</b><span class="a{" w" if b > a else ""}">{e(m["away"])}</span></li>')
-        d = dt.datetime.fromisoformat(m["date"])
-        return (f'<li class="mt"><span class="h">{e(m["home"])}</span><span class="s t">{JCOURT[d.weekday()]} {d:%H:%M}</span>'
-                f'<span class="a">{e(m["away"])}</span></li>')
+            gl = m.get("goals") or []
+            gh = ", ".join(f"{e(g[2])} {e(g[0])}" for g in gl if g[1] == m["home"])
+            ga = ", ".join(f"{e(g[2])} {e(g[0])}" for g in gl if g[1] == m["away"])
+            gx = f'<div class="gs"><span>{gh}</span><span></span><span>{ga}</span></div>' if gl else ""
+            return (f'<li><div class="mt"><span class="h{" w" if a > b else ""}">{e(m["home"])}</span>'
+                    f'<b class="s">{a} – {b}</b><span class="a{" w" if b > a else ""}">{e(m["away"])}</span></div>{gx}</li>')
+        return (f'<li><div class="mt"><span class="h">{e(m["home"])}</span><span class="s t">{JCOURT[d.weekday()]} {d:%H:%M}</span>'
+                f'<span class="a">{e(m["away"])}</span></div></li>')
 
     def jblock(j, open_=False, title=None):
         l = sorted(days[j], key=lambda m: m["date"])
-        return (f'<details{" open" if open_ else ""} id="j{j}"><summary>{e(title or ordj(j))}'
-                f'<span>{e(when(l[0]).split(" · ")[0])}</span></summary>'
+        return (f'<details{" open" if open_ else ""} id="j{j}"><summary>{e(title or ordj(j))}<span>{e(dlabel(l[0]))}</span></summary>'
                 f'<ul>{"".join(row(m) for m in l)}</ul></details>')
 
-    nxt_html = jblock(nxt, True, f"{ordj(nxt)} · à venir") if nxt else "<p>Calendrier à venir.</p>"
-    nxt_html += "".join(jblock(j) for j in upcoming[1:])
-    res_html = "".join(jblock(j, i == 0) for i, j in enumerate(done))
-    trows = "".join(f'<tr><td>{i + 1}</td><td class="tn">{e(r[0])}</td><td>{r[1]}</td><td>{"+" if isinstance(r[3], int) and r[3] > 0 else ""}{r[3]}</td><td><b>{r[2]}</b></td></tr>'
-                    for i, r in enumerate(sc.get("table") or []))
-    scor = sc.get("scorers") or []
-    srows = "".join(f'<tr><td>{i + 1}</td><td class="tn">{e(r[0])}<small>{e(r[1])}</small></td><td><b>{r[2]}</b></td></tr>' for i, r in enumerate(scor))
     jmax = max((r[1] for r in sc.get("table") or []), default=0)
-    return f"""<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ligue 1 sénégalaise : programme, résultats, classement et buteurs | XibaarFoot</title>
-<meta name="description" content="Programme de la prochaine journée, résultats de toutes les journées, classement et meilleurs buteurs de la Ligue 1 sénégalaise, mis à jour automatiquement.">
-<link rel="canonical" href="{SITE}ligue1.html"><link rel="icon" href="mark.svg">
+    scor = sc.get("scorers") or []
+
+    def shell(fn, title, h1, desc, active, body):
+        tabs = [("ligue1.html", "Calendrier & résultats"), ("ligue1-classement.html", "Classement")]
+        if scor:
+            tabs.append(("ligue1-buteurs.html", "Buteurs"))
+        nav = "".join(f'<a href="{u}"{" aria-current=\"page\"" if u == active else ""}>{t}</a>' for u, t in tabs)
+        return f"""<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{e(title)} | XibaarFoot</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{SITE}{fn}"><link rel="icon" href="mark.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Inter+Tight:wght@800&display=swap" rel="stylesheet">
 <style>body{{margin:0;background:#f4f5f1;color:#13201a;font:15px/1.5 Inter,system-ui,sans-serif}}a{{color:#00592a}}
-header{{background:#00592a;padding:14px 18px}}header a{{color:#fff;text-decoration:none;font:800 24px 'Inter Tight',Inter,sans-serif;letter-spacing:-.02em}}header a span{{color:#fdef42}}
-main{{max-width:760px;margin:0 auto;padding:18px 16px 40px}}h1{{font:800 30px/1.1 'Inter Tight',Inter,sans-serif;letter-spacing:-.02em;margin:4px 0 6px}}
-.k{{font:800 12px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#00853f}}.sub{{color:#4b5a52;margin:0 0 14px;font-size:14px}}
-nav{{display:flex;gap:8px;overflow-x:auto;margin:0 -16px 6px;padding:2px 16px 8px}}nav a{{flex:none;background:#fff;border:1px solid #dfe4dc;border-radius:999px;padding:8px 14px;font-weight:600;text-decoration:none;color:#13201a}}
-h2{{font:800 21px/1.2 'Inter Tight',Inter,sans-serif;margin:26px 0 10px}}
-details{{background:#fff;border-radius:14px;margin-bottom:10px;box-shadow:0 1px 2px #0000000d}}summary{{cursor:pointer;list-style:none;padding:14px 16px;font-weight:700;display:flex;justify-content:space-between;gap:10px}}
-summary::-webkit-details-marker{{display:none}}summary span{{font-weight:500;color:#4b5a52;font-size:13px}}summary::after{{content:"›";transform:rotate(90deg);color:#9aa59f;font-size:20px;line-height:1}}details[open] summary::after{{transform:rotate(-90deg)}}
-ul{{list-style:none;margin:0;padding:0 8px 8px}}.mt{{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;padding:10px 8px;border-top:1px solid #eef0ec}}
-.mt .h{{text-align:right}}.mt .w{{font-weight:700}}.mt .s{{min-width:58px;text-align:center;background:#13201a;color:#fff;border-radius:8px;padding:4px 8px;font-variant-numeric:tabular-nums}}.mt .s.t{{background:#eef0ec;color:#13201a;font-size:12px;font-weight:600;min-width:0}}
-table{{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 1px 2px #0000000d;font-variant-numeric:tabular-nums}}
-th,td{{padding:9px 8px;text-align:center;border-bottom:1px solid #eef0ec}}th{{font-size:12px;color:#4b5a52;font-weight:600;background:#fafbf8}}td.tn{{text-align:left}}td small{{display:block;color:#4b5a52;font-size:12px}}
-tr:nth-child(-n+3) td:first-child{{color:#00853f;font-weight:800}}.note{{font-size:13px;color:#4b5a52;margin-top:24px}}.back{{display:inline-block;margin-top:14px;font-weight:700}}
-@media(max-width:520px){{.mt{{font-size:14px;gap:6px}}.mt .s.t{{font-size:11px;padding:4px 6px}}}}</style></head>
-<body><header><a href="./">Xibaar<span>Foot</span></a></header><main>
-<div class="k">Sénégal · Ligue 1 · saison 2026-2027</div><h1>Ligue 1 sénégalaise</h1>
-<p class="sub">Programme, résultats, classement{" et buteurs" if scor else ""}, mis à jour automatiquement.</p>
-<nav><a href="#prochaine">Prochaine journée</a><a href="#resultats">Résultats</a><a href="#classement">Classement</a>{'<a href="#buteurs">Buteurs</a>' if scor else ''}</nav>
-<h2 id="prochaine">Prochaine journée</h2>{nxt_html}
-<h2 id="resultats">Résultats</h2>{res_html or "<p>Aucun résultat pour l'instant.</p>"}
-<h2 id="classement">Classement{f" après la {ordj(jmax)}" if jmax else ""}</h2>
-<table><thead><tr><th>#</th><th style="text-align:left">Équipe</th><th>J</th><th>Diff</th><th>Pts</th></tr></thead><tbody>{trows}</tbody></table>
-{f'<h2 id="buteurs">Meilleurs buteurs</h2><table><thead><tr><th>#</th><th style="text-align:left">Joueur</th><th>Buts</th></tr></thead><tbody>{srows}</tbody></table>' if scor else ''}
-<p class="note">Données : Score.sn. Mise à jour automatique toutes les 10 minutes.</p><a class="back" href="./">← Toute l'actu du foot sénégalais</a></main>
+header{{background:#00592a;padding:14px 16px 0}}header .lg{{color:#fff;text-decoration:none;font:800 24px 'Inter Tight',Inter,sans-serif;letter-spacing:-.02em}}header .lg span{{color:#fdef42}}
+header p{{margin:10px 0 0;color:#cfe8d6;font:800 11px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase}}header h1{{margin:2px 0 10px;color:#fff;font:800 28px/1.1 'Inter Tight',Inter,sans-serif;letter-spacing:-.02em}}
+nav{{display:flex;gap:4px;overflow-x:auto;margin:0 -16px;padding:0 12px;scrollbar-width:none}}nav::-webkit-scrollbar{{display:none}}
+nav a{{flex:none;color:#cfe8d6;text-decoration:none;font-weight:700;font-size:14px;padding:10px 10px 12px;border-bottom:3px solid transparent}}nav a[aria-current]{{color:#fff;border-bottom-color:#fdef42}}
+.in{{max-width:760px;margin:0 auto}}main{{max-width:760px;margin:0 auto;padding:6px 16px 40px}}
+h2{{font:800 20px/1.2 'Inter Tight',Inter,sans-serif;margin:22px 0 10px}}
+details{{background:#fff;border-radius:14px;margin-bottom:10px;box-shadow:0 1px 2px #0000000d}}summary{{cursor:pointer;list-style:none;padding:14px 16px;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:10px}}
+summary::-webkit-details-marker{{display:none}}summary span{{font-weight:500;color:#4b5a52;font-size:13px;margin-left:auto}}summary::after{{content:"›";transform:rotate(90deg);color:#9aa59f;font-size:20px;line-height:1}}details[open] summary::after{{transform:rotate(-90deg)}}
+ul{{list-style:none;margin:0;padding:0 8px 8px}}li{{padding:10px 6px;border-top:1px solid #eef0ec}}.mt{{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center}}
+.mt .h{{text-align:right}}.w{{font-weight:700}}.mt .s{{min-width:56px;text-align:center;background:#13201a;color:#fff;border-radius:8px;padding:4px 8px;font-variant-numeric:tabular-nums}}.mt .s.t{{background:#eef0ec;color:#13201a;font-size:12px;font-weight:600;min-width:0}}
+.gs{{display:grid;grid-template-columns:1fr 56px 1fr;gap:10px;font-size:12px;color:#4b5a52;margin-top:4px}}.gs span:first-child{{text-align:right}}
+table{{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 1px 2px #0000000d;font-variant-numeric:tabular-nums;margin-top:16px}}
+th,td{{padding:10px 8px;text-align:center;border-bottom:1px solid #eef0ec}}th{{font-size:12px;color:#4b5a52;font-weight:600;background:#fafbf8}}td.tn{{text-align:left}}td small{{display:block;color:#4b5a52;font-size:12px}}
+tr:nth-child(-n+3) td:first-child{{color:#00853f;font-weight:800}}.note{{font-size:13px;color:#4b5a52;margin-top:22px}}.back{{display:inline-block;margin-top:12px;font-weight:700}}
+@media(max-width:520px){{.mt{{font-size:14px;gap:6px}}.gs{{gap:6px;grid-template-columns:1fr 40px 1fr}}}}</style></head>
+<body><header><div class="in"><a class="lg" href="./">Xibaar<span>Foot</span></a><p>Sénégal · Ligue 1 · 2026-2027</p><h1>{e(h1)}</h1><nav>{nav}</nav></div></header>
+<main>{body}<p class="note">Données : Score.sn · mise à jour automatique toutes les 10 minutes.</p><a class="back" href="./">← Toute l'actu du foot sénégalais</a></main>
 <script>{{let c=null;try{{c=localStorage.getItem("xf_consent")}}catch(e){{}}if(c==="yes"){{window.dataLayer=window.dataLayer||[];window.gtag=function(){{dataLayer.push(arguments)}};gtag("js",new Date());gtag("config","G-DK4P33PS21");const s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id=G-DK4P33PS21";document.head.appendChild(s)}}}}</script>
 </body></html>"""
 
+    cal = (f'<h2>Prochaine journée</h2>{jblock(nxt, True, ordj(nxt)) if nxt else "<p>Calendrier à venir.</p>"}'
+           + (f'<h2>Journées suivantes</h2>{"".join(jblock(j) for j in upcoming[1:])}' if len(upcoming) > 1 else "")
+           + f'<h2>Résultats</h2>{"".join(jblock(j, i == 0) for i, j in enumerate(done)) or "<p>Aucun résultat pour l&#39;instant.</p>"}')
+    trows = "".join(f'<tr><td>{i + 1}</td><td class="tn">{e(r[0])}</td><td>{r[1]}</td><td>{"+" if isinstance(r[3], int) and r[3] > 0 else ""}{r[3]}</td><td><b>{r[2]}</b></td></tr>'
+                    for i, r in enumerate(sc.get("table") or []))
+    cla = (f'<h2>{"Après la " + ordj(jmax) if jmax else "Classement"}</h2>'
+           f'<table><thead><tr><th>#</th><th style="text-align:left">Équipe</th><th>J</th><th>Diff</th><th>Pts</th></tr></thead><tbody>{trows}</tbody></table>')
+    pages = {
+        "ligue1.html": shell("ligue1.html", "Ligue 1 sénégalaise : calendrier et résultats", "Calendrier & résultats",
+                             "Programme de la prochaine journée et résultats de toutes les journées de la Ligue 1 sénégalaise, avec les buteurs.", "ligue1.html", cal),
+        "ligue1-classement.html": shell("ligue1-classement.html", "Classement de la Ligue 1 sénégalaise", "Classement",
+                                        "Classement de la Ligue 1 sénégalaise, mis à jour automatiquement après chaque match.", "ligue1-classement.html", cla),
+    }
+    if scor:
+        srows = "".join(f'<tr><td>{i + 1}</td><td class="tn">{e(r[0])}<small>{e(r[1])}</small></td><td><b>{r[2]}</b></td></tr>' for i, r in enumerate(scor))
+        pages["ligue1-buteurs.html"] = shell("ligue1-buteurs.html", "Meilleurs buteurs de la Ligue 1 sénégalaise", "Buteurs",
+                                             "Classement des meilleurs buteurs de la Ligue 1 sénégalaise.", "ligue1-buteurs.html",
+                                             f'<table><thead><tr><th>#</th><th style="text-align:left">Joueur</th><th>Buts</th></tr></thead><tbody>{srows}</tbody></table>')
+    return pages
 
 def write_site(page, n, store=(), pnews=None, wa="", sc=None):
     if os.path.isdir(OUT):
@@ -1344,10 +1350,10 @@ def write_site(page, n, store=(), pnews=None, wa="", sc=None):
         f.write(DOMAIN + "\n")
     with open(os.path.join(OUT, "robots.txt"), "w") as f:
         f.write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\n")
-    l1 = ligue1_page(sc or {})
-    if l1:
-        with open(os.path.join(OUT, "ligue1.html"), "w", encoding="utf-8") as f:
-            f.write(l1)
+    l1 = ligue1_pages(sc or {})
+    for fn, html_ in l1.items():
+        with open(os.path.join(OUT, fn), "w", encoding="utf-8") as f:
+            f.write(html_)
     lp = lion_pages()
     if lp:
         os.makedirs(os.path.join(OUT, "lions"), exist_ok=True)
@@ -1358,7 +1364,7 @@ def write_site(page, n, store=(), pnews=None, wa="", sc=None):
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                 f"  <url><loc>{SITE}</loc><lastmod>{NOW.isoformat()}</lastmod><changefreq>hourly</changefreq>"
                 "<priority>1.0</priority></url>\n"
-                + (f"  <url><loc>{SITE}ligue1.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>\n" if l1 else "")
+                + "".join(f"  <url><loc>{SITE}{fn}</loc><changefreq>daily</changefreq><priority>0.8</priority></url>\n" for fn in l1)
                 + "".join(f"  <url><loc>{SITE}lions/{sl}.html</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>\n" for sl in lp)
                 + "</urlset>\n")
     open(os.path.join(OUT, ".nojekyll"), "w").close()
