@@ -713,6 +713,8 @@ main{{max-width:720px;margin:0 auto;padding:20px 18px 40px}}.k{{font:800 12px In
 .hero{{position:relative;border-radius:18px;overflow:hidden;background:{'#13201a' if kind == 'loc' else '#00592a'};color:#fff;padding:22px 20px;min-height:170px;display:flex;flex-direction:column;justify-content:flex-end;margin:10px 0 0}}
 .hero .big{{position:absolute;right:-6px;bottom:-40px;font:800 200px/1 'Inter Tight',Inter,sans-serif;color:#ffffff14}}
 .hero .tg{{position:absolute;top:18px;left:20px;background:#fdef42;color:#00592a;font:800 12px/1 Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:7px 10px;border-radius:8px}}
+.hero.hasph{{min-height:420px}}.ph img{{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%}}.hasph::after{{content:"";position:absolute;inset:0;background:linear-gradient(#0000 40%,#000c)}}.hasph>*:not(.ph){{position:relative;z-index:1}}.hasph .tg{{position:absolute}}
+.il{{position:absolute!important;right:10px;top:12px;font-size:11px;background:#0008;color:#fff;padding:3px 7px;border-radius:6px}}
 h1{{position:relative;margin:40px 0 0;font:800 40px/1 'Inter Tight',Inter,sans-serif;letter-spacing:-.02em}}h1 small{{display:block;font-size:20px}}
 .cl{{position:relative;margin:8px 0 0;font-weight:600;color:#fdef42}}
 .st{{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:#fff;border-radius:0 0 18px 18px;margin-top:-14px;padding-top:14px}}
@@ -725,7 +727,7 @@ li{{background:#fff;border-radius:12px;padding:12px 14px;margin-bottom:8px}}li s
 <script type="application/ld+json">{js({"@context": "https://schema.org", "@type": "Article", "headline": title, "datePublished": week, "inLanguage": "fr", "about": {"@type": "Person", "name": l["n"]}, "publisher": {"@type": "Organization", "name": "XibaarFoot", "url": SITE}})}</script>
 </head><body><header><a href="../">Xibaar<span>Foot</span></a></header><main>
 <div class="k">{'Lion local · Ligue 1 sénégalaise' if kind == 'loc' else 'Lion de la semaine · Sénégalais d’Europe'}</div>
-<div class="hero"><span class="big" aria-hidden="true">{e(l.get('goals') or '')}</span><span class="tg">{'Lion local' if kind == 'loc' else 'Lion de la semaine'}</span>
+<div class="hero{' hasph' if lion_img(l['n']) else ''}">{f'<picture class="ph"><source srcset="../{lion_img(l["n"])}.webp" type="image/webp"><img src="../{lion_img(l["n"])}.jpg" alt="Illustration de {e(l["n"])}"></picture><span class="il">Illustration</span>' if lion_img(l['n']) else f'<span class="big" aria-hidden="true">{e(l.get("goals") or "")}</span>'}<span class="tg">{'Lion local' if kind == 'loc' else 'Lion de la semaine'}</span>
 <h1><small>{e(first)}</small>{e(last)}</h1><p class="cl">{e(' · '.join(x for x in [l.get('c', ''), l.get('pos', '')] if x))}</p></div>
 {f'<div class="st">{st}</div>' if st else ''}
 <h2>Pourquoi il est le Lion de la semaine</h2>{''.join(f'<p>{p}</p>' for p in ps)}
@@ -750,6 +752,12 @@ def lion_pages():
     return pages
 
 
+def lion_img(name):
+    """Illustration fournie à la main : static/lion-<nom>.webp (+ .jpg)."""
+    sl = re.sub(r"[^a-z0-9]+", "-", norm(name)).strip("-")
+    return f"lion-{sl}" if os.path.exists(os.path.join(ROOT, "static", f"lion-{sl}.webp")) else ""
+
+
 def lion_card(l, kind):
     first, _, last = l["n"].partition(" ")
     big = l.get("goals") or ""
@@ -772,8 +780,11 @@ def lion_card(l, kind):
         link = f'<a class="go" href="lions/{e(lion_slug(lion_week_start().date().isoformat(), l))}.html">Son portrait →</a>'
     bio = " · ".join(x for x in [f'Né en {l["year"]}' if l.get("year") else "", l.get("bio", "")] if x)
     st = "".join(f"<div><b>{e(v)}</b><span>{e(k)}</span></div>" for v, k in stats)
-    return (f'<article class="{cls}"><div class="lt"><span class="big" aria-hidden="true">{e(big)}</span>'
-            f'<svg class="sil" viewBox="0 0 150 170" aria-hidden="true"><circle cx="75" cy="45" r="30"/><path d="M15 170c4-55 28-82 60-82s56 27 60 82z"/></svg>'
+    im = lion_img(l["n"])
+    deco = (f'<picture class="ph"><source srcset="{im}.webp" type="image/webp"><img src="{im}.jpg" alt="Illustration de {e(l["n"])}" loading="lazy"></picture><span class="il">Illustration</span>'
+            if im else f'<span class="big" aria-hidden="true">{e(big)}</span>'
+            f'<svg class="sil" viewBox="0 0 150 170" aria-hidden="true"><circle cx="75" cy="45" r="30"/><path d="M15 170c4-55 28-82 60-82s56 27 60 82z"/></svg>')
+    return (f'<article class="{cls}{" hasph" if im else ""}"><div class="lt">{deco}'
             f'<span class="tg">{tag}</span><h3><span>{e(first)}</span> {e(last)}</h3><p class="cl">{e(meta)}</p></div>'
             + (f'<div class="ls">{st}</div>' if st else "")
             + (f'<p class="lx">{txt}</p>' if txt else "")
