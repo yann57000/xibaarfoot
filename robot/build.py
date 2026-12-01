@@ -969,7 +969,7 @@ def render(store, sc=None, ldw=(None, None)):
          "isPartOf": {"@id": SITE + "#site"}, "dateModified": NOW.isoformat(),
          "mainEntity": {"@type": "ItemList", "itemListElement": [
              {"@type": "ListItem", "position": i + 1, "url": n[5], "name": n[2]} for i, n in enumerate(news[:20])]}}]}
-    data = {"CATS": CATS, "NEWS": news, "PLAYERS": [{**p, "c": p["c"] or ("" if p["n"] in CLUB_DISTRUST else CLUBS.get(p["n"], ""))} for p in PLAYERS_DIR], "LIONS": [], "CLUBS": CLUBS_DIR, "DAYS": days, "COUNT": upd, "UPD": NOW.isoformat()}
+    data = {"CATS": CATS, "NEWS": news, "PLAYERS": [{**p, "c": p["c"] or ("" if p["n"] in CLUB_DISTRUST else CLUBS.get(p["n"], ""))} for p in PLAYERS_DIR], "LIONS": [], "CLUBS": CLUBS_DIR, "L1LEAD": (sc.get("table") or [[""]])[0][0], "DAYS": days, "COUNT": upd, "UPD": NOW.isoformat()}
     cdays = max(0, (dt.date(2027, 6, 19) - NOW.date()).days)
 
     page = open(os.path.join(ROBOT, "template.html"), encoding="utf-8").read()
