@@ -1575,10 +1575,8 @@ tr:nth-child(-n+3) td:first-child{{color:#00853f;font-weight:800}}a.pl{{color:in
 <script>{{let c=null;try{{c=localStorage.getItem("xf_consent")}}catch(e){{}}if(c==="yes"){{window.dataLayer=window.dataLayer||[];window.gtag=function(){{dataLayer.push(arguments)}};gtag("js",new Date());gtag("config","G-DK4P33PS21");const s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id=G-DK4P33PS21";document.head.appendChild(s)}}</script>
 </body></html>"""
 
-    leg = ('<p class="prn">Estimations XibaarFoot (1 = victoire à domicile, N = nul, 2 = victoire à l&#39;extérieur), '
-           'calculées automatiquement (résultats de la saison et de la saison passée, forme récente, domicile/extérieur). Simple indication, pas un conseil de pari.'
-           + (f' <b>Bilan : le favori XibaarFoot l&#39;a emporté {bilan["fav"]} fois sur {bilan["n"]} ({round(100 * bilan["fav"] / bilan["n"])} %).</b>' if bilan and bilan["n"] >= 5 else "")
-           + '</p>') if proba else ""
+    leg = (f'<p class="prn">Bilan des estimations XibaarFoot : le favori l&#39;a emporté {bilan["fav"]} fois sur {bilan["n"]} '
+           f'({round(100 * bilan["fav"] / bilan["n"])} %).</p>') if proba and bilan and bilan["n"] >= 5 else ""
     cal = (f'<h2>Prochaine journée</h2>{leg}{jblock(nxt, True, ordj(nxt)) if nxt else "<p>Calendrier à venir.</p>"}'
            + (f'<h2>Journées suivantes</h2>{"".join(jblock(j) for j in upcoming[1:])}' if len(upcoming) > 1 else "")
            + f'<h2>Résultats</h2>{"".join(jblock(j, i == 0) for i, j in enumerate(done)) or "<p>Aucun résultat pour l&#39;instant.</p>"}')
