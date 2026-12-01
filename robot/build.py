@@ -686,7 +686,7 @@ def lion_article(week, kind, l):
     if kind == "eu":
         w0 -= dt.timedelta(days=7)
     w1 = w0 + dt.timedelta(days=6)
-    per = f"du {w0.day} {MOIS_LONG[w0.month-1]} au {w1.day} {MOIS_LONG[w1.month-1]} {w1.year}" if kind == "eu" else f"de la semaine du {w0.day} {MOIS_LONG[w0.month-1]} {w0.year}"
+    per = f"du {w0.day} {MOIS_LONG[w0.month-1]} au {w1.day} {MOIS_LONG[w1.month-1]} {w1.year}"
     name, club = l["n"], l.get("c", "")
     pos = (l.get("pos") or "").lower()
     who = f"l'{pos}" if pos[:1] in "aeiouéè" else (f"le {pos}" if pos else "le joueur")
@@ -698,8 +698,7 @@ def lion_article(week, kind, l):
         else:
             ps.append(f"<b>{e(name)}</b> est le Lion de la semaine XibaarFoot, pour la semaine {per}. {who[:1].upper() + who[1:]} de {e(club)} a été le Sénégalais d'Europe le plus en vue sur cette période.")
     else:
-        ps.append(f"<b>{e(name)}</b> est le Lion local de la semaine XibaarFoot, {per}. {e(l.get('txt', ''))}")
-        ps.append("Le Lion local est choisi chaque semaine parmi les joueurs de la Ligue 1 sénégalaise, en s'appuyant notamment sur l'équipe type de la journée publiée par la Ligue sénégalaise de football professionnel.")
+        ps.append(f"<b>{e(name)}</b> est le Lion local de la semaine XibaarFoot, pour la semaine {per}. {e(l.get('txt', ''))}")
     bio = []
     if l.get("birth"):
         d = dt.date.fromisoformat(l["birth"])
@@ -734,7 +733,8 @@ def lion_page(week, kind, l, others):
     st = "".join(f"<div><b>{e(v)}</b><span>{e(k)}</span></div>" for v, k in stats)
     heads = "".join(f'<li><a href="{e(h["u"])}" target="_blank" rel="noopener">{e(h["t"])}</a><span>{e(h["s"])} · {fr_date(h["d"])}</span></li>' for h in l.get("heads", []))
     if kind == "loc" and l.get("url"):
-        heads = f'<li><a href="{e(l["url"])}" target="_blank" rel="noopener">Lire l\'article source</a></li>'
+        dom = re.sub(r"^www\.", "", urllib.parse.urlparse(l["url"]).netloc)
+        heads = f'<li><a href="{e(l["url"])}" target="_blank" rel="noopener">{e(l.get("url_t") or "Lire l\'article")}</a><span>{e(dom)}</span></li>'
     cur_club = norm(l.get("c", ""))
     same = lambda t: cur_club and (norm(t) in cur_club or cur_club in norm(t))
     rows_ = [(t, f"{a} – {b}" if b else (f"depuis {a}" if same(t) else a)) for t, a, b in car]
