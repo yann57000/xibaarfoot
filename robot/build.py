@@ -1313,19 +1313,30 @@ def ligue1_pages(sc, store=()):
         return f"{JCOURT[d.weekday()]} {d.day} {MOIS[d.month - 1]}"
 
     def row(m):
+        """Match sur deux lignes (domicile / extérieur), score à droite, buteurs sous chaque équipe."""
         sc_ = [x.strip() for x in (m.get("score") or "").split("–")]
         d = dt.datetime.fromisoformat(m["date"])
+        gl = m.get("goals") or []
+
+        def scorers(t):
+            by = {}
+            for g in gl:
+                if g[1] == t and len(g) > 2:
+                    by.setdefault(g[2] or "", []).append(g[0])
+            out = []
+            for n, mins in by.items():
+                mm = ", ".join(mins)
+                out.append(f'<a class="pl" href="joueurs/{pslug(n)}.html">{e(n)}</a> <i>{e(mm)}</i>' if n else f"<i>{e(mm)}</i>")
+            return f'<div class="gs">{" · ".join(out)}</div>' if out else ""
+
         if played(m) and len(sc_) == 2 and sc_[0].isdigit() and sc_[1].isdigit():
             a, b = int(sc_[0]), int(sc_[1])
-            gl = m.get("goals") or []
-            plk = lambda g: f'<a class="pl" href="joueurs/{pslug(g[2])}.html">{e(g[2])}</a> {e(g[0])}' if g[2] else e(g[0])
-            gh = ", ".join(plk(g) for g in gl if g[1] == m["home"])
-            ga = ", ".join(plk(g) for g in gl if g[1] == m["away"])
-            gx = f'<div class="gs"><span>{gh}</span><span></span><span>{ga}</span></div>' if gl else ""
-            return (f'<li><div class="mt"><span class="h{" w" if a > b else ""}">{e(m["home"])}</span>'
-                    f'<b class="s">{a} – {b}</b><span class="a{" w" if b > a else ""}">{e(m["away"])}</span></div>{gx}</li>')
-        return (f'<li><div class="mt"><span class="h">{e(m["home"])}</span><span class="s t">{JCOURT[d.weekday()]} {d:%H:%M}</span>'
-                f'<span class="a">{e(m["away"])}</span></div></li>')
+            cls = lambda x, y: " w" if x > y else (" l" if x < y else "")
+            return (f'<li class="mx"><div class="tm{cls(a, b)}"><span>{e(m["home"])}</span><b>{a}</b></div>{scorers(m["home"])}'
+                    f'<div class="tm{cls(b, a)}"><span>{e(m["away"])}</span><b>{b}</b></div>{scorers(m["away"])}</li>')
+        return (f'<li class="mx up"><div class="tms"><div class="tm"><span>{e(m["home"])}</span></div>'
+                f'<div class="tm"><span>{e(m["away"])}</span></div></div>'
+                f'<div class="hr"><b>{d:%H:%M}</b><span>{JCOURT[d.weekday()]} {d.day} {MOIS[d.month - 1]}</span></div></li>')
 
     def jblock(j, open_=False, title=None):
         l = sorted(days[j], key=lambda m: m["date"])
@@ -1352,14 +1363,12 @@ nav a{{flex:none;color:#cfe8d6;text-decoration:none;font-weight:700;font-size:14
 h2{{font:800 20px/1.2 'Inter Tight',Inter,sans-serif;margin:22px 0 10px}}
 details{{background:#fff;border-radius:14px;margin-bottom:10px;box-shadow:0 1px 2px #0000000d}}summary{{cursor:pointer;list-style:none;padding:14px 16px;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:10px}}
 summary::-webkit-details-marker{{display:none}}summary span{{font-weight:500;color:#4b5a52;font-size:13px;margin-left:auto}}summary::after{{content:"›";transform:rotate(90deg);color:#9aa59f;font-size:20px;line-height:1}}details[open] summary::after{{transform:rotate(-90deg)}}
-ul{{list-style:none;margin:0;padding:0 8px 8px}}li{{padding:10px 6px;border-top:1px solid #eef0ec}}.mt{{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center}}
-.mt .h{{text-align:right}}.w{{font-weight:700}}.mt .s{{min-width:56px;text-align:center;background:#13201a;color:#fff;border-radius:8px;padding:4px 8px;font-variant-numeric:tabular-nums}}.mt .s.t{{background:#eef0ec;color:#13201a;font-size:12px;font-weight:600;min-width:0}}
-.gs{{display:grid;grid-template-columns:1fr 56px 1fr;gap:10px;font-size:12px;color:#4b5a52;margin-top:4px}}.gs span:first-child{{text-align:right}}
+ul{{list-style:none;margin:0;padding:0 14px 6px}}li{{padding:12px 0;border-top:1px solid #eef0ec}}.mx .tm{{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:15px;color:#13201a}}.mx .tm+.tm,.mx .gs+.tm{{margin-top:6px}}.mx .tm span{{min-width:0}}.mx .tm b{{flex:none;min-width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;background:#eef0ec;font:800 16px Inter,sans-serif;font-variant-numeric:tabular-nums}}.mx .tm.w{{font-weight:700}}.mx .tm.w b{{background:#13201a;color:#fff}}.mx .tm.l{{color:#4b5a52}}.mx .gs{{margin:3px 42px 0 0;font-size:12.5px;line-height:1.5;color:#4b5a52}}.mx .gs i{{font-style:normal;color:#7a867f;white-space:nowrap}}.mx .gs::before{{content:"⚽";font-size:10px;margin-right:5px;opacity:.7}}.mx.up{{display:flex;align-items:center;gap:12px}}.mx.up .tms{{flex:1;min-width:0}}.hr{{flex:none;text-align:center;background:#eef0ec;border-radius:10px;padding:6px 10px;min-width:64px}}.hr b{{display:block;font:800 15px/1.2 Inter,sans-serif}}.hr span{{font-size:11px;color:#4b5a52}}
 table{{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 1px 2px #0000000d;font-variant-numeric:tabular-nums;margin-top:16px}}
 th,td{{padding:10px 8px;text-align:center;border-bottom:1px solid #eef0ec}}th{{font-size:12px;color:#4b5a52;font-weight:600;background:#fafbf8}}td.tn{{text-align:left}}td small{{display:block;color:#4b5a52;font-size:12px}}
 tr:nth-child(-n+3) td:first-child{{color:#00853f;font-weight:800}}a.pl{{color:inherit;text-decoration:underline;text-decoration-color:#00853f66;text-underline-offset:3px}}a.pl:hover{{color:#00592a;text-decoration-color:#00853f}}td a.pl{{font-weight:600}}.note{{font-size:13px;color:#4b5a52;margin-top:22px}}.back{{display:inline-block;margin-top:12px;font-weight:700}}
 {NEWS_CSS}
-@media(max-width:520px){{.mt{{font-size:14px;gap:6px}}.gs{{gap:6px;grid-template-columns:1fr 40px 1fr}}</style></head>
+</style></head>
 <body><header><div class="in"><a class="lg" href="./">Xibaar<span>Foot</span></a><p>Sénégal · Ligue 1 · 2026-2027</p><h1>{e(h1)}</h1><nav>{nav}</nav></div></header>
 <main>{body}<p class="note">{"Articles repris des médias sportifs" if active == "ligue1-actu.html" else "Données : Score.sn"} · mise à jour automatique toutes les 10 minutes.</p><a class="back" href="./">← Toute l'actu du foot sénégalais</a></main>
 <script>{{let c=null;try{{c=localStorage.getItem("xf_consent")}}catch(e){{}}if(c==="yes"){{window.dataLayer=window.dataLayer||[];window.gtag=function(){{dataLayer.push(arguments)}};gtag("js",new Date());gtag("config","G-DK4P33PS21");const s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id=G-DK4P33PS21";document.head.appendChild(s)}}</script>
