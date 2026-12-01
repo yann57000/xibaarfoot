@@ -1,5 +1,5 @@
 {
- "run": "2026-12-01T09:10:37+00:00",
+ "run": "2026-12-01T09:20:35+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -47,7 +47,7 @@
    "source": "DAKARACTU",
    "ok": true,
    "items": 20,
-   "new": 1
+   "new": 0
   },
   {
    "source": "XALIMA",
