@@ -122,6 +122,7 @@ aside{display:flex;flex-direction:column;gap:18px}
 .lt{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.lt b{font-size:16px}.lt span{color:var(--mute);font-size:14px;text-align:right}
 .lm{font-weight:600;font-size:15px;line-height:1.35}
 .eun .meta{margin-top:4px}
+.hub{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 18px}.hub a{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;text-decoration:none;color:var(--ink);font-weight:700;font-size:14px;line-height:1.25}.hub a:hover{border-color:var(--green)}.hub a:only-child{grid-column:1/-1}.hub i{font-style:normal;font-size:18px}.hub span{flex:1}.hub b{color:var(--green);font-size:20px}
 .seeall{display:block;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-weight:700;font-size:14px;color:var(--green);text-decoration:none}.seeall+.seeall{border-top:0;margin-top:0;padding-top:4px}.seeall:hover{text-decoration:underline}
 .can{border-left:5px solid var(--yellow)}
 .can summary{display:flex;justify-content:space-between;align-items:center;gap:10px;cursor:pointer;list-style:none;min-height:28px;font-size:15px}
@@ -238,6 +239,7 @@ main.wrap{padding-top:14px}h1{font-size:26px}.intro{display:none}.sub{margin-bot
     <p class="intro">Actu des Lions de la Teranga, de la Ligue 1 sénégalaise, des Sénégalais d'Europe et du mercato, reprise des principaux médias sportifs du pays.</p>
     <div class="mrow"><p class="sub" id="count">%%COUNT%%</p>
     <div class="socials wa-m"><a class="wa" aria-label="Chaîne WhatsApp XibaarFoot" href="https://whatsapp.com/channel/0029VbECsEC9MF8tq3mf8q0O" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.4-.3Z"/></svg>WhatsApp</a><a class="wa fb" aria-label="Page Facebook XibaarFoot" href="https://www.facebook.com/share/1MZT1Uhfus/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M24 12a12 12 0 1 0-13.9 11.9v-8.4H7.1V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v2.9h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12Z"/></svg>Facebook</a></div></div>
+    <div class="hub" id="hub" hidden></div>
     %%UNE_M%%
     %%LDS_M%%
     <div id="feed">%%FEED%%</div>
@@ -333,6 +335,9 @@ function render(){
   const web=k?`<a class="inl" href="https://news.google.com/search?q=${encodeURIComponent(q.trim()+" football")}&hl=fr" target="_blank" rel="noopener"><span>Chercher « ${esc(q.trim())} » sur tout le web</span><span>Google Actus ›</span></a>`:"";
   $("feed").innerHTML=cards+web+(html||(best.length?"":`<p class="empty">Aucune actu pour « ${esc(q)} » sur les 60 derniers jours.</p>`));
   $("title").textContent=cat==="Tout"?"Le fil du foot sénégalais":cat;
+  const HUB={"Ligue 1 & foot local":[["ligue1.html","📅","Programme & résultats"],["ligue1-classement.html","📊","Classement"],["ligue1-buteurs.html","⚽","Buteurs"],["ligue1-actu.html","📰","Toute l'actu L1"]],
+    "Sénégalais d'Europe":[["senegalais-europe.html","🌍","Toute l'actu des Sénégalais d'Europe"]]};
+  const hb=!k&&HUB[cat];$("hub").hidden=!hb;$("hub").innerHTML=hb?hb.map(x=>`<a href="${x[0]}"><i>${x[1]}</i><span>${esc(x[2])}</span><b>›</b></a>`).join(""):"";
   $("count").textContent=k?`${list.length} article${list.length>1?"s":""} pour « ${q.trim()} » · toutes rubriques`:`${list.length} articles · ${upd()}`;
   $("more").style.display=list.length>shown?"":"none";
 }
