@@ -497,10 +497,11 @@ def lion_bio(name, offline):
     """Fiche Wikidata : naissance, lieu, poste, parcours en club (une requête par semaine)."""
     if offline:
         return {}
-    q = """SELECT ?birth ?placeLabel ?posLabel ?team ?teamLabel ?start ?end ?nat WHERE {
+    q = """SELECT ?birth ?placeLabel ?posLabel ?team ?teamLabel ?start ?end ?nat ?height ?tm ?footLabel WHERE {
   { ?p rdfs:label "%s"@fr } UNION { ?p rdfs:label "%s"@en }
   ?p wdt:P27 wd:Q1041 ; wdt:P106 wd:Q937857 .
   OPTIONAL { ?p wdt:P569 ?birth } OPTIONAL { ?p wdt:P19 ?place } OPTIONAL { ?p wdt:P413 ?pos }
+  OPTIONAL { ?p wdt:P2048 ?height } OPTIONAL { ?p wdt:P2446 ?tm } OPTIONAL { ?p wdt:P552 ?foot }
   OPTIONAL { ?p p:P54 ?st . ?st ps:P54 ?team . OPTIONAL { ?st pq:P580 ?start } OPTIONAL { ?st pq:P582 ?end }
              BIND(EXISTS { ?team wdt:P31/wdt:P279* wd:Q6979593 } AS ?nat) }
   SERVICE wikibase:label { bd:serviceParam wikibase:language "fr,en". }
@@ -520,6 +521,21 @@ def lion_bio(name, offline):
             out["year"] = v("birth")[:4]
         if v("placeLabel") and not re.fullmatch(r"Q\d+", v("placeLabel")) and "place" not in out:
             out["place"] = v("placeLabel")
+        if v("height") and "height" not in out:
+            try:
+                h = float(v("height"))
+                out["height"] = f"{h:.2f} m".replace(".", ",") if h < 3 else f"{h/100:.2f} m".replace(".", ",")
+            except ValueError:
+                pass
+        if v("tm") and "tm" not in out:
+            out["tm"] = v("tm")
+        ft = v("footLabel").lower()
+        if "foot" not in out and ("droit" in ft or "right" in ft):
+            out["foot"] = "droit"
+        elif "foot" not in out and ("gauch" in ft or "left" in ft):
+            out["foot"] = "gauche"
+        elif "foot" not in out and ("ambidex" in ft):
+            out["foot"] = "les deux pieds"
         pos = v("posLabel")
         if pos and not re.fullmatch(r"Q\d+", pos) and "pos" not in out:
             out["pos"] = pos[:1].upper() + pos[1:]
@@ -640,9 +656,6 @@ def lion_article(week, kind, l):
             ps.append(f"<b>{e(name)}</b> est le Lion de la semaine XibaarFoot, pour la semaine {per}. Auteur d'un {GOAL_WORD[min(g,5)]} avec {e(club)}, {who} sénégalais a signé l'une des plus belles performances des Sénégalais d'Europe sur cette période.")
         else:
             ps.append(f"<b>{e(name)}</b> est le Lion de la semaine XibaarFoot, pour la semaine {per}. {who[:1].upper() + who[1:]} de {e(club)} a été le Sénégalais d'Europe le plus en vue sur cette période.")
-        if l.get("srcs"):
-            ps.append(f"Sa semaine a été largement relayée : {l['srcs']} médias différents en ont parlé, à travers {l.get('arts', 0)} articles recensés par XibaarFoot. "
-                      "Le Lion de la semaine est désigné automatiquement chaque lundi, à partir des performances relevées dans la presse : buts, passes décisives, distinctions et nombre de médias qui en parlent.")
     else:
         ps.append(f"<b>{e(name)}</b> est le Lion local de la semaine XibaarFoot, {per}. {e(l.get('txt', ''))}")
         ps.append("Le Lion local est choisi chaque semaine parmi les joueurs de la Ligue 1 sénégalaise, en s'appuyant notamment sur l'équipe type de la journée publiée par la Ligue sénégalaise de football professionnel.")
@@ -655,6 +668,10 @@ def lion_article(week, kind, l):
         bio.append(f"{e(name)} est né en {e(l['year'])}.")
     if pos:
         bio.append(f"Il évolue au poste d'{e(pos)}." if pos[:1] in "aeiouéè" else f"Il évolue au poste de {e(pos)}.")
+    if l.get("height"):
+        bio.append(f"Taille : {e(l['height'])}.")
+    if l.get("foot"):
+        bio.append(f"Pied fort : {e(l['foot'])}." if l["foot"] != "les deux pieds" else "Il joue des deux pieds.")
     if club:
         bio.append(f"Son club actuel : {e(club)}.")
     if l.get("bio"):
@@ -703,6 +720,7 @@ h1{{position:relative;margin:40px 0 0;font:800 40px/1 'Inter Tight',Inter,sans-s
 h2{{font:800 22px/1.2 'Inter Tight',Inter,sans-serif;margin:30px 0 10px}}ul{{list-style:none;padding:0;margin:0}}
 li{{background:#fff;border-radius:12px;padding:12px 14px;margin-bottom:8px}}li span{{display:block;font-size:13px;color:#4b5a52}}li a{{font-weight:600;text-decoration:none}}li a:hover{{text-decoration:underline}}
 .car li{{display:flex;justify-content:space-between;gap:10px;align-items:baseline}}.car li span{{display:inline}}
+.tm{{display:inline-block;margin-top:12px;background:#13201a;color:#fff;font-weight:700;text-decoration:none;padding:12px 16px;border-radius:10px}}.tm:hover{{background:#00592a}}
 .note{{font-size:13px;color:#4b5a52;margin-top:30px}}.back{{display:inline-block;margin-top:24px;font-weight:700}}</style>
 <script type="application/ld+json">{js({"@context": "https://schema.org", "@type": "Article", "headline": title, "datePublished": week, "inLanguage": "fr", "about": {"@type": "Person", "name": l["n"]}, "publisher": {"@type": "Organization", "name": "XibaarFoot", "url": SITE}})}</script>
 </head><body><header><a href="../">Xibaar<span>Foot</span></a></header><main>
@@ -713,6 +731,7 @@ li{{background:#fff;border-radius:12px;padding:12px 14px;margin-bottom:8px}}li s
 <h2>Pourquoi il est le Lion de la semaine</h2>{''.join(f'<p>{p}</p>' for p in ps)}
 {f'<h2>Bio</h2><p>{" ".join(bio)}</p>' if bio else ''}
 {f'<h2>Parcours</h2><ul class="car">{car_html}</ul>' if car_html else ''}
+{f'<p><a class="tm" href="https://www.transfermarkt.fr/-/profil/spieler/{e(l["tm"])}" target="_blank" rel="noopener">Voir sa fiche Transfermarkt (valeur, contrat, statistiques) →</a></p>' if l.get("tm") else ''}
 {f'<h2>La presse en parle</h2><ul>{heads}</ul>' if heads else ''}
 {f'<h2>Les autres Lions</h2><ul>{arch}</ul>' if arch else ''}
 <p class="note">Article rédigé automatiquement par XibaarFoot à partir des articles de presse cités et de Wikidata. Aucune information n'est inventée.</p>
