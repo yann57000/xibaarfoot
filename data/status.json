@@ -1,11 +1,11 @@
 {
- "run": "2026-12-01T11:51:42+00:00",
+ "run": "2026-12-01T12:01:01+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
    "ok": true,
    "items": 20,
-   "new": 1
+   "new": 0
   },
   {
    "source": "DSPORTS",
@@ -41,7 +41,7 @@
    "source": "SENENEWS",
    "ok": true,
    "items": 32,
-   "new": 1
+   "new": 0
   },
   {
    "source": "DAKARACTU",
@@ -189,9 +189,8 @@
   },
   {
    "source": "SO FOOT",
-   "ok": true,
-   "items": 50,
-   "new": 0
+   "ok": false,
+   "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
    "source": "LE PARISIEN",
