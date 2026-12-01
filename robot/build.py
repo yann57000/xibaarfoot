@@ -918,7 +918,7 @@ def render(store, sc=None, ldw=(None, None)):
         if sc_[0].isdigit() and sc_[1].isdigit():
             win = (int(sc_[0]) > int(sc_[1])) - (int(sc_[0]) < int(sc_[1]))
         comp = m["comp"].replace("Ligue 1 SN · ", "Ligue 1 · ")
-        pr = proba.get((m["home"], m["away"])) if not m.get("score") and w != "EN DIRECT" else None
+        pr = None   # estimations : seulement sur la page Calendrier, pas dans le bandeau de l'accueil
         if pr:
             sc_ = [f"{pr[0]} %", f"{pr[2]} %"]
         return (f'<div class="m{" lv" if w == "EN DIRECT" else ""}{" hp" if pr else ""}"><div class="c"><span>{e(comp)}</span>'
