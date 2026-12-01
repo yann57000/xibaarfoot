@@ -678,7 +678,12 @@ def lion_page(week, kind, l, others):
     heads = "".join(f'<li><a href="{e(h["u"])}" target="_blank" rel="noopener">{e(h["t"])}</a><span>{e(h["s"])} · {fr_date(h["d"])}</span></li>' for h in l.get("heads", []))
     if kind == "loc" and l.get("url"):
         heads = f'<li><a href="{e(l["url"])}" target="_blank" rel="noopener">Lire l\'article source</a></li>'
-    car_html = "".join(f"<li><b>{e(t)}</b><span>{e(a)}{' – ' + e(b) if b else ' – auj.'}</span></li>" for t, a, b in car)
+    cur_club = norm(l.get("c", ""))
+    same = lambda t: cur_club and (norm(t) in cur_club or cur_club in norm(t))
+    rows_ = [(t, f"{a} – {b}" if b else (f"depuis {a}" if same(t) else a)) for t, a, b in car]
+    if l.get("c") and not any(same(t) for t, _, _ in car):
+        rows_.append((l["c"], "aujourd'hui"))
+    car_html = "".join(f"<li><b>{e(t)}</b><span>{e(y)}</span></li>" for t, y in rows_)
     arch = "".join(f'<li><a href="{e(o[0])}.html">{e(o[1])}</a><span>{e(o[2])}</span></li>' for o in others)
     first, _, last = l["n"].partition(" ")
     return f"""<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
