@@ -1,5 +1,28 @@
 {
  "_aide": "europe : forcer le Lion de la semaine (sinon automatique). local : Lion local, valable seulement pour la semaine indiquée (lundi, AAAA-MM-JJ).",
  "europe": {},
- "local": {}
+ "local": {
+  "week": "2026-11-30",
+  "n": "Cheikh Guèye",
+  "c": "Diambars",
+  "pos": "Attaquant",
+  "stats": [
+   [
+    "4",
+    "buts"
+   ],
+   [
+    "1er",
+    "buteur de L1"
+   ],
+   [
+    "7",
+    "journées"
+   ]
+  ],
+  "txt": "Meilleur buteur de la Ligue 1 après sept journées, l'attaquant de Diambars, club promu, porte l'attaque de son équipe.",
+  "bio": "Formé à Rise Academy (Thiès)",
+  "url": "https://dsports.sn/cheikh-gueye-meilleur-buteur-l1-ecrire-ma-propre-histoire-avec-diambars/",
+  "goals": 4
+ }
 }
