@@ -987,6 +987,30 @@ def render(store, sc=None, ldw=(None, None)):
     if cards:
         lds = {"LDS_M": f'<section class="lds lds-m" aria-label="Les Lions de la semaine"><div class="lrow">{cards}</div></section>',
                "LDS_D": f'<section class="box lds lds-d" aria-label="Les Lions de la semaine"><h2>Les Lions de la semaine</h2>{cards}</section>'}
+    # vendredi, samedi, dimanche : l'affiche du week-end remplace les Lions de la semaine
+    week_aff = ""
+    if NOW.weekday() >= 4:
+        mon = (NOW + dt.timedelta(days=7 - NOW.weekday())).replace(hour=23, minute=59)
+        rank = {r[0]: i + 1 for i, r in enumerate(sc.get("table") or [])}
+        cand = [m for m in sc.get("matches") or [] if not m.get("score")
+                and NOW - dt.timedelta(hours=2) <= dt.datetime.fromisoformat(m["date"]).replace(tzinfo=dt.timezone.utc) <= mon]
+        if cand:
+            m = min(cand, key=lambda m: (0 if m.get("affiche") else 1, rank.get(m["home"], 20) + rank.get(m["away"], 20)))
+            d = dt.datetime.fromisoformat(m["date"])
+            pr = None   # pas d'estimations sur l'accueil (seulement page Calendrier)
+            jn = re.search(r"J(\d+)", m["comp"])
+            rk = lambda t: f'<small>{rank[t]}{"er" if rank[t] == 1 else "e"} · {next(r[2] for r in sc["table"] if r[0] == t)} pts</small>' if t in rank else ""
+            bar = (f'<div class="wpb"><span style="flex:{max(pr[0], 14)}">{pr[0]} %</span><span style="flex:{max(pr[1], 14)}">Nul {pr[1]} %</span>'
+                   f'<span style="flex:{max(pr[2], 14)}">{pr[2]} %</span></div>') if pr else ""
+            week_aff = (f'<a class="waff" href="ligue1.html{"#j" + jn.group(1) if jn else ""}"><span class="wk">L\'affiche de la semaine · Ligue 1</span>'
+                        f'<span class="wt"><span class="wh"><b>{e(m["home"])}</b>{rk(m["home"])}</span><span class="wv">VS</span>'
+                        f'<span class="wh wa2"><b>{e(m["away"])}</b>{rk(m["away"])}</span></span>'
+                        f'<span class="wd">{JOURS[d.weekday()]} {d.day} {MOIS_LONG[d.month - 1]} · {d:%H:%M}{" · " + ordj(int(jn.group(1))) if jn else ""}</span>{bar}'
+                        f'<span class="wg">Programme de la journée ›</span></a>')
+    if week_aff:
+        lds = {"LDS_M": f'<section class="lds lds-m" aria-label="L\'affiche de la semaine">{week_aff}</section>',
+               "LDS_D": f'<section class="lds lds-d" aria-label="L\'affiche de la semaine">{week_aff}</section>'}
+        affiche = ""
     sdir = os.path.join(ROOT, "static")
     banners = sorted(f[:-5] for f in os.listdir(sdir) if re.fullmatch(r"banner(-\d+)?\.webp", f)
                      and os.path.exists(os.path.join(sdir, f[:-5] + "-m.webp")))
