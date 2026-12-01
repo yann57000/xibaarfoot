@@ -123,6 +123,7 @@ aside{display:flex;flex-direction:column;gap:18px}
 .lm{font-weight:600;font-size:15px;line-height:1.35}
 .eun .meta{margin-top:4px}
 .hub{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 18px}.hub a{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;text-decoration:none;color:var(--ink);font-weight:700;font-size:14px;line-height:1.25}.hub a:hover{border-color:var(--green)}.hub a:only-child{grid-column:1/-1}.hub i{font-style:normal;font-size:18px}.hub span{flex:1}.hub b{color:var(--green);font-size:20px}
+.hall{display:block;text-decoration:none;color:var(--green)!important;font-weight:700;border-top:1px solid var(--line)}a.clk{color:inherit;text-decoration:none}a.clk:hover{text-decoration:underline;text-decoration-color:var(--green)}
 .seeall{display:block;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-weight:700;font-size:14px;color:var(--green);text-decoration:none}.seeall+.seeall{border-top:0;margin-top:0;padding-top:4px}.seeall:hover{text-decoration:underline}
 .can{border-left:5px solid var(--yellow)}
 .can summary{display:flex;justify-content:space-between;align-items:center;gap:10px;cursor:pointer;list-style:none;min-height:28px;font-size:15px}
@@ -288,7 +289,7 @@ main.wrap{padding-top:14px}h1{font-size:26px}.intro{display:none}.sub{margin-bot
 <script>
 {
 const D=%%DATA%%;
-const {CATS,NEWS,SCORES,PLAYERS,LIONS,DAYS,UPD}=D;
+const {CATS,NEWS,SCORES,PLAYERS,LIONS,DAYS,UPD}=D;const CLUBS=D.CLUBS||[];
 const COUNT_STATIC=D.COUNT;
 function upd(){const m=Math.round((Date.now()-new Date(UPD))/60000);if(isNaN(m)||m<0||m>180)return COUNT_STATIC;if(m<1)return"mis à jour à l'instant";if(m<60)return`mis à jour il y a ${m} min`;const h=Math.floor(m/60);return`mis à jour il y a ${h} h`}
 const norm=s=>String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
@@ -306,6 +307,11 @@ function matchPlayers(k){
     else if(nm.includes(k))s=2;else if(cl.includes(k))s=1.5;
     else if(k.length>=4&&w.some(x=>lev(k,x.slice(0,k.length))<=1))s=1;
     return {...p,s}}).filter(p=>p.s>0).sort((a,b)=>b.s-a.s);
+}
+function matchClubs(k){
+  return CLUBS.map(c=>{const nm=norm(c.n),w=nm.split(/[\s-]+/);let s=0;
+    if(nm===k)s=4;else if(nm.startsWith(k)||w.some(x=>x.length>1&&x.startsWith(k))||c.a.some(x=>x.startsWith(k)))s=3;else if(nm.includes(k))s=2;
+    return {...c,s}}).filter(c=>c.s>0).sort((a,b)=>b.s-a.s);
 }
 function render(){
   const k=norm(q.trim());
@@ -349,11 +355,15 @@ $("cango").addEventListener("click",()=>setCat("CAN 2027"));
 $("cats").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setCat(b.dataset.c)});
 const sug=$("sug"),qi=$("q");let sel=-1,opts=[];
 function showSug(){const k=norm(qi.value.trim());
-  opts=k?matchPlayers(k).slice(0,6):PLAYERS.slice(0,5);
+  const cl=k?matchClubs(k).slice(0,4):[],pl=k?matchPlayers(k).slice(0,cl.length?4:6):PLAYERS.slice(0,5);
+  opts=[...cl,...pl];
   if(!opts.length){sug.hidden=true;return}
-  sel=-1;sug.innerHTML=`<div class="h">${k?"Joueurs":"Lions les plus suivis"}</div>`+opts.map((p,i)=>`<button type="button" role="option" data-i="${i}">${esc(p.n)}<span>${esc(p.c)}</span></button>`).join("");
+  const btn=(p,i)=>`<button type="button" role="option" data-i="${i}">${esc(p.n)}<span>${esc(p.u?p.l+" ›":p.c)}</span></button>`;
+  sel=-1;sug.innerHTML=(cl.length?`<div class="h">Clubs</div>`+cl.map((p,i)=>btn(p,i)).join(""):"")+
+    (pl.length?`<div class="h">${k?"Joueurs":"Lions les plus suivis"}</div>`+pl.map((p,i)=>btn(p,i+cl.length)).join(""):"")+
+    (k?"":`<a class="h hall" href="clubs.html">Tous les clubs de L1, L2 et National 1 ›</a>`);
   sug.hidden=false}
-function pick(i){const p=opts[i];if(!p)return;qi.value=p.n;q=p.n;sug.hidden=true;render();qi.blur();$("title").scrollIntoView({behavior:"smooth",block:"start"})}
+function pick(i){const p=opts[i];if(!p)return;if(p.u){location.href=p.u;return}qi.value=p.n;q=p.n;sug.hidden=true;render();qi.blur();$("title").scrollIntoView({behavior:"smooth",block:"start"})}
 sug.addEventListener("mousedown",e=>{const b=e.target.closest("button");if(b){e.preventDefault();pick(+b.dataset.i)}});
 qi.addEventListener("focus",showSug);
 qi.addEventListener("blur",()=>setTimeout(()=>sug.hidden=true,150));

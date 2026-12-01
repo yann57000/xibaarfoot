@@ -396,7 +396,7 @@ def team(n):
     return TEAM_NAMES.get(n.upper(), n.title())
 
 
-def parse_scoresn(raw):
+def parse_scoresn(raw, comp="Ligue 1 SN"):
     """Extrait matchs et classement des données intégrées à la page Next.js de Score.sn."""
     text = raw.decode("utf-8", "replace") if isinstance(raw, bytes) else raw
     chunks = re.findall(r'self\.__next_f\.push\(\[1,"(.*?)"\]\)</script>', text, re.S)
@@ -413,7 +413,7 @@ def parse_scoresn(raw):
     for arr in arrays("matches"):
         for x in arr:
             if isinstance(x, dict) and "homeTeam" in x and x.get("date"):
-                matches[x["id"]] = {"comp": "Ligue 1 SN · " + x.get("stage", "").replace("Journée ", "J"),
+                matches[x["id"]] = {"comp": comp + " · " + x.get("stage", "").replace("Journée ", "J"),
                                     "date": f'{x["date"]}T{x.get("time") or "16:30"}',
                                     "home": team(x["homeTeam"]["name"]), "away": team(x["awayTeam"]["name"]),
                                     "status": x.get("status", ""),
@@ -932,7 +932,7 @@ def render(store, sc=None, ldw=(None, None)):
     affiche = (f'<p class="af">{e(aff[0]["comp"])} · {e(aff[1])}</p><div class="teams"><b>{e(aff[0]["home"])}</b>'
                f'<span class="vs">VS</span><b>{e(aff[0]["away"])}</b></div>') if aff else ""
     trows = sc.get("table") or [r + [""] for r in manual.get("table", [])]
-    table = "".join(f"<tr><td>{i + 1}. {e(r[0])}</td><td>{r[1]}</td><td>{r[2]}</td></tr>" for i, r in enumerate(trows))
+    table = "".join(f'<tr><td>{i + 1}. <a class="clk" href="clubs/{pslug(r[0])}.html">{e(r[0])}</a></td><td>{r[1]}</td><td>{r[2]}</td></tr>' for i, r in enumerate(trows))
     jmax = max((r[1] for r in trows), default=0)
     table_title = (f"Après la {jmax}e journée · source Score.sn" if sc.get("table")
                    else manual.get("table_title", ""))
@@ -963,7 +963,7 @@ def render(store, sc=None, ldw=(None, None)):
          "isPartOf": {"@id": SITE + "#site"}, "dateModified": NOW.isoformat(),
          "mainEntity": {"@type": "ItemList", "itemListElement": [
              {"@type": "ListItem", "position": i + 1, "url": n[5], "name": n[2]} for i, n in enumerate(news[:20])]}}]}
-    data = {"CATS": CATS, "NEWS": news, "PLAYERS": [{**p, "c": p["c"] or ("" if p["n"] in CLUB_DISTRUST else CLUBS.get(p["n"], ""))} for p in PLAYERS_DIR], "LIONS": [], "DAYS": days, "COUNT": upd, "UPD": NOW.isoformat()}
+    data = {"CATS": CATS, "NEWS": news, "PLAYERS": [{**p, "c": p["c"] or ("" if p["n"] in CLUB_DISTRUST else CLUBS.get(p["n"], ""))} for p in PLAYERS_DIR], "LIONS": [], "CLUBS": CLUBS_DIR, "DAYS": days, "COUNT": upd, "UPD": NOW.isoformat()}
     cdays = max(0, (dt.date(2027, 6, 19) - NOW.date()).days)
 
     page = open(os.path.join(ROBOT, "template.html"), encoding="utf-8").read()
@@ -995,6 +995,7 @@ def render(store, sc=None, ldw=(None, None)):
 
 
 CLUBS = {}
+CLUBS_DIR = []   # [{n, l, u, a}] pour la recherche (rempli dans main)
 CLUB_DISTRUST = {"Amara Diouf", "Mbaye Diagne", "Alfred Gomis"}   # fiches Wikidata périmées
 PLAYERS_DIR = [
     {"n": "Nicolas Jackson", "c": "Aston Villa", "p": "", "a": ["jackson"]},
@@ -1442,7 +1443,7 @@ tr:nth-child(-n+3) td:first-child{{color:#00853f;font-weight:800}}a.pl{{color:in
     cal = (f'<h2>Prochaine journée</h2>{leg}{jblock(nxt, True, ordj(nxt)) if nxt else "<p>Calendrier à venir.</p>"}'
            + (f'<h2>Journées suivantes</h2>{"".join(jblock(j) for j in upcoming[1:])}' if len(upcoming) > 1 else "")
            + f'<h2>Résultats</h2>{"".join(jblock(j, i == 0) for i, j in enumerate(done)) or "<p>Aucun résultat pour l&#39;instant.</p>"}')
-    trows = "".join(f'<tr><td>{i + 1}</td><td class="tn">{e(r[0])}</td><td>{r[1]}</td><td>{"+" if isinstance(r[3], int) and r[3] > 0 else ""}{r[3]}</td><td><b>{r[2]}</b></td></tr>'
+    trows = "".join(f'<tr><td>{i + 1}</td><td class="tn"><a class="pl" href="clubs/{pslug(r[0])}.html">{e(r[0])}</a></td><td>{r[1]}</td><td>{"+" if isinstance(r[3], int) and r[3] > 0 else ""}{r[3]}</td><td><b>{r[2]}</b></td></tr>'
                     for i, r in enumerate(sc.get("table") or []))
     cla = (f'<h2>{"Après la " + ordj(jmax) if jmax else "Classement"}</h2>'
            f'<table><thead><tr><th>#</th><th style="text-align:left">Équipe</th><th>J</th><th>Diff</th><th>Pts</th></tr></thead><tbody>{trows}</tbody></table>')
@@ -1565,7 +1566,7 @@ VD_CSS += (".vp{display:inline-flex;align-items:center;gap:6px;margin-top:8px;bo
 
 # ---------------------------------------------------------------- fiches joueurs (Ligue 1 sénégalaise)
 def pslug(name):
-    return re.sub(r"[^a-z0-9]+", "-", norm(name)).strip("-")
+    return re.sub(r"[^a-z0-9]+", "-", norm(name).replace("œ", "oe").replace("æ", "ae")).strip("-")
 
 
 def l1_players(sc):
@@ -1669,7 +1670,260 @@ li{{background:#fff;border-radius:12px;padding:12px 14px;margin-bottom:8px}}li s
     return pages
 
 
-def write_site(page, n, store=(), pnews=None, wa="", sc=None, mv=None):
+
+# ---------------------------------------------------------------- clubs (Ligue 1, Ligue 2, National 1)
+OTHER_LEAGUES = [("Ligue 2", "L2 SN", ["https://www.score.sn/competitions/ligue-2"]),
+                 ("National 1", "N1 SN", ["https://www.score.sn/competitions/national-1", "https://www.score.sn/competitions/national"])]
+
+
+def get_other_leagues(offline=False):
+    """Classements/matchs Ligue 2 et National 1 sur Score.sn s'ils existent (sinon on garde la dernière version)."""
+    path = os.path.join(DATA, "scores_other.json")
+    old = load(path, {})
+    out, status = dict(old), []
+    if offline:
+        return out, status
+    for lg, comp, urls in OTHER_LEAGUES:
+        st = {"source": f"SCORE.SN ({lg})", "ok": False}
+        for u in urls:
+            try:
+                out[lg] = parse_scoresn(fetch(u), comp)
+                st = {"source": f"SCORE.SN ({lg})", "ok": True, "items": len(out[lg]["table"]), "new": 0}
+                break
+            except Exception as ex:
+                st["error"] = f"{type(ex).__name__}: {ex}"[:120]
+        status.append(st)
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(out, f, ensure_ascii=False, indent=0)
+    return out, status
+
+
+def club_registry(sc, other):
+    """Liste des clubs : {nom: {"lg": championnat, ...}} (classements + robot/clubs.json)."""
+    cfg = load(os.path.join(ROBOT, "clubs.json"), {})
+    reg = {}
+    for r in sc.get("table") or []:
+        reg[r[0]] = {"n": r[0], "lg": "Ligue 1"}
+    for lg in ("Ligue 2", "National 1"):
+        for r in (other.get(lg) or {}).get("table") or []:
+            if r[0] not in reg:
+                reg[r[0]] = {"n": r[0], "lg": lg}
+        for c in cfg.get("leagues", {}).get(lg, []):
+            k = next((x for x in reg if pslug(x) == pslug(c["n"]) or same_club(x, c["n"])), None)
+            if k:
+                reg[k].update({kk: v for kk, v in c.items() if kk != "n"})
+            else:
+                reg[c["n"]] = {**c, "lg": lg}
+    for n, fx in cfg.get("fix", {}).items():
+        if n in reg:
+            reg[n].update(fx)
+    return reg
+
+
+GENERIC_CLUB_WORDS = {"fc", "asc", "as", "us", "ac", "sc", "cs", "de", "du", "la", "le", "les", "et", "club", "football", "sport", "sports", "sportif", "olympique", "union", "dakar", "jeunesse"}
+
+
+def club_words(n):
+    return {w for w in pslug(n).split("-") if w and w not in GENERIC_CLUB_WORDS}
+
+
+def same_club(a, b):
+    wa, wb = club_words(a), club_words(b)
+    return bool(wa) and bool(wb) and (wa <= wb or wb <= wa)
+
+
+def club_keys(n):
+    if n in TEAM_KEYS:
+        return TEAM_KEYS[n]
+    w = sorted(club_words(n), key=len, reverse=True)
+    return [" ".join(sorted(club_words(n), key=lambda x: pslug(n).split("-").index(x)))] if len(w) > 1 else (w[:1] or [norm(n)])
+
+
+CLUB_WD_TTL_D = 7
+
+
+def club_wikidata(reg, offline=False):
+    """Infos libres (Wikidata + résumé Wikipédia) pour chaque club, en cache 7 jours : data/clubs_info.json."""
+    path = os.path.join(DATA, "clubs_info.json")
+    cache = load(path, {"t": "", "wd": [], "info": {}})
+    if offline:
+        return cache["info"]
+    fresh = cache.get("t") and dt.datetime.fromisoformat(cache["t"]) > NOW - dt.timedelta(days=CLUB_WD_TTL_D)
+    if not fresh:
+        q = """SELECT ?c ?cLabel ?inc ?stadLabel ?cityLabel ?nick ?art ?site WHERE {
+  ?c wdt:P31 ?type ; wdt:P17 wd:Q1041 . VALUES ?type { wd:Q476028 wd:Q103229495 wd:Q20639856 }
+  OPTIONAL { ?c wdt:P571 ?inc } OPTIONAL { ?c wdt:P115 ?stad } OPTIONAL { ?c wdt:P159 ?city }
+  OPTIONAL { ?c wdt:P1449 ?nick FILTER(LANG(?nick) = "fr") } OPTIONAL { ?c wdt:P856 ?site }
+  OPTIONAL { ?art schema:about ?c ; schema:isPartOf <https://fr.wikipedia.org/> }
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "fr,en". } }"""
+        try:
+            req = urllib.request.Request("https://query.wikidata.org/sparql?format=json&query=" + urllib.parse.quote(q),
+                                         headers={"User-Agent": UA + " xibaarfoot.live", "Accept": "application/sparql-results+json"})
+            with urllib.request.urlopen(req, timeout=60) as r:
+                rows = json.load(r)["results"]["bindings"]
+            wd = {}
+            for r in rows:
+                v = lambda k: r.get(k, {}).get("value", "")
+                d = wd.setdefault(v("c"), {"label": v("cLabel")})
+                for k in ("inc", "stadLabel", "cityLabel", "nick", "art", "site"):
+                    if v(k) and not re.fullmatch(r"Q\d+", v(k)) and k not in d:
+                        d[k] = v(k)
+            cache["wd"] = list(wd.values())
+            cache["t"] = NOW.isoformat()
+            cache["info"] = {}
+        except Exception:
+            pass
+    budget = 25   # résumés Wikipédia récupérés par passage
+    for n, c in reg.items():
+        if n in cache["info"]:
+            continue
+        wd = None
+        if c.get("wiki"):
+            wd = next((d for d in cache["wd"] if d.get("art", "").endswith("/" + urllib.parse.quote(c["wiki"].replace(" ", "_")))), None) or {"art": "https://fr.wikipedia.org/wiki/" + urllib.parse.quote(c["wiki"].replace(" ", "_"))}
+        else:
+            cand = [d for d in cache["wd"] if same_club(d["label"], n)]
+            cand.sort(key=lambda d: (not d.get("art"), abs(len(club_words(d["label"])) - len(club_words(n)))))
+            wd = cand[0] if cand else None
+        info = {}
+        if wd:
+            if wd.get("inc"): info["year"] = wd["inc"][:4]
+            for k, kk in (("stadLabel", "stade"), ("cityLabel", "ville"), ("nick", "surnom"), ("site", "site")):
+                if wd.get(k): info[kk] = wd[k]
+            if wd.get("art") and budget > 0:
+                budget -= 1
+                title = wd["art"].rsplit("/", 1)[-1]
+                try:
+                    j = json.loads(fetch("https://fr.wikipedia.org/api/rest_v1/page/summary/" + title))
+                    if j.get("type") == "standard" and j.get("extract"):
+                        info["desc"] = j["extract"]
+                        info["wiki"] = j.get("content_urls", {}).get("desktop", {}).get("page", wd["art"])
+                except Exception:
+                    continue   # on réessaiera au prochain passage
+        cache["info"][n] = info
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(cache, f, ensure_ascii=False, indent=0)
+    return cache["info"]
+
+
+def cslug(n):
+    return pslug(n)
+
+
+LG_ORDER = {"Ligue 1": 0, "Ligue 2": 1, "National 1": 2}
+
+
+def club_pages(sc, other, reg, info, store=(), mv=None):
+    pages = {}
+    allm = list(sc.get("matches") or []) + [m for lg in ("Ligue 2", "National 1") for m in (other.get(lg) or {}).get("matches") or []]
+    tables = {"Ligue 1": sc.get("table") or [], **{lg: (other.get(lg) or {}).get("table") or [] for lg in ("Ligue 2", "National 1")}}
+    players = l1_players(sc)
+    for n, c in reg.items():
+        lg = c["lg"]
+        inf = {**info.get(n, {}), **{k: v for k, v in c.items() if k in ("ville", "stade", "year", "surnom", "desc")}}
+        tb = tables.get(lg) or []
+        pos = next((i + 1 for i, r in enumerate(tb) if r[0] == n), None)
+        row = tb[pos - 1] if pos else None
+        ms = sorted((m for m in allm if n in (m["home"], m["away"])), key=lambda m: m["date"])
+        done = [m for m in ms if m.get("score")][-5:][::-1]
+        nxt = [m for m in ms if not m.get("score")][:3]
+
+        def res_li(m):
+            x = [t.strip() for t in m["score"].split("–")]
+            me, op = (0, 1) if m["home"] == n else (1, 0)
+            r = "N"
+            if len(x) == 2 and x[0].isdigit() and x[1].isdigit():
+                r = "V" if int(x[me]) > int(x[op]) else ("D" if int(x[me]) < int(x[op]) else "N")
+            opp = m["away"] if m["home"] == n else m["home"]
+            v = (mv or {}).get((m["home"], m["away"], m["date"]))
+            d = dt.datetime.fromisoformat(m["date"])
+            return (f'<li><span class="rs {r}">{r}</span><div><b>{e(m["home"])} {e(m["score"])} {e(m["away"])}</b>'
+                    f'<span>{e(m["comp"].split(" · ")[-1].replace("J", "") + "e journée" if "· J" in m["comp"] else m["comp"])} · {d.day} {MOIS[d.month - 1]}{" · domicile" if m["home"] == n else " · extérieur"}</span>'
+                    + (yt_pill(v, f'{m["home"]} {m["score"]} {m["away"]}') if v else "") + '</div></li>')
+
+        def nxt_li(m):
+            d = dt.datetime.fromisoformat(m["date"])
+            opp = m["away"] if m["home"] == n else m["home"]
+            return (f'<li><span class="rs U">{"D" if m["home"] == n else "E"}</span><div><b>{"Contre " if m["home"] == n else "À "}{e(opp)}</b>'
+                    f'<span>{JCOURT[d.weekday()]} {d.day} {MOIS[d.month - 1]} · {d:%H:%M}</span></div></li>')
+        scorers = sorted(((pn, len(p["goals"])) for pn, p in players.items() if p["c"] == n), key=lambda x: -x[1])
+        sc_l = "".join(f'<li><a href="../joueurs/{pslug(pn)}.html">{e(pn)}</a><b>{g} but{"s" if g > 1 else ""}</b></li>' for pn, g in scorers[:8])
+        keys = club_keys(n)
+        arts = [a for a in store if has(norm(a["title"]) + " ", keys)][:10]
+        art_l = "".join(f'<li><a href="{e(a["url"])}" target="_blank" rel="noopener">{e(a["title"])}</a>'
+                        f'<span>{e(a["src"])} · {e(day_label(dt.datetime.fromisoformat(a["date"])))}</span></li>' for a in arts)
+        facts = [(k, inf.get(kk)) for k, kk in (("Championnat", None), ("Ville", "ville"), ("Fondé en", "year"), ("Stade", "stade"), ("Surnom", "surnom"))]
+        facts[0] = ("Championnat", f"{lg} sénégalaise" if lg != "National 1" else "National 1 (Sénégal)")
+        facts_h = "".join(f"<div><span>{e(k)}</span><b>{e(v)}</b></div>" for k, v in facts if v)
+        desc = inf.get("desc", "")
+        intro = (f'<p>{e(desc)}</p><p class="src">Présentation : <a href="{e(inf.get("wiki", ""))}" target="_blank" rel="noopener">Wikipédia</a> (CC BY-SA)</p>' if desc else
+                 f'<p>{e(n)} est un club de football sénégalais{(" basé à " + e(inf["ville"])) if inf.get("ville") else ""}, qui dispute la saison 2026-2027 en {e(lg)}.'
+                 + (f' Fondé en {e(inf["year"])}.' if inf.get("year") else "") + '</p>')
+        st = ""
+        if row:
+            st = (f'<div class="st"><div><b>{pos}{"er" if pos == 1 else "e"}</b><span>{e(lg)}</span></div><div><b>{row[2]}</b><span>points</span></div>'
+                  f'<div><b>{row[1]}</b><span>matchs</span></div><div><b>{"+" if isinstance(row[3], int) and row[3] > 0 else ""}{row[3]}</b><span>diff.</span></div></div>')
+        mdesc = (desc[:150] if desc else f"{n} : club de {lg} sénégalaise. Classement, résultats, prochains matchs, buteurs et actu.")
+        sl = cslug(n)
+        pages[sl] = f"""<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{e(n)} : club de {e(lg)} sénégalaise, résultats et actu | XibaarFoot</title><meta name="description" content="{e(mdesc)}"><link rel="canonical" href="{SITE}clubs/{sl}.html">
+<meta property="og:title" content="{e(n)} | XibaarFoot"><meta property="og:description" content="{e(mdesc)}"><meta property="og:image" content="{SITE}og.png">
+<link rel="icon" href="../mark.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Inter+Tight:wght@800&display=swap" rel="stylesheet">
+<style>body{{margin:0;background:#f4f5f1;color:#13201a;font:16px/1.6 Inter,system-ui,sans-serif}}a{{color:#00592a}}
+header{{background:#00592a;padding:14px 18px}}header a{{color:#fff;text-decoration:none;font:800 24px 'Inter Tight',Inter,sans-serif;letter-spacing:-.02em}}header a span{{color:#fdef42}}
+main{{max-width:720px;margin:0 auto;padding:20px 18px 40px}}.k{{font:800 12px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#00853f}}
+.hero{{position:relative;border-radius:18px;overflow:hidden;background:#00592a;color:#fff;padding:26px 20px 22px;margin:10px 0 0}}
+.hero .big{{position:absolute;right:-10px;bottom:-34px;font:800 150px/1 'Inter Tight',Inter,sans-serif;color:#ffffff14;white-space:nowrap}}
+h1{{position:relative;margin:0;font:800 36px/1.05 'Inter Tight',Inter,sans-serif;letter-spacing:-.02em}}.cl{{position:relative;margin:8px 0 0;font-weight:600;color:#fdef42}}
+.st{{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:#fff;border-radius:0 0 18px 18px;margin-top:-14px;padding-top:14px}}
+.st div{{text-align:center;padding:12px 4px;border-right:1px solid #e6e9e3}}.st div:last-child{{border:0}}.st b{{display:block;font:800 22px/1.1 Inter,sans-serif}}.st span{{font-size:12px;color:#4b5a52}}
+h2{{font:800 22px/1.2 'Inter Tight',Inter,sans-serif;margin:30px 0 10px}}ul{{list-style:none;padding:0;margin:0}}
+.facts{{display:grid;grid-template-columns:1fr 1fr;gap:8px}}.facts div{{background:#fff;border-radius:12px;padding:10px 12px}}.facts span{{display:block;font-size:12px;color:#4b5a52}}.facts b{{font-size:15px}}
+.src{{font-size:12px;color:#4b5a52;margin-top:-6px}}
+li{{background:#fff;border-radius:12px;padding:12px 14px;margin-bottom:8px}}li span{{display:block;font-size:13px;color:#4b5a52}}li a{{font-weight:600;text-decoration:none}}li a:hover{{text-decoration:underline}}
+.rl li{{display:flex;gap:12px;align-items:flex-start}}.rl li>div{{flex:1;min-width:0}}.rs{{flex:none;width:28px;height:28px;border-radius:8px;display:inline-flex!important;align-items:center;justify-content:center;font:800 13px Inter,sans-serif!important;color:#fff!important}}
+.rs.V{{background:#00853f}}.rs.N{{background:#9aa59f}}.rs.D{{background:#c8102e}}.rs.U{{background:#e6e9e3;color:#13201a!important}}
+.sc li{{display:flex;justify-content:space-between;align-items:center}}.sc b{{color:#00853f}}
+.note{{font-size:13px;color:#4b5a52;margin-top:30px}}.back{{display:inline-block;margin-top:14px;font-weight:700;margin-right:16px}}{VD_CSS}</style>
+<script type="application/ld+json">{js({"@context": "https://schema.org", "@type": "SportsTeam", "name": n, "sport": "Football", "memberOf": {"@type": "SportsOrganization", "name": lg + " (Sénégal)"}, **({"foundingDate": inf["year"]} if inf.get("year") else {}), **({"location": {"@type": "Place", "name": inf["ville"]}} if inf.get("ville") else {})})}</script>
+</head><body><header><a href="../">Xibaar<span>Foot</span></a></header><main>
+<div class="k">Club · {e(lg)}</div>
+<div class="hero"><h1>{e(n)}</h1><p class="cl">{e(" · ".join(x for x in [inf.get("ville", ""), lg + " · 2026-2027"] if x))}</p></div>
+{st}
+<h2>Le club</h2>{intro}
+{f'<div class="facts">{facts_h}</div>' if facts_h else ''}
+{f'<h2>Derniers résultats</h2><ul class="rl">{"".join(res_li(m) for m in done)}</ul>' if done else ''}
+{f'<h2>Prochains matchs</h2><ul class="rl">{"".join(nxt_li(m) for m in nxt)}</ul>' if nxt else ''}
+{f'<h2>Buteurs du club</h2><ul class="sc">{sc_l}</ul>' if sc_l else ''}
+{f'<h2>Dans la presse</h2><ul>{art_l}</ul>' if art_l else ''}
+<p class="note">Page mise à jour automatiquement · données : Score.sn, Wikidata, Wikipédia et médias sportifs.</p>
+<a class="back" href="../clubs.html">← Tous les clubs</a><a class="back" href="../">Toute l'actu</a></main>
+<script>{{let c=null;try{{c=localStorage.getItem("xf_consent")}}catch(e){{}}if(c==="yes"){{window.dataLayer=window.dataLayer||[];window.gtag=function(){{dataLayer.push(arguments)}};gtag("js",new Date());gtag("config","G-DK4P33PS21");const s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id=G-DK4P33PS21";document.head.appendChild(s)}}}}</script>
+</body></html>"""
+    # page index
+    by = {}
+    for n, c in reg.items():
+        by.setdefault(c["lg"], []).append(n)
+    secs = ""
+    for lg in sorted(by, key=lambda x: LG_ORDER.get(x, 9)):
+        tb = {r[0]: i + 1 for i, r in enumerate(tables.get(lg) or [])}
+        items = sorted(by[lg], key=lambda x: (tb.get(x, 99), norm(x)))
+        secs += f'<h2>{e(lg)} <small>{len(items)} clubs</small></h2><ul class="cg">' + "".join(
+            f'<li><a href="clubs/{cslug(x)}.html"><b>{e(x)}</b><span>{e(info.get(x, {}).get("ville") or reg[x].get("ville") or "")}</span></a></li>' for x in items) + "</ul>"
+    pages["__index__"] = f"""<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clubs de football du Sénégal : Ligue 1, Ligue 2, National 1 | XibaarFoot</title><meta name="description" content="Tous les clubs de Ligue 1, Ligue 2 et National 1 sénégalaises : présentation, classement, résultats, buteurs et actu."><link rel="canonical" href="{SITE}clubs.html"><link rel="icon" href="mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Inter+Tight:wght@800&display=swap" rel="stylesheet">
+<style>body{{margin:0;background:#f4f5f1;color:#13201a;font:15px/1.5 Inter,system-ui,sans-serif}}a{{color:#00592a}}
+header{{background:#00592a;padding:14px 16px 16px}}header .lg{{color:#fff;text-decoration:none;font:800 24px 'Inter Tight',Inter,sans-serif;letter-spacing:-.02em}}header .lg span{{color:#fdef42}}
+header h1{{margin:10px 0 0;color:#fff;font:800 28px/1.1 'Inter Tight',Inter,sans-serif}}.in{{max-width:760px;margin:0 auto}}main{{max-width:760px;margin:0 auto;padding:0 16px 40px}}
+h2{{font:800 20px/1.2 'Inter Tight',Inter,sans-serif;margin:24px 0 10px}}h2 small{{font:600 13px Inter,sans-serif;color:#4b5a52;margin-left:6px}}
+.cg{{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}}.cg a{{display:block;background:#fff;border-radius:12px;padding:12px;text-decoration:none;color:#13201a;height:100%;box-sizing:border-box}}
+.cg a:hover{{outline:2px solid #00853f}}.cg b{{display:block;font-size:15px;line-height:1.25}}.cg span{{font-size:12.5px;color:#4b5a52}}.back{{display:inline-block;margin-top:22px;font-weight:700}}</style></head>
+<body><header><div class="in"><a class="lg" href="./">Xibaar<span>Foot</span></a><h1>Les clubs du Sénégal</h1></div></header>
+<main>{secs}<a class="back" href="./">← Toute l'actu du foot sénégalais</a></main></body></html>"""
+    return pages
+
+
+def write_site(page, n, store=(), pnews=None, wa="", sc=None, mv=None, clubs=None):
     if os.path.isdir(OUT):
         shutil.rmtree(OUT)
     os.makedirs(OUT)
@@ -1692,6 +1946,13 @@ def write_site(page, n, store=(), pnews=None, wa="", sc=None, mv=None):
         for sl, html_ in pp.items():
             with open(os.path.join(OUT, "joueurs", sl + ".html"), "w", encoding="utf-8") as f:
                 f.write(html_)
+    cp = clubs or {}
+    if cp:
+        os.makedirs(os.path.join(OUT, "clubs"), exist_ok=True)
+        for sl, html_ in cp.items():
+            fn = os.path.join(OUT, "clubs.html") if sl == "__index__" else os.path.join(OUT, "clubs", sl + ".html")
+            with open(fn, "w", encoding="utf-8") as f:
+                f.write(html_)
     lp = lion_pages()
     if lp:
         os.makedirs(os.path.join(OUT, "lions"), exist_ok=True)
@@ -1703,6 +1964,8 @@ def write_site(page, n, store=(), pnews=None, wa="", sc=None, mv=None):
                 f"  <url><loc>{SITE}</loc><lastmod>{NOW.isoformat()}</lastmod><changefreq>hourly</changefreq>"
                 "<priority>1.0</priority></url>\n"
                 + "".join(f"  <url><loc>{SITE}{fn}</loc><changefreq>daily</changefreq><priority>0.8</priority></url>\n" for fn in l1)
+                + (f"  <url><loc>{SITE}clubs.html</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>\n" if cp else "")
+                + "".join(f"  <url><loc>{SITE}clubs/{sl}.html</loc><changefreq>daily</changefreq><priority>0.6</priority></url>\n" for sl in cp if sl != "__index__")
                 + "".join(f"  <url><loc>{SITE}joueurs/{sl}.html</loc><changefreq>weekly</changefreq><priority>0.5</priority></url>\n" for sl in pp)
                 + "".join(f"  <url><loc>{SITE}lions/{sl}.html</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>\n" for sl in lp)
                 + "</urlset>\n")
@@ -1728,12 +1991,18 @@ def main():
     status.append(sst)
     with open(os.path.join(DATA, "status.json"), "w", encoding="utf-8") as f:
         json.dump({"run": NOW.isoformat(), "sources": status}, f, ensure_ascii=False, indent=1)
-    global CLUBS
+    global CLUBS, CLUBS_DIR
     CLUBS = club_lookup(offline)
+    other, ost = get_other_leagues(offline)
+    status += ost
+    reg = club_registry(scores, other)
+    CLUBS_DIR = [{"n": n, "l": c["lg"], "u": f"clubs/{pslug(n)}.html", "a": [norm(k).strip() for k in club_keys(n)]} for n, c in reg.items()]
     page, n = render(store, scores, lions_of_week(store, offline))
     vstore, vst = get_videos(scores, offline)
     status.append(vst)
-    write_site(page, n, store, player_news(offline), wa_page(store, scores), scores, match_videos(scores, vstore))
+    mv = match_videos(scores, vstore)
+    clubs = club_pages(scores, other, reg, club_wikidata(reg, offline), store, mv)
+    write_site(page, n, store, player_news(offline), wa_page(store, scores), scores, mv, clubs)
     ok = sum(1 for s in status if s["ok"])
     new = sum(s.get("new", 0) for s in status)
     print(f"{NOW:%Y-%m-%d %H:%M} · {ok}/{len(status)} sources OK · {new} nouveaux · {n} articles affichés")
