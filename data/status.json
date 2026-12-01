@@ -1,11 +1,11 @@
 {
- "run": "2026-12-01T13:52:20+00:00",
+ "run": "2026-12-01T14:01:05+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
    "ok": true,
    "items": 20,
-   "new": 0
+   "new": 1
   },
   {
    "source": "DSPORTS",
@@ -65,7 +65,7 @@
    "source": "ENQUÊTE+",
    "ok": true,
    "items": 10,
-   "new": 0
+   "new": 1
   },
   {
    "source": "AFRICA TOP SPORTS",
@@ -189,9 +189,8 @@
   },
   {
    "source": "SO FOOT",
-   "ok": true,
-   "items": 50,
-   "new": 0
+   "ok": false,
+   "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
    "source": "LE PARISIEN",
