@@ -428,7 +428,15 @@ def parse_scoresn(raw):
              for r in sorted(table, key=lambda r: r.get("rank", 99))]
     if not matches or not table:
         raise ValueError("Score.sn : données introuvables")
-    return {"matches": list(matches.values()), "table": table, "scorers": parse_scorers(data, dec), "fetched": NOW.isoformat()}
+    scorers = parse_scorers(data, dec)
+    if not scorers:
+        try:
+            i = data.lower().find("badiane")
+            with open(os.path.join(DATA, "scorers_debug.txt"), "w", encoding="utf-8") as f:
+                f.write(data[max(0, i - 1500): i + 1500] if i >= 0 else "introuvable")
+        except OSError:
+            pass
+    return {"matches": list(matches.values()), "table": table, "scorers": scorers, "fetched": NOW.isoformat()}
 
 
 def parse_scorers(data, dec):
@@ -795,12 +803,26 @@ def lion_img(name):
     return f"lion-{sl}" if os.path.exists(os.path.join(ROOT, "static", f"lion-{sl}.webp")) else ""
 
 
+CLUB_LEAGUE = {
+    "RC Lens": "Ligue 1, France", "AS Monaco": "Ligue 1, France", "Lyon": "Ligue 1, France", "OGC Nice": "Ligue 1, France",
+    "Lorient": "Ligue 1, France", "Aston Villa": "Premier League, Angleterre", "Crystal Palace": "Premier League, Angleterre",
+    "Manchester City": "Premier League, Angleterre", "Sunderland": "Premier League, Angleterre", "Brentford": "Premier League, Angleterre",
+    "Watford": "Championship, Angleterre", "Juventus": "Serie A, Italie", "Lazio": "Serie A, Italie",
+    "Villarreal": "LaLiga, Espagne", "Rayo Vallecano": "LaLiga, Espagne", "Bayern Munich": "Bundesliga, Allemagne",
+    "Nuremberg": "2. Bundesliga, Allemagne", "Galatasaray": "Süper Lig, Turquie", "Anderlecht": "Pro League, Belgique",
+    "PAOK": "Super League, Grèce", "Étoile rouge de Belgrade": "SuperLiga, Serbie", "Al-Nassr": "Saudi Pro League, Arabie saoudite",
+    "Al-Hilal": "Saudi Pro League, Arabie saoudite", "Al-Ittihad": "Saudi Pro League, Arabie saoudite", "Al-Shabab": "Saudi Pro League, Arabie saoudite",
+}
+
+
 def lion_league(l, kind):
     """« Ligue 1, France » : division et pays du club actuel."""
     if kind == "loc":
         return l.get("lg") or "Ligue 1, Sénégal"
     if l.get("lg"):
         return l["lg"]
+    if l.get("c") in CLUB_LEAGUE:
+        return CLUB_LEAGUE[l["c"]]
     club = norm(l.get("c", ""))
     for t, (lg, cty) in (l.get("leagues") or {}).items():
         nt = norm(t)
