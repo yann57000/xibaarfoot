@@ -933,7 +933,7 @@ def render(store, sc=None, ldw=(None, None)):
 
     euro = [n for n in shown if n["cat"] == "Sénégalais d'Europe"][:6]
     lions = "".join(
-        f'<a class="lion" href="{e(n["url"])}" target="_blank" rel="noopener"><div class="lm">{e(n["title"])}</div>'
+        f'<a class="eun" href="{e(n["url"])}" target="_blank" rel="noopener"><div class="lm">{e(n["title"])}</div>'
         f'<div class="meta"><span class="src">{e(n["src"])}</span><span>{e(day_label(dt.datetime.fromisoformat(n["date"])))}</span></div></a>'
         for n in euro) or '<p class="note">Pas de nouvelles cette semaine.</p>'
 
