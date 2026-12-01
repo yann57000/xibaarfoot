@@ -494,29 +494,44 @@ def lion_hits(p, title):
 
 
 def lion_bio(name, offline):
-    """Année de naissance et poste d'après Wikidata (une requête par semaine)."""
+    """Fiche Wikidata : naissance, lieu, poste, parcours en club (une requête par semaine)."""
     if offline:
         return {}
-    q = """SELECT ?birth ?posLabel WHERE {
+    q = """SELECT ?birth ?placeLabel ?posLabel ?team ?teamLabel ?start ?end ?nat WHERE {
   { ?p rdfs:label "%s"@fr } UNION { ?p rdfs:label "%s"@en }
   ?p wdt:P27 wd:Q1041 ; wdt:P106 wd:Q937857 .
-  OPTIONAL { ?p wdt:P569 ?birth } OPTIONAL { ?p wdt:P413 ?pos }
-  SERVICE wikibase:label { bd:serviceParam wikibase:language "fr". }
-} LIMIT 3""" % (name, name)
+  OPTIONAL { ?p wdt:P569 ?birth } OPTIONAL { ?p wdt:P19 ?place } OPTIONAL { ?p wdt:P413 ?pos }
+  OPTIONAL { ?p p:P54 ?st . ?st ps:P54 ?team . OPTIONAL { ?st pq:P580 ?start } OPTIONAL { ?st pq:P582 ?end }
+             BIND(EXISTS { ?team wdt:P31/wdt:P279* wd:Q6979593 } AS ?nat) }
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "fr,en". }
+}""" % (name, name)
     url = "https://query.wikidata.org/sparql?format=json&query=" + urllib.parse.quote(q)
     try:
         req = urllib.request.Request(url, headers={"User-Agent": UA + " xibaarfoot.live", "Accept": "application/sparql-results+json"})
-        with urllib.request.urlopen(req, timeout=30) as r:
+        with urllib.request.urlopen(req, timeout=40) as r:
             rows = json.load(r)["results"]["bindings"]
     except Exception:
         return {}
-    out = {}
+    out, clubs = {}, {}
     for r in rows:
-        if "birth" in r and "year" not in out:
-            out["year"] = r["birth"]["value"][:4]
-        pos = r.get("posLabel", {}).get("value", "")
+        v = lambda k: r.get(k, {}).get("value", "")
+        if v("birth") and "birth" not in out:
+            out["birth"] = v("birth")[:10]
+            out["year"] = v("birth")[:4]
+        if v("placeLabel") and not re.fullmatch(r"Q\d+", v("placeLabel")) and "place" not in out:
+            out["place"] = v("placeLabel")
+        pos = v("posLabel")
         if pos and not re.fullmatch(r"Q\d+", pos) and "pos" not in out:
             out["pos"] = pos[:1].upper() + pos[1:]
+        t = v("teamLabel")
+        if t and not re.fullmatch(r"Q\d+", t) and v("nat") != "true":
+            a, b = v("start")[:4], v("end")[:4]
+            old = clubs.get(t)
+            if not old or (a and (not old[0] or a < old[0])):
+                clubs[t] = (a, b or (old[1] if old else ""))
+    car = sorted(((a, b, t) for t, (a, b) in clubs.items() if a), key=lambda x: x[0])
+    if car:
+        out["career"] = [[t, a, b] for a, b, t in car][-8:]
     return out
 
 
@@ -534,7 +549,7 @@ def lions_of_week(store, offline):
             arts = [n for n in week if lion_hits(p, n["title"])]
             if not arts:
                 continue
-            score, goals, srcs, top = 0, 0, set(), None
+            score, goals, srcs, top, tops = 0, 0, set(), None, []
             for n in arts:
                 x = " " + norm(n["title"]) + " "
                 if any(b in x for b in LION_BAD):
@@ -548,9 +563,17 @@ def lions_of_week(store, offline):
                 r = w + (3 if lead else 0) - (2 if re.search(r"\b(comme|ces|apres|avant)\b", x[:12]) else 0)
                 if w and (top is None or r > top[0] or (r == top[0] and len(n["title"]) < len(top[1]["title"]))):
                     top = (r, n)
+                if w:
+                    tops.append((r, n))
             score += 2 * len(srcs)
             if top and (best is None or score > best["score"]):
-                best = {"score": score, "p": p, "goals": goals, "arts": len(arts), "srcs": len(srcs), "top": top[1]}
+                seen, heads = set(), []
+                for _, n in sorted(tops, key=lambda t: -t[0]):
+                    if n["src"] in seen:
+                        continue
+                    seen.add(n["src"])
+                    heads.append({"t": n["title"], "s": n["src"], "u": n["url"], "d": n["date"][:10]})
+                best = {"score": score, "p": p, "goals": goals, "arts": len(arts), "srcs": len(srcs), "top": top[1], "heads": heads[:6]}
         europe = None
         forced = manual.get("europe") or {}
         if forced.get("n"):
@@ -559,15 +582,148 @@ def lions_of_week(store, offline):
         elif best:
             p = best["p"]
             europe = {"n": p["n"], "c": p["c"] or CLUBS.get(p["n"], ""), "goals": best["goals"], "arts": best["arts"],
-                      "srcs": best["srcs"], "title": best["top"]["title"], "url": best["top"]["url"], "src": best["top"]["src"]}
+                      "srcs": best["srcs"], "title": best["top"]["title"], "url": best["top"]["url"], "src": best["top"]["src"],
+                      "heads": best["heads"]}
         if europe:
             europe.update(lion_bio(europe["n"], offline))
         cur = {"week": key, "europe": europe or {}}
+        if europe and not offline:
+            lion_archive_put(key, "eu", europe)
         if not offline:
             with open(path, "w", encoding="utf-8") as f:
                 json.dump(cur, f, ensure_ascii=False, indent=1)
     loc = manual.get("local") if manual.get("local", {}).get("week") == key else None
+    if loc and not offline:
+        lion_archive_put(key, "loc", loc)
     return cur.get("europe") or None, loc
+
+
+def lion_slug(week, l):
+    return week + "-" + re.sub(r"[^a-z0-9]+", "-", norm(l["n"])).strip("-")
+
+
+def lion_archive_put(week, kind, l):
+    path = os.path.join(DATA, "lions_archive.json")
+    arc = load(path, [])
+    arc = [a for a in arc if not (a["week"] == week and a["kind"] == kind)]
+    arc.append({"week": week, "kind": kind, "l": l})
+    arc.sort(key=lambda a: (a["week"], a["kind"]), reverse=True)
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(arc, f, ensure_ascii=False, indent=1)
+
+
+GOAL_WORD = {5: "quintuplé", 4: "quadruplé", 3: "triplé", 2: "doublé"}
+
+
+def fr_date(iso):
+    d = dt.date.fromisoformat(iso[:10])
+    return f"{d.day} {MOIS_LONG[d.month - 1]} {d.year}"
+
+
+MOIS_LONG = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"]
+
+
+def lion_article(week, kind, l):
+    """Article écrit par le robot, uniquement à partir des faits récoltés (pas d'IA, rien d'inventé)."""
+    w0 = dt.date.fromisoformat(week)
+    if kind == "eu":
+        w0 -= dt.timedelta(days=7)
+    w1 = w0 + dt.timedelta(days=6)
+    per = f"du {w0.day} {MOIS_LONG[w0.month-1]} au {w1.day} {MOIS_LONG[w1.month-1]} {w1.year}" if kind == "eu" else f"de la semaine du {w0.day} {MOIS_LONG[w0.month-1]} {w0.year}"
+    name, club = l["n"], l.get("c", "")
+    pos = (l.get("pos") or "").lower()
+    who = f"l'{pos}" if pos[:1] in "aeiouéè" else (f"le {pos}" if pos else "le joueur")
+    ps = []
+    if kind == "eu":
+        g = l.get("goals") or 0
+        if g >= 2:
+            ps.append(f"<b>{e(name)}</b> est le Lion de la semaine XibaarFoot, pour la semaine {per}. Auteur d'un {GOAL_WORD[min(g,5)]} avec {e(club)}, {who} sénégalais a signé l'une des plus belles performances des Sénégalais d'Europe sur cette période.")
+        else:
+            ps.append(f"<b>{e(name)}</b> est le Lion de la semaine XibaarFoot, pour la semaine {per}. {who[:1].upper() + who[1:]} de {e(club)} a été le Sénégalais d'Europe le plus en vue sur cette période.")
+        if l.get("srcs"):
+            ps.append(f"Sa semaine a été largement relayée : {l['srcs']} médias différents en ont parlé, à travers {l.get('arts', 0)} articles recensés par XibaarFoot. "
+                      "Le Lion de la semaine est désigné automatiquement chaque lundi, à partir des performances relevées dans la presse : buts, passes décisives, distinctions et nombre de médias qui en parlent.")
+    else:
+        ps.append(f"<b>{e(name)}</b> est le Lion local de la semaine XibaarFoot, {per}. {e(l.get('txt', ''))}")
+        ps.append("Le Lion local est choisi chaque semaine parmi les joueurs de la Ligue 1 sénégalaise, en s'appuyant notamment sur l'équipe type de la journée publiée par la Ligue sénégalaise de football professionnel.")
+    bio = []
+    if l.get("birth"):
+        d = dt.date.fromisoformat(l["birth"])
+        age = NOW.date().year - d.year - ((NOW.date().month, NOW.date().day) < (d.month, d.day))
+        bio.append(f"Né le {fr_date(l['birth'])}" + (f" à {e(l['place'])}" if l.get("place") else "") + f", {e(name)} a {age} ans.")
+    elif l.get("year"):
+        bio.append(f"{e(name)} est né en {e(l['year'])}.")
+    if pos:
+        bio.append(f"Il évolue au poste d'{e(pos)}." if pos[:1] in "aeiouéè" else f"Il évolue au poste de {e(pos)}.")
+    if club:
+        bio.append(f"Son club actuel : {e(club)}.")
+    if l.get("bio"):
+        bio.append(e(l["bio"]) + ".")
+    car = l.get("career") or []
+    return ps, bio, car
+
+
+def lion_page(week, kind, l, others):
+    ps, bio, car = lion_article(week, kind, l)
+    title = f"{l['n']}, {'Lion local' if kind == 'loc' else 'Lion'} de la semaine"
+    desc = re.sub(r"<[^>]+>", "", ps[0])[:155]
+    stats = []
+    if kind == "eu":
+        if l.get("goals"): stats.append((l["goals"], "buts"))
+        if l.get("srcs"): stats.append((l["srcs"], "médias en parlent"))
+        if l.get("arts"): stats.append((l["arts"], "articles"))
+    else:
+        stats = [tuple(x) for x in l.get("stats", [])][:3]
+    st = "".join(f"<div><b>{e(v)}</b><span>{e(k)}</span></div>" for v, k in stats)
+    heads = "".join(f'<li><a href="{e(h["u"])}" target="_blank" rel="noopener">{e(h["t"])}</a><span>{e(h["s"])} · {fr_date(h["d"])}</span></li>' for h in l.get("heads", []))
+    if kind == "loc" and l.get("url"):
+        heads = f'<li><a href="{e(l["url"])}" target="_blank" rel="noopener">Lire l\'article source</a></li>'
+    car_html = "".join(f"<li><b>{e(t)}</b><span>{e(a)}{' – ' + e(b) if b else ' – auj.'}</span></li>" for t, a, b in car)
+    arch = "".join(f'<li><a href="{e(o[0])}.html">{e(o[1])}</a><span>{e(o[2])}</span></li>' for o in others)
+    first, _, last = l["n"].partition(" ")
+    return f"""<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{e(title)} | XibaarFoot</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{SITE}lions/{lion_slug(week, l)}.html">
+<meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:image" content="{SITE}og.png">
+<link rel="icon" href="../mark.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Inter+Tight:wght@800&display=swap" rel="stylesheet">
+<style>body{{margin:0;background:#f4f5f1;color:#13201a;font:16px/1.6 Inter,system-ui,sans-serif}}a{{color:#00592a}}
+header{{background:#00592a;padding:14px 18px}}header a{{color:#fff;text-decoration:none;font:800 24px 'Inter Tight',Inter,sans-serif;letter-spacing:-.02em}}header a span{{color:#fdef42}}
+main{{max-width:720px;margin:0 auto;padding:20px 18px 40px}}.k{{font:800 12px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#00853f}}
+.hero{{position:relative;border-radius:18px;overflow:hidden;background:{'#13201a' if kind == 'loc' else '#00592a'};color:#fff;padding:22px 20px;min-height:170px;display:flex;flex-direction:column;justify-content:flex-end;margin:10px 0 0}}
+.hero .big{{position:absolute;right:-6px;bottom:-40px;font:800 200px/1 'Inter Tight',Inter,sans-serif;color:#ffffff14}}
+.hero .tg{{position:absolute;top:18px;left:20px;background:#fdef42;color:#00592a;font:800 12px/1 Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:7px 10px;border-radius:8px}}
+h1{{position:relative;margin:40px 0 0;font:800 40px/1 'Inter Tight',Inter,sans-serif;letter-spacing:-.02em}}h1 small{{display:block;font-size:20px}}
+.cl{{position:relative;margin:8px 0 0;font-weight:600;color:#fdef42}}
+.st{{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:#fff;border-radius:0 0 18px 18px;margin-top:-14px;padding-top:14px}}
+.st div{{text-align:center;padding:12px 6px;border-right:1px solid #e6e9e3}}.st div:last-child{{border:0}}.st b{{display:block;font:800 24px/1.1 Inter,sans-serif}}.st span{{font-size:12px;color:#4b5a52}}
+h2{{font:800 22px/1.2 'Inter Tight',Inter,sans-serif;margin:30px 0 10px}}ul{{list-style:none;padding:0;margin:0}}
+li{{background:#fff;border-radius:12px;padding:12px 14px;margin-bottom:8px}}li span{{display:block;font-size:13px;color:#4b5a52}}li a{{font-weight:600;text-decoration:none}}li a:hover{{text-decoration:underline}}
+.car li{{display:flex;justify-content:space-between;gap:10px;align-items:baseline}}.car li span{{display:inline}}
+.note{{font-size:13px;color:#4b5a52;margin-top:30px}}.back{{display:inline-block;margin-top:24px;font-weight:700}}</style>
+<script type="application/ld+json">{js({"@context": "https://schema.org", "@type": "Article", "headline": title, "datePublished": week, "inLanguage": "fr", "about": {"@type": "Person", "name": l["n"]}, "publisher": {"@type": "Organization", "name": "XibaarFoot", "url": SITE}})}</script>
+</head><body><header><a href="../">Xibaar<span>Foot</span></a></header><main>
+<div class="k">{'Lion local · Ligue 1 sénégalaise' if kind == 'loc' else 'Lion de la semaine · Sénégalais d’Europe'}</div>
+<div class="hero"><span class="big" aria-hidden="true">{e(l.get('goals') or '')}</span><span class="tg">{'Lion local' if kind == 'loc' else 'Lion de la semaine'}</span>
+<h1><small>{e(first)}</small>{e(last)}</h1><p class="cl">{e(' · '.join(x for x in [l.get('c', ''), l.get('pos', '')] if x))}</p></div>
+{f'<div class="st">{st}</div>' if st else ''}
+<h2>Pourquoi il est le Lion de la semaine</h2>{''.join(f'<p>{p}</p>' for p in ps)}
+{f'<h2>Bio</h2><p>{" ".join(bio)}</p>' if bio else ''}
+{f'<h2>Parcours</h2><ul class="car">{car_html}</ul>' if car_html else ''}
+{f'<h2>La presse en parle</h2><ul>{heads}</ul>' if heads else ''}
+{f'<h2>Les autres Lions</h2><ul>{arch}</ul>' if arch else ''}
+<p class="note">Article rédigé automatiquement par XibaarFoot à partir des articles de presse cités et de Wikidata. Aucune information n'est inventée.</p>
+<a class="back" href="../">← Toute l'actu du foot sénégalais</a></main>
+<script>{{let c=null;try{{c=localStorage.getItem("xf_consent")}}catch(e){{}}if(c==="yes"){{window.dataLayer=window.dataLayer||[];window.gtag=function(){{dataLayer.push(arguments)}};gtag("js",new Date());gtag("config","G-DK4P33PS21");const s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id=G-DK4P33PS21";document.head.appendChild(s)}}}}</script>
+</body></html>"""
+
+
+def lion_pages():
+    arc = load(os.path.join(DATA, "lions_archive.json"), [])
+    pages = {}
+    allp = [(lion_slug(a["week"], a["l"]), a["l"]["n"], ("Lion local · " if a["kind"] == "loc" else "") + "semaine du " + fr_date(a["week"])) for a in arc]
+    for a in arc:
+        sl = lion_slug(a["week"], a["l"])
+        pages[sl] = lion_page(a["week"], a["kind"], a["l"], [o for o in allp if o[0] != sl][:10])
+    return pages
 
 
 def lion_card(l, kind):
@@ -584,12 +740,12 @@ def lion_card(l, kind):
             stats.append((l["arts"], "articles"))
         tag, cls = "Lion de la semaine", "lion"
         txt = f'« {e(l["title"])} »' if l.get("title") else ""
-        link = f'<a class="go" href="{e(l["url"])}" target="_blank" rel="noopener">Lire l\'article{" · " + e(l["src"]) if l.get("src") else ""} →</a>' if l.get("url") else ""
+        link = f'<a class="go" href="lions/{e(lion_slug(lion_week_start().date().isoformat(), l))}.html">Pourquoi il est le Lion de la semaine →</a>'
     else:
         stats = [tuple(x) for x in l.get("stats", [])][:3]
         tag, cls = "Lion local · Ligue 1", "lion loc"
         txt = e(l.get("txt", ""))
-        link = f'<a class="go" href="{e(l["url"])}" target="_blank" rel="noopener">En savoir plus →</a>' if l.get("url") else ""
+        link = f'<a class="go" href="lions/{e(lion_slug(lion_week_start().date().isoformat(), l))}.html">Son portrait →</a>'
     bio = " · ".join(x for x in [f'Né en {l["year"]}' if l.get("year") else "", l.get("bio", "")] if x)
     st = "".join(f"<div><b>{e(v)}</b><span>{e(k)}</span></div>" for v, k in stats)
     return (f'<article class="{cls}"><div class="lt"><span class="big" aria-hidden="true">{e(big)}</span>'
@@ -999,10 +1155,18 @@ def write_site(page, n, store=(), pnews=None, wa=""):
         f.write(DOMAIN + "\n")
     with open(os.path.join(OUT, "robots.txt"), "w") as f:
         f.write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\n")
+    lp = lion_pages()
+    if lp:
+        os.makedirs(os.path.join(OUT, "lions"), exist_ok=True)
+        for sl, html_ in lp.items():
+            with open(os.path.join(OUT, "lions", sl + ".html"), "w", encoding="utf-8") as f:
+                f.write(html_)
     with open(os.path.join(OUT, "sitemap.xml"), "w") as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                 f"  <url><loc>{SITE}</loc><lastmod>{NOW.isoformat()}</lastmod><changefreq>hourly</changefreq>"
-                "<priority>1.0</priority></url>\n</urlset>\n")
+                "<priority>1.0</priority></url>\n"
+                + "".join(f"  <url><loc>{SITE}lions/{sl}.html</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>\n" for sl in lp)
+                + "</urlset>\n")
     open(os.path.join(OUT, ".nojekyll"), "w").close()
     with open(os.path.join(OUT, "search.json"), "w", encoding="utf-8") as f:
         json.dump(search_index(store), f, ensure_ascii=False, separators=(",", ":"))
