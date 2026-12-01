@@ -431,9 +431,12 @@ def parse_scoresn(raw):
     scorers = parse_scorers(data, dec)
     if not scorers:
         try:
-            i = data.lower().find("badiane")
+            low = data.lower()
+            hits = [m.start() for m in re.finditer("badiane", low)]
             with open(os.path.join(DATA, "scorers_debug.txt"), "w", encoding="utf-8") as f:
-                f.write(data[max(0, i - 1500): i + 1500] if i >= 0 else "introuvable")
+                f.write(f"{len(hits)} occurrences\n")
+                for i in hits:
+                    f.write("\n=====\n" + data[max(0, i - 600): i + 400])
         except OSError:
             pass
     return {"matches": list(matches.values()), "table": table, "scorers": scorers, "fetched": NOW.isoformat()}
