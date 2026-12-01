@@ -1318,8 +1318,9 @@ def ligue1_pages(sc, store=()):
         if played(m) and len(sc_) == 2 and sc_[0].isdigit() and sc_[1].isdigit():
             a, b = int(sc_[0]), int(sc_[1])
             gl = m.get("goals") or []
-            gh = ", ".join(f"{e(g[2])} {e(g[0])}" for g in gl if g[1] == m["home"])
-            ga = ", ".join(f"{e(g[2])} {e(g[0])}" for g in gl if g[1] == m["away"])
+            plk = lambda g: f'<a class="pl" href="joueurs/{pslug(g[2])}.html">{e(g[2])}</a> {e(g[0])}' if g[2] else e(g[0])
+            gh = ", ".join(plk(g) for g in gl if g[1] == m["home"])
+            ga = ", ".join(plk(g) for g in gl if g[1] == m["away"])
             gx = f'<div class="gs"><span>{gh}</span><span></span><span>{ga}</span></div>' if gl else ""
             return (f'<li><div class="mt"><span class="h{" w" if a > b else ""}">{e(m["home"])}</span>'
                     f'<b class="s">{a} – {b}</b><span class="a{" w" if b > a else ""}">{e(m["away"])}</span></div>{gx}</li>')
@@ -1356,7 +1357,7 @@ ul{{list-style:none;margin:0;padding:0 8px 8px}}li{{padding:10px 6px;border-top:
 .gs{{display:grid;grid-template-columns:1fr 56px 1fr;gap:10px;font-size:12px;color:#4b5a52;margin-top:4px}}.gs span:first-child{{text-align:right}}
 table{{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 1px 2px #0000000d;font-variant-numeric:tabular-nums;margin-top:16px}}
 th,td{{padding:10px 8px;text-align:center;border-bottom:1px solid #eef0ec}}th{{font-size:12px;color:#4b5a52;font-weight:600;background:#fafbf8}}td.tn{{text-align:left}}td small{{display:block;color:#4b5a52;font-size:12px}}
-tr:nth-child(-n+3) td:first-child{{color:#00853f;font-weight:800}}.note{{font-size:13px;color:#4b5a52;margin-top:22px}}.back{{display:inline-block;margin-top:12px;font-weight:700}}
+tr:nth-child(-n+3) td:first-child{{color:#00853f;font-weight:800}}a.pl{{color:inherit;text-decoration:underline;text-decoration-color:#00853f66;text-underline-offset:3px}}a.pl:hover{{color:#00592a;text-decoration-color:#00853f}}td a.pl{{font-weight:600}}.note{{font-size:13px;color:#4b5a52;margin-top:22px}}.back{{display:inline-block;margin-top:12px;font-weight:700}}
 {NEWS_CSS}
 @media(max-width:520px){{.mt{{font-size:14px;gap:6px}}.gs{{gap:6px;grid-template-columns:1fr 40px 1fr}}</style></head>
 <body><header><div class="in"><a class="lg" href="./">Xibaar<span>Foot</span></a><p>Sénégal · Ligue 1 · 2026-2027</p><h1>{e(h1)}</h1><nav>{nav}</nav></div></header>
@@ -1381,11 +1382,116 @@ tr:nth-child(-n+3) td:first-child{{color:#00853f;font-weight:800}}.note{{font-si
                                         "Classement de la Ligue 1 sénégalaise, mis à jour automatiquement après chaque match.", "ligue1-classement.html", cla),
     }
     if scor:
-        srows = "".join(f'<tr><td>{i + 1}</td><td class="tn">{e(r[0])}<small>{e(r[1])}</small></td><td><b>{r[2]}</b></td></tr>' for i, r in enumerate(scor))
+        srows = "".join(f'<tr><td>{i + 1}</td><td class="tn"><a class="pl" href="joueurs/{pslug(r[0])}.html">{e(r[0])}</a><small>{e(r[1])}</small></td><td><b>{r[2]}</b></td></tr>' for i, r in enumerate(scor))
         pages["ligue1-buteurs.html"] = shell("ligue1-buteurs.html", "Meilleurs buteurs de la Ligue 1 sénégalaise", "Buteurs",
                                              "Classement des meilleurs buteurs de la Ligue 1 sénégalaise.", "ligue1-buteurs.html",
                                              f'<table><thead><tr><th>#</th><th style="text-align:left">Joueur</th><th>Buts</th></tr></thead><tbody>{srows}</tbody></table>')
     return pages
+
+
+# ---------------------------------------------------------------- fiches joueurs (Ligue 1 sénégalaise)
+def pslug(name):
+    return re.sub(r"[^a-z0-9]+", "-", norm(name)).strip("-")
+
+
+def l1_players(sc):
+    """Tous les buteurs de Ligue 1 : {nom: {"c": club, "goals": [(journée, match, minute)]}}."""
+    jn = lambda m: int(re.search(r"J(\d+)", m["comp"]).group(1)) if re.search(r"J(\d+)", m["comp"]) else 0
+    out = {}
+    for m in sorted(sc.get("matches") or [], key=lambda m: m["date"]):
+        for g in m.get("goals") or []:
+            if len(g) < 3 or not g[2]:
+                continue
+            p = out.setdefault(g[2], {"c": g[1], "goals": []})
+            p["c"] = g[1]
+            p["goals"].append((jn(m), m, g[0]))
+    for n, c, k in sc.get("scorers") or []:
+        out.setdefault(n, {"c": c, "goals": []})["c"] = c
+    return out
+
+
+def same_player(a, b):
+    """« Cheikh Guèye » et « Cheikh Cherif Gueye » : tous les mots du nom court sont dans le nom long."""
+    ta, tb = set(pslug(a).split("-")), set(pslug(b).split("-"))
+    small, big = (ta, tb) if len(ta) <= len(tb) else (tb, ta)
+    return len(small) >= 2 and small <= big
+
+
+def player_pages(sc, store=()):
+    players = l1_players(sc)
+    if not players:
+        return {}
+    scor = sc.get("scorers") or []
+    rank = {r[0]: i + 1 for i, r in enumerate(scor)}
+    arc = load(os.path.join(DATA, "lions_archive.json"), [])
+    pages = {}
+    for name, p in players.items():
+        sl = pslug(name)
+        goals = p["goals"]
+        nb = next((r[2] for r in scor if r[0] == name), len(goals))
+        lions = [a for a in arc if a["kind"] == "loc" and same_player(a["l"]["n"], name)]
+        img = next((lion_img(a["l"]["n"]) for a in lions if lion_img(a["l"]["n"])), "") or lion_img(name)
+        # articles qui citent le joueur (nom complet, ou prénom + nom de famille)
+        keys = {norm(name)}
+        for a in lions:
+            keys.add(norm(a["l"]["n"]))
+        arts = [n for n in store if any(k in norm(n["title"]) for k in keys)][:10]
+        first, _, last = name.partition(" ")
+        stats = [(nb, "buts")]
+        if name in rank:
+            stats.append((f"{rank[name]}{'er' if rank[name] == 1 else 'e'}", "buteurs L1"))
+        if goals:
+            stats.append((len({id(g[1]) for g in goals}), "matchs avec but"))
+        grow, bym = "", {}
+        for j, m, mn in goals:
+            bym.setdefault(id(m), [j, m, []])[2].append(mn)
+        for j, m, mins in reversed(list(bym.values())):
+            opp = m["away"] if m["home"] == p["c"] else m["home"]
+            mins = sorted(mins, key=lambda x: int(re.sub(r"\D", "", x) or 0))
+            word = f" · {GOAL_WORD[min(len(mins), 5)]}" if len(mins) >= 2 else ""
+            grow += (f'<li><b>{e(m["home"])} {e(m.get("score") or "")} {e(m["away"])}</b>'
+                     f'<span>{e(ordj(j)) if j else ""} · contre {e(opp)} · {e(", ".join(mins))}{e(word)}</span></li>')
+        lion_l = "".join(f'<li><a href="../lions/{e(lion_slug(a["week"], a["l"]))}.html">Lion local de la semaine</a>'
+                         f'<span>semaine du {fr_date(a["week"])}</span></li>' for a in lions)
+        art_l = "".join(f'<li><a href="{e(n["url"])}" target="_blank" rel="noopener">{e(n["title"])}</a>'
+                        f'<span>{e(n["src"])} · {e(day_label(dt.datetime.fromisoformat(n["date"])))}</span></li>' for n in arts)
+        st = "".join(f"<div><b>{e(v)}</b><span>{e(k)}</span></div>" for v, k in stats)
+        desc = f"{name} ({p['c']}) : {nb} but{'s' if nb > 1 else ''} en Ligue 1 sénégalaise 2026-2027. Ses buts, son classement et son actu."
+        hero = (f'<picture class="ph"><source srcset="../{img}.webp" type="image/webp"><img src="../{img}.jpg" alt="Illustration de {e(name)}"></picture><span class="il">Illustration</span>'
+                if img else f'<span class="big" aria-hidden="true">{e(nb)}</span>')
+        pages[sl] = f"""<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{e(name)} ({e(p['c'])}) : fiche joueur Ligue 1 | XibaarFoot</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{SITE}joueurs/{sl}.html">
+<meta property="og:title" content="{e(name)} | XibaarFoot"><meta property="og:description" content="{e(desc)}"><meta property="og:image" content="{SITE}{img + '.jpg' if img else 'og.png'}">
+<link rel="icon" href="../mark.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Inter+Tight:wght@800&display=swap" rel="stylesheet">
+<style>body{{margin:0;background:#f4f5f1;color:#13201a;font:16px/1.6 Inter,system-ui,sans-serif}}a{{color:#00592a}}
+header{{background:#00592a;padding:14px 18px}}header a{{color:#fff;text-decoration:none;font:800 24px 'Inter Tight',Inter,sans-serif;letter-spacing:-.02em}}header a span{{color:#fdef42}}
+main{{max-width:720px;margin:0 auto;padding:20px 18px 40px}}.k{{font:800 12px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#00853f}}
+.hero{{position:relative;border-radius:18px;overflow:hidden;background:#13201a;color:#fff;padding:22px 20px;min-height:170px;display:flex;flex-direction:column;justify-content:flex-end;margin:10px 0 0}}
+.hero .big{{position:absolute;right:-6px;bottom:-40px;font:800 200px/1 'Inter Tight',Inter,sans-serif;color:#ffffff14}}
+.hero.hasph{{min-height:420px}}.ph img{{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%}}.hasph::after{{content:"";position:absolute;inset:0;background:linear-gradient(#0000 40%,#000c)}}.hasph>*:not(.ph){{position:relative;z-index:1}}
+.il{{position:absolute!important;right:10px;top:12px;font-size:11px;background:#0008;color:#fff;padding:3px 7px;border-radius:6px}}
+h1{{position:relative;margin:40px 0 0;font:800 40px/1 'Inter Tight',Inter,sans-serif;letter-spacing:-.02em}}h1 small{{display:block;font-size:20px}}
+.cl{{position:relative;margin:8px 0 0;font-weight:600;color:#fdef42}}
+.st{{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:#fff;border-radius:0 0 18px 18px;margin-top:-14px;padding-top:14px}}
+.st div{{text-align:center;padding:12px 6px;border-right:1px solid #e6e9e3}}.st div:last-child{{border:0}}.st b{{display:block;font:800 24px/1.1 Inter,sans-serif}}.st span{{font-size:12px;color:#4b5a52}}
+h2{{font:800 22px/1.2 'Inter Tight',Inter,sans-serif;margin:30px 0 10px}}ul{{list-style:none;padding:0;margin:0}}
+li{{background:#fff;border-radius:12px;padding:12px 14px;margin-bottom:8px}}li span{{display:block;font-size:13px;color:#4b5a52}}li a{{font-weight:600;text-decoration:none}}li a:hover{{text-decoration:underline}}
+.note{{font-size:13px;color:#4b5a52;margin-top:30px}}.back{{display:inline-block;margin-top:14px;font-weight:700;margin-right:16px}}</style>
+<script type="application/ld+json">{js({"@context": "https://schema.org", "@type": "ProfilePage", "mainEntity": {"@type": "Person", "name": name, "memberOf": {"@type": "SportsTeam", "name": p["c"]}}})}</script>
+</head><body><header><a href="../">Xibaar<span>Foot</span></a></header><main>
+<div class="k">Fiche joueur · Ligue 1 sénégalaise</div>
+<div class="hero{' hasph' if img else ''}">{hero}
+<h1><small>{e(first)}</small>{e(last)}</h1><p class="cl">{e(p['c'])} · Ligue 1, Sénégal</p></div>
+<div class="st">{st}</div>
+{f'<h2>Distinctions XibaarFoot</h2><ul>{lion_l}</ul>' if lion_l else ''}
+{f'<h2>Ses buts cette saison</h2><ul>{grow}</ul>' if grow else ''}
+{f'<h2>Dans la presse</h2><ul>{art_l}</ul>' if art_l else ''}
+<p class="note">Fiche mise à jour automatiquement · données : Score.sn et médias sportifs.</p>
+<a class="back" href="../ligue1-buteurs.html">← Classement des buteurs</a><a class="back" href="../">Toute l'actu</a></main>
+<script>{{let c=null;try{{c=localStorage.getItem("xf_consent")}}catch(e){{}}if(c==="yes"){{window.dataLayer=window.dataLayer||[];window.gtag=function(){{dataLayer.push(arguments)}};gtag("js",new Date());gtag("config","G-DK4P33PS21");const s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id=G-DK4P33PS21";document.head.appendChild(s)}}}}</script>
+</body></html>"""
+    return pages
+
 
 def write_site(page, n, store=(), pnews=None, wa="", sc=None):
     if os.path.isdir(OUT):
@@ -1404,6 +1510,12 @@ def write_site(page, n, store=(), pnews=None, wa="", sc=None):
     for fn, html_ in l1.items():
         with open(os.path.join(OUT, fn), "w", encoding="utf-8") as f:
             f.write(html_)
+    pp = player_pages(sc or {}, store)
+    if pp:
+        os.makedirs(os.path.join(OUT, "joueurs"), exist_ok=True)
+        for sl, html_ in pp.items():
+            with open(os.path.join(OUT, "joueurs", sl + ".html"), "w", encoding="utf-8") as f:
+                f.write(html_)
     lp = lion_pages()
     if lp:
         os.makedirs(os.path.join(OUT, "lions"), exist_ok=True)
@@ -1415,6 +1527,7 @@ def write_site(page, n, store=(), pnews=None, wa="", sc=None):
                 f"  <url><loc>{SITE}</loc><lastmod>{NOW.isoformat()}</lastmod><changefreq>hourly</changefreq>"
                 "<priority>1.0</priority></url>\n"
                 + "".join(f"  <url><loc>{SITE}{fn}</loc><changefreq>daily</changefreq><priority>0.8</priority></url>\n" for fn in l1)
+                + "".join(f"  <url><loc>{SITE}joueurs/{sl}.html</loc><changefreq>weekly</changefreq><priority>0.5</priority></url>\n" for sl in pp)
                 + "".join(f"  <url><loc>{SITE}lions/{sl}.html</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>\n" for sl in lp)
                 + "</urlset>\n")
     open(os.path.join(OUT, ".nojekyll"), "w").close()
