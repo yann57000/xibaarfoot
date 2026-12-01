@@ -1347,7 +1347,7 @@ def ordj(j):
     return f"{j}{'re' if j == 1 else 'e'} journée"
 
 
-def ligue1_pages(sc, store=()):
+def ligue1_pages(sc, store=(), mv=None):
     """Trois pages Ligue 1 : calendrier & résultats, classement, buteurs."""
     ms = sc.get("matches") or []
     if not ms:
@@ -1387,8 +1387,10 @@ def ligue1_pages(sc, store=()):
         if played(m) and len(sc_) == 2 and sc_[0].isdigit() and sc_[1].isdigit():
             a, b = int(sc_[0]), int(sc_[1])
             cls = lambda x, y: " w" if x > y else (" l" if x < y else "")
+            v = (mv or {}).get((m["home"], m["away"], m["date"]))
             return (f'<li class="mx"><div class="tm{cls(a, b)}"><span>{e(m["home"])}</span><b>{a}</b></div>{scorers(m["home"])}'
-                    f'<div class="tm{cls(b, a)}"><span>{e(m["away"])}</span><b>{b}</b></div>{scorers(m["away"])}</li>')
+                    f'<div class="tm{cls(b, a)}"><span>{e(m["away"])}</span><b>{b}</b></div>{scorers(m["away"])}'
+                    + (yt_pill(v, f'{m["home"]} {a}-{b} {m["away"]}') if v else "") + '</li>')
         pr = proba.get((m["home"], m["away"]))
         bar = (f'<div class="pr" aria-label="Estimation XibaarFoot : victoire {e(m["home"])} {pr[0]} %, nul {pr[1]} %, victoire {e(m["away"])} {pr[2]} %">'
                f'<span class="p1" style="flex:{max(pr[0], 12)}">1 · {pr[0]} %</span><span class="pn" style="flex:{max(pr[1], 12)}">N · {pr[1]} %</span>'
@@ -1426,7 +1428,7 @@ ul{{list-style:none;margin:0;padding:0 14px 6px}}li{{padding:12px 0;border-top:1
 table{{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 1px 2px #0000000d;font-variant-numeric:tabular-nums;margin-top:16px}}
 th,td{{padding:10px 8px;text-align:center;border-bottom:1px solid #eef0ec}}th{{font-size:12px;color:#4b5a52;font-weight:600;background:#fafbf8}}td.tn{{text-align:left}}td small{{display:block;color:#4b5a52;font-size:12px}}
 tr:nth-child(-n+3) td:first-child{{color:#00853f;font-weight:800}}a.pl{{color:inherit;text-decoration:underline;text-decoration-color:#00853f66;text-underline-offset:3px}}a.pl:hover{{color:#00592a;text-decoration-color:#00853f}}td a.pl{{font-weight:600}}.note{{font-size:13px;color:#4b5a52;margin-top:22px}}.back{{display:inline-block;margin-top:12px;font-weight:700}}
-{NEWS_CSS}
+{NEWS_CSS}{VD_CSS}
 </style></head>
 <body><header><div class="in"><a class="lg" href="./">Xibaar<span>Foot</span></a><p>Sénégal · Ligue 1 · 2026-2027</p><h1>{e(h1)}</h1><nav>{nav}</nav></div></header>
 <main>{body}<p class="note">{"Articles repris des médias sportifs" if active == "ligue1-actu.html" else "Données : Score.sn"} · mise à jour automatique toutes les 10 minutes.</p><a class="back" href="./">← Toute l'actu du foot sénégalais</a></main>
@@ -1459,6 +1461,106 @@ tr:nth-child(-n+3) td:first-child{{color:#00853f;font-weight:800}}a.pl{{color:in
     return pages
 
 
+
+# ---------------------------------------------------------------- vidéos (résumés YouTube des chaînes officielles)
+TEAM_KEYS = {
+    "US Gorée": ["goree"], "Dakar Sacré-Cœur": ["sacre", "dsc"], "Guédiawaye FC": ["guediawaye", "gfc "],
+    "AJEL Rufisque": ["ajel"], "Teungueth FC": ["teungueth", "tfc "], "Génération Foot": ["generation foot", "gf "],
+    "Wallydaan": ["wally"], "Essamaye": ["essamaye"], "Linguère": ["linguere"], "Diambars": ["diambars"],
+    "Jaraaf": ["jaraaf"], "HLM Dakar": ["hlm"], "AS Pikine": ["pikine"], "Stade de Mbour": ["mbour"],
+    "US Ouakam": ["ouakam", "uso "], "Casa Sports": ["casa"],
+}
+
+
+def team_keys(t):
+    return TEAM_KEYS.get(t) or [norm(t).split()[-1]]
+
+
+def get_videos(sc, offline=False):
+    """Lit le flux RSS (gratuit, sans clé) de chaque chaîne et rattache chaque « résumé » à son match.
+    Les vidéos trouvées sont gardées dans data/videos.json (le flux ne montre que les 15 dernières)."""
+    path = os.path.join(DATA, "videos.json")
+    store = load(path, {"ids": {}, "vids": {}})
+    status = {"source": "YOUTUBE (résumés)", "ok": False}
+    if offline:
+        return store, status
+    try:
+        n_new = 0
+        for ch in load(os.path.join(ROBOT, "videos.json"), {}).get("channels", []):
+            cid = store["ids"].get(ch)
+            if not cid:
+                raw = fetch(f"https://www.youtube.com/{ch}").decode("utf-8", "replace")
+                mm = re.search(r'"(?:channelId|externalId)":"(UC[\w-]{22})"', raw) or re.search(r"channel/(UC[\w-]{22})", raw)
+                if not mm:
+                    continue
+                cid = store["ids"][ch] = mm.group(1)
+            feed = fetch(f"https://www.youtube.com/feeds/videos.xml?channel_id={cid}").decode("utf-8", "replace")
+            for ent in re.findall(r"<entry>(.*?)</entry>", feed, re.S):
+                vid = re.search(r"<yt:videoId>([\w-]+)</yt:videoId>", ent)
+                tit = re.search(r"<title>(.*?)</title>", ent, re.S)
+                pub = re.search(r"<published>(.*?)</published>", ent)
+                if vid and tit and vid.group(1) not in store["vids"]:
+                    store["vids"][vid.group(1)] = {"t": html.unescape(tit.group(1)).strip(), "d": pub.group(1) if pub else "", "ch": ch}
+                    n_new += 1
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump(store, f, ensure_ascii=False, indent=0)
+        status = {"source": "YOUTUBE (résumés)", "ok": True, "items": len(store["vids"]), "new": n_new}
+    except Exception as ex:
+        status["error"] = f"{type(ex).__name__}: {ex}"[:200]
+    return store, status
+
+
+def match_videos(sc, vstore):
+    """{(domicile, extérieur, date): id_vidéo} : titre qui cite les deux équipes, publié 0 à 10 jours après le match."""
+    out = {}
+    vids = (vstore or {}).get("vids", {})
+    for m in sc.get("matches") or []:
+        if not m.get("score"):
+            continue
+        d = dt.datetime.fromisoformat(m["date"]).replace(tzinfo=dt.timezone.utc)
+        best = None
+        for vid, v in vids.items():
+            t = norm(v["t"]) + " "
+            if not (has(t, team_keys(m["home"])) and has(t, team_keys(m["away"]))):
+                continue
+            try:
+                pd_ = dt.datetime.fromisoformat(v["d"].replace("Z", "+00:00"))
+            except ValueError:
+                continue
+            if not (d - dt.timedelta(hours=3) <= pd_ <= d + dt.timedelta(days=10)):
+                continue
+            score = (0 if "resume" in t or "highlight" in t else 1, pd_)
+            if best is None or score < best[0]:
+                best = (score, vid)
+        if best:
+            out[(m["home"], m["away"], m["date"])] = best[1]
+    return out
+
+
+def yt_embed(vid, title, cls="vd"):
+    """Vignette cliquable : le lecteur YouTube ne se charge qu'au clic (page rapide)."""
+    return (f'<button type="button" class="{cls}" data-v="{e(vid)}" aria-label="Voir le résumé : {e(title)}" '
+            f'onclick="this.outerHTML=\'<div class=&quot;{cls} on&quot;><iframe src=&quot;https://www.youtube-nocookie.com/embed/\'+this.dataset.v+\'?autoplay=1&quot; '
+            f'title=&quot;Résumé&quot; allow=&quot;autoplay; encrypted-media; picture-in-picture&quot; allowfullscreen></iframe></div>\'">'
+            f'<img src="https://i.ytimg.com/vi/{e(vid)}/hqdefault.jpg" alt="" loading="lazy"><span class="pl">▶</span>'
+            f'<span class="cap">Résumé vidéo · {e(title)}</span></button>')
+
+
+def yt_pill(vid, title):
+    """Petit bouton « ▶ Résumé vidéo » qui ouvre le lecteur à sa place."""
+    return (f'<button type="button" class="vp" data-v="{e(vid)}" aria-label="Voir le résumé : {e(title)}" '
+            f'onclick="this.outerHTML=\'<div class=&quot;vd on&quot;><iframe src=&quot;https://www.youtube-nocookie.com/embed/\'+this.dataset.v+\'?autoplay=1&quot; '
+            f'title=&quot;Résumé&quot; allow=&quot;autoplay; encrypted-media; picture-in-picture&quot; allowfullscreen></iframe></div>\'">▶ Résumé vidéo</button>')
+
+
+VD_CSS = (".vd{display:block;position:relative;width:100%;aspect-ratio:16/9;border:0;padding:0;margin:10px 0 0;border-radius:12px;overflow:hidden;background:#13201a;cursor:pointer}"
+          ".vd img{width:100%;height:100%;object-fit:cover;opacity:.85}.vd .pl{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;"
+          "background:#fdef42;color:#00592a;font-size:24px;display:flex;align-items:center;justify-content:center;padding-left:4px;box-shadow:0 4px 18px #0006}"
+          ".vd .cap{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 9px;background:linear-gradient(#0000,#000c);color:#fff;font:600 12.5px/1.3 Inter,sans-serif;text-align:left}"
+          ".vd.on iframe{width:100%;height:100%;border:0;display:block}")
+VD_CSS += (".vp{display:inline-flex;align-items:center;gap:6px;margin-top:8px;border:0;border-radius:16px;padding:6px 12px;background:#fdef42;color:#00592a;font:700 12.5px Inter,sans-serif;cursor:pointer}.vp:hover{background:#fff4a3}.vd.on{margin-top:8px}")
+
+
 # ---------------------------------------------------------------- fiches joueurs (Ligue 1 sénégalaise)
 def pslug(name):
     return re.sub(r"[^a-z0-9]+", "-", norm(name)).strip("-")
@@ -1487,7 +1589,7 @@ def same_player(a, b):
     return len(small) >= 2 and small <= big
 
 
-def player_pages(sc, store=()):
+def player_pages(sc, store=(), mv=None):
     players = l1_players(sc)
     if not players:
         return {}
@@ -1519,8 +1621,10 @@ def player_pages(sc, store=()):
             opp = m["away"] if m["home"] == p["c"] else m["home"]
             mins = sorted(mins, key=lambda x: int(re.sub(r"\D", "", x) or 0))
             word = f" · {GOAL_WORD[min(len(mins), 5)]}" if len(mins) >= 2 else ""
+            v = (mv or {}).get((m["home"], m["away"], m["date"]))
             grow += (f'<li><b>{e(m["home"])} {e(m.get("score") or "")} {e(m["away"])}</b>'
-                     f'<span>{e(ordj(j)) if j else ""} · contre {e(opp)} · {e(", ".join(mins))}{e(word)}</span></li>')
+                     f'<span>{e(ordj(j)) if j else ""} · contre {e(opp)} · {e(", ".join(mins))}{e(word)}</span>'
+                     + (yt_embed(v, f'{m["home"]} {m.get("score") or ""} {m["away"]}') if v else "") + '</li>')
         lion_l = "".join(f'<li><a href="../lions/{e(lion_slug(a["week"], a["l"]))}.html">Lion local de la semaine</a>'
                          f'<span>semaine du {fr_date(a["week"])}</span></li>' for a in lions)
         art_l = "".join(f'<li><a href="{e(n["url"])}" target="_blank" rel="noopener">{e(n["title"])}</a>'
@@ -1546,7 +1650,7 @@ h1{{position:relative;margin:40px 0 0;font:800 40px/1 'Inter Tight',Inter,sans-s
 .st div{{text-align:center;padding:12px 6px;border-right:1px solid #e6e9e3}}.st div:last-child{{border:0}}.st b{{display:block;font:800 24px/1.1 Inter,sans-serif}}.st span{{font-size:12px;color:#4b5a52}}
 h2{{font:800 22px/1.2 'Inter Tight',Inter,sans-serif;margin:30px 0 10px}}ul{{list-style:none;padding:0;margin:0}}
 li{{background:#fff;border-radius:12px;padding:12px 14px;margin-bottom:8px}}li span{{display:block;font-size:13px;color:#4b5a52}}li a{{font-weight:600;text-decoration:none}}li a:hover{{text-decoration:underline}}
-.note{{font-size:13px;color:#4b5a52;margin-top:30px}}.back{{display:inline-block;margin-top:14px;font-weight:700;margin-right:16px}}</style>
+.note{{font-size:13px;color:#4b5a52;margin-top:30px}}.back{{display:inline-block;margin-top:14px;font-weight:700;margin-right:16px}}{VD_CSS}</style>
 <script type="application/ld+json">{js({"@context": "https://schema.org", "@type": "ProfilePage", "mainEntity": {"@type": "Person", "name": name, "memberOf": {"@type": "SportsTeam", "name": p["c"]}}})}</script>
 </head><body><header><a href="../">Xibaar<span>Foot</span></a></header><main>
 <div class="k">Fiche joueur · Ligue 1 sénégalaise</div>
@@ -1563,7 +1667,7 @@ li{{background:#fff;border-radius:12px;padding:12px 14px;margin-bottom:8px}}li s
     return pages
 
 
-def write_site(page, n, store=(), pnews=None, wa="", sc=None):
+def write_site(page, n, store=(), pnews=None, wa="", sc=None, mv=None):
     if os.path.isdir(OUT):
         shutil.rmtree(OUT)
     os.makedirs(OUT)
@@ -1575,12 +1679,12 @@ def write_site(page, n, store=(), pnews=None, wa="", sc=None):
         f.write(DOMAIN + "\n")
     with open(os.path.join(OUT, "robots.txt"), "w") as f:
         f.write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\n")
-    l1 = ligue1_pages(sc or {}, store)
+    l1 = ligue1_pages(sc or {}, store, mv)
     l1["senegalais-europe.html"] = europe_page(store)
     for fn, html_ in l1.items():
         with open(os.path.join(OUT, fn), "w", encoding="utf-8") as f:
             f.write(html_)
-    pp = player_pages(sc or {}, store)
+    pp = player_pages(sc or {}, store, mv)
     if pp:
         os.makedirs(os.path.join(OUT, "joueurs"), exist_ok=True)
         for sl, html_ in pp.items():
@@ -1625,7 +1729,9 @@ def main():
     global CLUBS
     CLUBS = club_lookup(offline)
     page, n = render(store, scores, lions_of_week(store, offline))
-    write_site(page, n, store, player_news(offline), wa_page(store, scores), scores)
+    vstore, vst = get_videos(scores, offline)
+    status.append(vst)
+    write_site(page, n, store, player_news(offline), wa_page(store, scores), scores, match_videos(scores, vstore))
     ok = sum(1 for s in status if s["ok"])
     new = sum(s.get("new", 0) for s in status)
     print(f"{NOW:%Y-%m-%d %H:%M} · {ok}/{len(status)} sources OK · {new} nouveaux · {n} articles affichés")
