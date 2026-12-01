@@ -1,11 +1,10 @@
 {
- "run": "2026-12-01T20:50:39+00:00",
+ "run": "2026-12-01T20:52:13+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
-   "ok": true,
-   "items": 20,
-   "new": 0
+   "ok": false,
+   "error": "HTTPError: HTTP Error 403: Forbidden"
   },
   {
    "source": "DSPORTS",
@@ -155,7 +154,7 @@
    "source": "AFRIK-FOOT",
    "ok": true,
    "items": 20,
-   "new": 1
+   "new": 0
   },
   {
    "source": "FOOT MERCATO",
