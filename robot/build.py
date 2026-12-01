@@ -687,8 +687,6 @@ def lion_page(week, kind, l, others):
     stats = []
     if kind == "eu":
         if l.get("goals"): stats.append((l["goals"], "buts"))
-        if l.get("srcs"): stats.append((l["srcs"], "médias en parlent"))
-        if l.get("arts"): stats.append((l["arts"], "articles"))
     else:
         stats = [tuple(x) for x in l.get("stats", [])][:3]
     st = "".join(f"<div><b>{e(v)}</b><span>{e(k)}</span></div>" for v, k in stats)
@@ -734,7 +732,7 @@ li{{background:#fff;border-radius:12px;padding:12px 14px;margin-bottom:8px}}li s
 {f'<h2>Bio</h2><p>{" ".join(bio)}</p>' if bio else ''}
 {f'<h2>Parcours</h2><ul class="car">{car_html}</ul>' if car_html else ''}
 {f'<p><a class="tm" href="https://www.transfermarkt.fr/-/profil/spieler/{e(l["tm"])}" target="_blank" rel="noopener">Voir sa fiche Transfermarkt (valeur, contrat, statistiques) →</a></p>' if l.get("tm") else ''}
-{f'<h2>La presse en parle</h2><ul>{heads}</ul>' if heads else ''}
+{f'<h2>Revue de presse</h2><ul>{heads}</ul>' if heads else ''}
 {f'<h2>Les autres Lions</h2><ul>{arch}</ul>' if arch else ''}
 <p class="note">Article rédigé automatiquement par XibaarFoot à partir des articles de presse cités et de Wikidata. Aucune information n'est inventée.</p>
 <a class="back" href="../">← Toute l'actu du foot sénégalais</a></main>
@@ -759,37 +757,24 @@ def lion_img(name):
 
 
 def lion_card(l, kind):
+    """Carte compacte : vignette, nom, club et chiffre clé ; tout le reste est sur la page du Lion."""
     first, _, last = l["n"].partition(" ")
-    big = l.get("goals") or ""
-    meta = " · ".join(x for x in [l.get("c", ""), l.get("pos", "")] if x)
-    if kind == "eu":
-        stats = []
-        if l.get("goals"):
-            stats.append((l["goals"], "buts"))
-        if l.get("srcs"):
-            stats.append((l["srcs"], "médias en parlent"))
-        if l.get("arts"):
-            stats.append((l["arts"], "articles"))
-        tag, cls = "Lion de la semaine", "lion"
-        txt = f'« {e(l["title"])} »' if l.get("title") else ""
-        link = f'<a class="go" href="lions/{e(lion_slug(lion_week_start().date().isoformat(), l))}.html">Pourquoi il est le Lion de la semaine →</a>'
-    else:
-        stats = [tuple(x) for x in l.get("stats", [])][:3]
-        tag, cls = "Lion local · Ligue 1", "lion loc"
-        txt = e(l.get("txt", ""))
-        link = f'<a class="go" href="lions/{e(lion_slug(lion_week_start().date().isoformat(), l))}.html">Son portrait →</a>'
-    bio = " · ".join(x for x in [f'Né en {l["year"]}' if l.get("year") else "", l.get("bio", "")] if x)
-    st = "".join(f"<div><b>{e(v)}</b><span>{e(k)}</span></div>" for v, k in stats)
     im = lion_img(l["n"])
-    deco = (f'<picture class="ph"><source srcset="{im}.webp" type="image/webp"><img src="{im}.jpg" alt="Illustration de {e(l["n"])}" loading="lazy"></picture><span class="il">Illustration</span>'
-            if im else f'<span class="big" aria-hidden="true">{e(big)}</span>'
-            f'<svg class="sil" viewBox="0 0 150 170" aria-hidden="true"><circle cx="75" cy="45" r="30"/><path d="M15 170c4-55 28-82 60-82s56 27 60 82z"/></svg>')
-    return (f'<article class="{cls}{" hasph" if im else ""}"><div class="lt">{deco}'
-            f'<span class="tg">{tag}</span><h3><span>{e(first)}</span> {e(last)}</h3><p class="cl">{e(meta)}</p></div>'
-            + (f'<div class="ls">{st}</div>' if st else "")
-            + (f'<p class="lx">{txt}</p>' if txt else "")
-            + (f'<p class="lb"><b>Bio</b> · {e(bio)}</p>' if bio else "")
-            + link + "</article>")
+    if kind == "eu":
+        g = l.get("goals") or 0
+        key = f"{GOAL_WORD[min(g, 5)].capitalize()} · {g} buts" if g >= 2 else ""
+        tag, cls, href = "Lion de la semaine", "lion", f"lions/{e(lion_slug(lion_week_start().date().isoformat(), l))}.html"
+    else:
+        st = l.get("stats") or []
+        key = f"{st[0][0]} {st[0][1]}" if st else ""
+        tag, cls, href = "Lion local · Ligue 1", "lion loc", f"lions/{e(lion_slug(lion_week_start().date().isoformat(), l))}.html"
+    thumb = (f'<picture class="th"><source srcset="{im}.webp" type="image/webp"><img src="{im}.jpg" alt="" loading="lazy"></picture>' if im
+             else f'<span class="th" aria-hidden="true">{e(l.get("goals") or first[:1])}</span>')
+    meta = " · ".join(x for x in [l.get("c", ""), key] if x)
+    return (f'<a class="{cls}" href="{href}">{thumb}<span class="lw"><span class="tg">{tag}</span>'
+            f'<b>{e(l["n"])}</b><span class="cl">{e(meta)}</span></span><span class="ar" aria-hidden="true">›</span></a>')
+
+
 
 # ---------------------------------------------------------------- rendu
 def e(s):
