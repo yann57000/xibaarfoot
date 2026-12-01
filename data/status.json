@@ -1,11 +1,11 @@
 {
- "run": "2026-12-01T14:01:05+00:00",
+ "run": "2026-12-01T14:10:34+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
    "ok": true,
    "items": 20,
-   "new": 1
+   "new": 0
   },
   {
    "source": "DSPORTS",
@@ -35,13 +35,13 @@
    "source": "SENEGO",
    "ok": true,
    "items": 40,
-   "new": 0
+   "new": 1
   },
   {
    "source": "SENENEWS",
    "ok": true,
    "items": 32,
-   "new": 0
+   "new": 1
   },
   {
    "source": "DAKARACTU",
@@ -65,7 +65,7 @@
    "source": "ENQUÊTE+",
    "ok": true,
    "items": 10,
-   "new": 1
+   "new": 0
   },
   {
    "source": "AFRICA TOP SPORTS",
@@ -190,7 +190,7 @@
   {
    "source": "SO FOOT",
    "ok": false,
-   "error": "HTTPError: HTTP Error 500: Internal Server Error"
+   "error": "HTTPError: HTTP Error 403: Forbidden"
   },
   {
    "source": "LE PARISIEN",
