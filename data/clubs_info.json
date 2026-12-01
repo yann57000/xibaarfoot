@@ -1,0 +1,600 @@
+{
+"t": "2026-12-01T21:19:10+00:00",
+"wd": [
+{
+"label": "Association sportive et culturelle Jaraaf",
+"inc": "1933-05-09T00:00:00Z",
+"stadLabel": "Stade de Diaraf",
+"cityLabel": "Dakar",
+"art": "https://fr.wikipedia.org/wiki/Association_sportive_et_culturelle_Jaraaf_(football)"
+},
+{
+"label": "Association sportive et culturelle Jeanne d'Arc",
+"inc": "1923-04-23T00:00:00Z",
+"stadLabel": "stade Léopold-Sédar-Senghor",
+"cityLabel": "Dakar",
+"art": "https://fr.wikipedia.org/wiki/Association_sportive_et_culturelle_Jeanne_d%27Arc"
+},
+{
+"label": "Union culturelle et sportive des travailleurs du port autonome de Dakar",
+"stadLabel": "stade Léopold-Sédar-Senghor",
+"cityLabel": "Dakar",
+"art": "https://fr.wikipedia.org/wiki/Union_culturelle_et_sportive_des_travailleurs_du_port_autonome_de_Dakar"
+},
+{
+"label": "NGB ASC Niarry Tally",
+"inc": "1981-01-01T00:00:00Z",
+"stadLabel": "stade Demba Diop",
+"cityLabel": "Dakar",
+"art": "https://fr.wikipedia.org/wiki/Association_Sportive_et_Culturelle_Niarry-Tally_Grand-Dakar_Biscuiterie"
+},
+{
+"label": "Diambars Football Club",
+"inc": "2003-01-01T00:00:00Z",
+"cityLabel": "Saly Portudal",
+"art": "https://fr.wikipedia.org/wiki/Diambars_Football_Club",
+"site": "http://www.diambars.org/bienvenue"
+},
+{
+"label": "Association sportive des Douanes",
+"inc": "1980-01-01T00:00:00Z",
+"stadLabel": "stade Demba Diop",
+"cityLabel": "Dakar",
+"art": "https://fr.wikipedia.org/wiki/Association_sportive_des_Douanes_(Dakar)"
+},
+{
+"label": "Union sportive de Gorée",
+"inc": "1933-01-01T00:00:00Z",
+"stadLabel": "stade Demba Diop",
+"cityLabel": "île de Gorée",
+"art": "https://fr.wikipedia.org/wiki/Union_sportive_de_Gor%C3%A9e_(football)",
+"site": "http://www.unionsportivegoreenne.com/"
+},
+{
+"label": "Association sportive et culturelle La Linguère de Saint-Louis",
+"inc": "1969-09-14T00:00:00Z",
+"stadLabel": "stade Mawade Wade",
+"cityLabel": "Saint-Louis",
+"art": "https://fr.wikipedia.org/wiki/Association_sportive_et_culturelle_La_Lingu%C3%A8re_de_Saint-Louis",
+"site": "http://www.asclalinguere.com"
+},
+{
+"label": "Dakar Université Club",
+"stadLabel": "stade de DUC Dakar",
+"cityLabel": "centre des œuvres universitaires de Dakar",
+"art": "https://fr.wikipedia.org/wiki/Dakar_Universit%C3%A9_Club_(football)"
+},
+{
+"label": "Association Sportive et Culturelle Sonacos",
+"inc": "1950-01-01T00:00:00Z",
+"stadLabel": "stade Ely Manel Fall",
+"cityLabel": "Diourbel",
+"art": "https://fr.wikipedia.org/wiki/Association_sportive_et_culturelle_Sonacos"
+},
+{
+"label": "Union sportive de Ouakam",
+"inc": "1951-01-01T00:00:00Z",
+"stadLabel": "stade Demba Diop",
+"cityLabel": "Dakar",
+"art": "https://fr.wikipedia.org/wiki/Union_sportive_de_Ouakam",
+"site": "http://www.usouakam.com"
+},
+{
+"label": "Mbour Petite-Côte Football Club",
+"inc": "1986-01-01T00:00:00Z",
+"stadLabel": "Stade Caroline Faye",
+"cityLabel": "M'bour",
+"art": "https://fr.wikipedia.org/wiki/Mbour_Petite-C%C3%B4te_Football_Club"
+},
+{
+"label": "Association sportive Dakar Sacré-Cœur",
+"inc": "2005-01-01T00:00:00Z",
+"cityLabel": "Dakar",
+"art": "https://fr.wikipedia.org/wiki/Association_sportive_Dakar_Sacr%C3%A9-C%C5%93ur",
+"site": "http://www.dakarsacrecoeur.com"
+},
+{
+"label": "AS Police",
+"cityLabel": "Dakar",
+"art": "https://fr.wikipedia.org/wiki/Association_sportive_Police_(Dakar)"
+},
+{
+"label": "Association Sportive et Culturelle Yakaar",
+"stadLabel": "stade Ngalandou-Diouf",
+"art": "https://fr.wikipedia.org/wiki/Association_sportive_et_culturelle_Yakaar"
+},
+{
+"label": "Association sportive artistique et culturelle Ndiambour",
+"inc": "1969-09-20T00:00:00Z",
+"stadLabel": "Stade Alboury Ndiaye",
+"cityLabel": "Louga",
+"art": "https://fr.wikipedia.org/wiki/Association_sportive_artistique_et_culturelle_Ndiambour",
+"site": "https://asacndiambour.sn/"
+},
+{
+"label": "Association sportive et culturelle Xam Xam",
+"inc": "2001-11-01T00:00:00Z",
+"stadLabel": "stade Demba Diop",
+"cityLabel": "Hann Bel-Air",
+"art": "https://fr.wikipedia.org/wiki/Association_sportive_et_culturelle_Xam_Xam"
+},
+{
+"label": "Association sportive et culturelle Habitation à Loyer Modéré",
+"inc": "1991-01-01T00:00:00Z",
+"stadLabel": "stade de ASC HLM",
+"cityLabel": "Dakar",
+"art": "https://fr.wikipedia.org/wiki/Association_sportive_et_culturelle_Habitation_%C3%A0_Loyer_Mod%C3%A9r%C3%A9_Dakar"
+},
+{
+"label": "Casa Sports",
+"inc": "1960-01-01T00:00:00Z",
+"stadLabel": "Stade Aline-Sitoé-Diatta",
+"cityLabel": "Ziguinchor",
+"art": "https://fr.wikipedia.org/wiki/Casa_Sports"
+},
+{
+"label": "Compagnie sucrière sénégalaise",
+"stadLabel": "Stade municipal de Richard-Toll",
+"art": "https://fr.wikipedia.org/wiki/Association_Sportive_de_la_Sucri%C3%A8re_de_Richard-Toll"
+},
+{
+"label": "Guédiawaye Football Club",
+"inc": "1993-01-01T00:00:00Z",
+"stadLabel": "Stade Amadou-Barry",
+"cityLabel": "Guédiawaye",
+"art": "https://fr.wikipedia.org/wiki/Gu%C3%A9diawaye_Football_Club"
+},
+{
+"label": "Stade de Mbour",
+"inc": "1960-01-01T00:00:00Z",
+"stadLabel": "Stade Caroline Faye",
+"cityLabel": "M'bour",
+"art": "https://fr.wikipedia.org/wiki/Stade_de_Mbour"
+},
+{
+"label": "Association sportive et culturelle Saloum",
+"inc": "1996-01-01T00:00:00Z",
+"stadLabel": "stade Lamine-Guèye",
+"art": "https://fr.wikipedia.org/wiki/Association_sportive_et_culturelle_Saloum"
+},
+{
+"label": "US Rail",
+"cityLabel": "Thiès",
+"art": "https://fr.wikipedia.org/wiki/Union_sportive_du_Rail"
+},
+{
+"label": "Étoile Lusitana",
+"inc": "2008-04-20T00:00:00Z",
+"stadLabel": "Dakar",
+"art": "https://fr.wikipedia.org/wiki/Teranga_Sporting_Club"
+},
+{
+"label": "ASC Yeggo",
+"inc": "1982-01-01T00:00:00Z",
+"stadLabel": "stade Demba Diop",
+"cityLabel": "Sicap-Liberté",
+"art": "https://fr.wikipedia.org/wiki/Association_sportive_et_culturelle_Yeggo"
+},
+{
+"label": "Association sportive des forces armées",
+"stadLabel": "stade de DUC Dakar",
+"art": "https://fr.wikipedia.org/wiki/Association_sportive_des_forces_arm%C3%A9es_(S%C3%A9n%C3%A9gal)"
+},
+{
+"label": "Association sportive de Pikine",
+"inc": "1970-01-01T00:00:00Z",
+"stadLabel": "stade Alassane Djigo",
+"cityLabel": "Pikine",
+"art": "https://fr.wikipedia.org/wiki/Association_sportive_de_Pikine"
+},
+{
+"label": "Olympique de Ngor",
+"inc": "1955-01-01T00:00:00Z",
+"stadLabel": "stade de Ngor",
+"art": "https://fr.wikipedia.org/wiki/Olympique_de_Ngor"
+},
+{
+"label": "Thiès Football Club",
+"inc": "1980-10-26T00:00:00Z",
+"stadLabel": "stade Maniang-Soumaré",
+"cityLabel": "Thiès",
+"art": "https://fr.wikipedia.org/wiki/Thi%C3%A8s_Football_Club"
+},
+{
+"label": "Génération Foot",
+"inc": "2000-01-01T00:00:00Z",
+"cityLabel": "Dakar",
+"art": "https://fr.wikipedia.org/wiki/Association_sportive_G%C3%A9n%C3%A9ration_Foot",
+"site": "https://asgenerationfoot.com/"
+},
+{
+"label": "Teungueth Football Club",
+"inc": "2010-01-01T00:00:00Z",
+"stadLabel": "stade Ngalandou-Diouf",
+"cityLabel": "Rufisque",
+"art": "https://fr.wikipedia.org/wiki/Teungueth_Football_Club",
+"site": "http://teunguethfc.sn/"
+},
+{
+"label": "Union sportive des Parcelles Assainies",
+"cityLabel": "Les Parcelles Assainies",
+"art": "https://fr.wikipedia.org/wiki/Union_sportive_des_Parcelles_Assainies"
+},
+{
+"label": "CNEPS Excellence Football Club",
+"inc": "1999-01-01T00:00:00Z",
+"stadLabel": "stade Maniang-Soumaré",
+"cityLabel": "Thiès",
+"art": "https://fr.wikipedia.org/wiki/CNEPS_Excellence_Football_Club"
+},
+{
+"label": "Jamono Fatick",
+"inc": "1986-01-01T00:00:00Z",
+"stadLabel": "Stade Massène Sène",
+"cityLabel": "Fatick",
+"art": "https://fr.wikipedia.org/wiki/Jamono_Fatick"
+},
+{
+"label": "Wally Daan Football Club",
+"inc": "2006-01-01T00:00:00Z",
+"stadLabel": "stade Lat Dior",
+"cityLabel": "Thiès",
+"art": "https://fr.wikipedia.org/wiki/Wally_Daan_Football_Club",
+"site": "https://wallydaanfc-thies.netlify.app/"
+},
+{
+"label": "Association jeunesse éducation et loisirs de Rufisque",
+"inc": "2014-01-01T00:00:00Z",
+"stadLabel": "stade Ngalandou-Diouf",
+"cityLabel": "Rufisque",
+"art": "https://fr.wikipedia.org/wiki/Association_jeunesse_%C3%A9ducation_et_loisirs_de_Rufisque"
+},
+{
+"label": "Association sportive Cambérène",
+"inc": "1965-01-01T00:00:00Z",
+"stadLabel": "Stade Birane Ly",
+"cityLabel": "Cambérène",
+"art": "https://fr.wikipedia.org/wiki/Association_sportive_Camb%C3%A9r%C3%A8ne",
+"site": "https://ascamberene.sn"
+},
+{
+"label": "Association sportive Bambey (féminines)",
+"cityLabel": "Bambey",
+"art": "https://fr.wikipedia.org/wiki/Association_sportive_de_Bambey_(f%C3%A9minines)"
+},
+{
+"label": "Keur Madior Football Club",
+"inc": "2005-01-01T00:00:00Z",
+"stadLabel": "Stade Caroline Faye",
+"cityLabel": "M'bour",
+"art": "https://fr.wikipedia.org/wiki/Keur_Madior_Football_Club"
+},
+{
+"label": "Oslo Football Académie",
+"inc": "2012-01-01T00:00:00Z",
+"stadLabel": "Stade Birane Ly",
+"cityLabel": "Dakar",
+"art": "https://fr.wikipedia.org/wiki/Oslo_Football_Acad%C3%A9mie"
+},
+{
+"label": "Amitié Football Club",
+"inc": "1977-01-01T00:00:00Z",
+"stadLabel": "stade Maniang-Soumaré",
+"cityLabel": "Thiès",
+"art": "https://fr.wikipedia.org/wiki/Amiti%C3%A9_Football_Club"
+},
+{
+"label": "Guelwaars Fatick",
+"inc": "2018-01-01T00:00:00Z",
+"stadLabel": "Stade Massène Sène",
+"cityLabel": "Fatick",
+"art": "https://fr.wikipedia.org/wiki/Guelwaars_Football_Club"
+},
+{
+"label": "Association sportive de Kaffrine",
+"inc": "2004-01-01T00:00:00Z",
+"cityLabel": "Kaffrine",
+"art": "https://fr.wikipedia.org/wiki/Association_sportive_de_Kaffrine"
+},
+{
+"label": "Essamaye Football Club",
+"inc": "2016-01-01T00:00:00Z",
+"stadLabel": "Stade Aline-Sitoé-Diatta",
+"cityLabel": "Ziguinchor",
+"art": "https://fr.wikipedia.org/wiki/Essamaye_Football_Club",
+"site": "https://essamayefc.com/"
+},
+{
+"label": "Association sportive de Bambey",
+"inc": "1965-01-01T00:00:00Z",
+"cityLabel": "Bambey",
+"art": "https://fr.wikipedia.org/wiki/Association_sportive_de_Bambey"
+},
+{
+"label": "Académie Foot Darou Salam",
+"inc": "2012-01-01T00:00:00Z",
+"cityLabel": "Grand Yoff",
+"art": "https://fr.wikipedia.org/wiki/Acad%C3%A9mie_Foot_Darou_Salam"
+},
+{
+"label": "lycée Ameth Fall",
+"inc": "1999-01-01T00:00:00Z",
+"cityLabel": "Saint-Louis",
+"art": "https://fr.wikipedia.org/wiki/Lyc%C3%A9e_Ameth_Fall_Football_Club"
+},
+{
+"label": "Association sportive et culturelle Dahra",
+"inc": "1995-01-01T00:00:00Z",
+"cityLabel": "Dahra",
+"art": "https://fr.wikipedia.org/wiki/Association_sportive_et_culturelle_Dahra"
+},
+{
+"label": "Bargueth Football Club",
+"inc": "1992-01-01T00:00:00Z",
+"cityLabel": "Kébémer",
+"art": "https://fr.wikipedia.org/wiki/Bargueth_Football_Club"
+},
+{
+"label": "Association sportive Ndar Guedj",
+"inc": "2003-01-01T00:00:00Z",
+"stadLabel": "stade Mawade Wade",
+"cityLabel": "Saint-Louis",
+"art": "https://fr.wikipedia.org/wiki/Association_sportive_Ndar_Guedj"
+},
+{
+"label": "Association sportive et culturelle Renaissance",
+"inc": "1999-01-01T00:00:00Z",
+"stadLabel": "stade Iba Mar Diop",
+"cityLabel": "Dakar",
+"art": "https://fr.wikipedia.org/wiki/Association_sportive_et_culturelle_Renaissance"
+},
+{
+"label": "ETICS de Mboro",
+"cityLabel": "Mboro",
+"art": "https://fr.wikipedia.org/wiki/Niayes_Football_Club"
+},
+{
+"label": "Q138576355",
+"inc": "1967-12-09T00:00:00Z",
+"cityLabel": "Tivaouane",
+"art": "https://fr.wikipedia.org/wiki/Association_sportive_et_culturelle_les_Damels"
+},
+{
+"label": "Q138587001",
+"stadLabel": "Stade Caroline Faye",
+"cityLabel": "M'bour",
+"art": "https://fr.wikipedia.org/wiki/Demba_Diop_Football_Club"
+},
+{
+"label": "Q138637928",
+"inc": "2007-01-01T00:00:00Z",
+"cityLabel": "Fatick",
+"art": "https://fr.wikipedia.org/wiki/Entente_Jeunesse_de_Fatick"
+},
+{
+"label": "Cayor Foot",
+"inc": "2006-01-01T00:00:00Z",
+"cityLabel": "Thiès",
+"art": "https://fr.wikipedia.org/wiki/Cayor_Foot"
+},
+{
+"label": "Don Bosco Football Club (Sénégal)",
+"inc": "1980-02-02T00:00:00Z",
+"cityLabel": "Tambacounda",
+"art": "https://fr.wikipedia.org/wiki/Don_Bosco_Football_Club_(S%C3%A9n%C3%A9gal)"
+},
+{
+"label": "Dakar Football Club",
+"inc": "2023-01-01T00:00:00Z",
+"cityLabel": "Dakar",
+"art": "https://fr.wikipedia.org/wiki/Dakar_Football_Club"
+},
+{
+"label": "Université Club de Thiès",
+"inc": "2015-01-01T00:00:00Z",
+"cityLabel": "Thiès",
+"art": "https://fr.wikipedia.org/wiki/Universit%C3%A9_Club_de_Thi%C3%A8s"
+},
+{
+"label": "Association sportive des forces armées de Dakar (football)",
+"inc": "1965-01-01T00:00:00Z",
+"stadLabel": "stade Demba Diop",
+"cityLabel": "Dakar",
+"art": "https://fr.wikipedia.org/wiki/Association_sportive_des_forces_arm%C3%A9es_(football)"
+},
+{
+"label": "ASC Dahra",
+"cityLabel": "Dahra"
+},
+{
+"label": "ASC Diambars"
+},
+{
+"label": "Be Sport Academy",
+"inc": "2018-01-01T00:00:00Z",
+"cityLabel": "Dakar",
+"site": "https://besportacademy.com/"
+}
+],
+"info": {
+"US Gorée": {
+"year": "1933",
+"stade": "stade Demba Diop",
+"ville": "île de Gorée",
+"site": "http://www.unionsportivegoreenne.com/",
+"desc": "L’Union sportive de Gorée, plus couramment appelée US Gorée, est un club de football sénégalais basé à Gorée, dans la région de Dakar. Il constitue la section football de l’Union sportive de Gorée, club omnisports représentant l'île de Gorée.",
+"wiki": "https://fr.wikipedia.org/wiki/Union_sportive_de_Gor%C3%A9e_(football)"
+},
+"HLM Dakar": {},
+"Jaraaf": {
+"year": "1933",
+"stade": "Stade de Diaraf",
+"ville": "Dakar",
+"desc": "L'association sportive et culturelle Jaraaf possède une section football au Sénégal. Il est basé à Dakar.",
+"wiki": "https://fr.wikipedia.org/wiki/Association_sportive_et_culturelle_Jaraaf_(football)"
+},
+"AJEL Rufisque": {},
+"Guédiawaye FC": {
+"year": "1993",
+"stade": "Stade Amadou-Barry",
+"ville": "Guédiawaye",
+"desc": "Le Guédiawaye Football Club ou GFC est un club sénégalais de football basé à Guédiawaye, une des villes de la banlieue dakaroise. Il évolue en Ligue 1.",
+"wiki": "https://fr.wikipedia.org/wiki/Gu%C3%A9diawaye_Football_Club"
+},
+"Diambars": {
+"year": "2003",
+"ville": "Saly Portudal",
+"site": "http://www.diambars.org/bienvenue",
+"desc": "Le Diambars Football Club, souvent appelé Diambars FC, est un club de football sénégalais basé à l'Institut Diambars, à Saly, sur la Petite-Côte. Le club est issu d'un projet de formation associant football, éducation scolaire et accompagnement social.",
+"wiki": "https://fr.wikipedia.org/wiki/Diambars_Football_Club"
+},
+"AS Pikine": {
+"year": "1970",
+"stade": "stade Alassane Djigo",
+"ville": "Pikine",
+"desc": "L'Association Sportive de Pikine est un club sénégalais de football basé à Pikine.",
+"wiki": "https://fr.wikipedia.org/wiki/Association_sportive_de_Pikine"
+},
+"Génération Foot": {
+"year": "2000",
+"ville": "Dakar",
+"site": "https://asgenerationfoot.com/",
+"desc": "L'Association sportive Génération Foot, abrégé en AS Génération Foot ou simplement Génération Foot est un club de football sénégalais fondé en 2000 par Mady Touré et situé à Dakar dans la commune de Dakar-Plateau.",
+"wiki": "https://fr.wikipedia.org/wiki/Association_sportive_G%C3%A9n%C3%A9ration_Foot"
+},
+"Wallydaan": {},
+"Essamaye": {
+"year": "2016",
+"stade": "Stade Aline-Sitoé-Diatta",
+"ville": "Ziguinchor",
+"site": "https://essamayefc.com/",
+"desc": "Essamaye Football Club est un club de football sénégalais basé à Ziguinchor.",
+"wiki": "https://fr.wikipedia.org/wiki/Essamaye_Football_Club"
+},
+"Linguère": {
+"year": "1969",
+"stade": "stade Mawade Wade",
+"ville": "Saint-Louis",
+"site": "http://www.asclalinguere.com",
+"desc": "L’Association sportive et culturelle La Linguère, plus couramment appelée ASCE La Linguère ou La Linguère de Saint-Louis, est un club sénégalais de football basé à Saint-Louis. Il évolue en Ligue 1 sénégalaise.",
+"wiki": "https://fr.wikipedia.org/wiki/Association_sportive_et_culturelle_La_Lingu%C3%A8re_de_Saint-Louis"
+},
+"Dakar Sacré-Cœur": {
+"year": "2005",
+"ville": "Dakar",
+"site": "http://www.dakarsacrecoeur.com",
+"desc": "L'Association Sportive Dakar Sacré-Cœur est un club de football sénégalais fondé le 1er janvier 2005 et basé dans la ville de Dakar plus précisément dans la commune de la Mermoz-Sacré-Cœur.",
+"wiki": "https://fr.wikipedia.org/wiki/Association_sportive_Dakar_Sacr%C3%A9-C%C5%93ur"
+},
+"Teungueth FC": {
+"year": "2010",
+"stade": "stade Ngalandou-Diouf",
+"ville": "Rufisque",
+"site": "http://teunguethfc.sn/",
+"desc": "Le Teungueth Football Club Rufisque, plus couramment abrégé en TFC Rufisque, est un club de football sénégalais fondé en 2010 et basé dans la ville de Rufisque.",
+"wiki": "https://fr.wikipedia.org/wiki/Teungueth_Football_Club"
+},
+"US Ouakam": {
+"year": "1951",
+"stade": "stade Demba Diop",
+"ville": "Dakar",
+"site": "http://www.usouakam.com",
+"desc": "L’Union sportive de Ouakam, couramment abrégé USO, est un club omnisports sénégalais basé à Ouakam, une commune d'arrondissement de la ville de Dakar.",
+"wiki": "https://fr.wikipedia.org/wiki/Union_sportive_de_Ouakam"
+},
+"Stade de Mbour": {
+"year": "1960",
+"stade": "Stade Caroline Faye",
+"ville": "M'bour",
+"desc": "Le Stade de M'bour est un club de football sénégalais basé à M'bour, sur la Petite-Côte. Il évolue au Stade Caroline-Faye et fait partie des clubs historiques de la ville de M'bour.",
+"wiki": "https://fr.wikipedia.org/wiki/Stade_de_Mbour"
+},
+"Casa Sports": {
+"year": "1960",
+"stade": "Stade Aline-Sitoé-Diatta",
+"ville": "Ziguinchor",
+"desc": "Le Casa Sports né Casamance Sporting Club est un club de football sénégalais, situé dans la ville de Ziguinchor ; il représente la Casamance et compte des milliers de supporters établis un peu partout dans le monde.",
+"wiki": "https://fr.wikipedia.org/wiki/Casa_Sports"
+},
+"Jamono Fatick": {
+"year": "1986",
+"stade": "Stade Massène Sène",
+"ville": "Fatick",
+"desc": "Le Jamono Fatick est un club de football sénégalais basé à Fatick.",
+"wiki": "https://fr.wikipedia.org/wiki/Jamono_Fatick"
+},
+"Guelwaars Fc": {
+"year": "2018",
+"stade": "Stade Massène Sène",
+"ville": "Fatick",
+"desc": "Le Guelwaars Football Club est un club de football sénégalais basé à Fatick.",
+"wiki": "https://fr.wikipedia.org/wiki/Guelwaars_Football_Club"
+},
+"Ucst Port": {},
+"As Bambey": {
+"year": "1965",
+"ville": "Bambey",
+"desc": "Association sportive de Bambey est un club de football sénégalais basé à Bambey.",
+"wiki": "https://fr.wikipedia.org/wiki/Association_sportive_de_Bambey"
+},
+"Asc Camberene": {
+"year": "1965",
+"stade": "Stade Birane Ly",
+"ville": "Cambérène",
+"site": "https://ascamberene.sn",
+"desc": "L'Association sportive Cambérène est un club de football sénégalais de football basé à Cambérène.",
+"wiki": "https://fr.wikipedia.org/wiki/Association_sportive_Camb%C3%A9r%C3%A8ne"
+},
+"As Douanes": {
+"year": "1980",
+"stade": "stade Demba Diop",
+"ville": "Dakar",
+"desc": "L'Association sportive des Douanes est un club omnisports sénégalais basé à Dakar dans la commune de Dakar-Plateau.",
+"wiki": "https://fr.wikipedia.org/wiki/Association_sportive_des_Douanes_(Dakar)"
+},
+"Sonacos": {
+"year": "1950",
+"stade": "stade Ely Manel Fall",
+"ville": "Diourbel",
+"desc": "Association sportive et culturelle Sonacos, anciennement Association sportive et culturelle Suneor est un club omnisports sénégalais basé à Diourbel.",
+"wiki": "https://fr.wikipedia.org/wiki/Association_sportive_et_culturelle_Sonacos"
+},
+"Asc Saloum": {
+"year": "1996",
+"stade": "stade Lamine-Guèye",
+"desc": "L'Association sportive et culturelle Saloum est un club de football sénégalais fondé en 1996 et basé dans la ville de Kaolack.",
+"wiki": "https://fr.wikipedia.org/wiki/Association_sportive_et_culturelle_Saloum"
+},
+"Dakar Fc": {},
+"Amitie Fc": {
+"year": "1977",
+"stade": "stade Maniang-Soumaré",
+"ville": "Thiès",
+"desc": "Amitié Football Club est un club de football sénégalais basé à Thiès qui évolue en Ligue 2. Il a été créé en 1977.",
+"wiki": "https://fr.wikipedia.org/wiki/Amiti%C3%A9_Football_Club"
+},
+"Asfa": {},
+"Teranga Sc": {},
+"Oslo": {
+"year": "2012",
+"stade": "Stade Birane Ly",
+"ville": "Dakar",
+"desc": "Oslo Football Académie est un club de football sénégalais basé à Dakar dans la commune de Grand Yoff.",
+"wiki": "https://fr.wikipedia.org/wiki/Oslo_Football_Acad%C3%A9mie"
+},
+"Duc": {},
+"Ngb": {
+"year": "1981",
+"stade": "stade Demba Diop",
+"ville": "Dakar",
+"desc": "L'ASC Niarry-Tally Grand-Dakar Biscuiterie est un club de football sénégalais basé à Dakar dans la commune de Grand Dakar.",
+"wiki": "https://fr.wikipedia.org/wiki/Association_Sportive_et_Culturelle_Niarry-Tally_Grand-Dakar_Biscuiterie"
+},
+"As Kaffrine": {
+"year": "2004",
+"ville": "Kaffrine",
+"desc": "L'association sportive de Kaffrine est un club de football sénégalais basé à Kaffrine.",
+"wiki": "https://fr.wikipedia.org/wiki/Association_sportive_de_Kaffrine"
+}
+}
+}
