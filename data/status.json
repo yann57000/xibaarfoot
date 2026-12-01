@@ -1,11 +1,11 @@
 {
- "run": "2026-12-01T10:10:40+00:00",
+ "run": "2026-12-01T10:20:37+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
    "ok": true,
    "items": 20,
-   "new": 1
+   "new": 0
   },
   {
    "source": "DSPORTS",
@@ -23,7 +23,7 @@
    "source": "GALSENFOOT",
    "ok": true,
    "items": 10,
-   "new": 2
+   "new": 3
   },
   {
    "source": "SPORT221",
@@ -159,9 +159,8 @@
   },
   {
    "source": "FOOT MERCATO",
-   "ok": true,
-   "items": 48,
-   "new": 0
+   "ok": false,
+   "error": "HTTPError: HTTP Error 429: Too Many Requests"
   },
   {
    "source": "RFI",
@@ -173,7 +172,7 @@
    "source": "BBC AFRIQUE",
    "ok": true,
    "items": 35,
-   "new": 1
+   "new": 0
   },
   {
    "source": "L'ÉQUIPE",
@@ -227,7 +226,7 @@
    "source": "LIVEFOOT",
    "ok": true,
    "items": 30,
-   "new": 5
+   "new": 4
   },
   {
    "source": "LENSOIS",
