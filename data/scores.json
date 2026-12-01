@@ -6,6 +6,7 @@
 "home": "Guédiawaye FC",
 "away": "Diambars",
 "status": "scheduled",
+"goals": [],
 "score": ""
 },
 {
@@ -14,6 +15,7 @@
 "home": "Teungueth FC",
 "away": "Essamaye",
 "status": "scheduled",
+"goals": [],
 "score": ""
 },
 {
@@ -22,6 +24,7 @@
 "home": "HLM Dakar",
 "away": "Génération Foot",
 "status": "scheduled",
+"goals": [],
 "score": ""
 },
 {
@@ -30,6 +33,7 @@
 "home": "AS Pikine",
 "away": "US Gorée",
 "status": "scheduled",
+"goals": [],
 "score": ""
 },
 {
@@ -38,6 +42,7 @@
 "home": "US Ouakam",
 "away": "Stade de Mbour",
 "status": "scheduled",
+"goals": [],
 "score": ""
 },
 {
@@ -46,6 +51,7 @@
 "home": "Casa Sports",
 "away": "Jaraaf",
 "status": "scheduled",
+"goals": [],
 "score": ""
 },
 {
@@ -54,6 +60,7 @@
 "home": "Linguère",
 "away": "AJEL Rufisque",
 "status": "scheduled",
+"goals": [],
 "score": ""
 },
 {
@@ -62,6 +69,7 @@
 "home": "Dakar Sacré-Cœur",
 "away": "Wallydaan",
 "status": "scheduled",
+"goals": [],
 "score": ""
 },
 {
@@ -70,6 +78,7 @@
 "home": "HLM Dakar",
 "away": "AS Pikine",
 "status": "scheduled",
+"goals": [],
 "score": ""
 },
 {
@@ -78,6 +87,7 @@
 "home": "AJEL Rufisque",
 "away": "Teungueth FC",
 "status": "scheduled",
+"goals": [],
 "score": ""
 },
 {
@@ -86,6 +96,7 @@
 "home": "Jaraaf",
 "away": "Dakar Sacré-Cœur",
 "status": "scheduled",
+"goals": [],
 "score": ""
 },
 {
@@ -94,6 +105,7 @@
 "home": "US Gorée",
 "away": "Casa Sports",
 "status": "scheduled",
+"goals": [],
 "score": ""
 },
 {
@@ -102,6 +114,7 @@
 "home": "Wallydaan",
 "away": "Guédiawaye FC",
 "status": "scheduled",
+"goals": [],
 "score": ""
 },
 {
@@ -110,6 +123,7 @@
 "home": "Diambars",
 "away": "Linguère",
 "status": "scheduled",
+"goals": [],
 "score": ""
 },
 {
@@ -118,6 +132,7 @@
 "home": "Essamaye",
 "away": "US Ouakam",
 "status": "scheduled",
+"goals": [],
 "score": ""
 },
 {
@@ -126,6 +141,7 @@
 "home": "Génération Foot",
 "away": "Stade de Mbour",
 "status": "scheduled",
+"goals": [],
 "score": ""
 },
 {
@@ -134,6 +150,7 @@
 "home": "Jaraaf",
 "away": "US Gorée",
 "status": "scheduled",
+"goals": [],
 "score": ""
 },
 {
@@ -142,6 +159,7 @@
 "home": "Stade de Mbour",
 "away": "Essamaye",
 "status": "scheduled",
+"goals": [],
 "score": ""
 },
 {
@@ -150,6 +168,7 @@
 "home": "US Ouakam",
 "away": "Diambars",
 "status": "scheduled",
+"goals": [],
 "score": ""
 },
 {
@@ -158,6 +177,7 @@
 "home": "Guédiawaye FC",
 "away": "HLM Dakar",
 "status": "scheduled",
+"goals": [],
 "score": ""
 },
 {
@@ -166,6 +186,7 @@
 "home": "Casa Sports",
 "away": "AJEL Rufisque",
 "status": "scheduled",
+"goals": [],
 "score": ""
 },
 {
@@ -174,6 +195,7 @@
 "home": "Wallydaan",
 "away": "AS Pikine",
 "status": "scheduled",
+"goals": [],
 "score": ""
 },
 {
@@ -182,6 +204,7 @@
 "home": "Linguère",
 "away": "Dakar Sacré-Cœur",
 "status": "scheduled",
+"goals": [],
 "score": ""
 },
 {
@@ -190,6 +213,7 @@
 "home": "Teungueth FC",
 "away": "Guédiawaye FC",
 "status": "scheduled",
+"goals": [],
 "score": ""
 },
 {
@@ -198,6 +222,7 @@
 "home": "AS Pikine",
 "away": "Stade de Mbour",
 "status": "completed",
+"goals": [],
 "score": "0 – 0"
 },
 {
@@ -206,6 +231,18 @@
 "home": "US Gorée",
 "away": "Teungueth FC",
 "status": "completed",
+"goals": [
+[
+"48'",
+"US Gorée",
+"Pape Cheikh Badiane"
+],
+[
+"91'",
+"Teungueth FC",
+"Ibrahima Aidara"
+]
+],
 "score": "1 – 1"
 },
 {
@@ -214,6 +251,28 @@
 "home": "Dakar Sacré-Cœur",
 "away": "Casa Sports",
 "status": "completed",
+"goals": [
+[
+"48'",
+"Casa Sports",
+"Aliou Diémé"
+],
+[
+"58'",
+"Dakar Sacré-Cœur",
+"Seydou Ndiaye"
+],
+[
+"69'",
+"Dakar Sacré-Cœur",
+"Mouhamet Ndiaye"
+],
+[
+"71'",
+"Dakar Sacré-Cœur",
+"Mouhamed Traoré"
+]
+],
 "score": "3 – 1"
 },
 {
@@ -222,6 +281,38 @@
 "home": "AJEL Rufisque",
 "away": "US Ouakam",
 "status": "completed",
+"goals": [
+[
+"11'",
+"US Ouakam",
+"Mouhamed Soumah"
+],
+[
+"14'",
+"US Ouakam",
+"Albert J. Boughazelli"
+],
+[
+"23'",
+"US Ouakam",
+"Albert J. Boughazelli"
+],
+[
+"37'",
+"AJEL Rufisque",
+"Mapathé Mbodj"
+],
+[
+"41'",
+"AJEL Rufisque",
+"Mansour Sidy Gaye"
+],
+[
+"52'",
+"US Ouakam",
+"Mouhamed Soumah"
+]
+],
 "score": "2 – 4"
 },
 {
@@ -230,6 +321,13 @@
 "home": "Essamaye",
 "away": "Linguère",
 "status": "completed",
+"goals": [
+[
+"38'",
+"Linguère",
+"Mamadou Diop"
+]
+],
 "score": "0 – 1"
 },
 {
@@ -238,6 +336,7 @@
 "home": "Diambars",
 "away": "Jaraaf",
 "status": "completed",
+"goals": [],
 "score": "0 – 0"
 },
 {
@@ -246,6 +345,18 @@
 "home": "HLM Dakar",
 "away": "Wallydaan",
 "status": "completed",
+"goals": [
+[
+"30'",
+"HLM Dakar",
+"Papa Boubacar Sy"
+],
+[
+"41'",
+"Wallydaan",
+"Mouhamed Tamba"
+]
+],
 "score": "1 – 1"
 },
 {
@@ -254,6 +365,23 @@
 "home": "Génération Foot",
 "away": "Guédiawaye FC",
 "status": "completed",
+"goals": [
+[
+"51'",
+"Génération Foot",
+"Omar Diouf"
+],
+[
+"55'",
+"Génération Foot",
+"Amady Ba Niamadio"
+],
+[
+"83'",
+"Génération Foot",
+"Alioune Diop Dieng"
+]
+],
 "score": "3 – 0"
 },
 {
@@ -262,6 +390,13 @@
 "home": "Guédiawaye FC",
 "away": "Jaraaf",
 "status": "completed",
+"goals": [
+[
+"44'",
+"Guédiawaye FC",
+"Abdou Manga"
+]
+],
 "score": "1 – 0"
 },
 {
@@ -270,6 +405,7 @@
 "home": "Teungueth FC",
 "away": "Diambars",
 "status": "completed",
+"goals": [],
 "score": "0 – 0"
 },
 {
@@ -278,6 +414,13 @@
 "home": "Linguère",
 "away": "AS Pikine",
 "status": "completed",
+"goals": [
+[
+"32'",
+"AS Pikine",
+"Mbaye Niang"
+]
+],
 "score": "0 – 1"
 },
 {
@@ -286,6 +429,13 @@
 "home": "US Ouakam",
 "away": "HLM Dakar",
 "status": "completed",
+"goals": [
+[
+"42'",
+"HLM Dakar",
+"Moussa Diallo"
+]
+],
 "score": "0 – 1"
 },
 {
@@ -294,6 +444,13 @@
 "home": "Casa Sports",
 "away": "Essamaye",
 "status": "completed",
+"goals": [
+[
+"61'",
+"Essamaye",
+"Joaquim Sagna"
+]
+],
 "score": "0 – 1"
 },
 {
@@ -302,6 +459,13 @@
 "home": "Stade de Mbour",
 "away": "AJEL Rufisque",
 "status": "completed",
+"goals": [
+[
+"34'",
+"AJEL Rufisque",
+"Bouh Sidy Moctar Diallo"
+]
+],
 "score": "0 – 1"
 },
 {
@@ -310,6 +474,18 @@
 "home": "Dakar Sacré-Cœur",
 "away": "Génération Foot",
 "status": "completed",
+"goals": [
+[
+"65'",
+"Génération Foot",
+"Ibrahima Sory Sow"
+],
+[
+"93'",
+"Dakar Sacré-Cœur",
+"Mor Talla Ka"
+]
+],
 "score": "1 – 1"
 },
 {
@@ -318,6 +494,7 @@
 "home": "Wallydaan",
 "away": "US Gorée",
 "status": "completed",
+"goals": [],
 "score": "0 – 0"
 },
 {
@@ -326,6 +503,18 @@
 "home": "Linguère",
 "away": "Teungueth FC",
 "status": "completed",
+"goals": [
+[
+"6'",
+"Teungueth FC",
+"Mohamed Ben Diouf"
+],
+[
+"88'",
+"Linguère",
+"Mamadou Diop"
+]
+],
 "score": "1 – 1"
 },
 {
@@ -334,6 +523,13 @@
 "home": "Jaraaf",
 "away": "Teungueth FC",
 "status": "completed",
+"goals": [
+[
+"45'",
+"Jaraaf",
+"Seydina Madione Mbaye"
+]
+],
 "score": "1 – 0"
 },
 {
@@ -342,6 +538,13 @@
 "home": "Linguère",
 "away": "Casa Sports",
 "status": "completed",
+"goals": [
+[
+"42'",
+"Linguère",
+"Mamadou Diop"
+]
+],
 "score": "1 – 0"
 },
 {
@@ -350,6 +553,23 @@
 "home": "AS Pikine",
 "away": "US Ouakam",
 "status": "completed",
+"goals": [
+[
+"30'",
+"AS Pikine",
+"Lamine Corréa"
+],
+[
+"45'",
+"AS Pikine",
+"Ababacar Massow Sow"
+],
+[
+"51'",
+"US Ouakam",
+"Oumar Sarr"
+]
+],
 "score": "2 – 1"
 },
 {
@@ -358,6 +578,13 @@
 "home": "HLM Dakar",
 "away": "US Gorée",
 "status": "completed",
+"goals": [
+[
+"45'",
+"US Gorée",
+"Mamadou Woury Ba"
+]
+],
 "score": "0 – 1"
 },
 {
@@ -366,6 +593,33 @@
 "home": "Diambars",
 "away": "Stade de Mbour",
 "status": "completed",
+"goals": [
+[
+"12'",
+"Stade de Mbour",
+"Ahmadou Bamba Kane"
+],
+[
+"48'",
+"Diambars",
+"Cheikh Cherif Gueye"
+],
+[
+"51'",
+"Diambars",
+"Cheikh Cherif Gueye"
+],
+[
+"60'",
+"Diambars",
+"Cheikh Cherif Gueye"
+],
+[
+"64'",
+"Diambars",
+"Amsatou Diouf"
+]
+],
 "score": "4 – 1"
 },
 {
@@ -374,6 +628,13 @@
 "home": "AJEL Rufisque",
 "away": "Dakar Sacré-Cœur",
 "status": "completed",
+"goals": [
+[
+"43'",
+"AJEL Rufisque",
+"Mapathé Mbodj"
+]
+],
 "score": "1 – 0"
 },
 {
@@ -382,6 +643,23 @@
 "home": "Essamaye",
 "away": "Guédiawaye FC",
 "status": "completed",
+"goals": [
+[
+"8'",
+"Essamaye",
+"Joaquim Sagna"
+],
+[
+"22'",
+"Guédiawaye FC",
+"Bernard Sow"
+],
+[
+"94'",
+"Essamaye",
+"Etchen Djedju"
+]
+],
 "score": "2 – 1"
 },
 {
@@ -390,6 +668,28 @@
 "home": "Génération Foot",
 "away": "Wallydaan",
 "status": "completed",
+"goals": [
+[
+"18'",
+"Wallydaan",
+"Ibrahima Samb"
+],
+[
+"48'",
+"Wallydaan",
+"Mansour Diop"
+],
+[
+"76'",
+"Wallydaan",
+"Mouhamadou Goudiaby"
+],
+[
+"87'",
+"Génération Foot",
+"Alioune Diop Dieng"
+]
+],
 "score": "1 – 3"
 },
 {
@@ -398,6 +698,13 @@
 "home": "Guédiawaye FC",
 "away": "Linguère",
 "status": "completed",
+"goals": [
+[
+"40'",
+"Guédiawaye FC",
+"Abdou Manga"
+]
+],
 "score": "1 – 0"
 },
 {
@@ -406,6 +713,23 @@
 "home": "Teungueth FC",
 "away": "HLM Dakar",
 "status": "completed",
+"goals": [
+[
+"19'",
+"HLM Dakar",
+"Alassane Ly"
+],
+[
+"48'",
+"HLM Dakar",
+"Moussa Diallo"
+],
+[
+"62'",
+"Teungueth FC",
+"Abdoul Aziz Cissé"
+]
+],
 "score": "1 – 2"
 },
 {
@@ -414,6 +738,13 @@
 "home": "US Ouakam",
 "away": "Génération Foot",
 "status": "completed",
+"goals": [
+[
+"16'",
+"US Ouakam",
+"Alagie Gibba"
+]
+],
 "score": "1 – 0"
 },
 {
@@ -422,6 +753,7 @@
 "home": "Stade de Mbour",
 "away": "Jaraaf",
 "status": "completed",
+"goals": [],
 "score": "0 – 0"
 },
 {
@@ -430,6 +762,18 @@
 "home": "Casa Sports",
 "away": "Diambars",
 "status": "completed",
+"goals": [
+[
+"62'",
+"Casa Sports",
+"Pape Semou Sané"
+],
+[
+"52'",
+"Diambars",
+"Cheikh Cherif Gueye"
+]
+],
 "score": "1 – 1"
 },
 {
@@ -438,6 +782,18 @@
 "home": "Dakar Sacré-Cœur",
 "away": "AS Pikine",
 "status": "completed",
+"goals": [
+[
+"8'",
+"Dakar Sacré-Cœur",
+"Mouhamed Sall"
+],
+[
+"74'",
+"AS Pikine",
+"Moustapha Kane"
+]
+],
 "score": "1 – 1"
 },
 {
@@ -446,6 +802,13 @@
 "home": "Wallydaan",
 "away": "AJEL Rufisque",
 "status": "completed",
+"goals": [
+[
+"88'",
+"AJEL Rufisque",
+"Baye Meissa Ndoye"
+]
+],
 "score": "0 – 1"
 },
 {
@@ -454,6 +817,13 @@
 "home": "US Gorée",
 "away": "Essamaye",
 "status": "completed",
+"goals": [
+[
+"40'",
+"US Gorée",
+"Elhadji Adama Ndoye (Baba)"
+]
+],
 "score": "1 – 0"
 },
 {
@@ -462,6 +832,13 @@
 "home": "Teungueth FC",
 "away": "US Ouakam",
 "status": "completed",
+"goals": [
+[
+"59'",
+"Teungueth FC",
+"Pape Alassane Gueye"
+]
+],
 "score": "1 – 0"
 },
 {
@@ -470,6 +847,13 @@
 "home": "Jaraaf",
 "away": "Wallydaan",
 "status": "completed",
+"goals": [
+[
+"59'",
+"Jaraaf",
+"Youssoufa Cissé Camara"
+]
+],
 "score": "1 – 0"
 },
 {
@@ -478,6 +862,18 @@
 "home": "AS Pikine",
 "away": "Teungueth FC",
 "status": "completed",
+"goals": [
+[
+"20'",
+"AS Pikine",
+"Cheikh Sidiya Sagna"
+],
+[
+"32'",
+"Teungueth FC",
+"Mame Birane Diaw"
+]
+],
 "score": "1 – 1"
 },
 {
@@ -486,6 +882,7 @@
 "home": "Essamaye",
 "away": "Dakar Sacré-Cœur",
 "status": "completed",
+"goals": [],
 "score": "0 – 0"
 },
 {
@@ -494,6 +891,18 @@
 "home": "US Gorée",
 "away": "US Ouakam",
 "status": "completed",
+"goals": [
+[
+"13'",
+"US Gorée",
+"Pape Cheikh Badiane"
+],
+[
+"36'",
+"US Gorée",
+"Vieux Cissé"
+]
+],
 "score": "2 – 0"
 },
 {
@@ -502,6 +911,7 @@
 "home": "AJEL Rufisque",
 "away": "Diambars",
 "status": "completed",
+"goals": [],
 "score": "0 – 0"
 },
 {
@@ -510,6 +920,7 @@
 "home": "Guédiawaye FC",
 "away": "Casa Sports",
 "status": "completed",
+"goals": [],
 "score": "0 – 0"
 },
 {
@@ -518,6 +929,7 @@
 "home": "Génération Foot",
 "away": "Linguère",
 "status": "completed",
+"goals": [],
 "score": "0 – 0"
 },
 {
@@ -526,6 +938,33 @@
 "home": "HLM Dakar",
 "away": "Stade de Mbour",
 "status": "completed",
+"goals": [
+[
+"32'",
+"HLM Dakar",
+"Bassirou Ndiaye"
+],
+[
+"45'",
+"HLM Dakar",
+"Ibrahima Dione"
+],
+[
+"54'",
+"HLM Dakar",
+"Moussa Diallo"
+],
+[
+"41'",
+"Stade de Mbour",
+"Mohamed Bakhoum"
+],
+[
+"49'",
+"Stade de Mbour",
+"Bouh Sidy Moctar Diallo"
+]
+],
 "score": "3 – 2"
 },
 {
@@ -534,6 +973,7 @@
 "home": "AS Pikine",
 "away": "Essamaye",
 "status": "completed",
+"goals": [],
 "score": "0 – 0"
 },
 {
@@ -542,6 +982,28 @@
 "home": "US Ouakam",
 "away": "Jaraaf",
 "status": "completed",
+"goals": [
+[
+"12'",
+"US Ouakam",
+"Idrissa Mbaye"
+],
+[
+"43'",
+"Jaraaf",
+"Youssoufa Cissé Camara"
+],
+[
+"69'",
+"Jaraaf",
+"Papa Amadou Mansour Gueye"
+],
+[
+"76'",
+"Jaraaf",
+"Papa Amadou Mansour Gueye"
+]
+],
 "score": "1 – 3"
 },
 {
@@ -550,6 +1012,18 @@
 "home": "Casa Sports",
 "away": "Wallydaan",
 "status": "completed",
+"goals": [
+[
+"4'",
+"Wallydaan",
+"Mouhamadou Goudiaby"
+],
+[
+"90'",
+"Wallydaan",
+"Ibrahima Samb"
+]
+],
 "score": "0 – 2"
 },
 {
@@ -558,6 +1032,7 @@
 "home": "Stade de Mbour",
 "away": "Guédiawaye FC",
 "status": "completed",
+"goals": [],
 "score": "0 – 0"
 },
 {
@@ -566,6 +1041,13 @@
 "home": "Diambars",
 "away": "HLM Dakar",
 "status": "completed",
+"goals": [
+[
+"84'",
+"HLM Dakar",
+"Ibrahima Dione"
+]
+],
 "score": "0 – 1"
 },
 {
@@ -574,6 +1056,7 @@
 "home": "AJEL Rufisque",
 "away": "Génération Foot",
 "status": "completed",
+"goals": [],
 "score": "0 – 0"
 },
 {
@@ -582,6 +1065,7 @@
 "home": "Dakar Sacré-Cœur",
 "away": "US Gorée",
 "status": "completed",
+"goals": [],
 "score": "0 – 0"
 },
 {
@@ -590,6 +1074,18 @@
 "home": "Jaraaf",
 "away": "AJEL Rufisque",
 "status": "completed",
+"goals": [
+[
+"25'",
+"AJEL Rufisque",
+"Lamine Sagna"
+],
+[
+"86'",
+"Jaraaf",
+"Abdoulaye Oualy"
+]
+],
 "score": "1 – 1"
 },
 {
@@ -598,6 +1094,23 @@
 "home": "Génération Foot",
 "away": "AS Pikine",
 "status": "completed",
+"goals": [
+[
+"5'",
+"Génération Foot",
+"Amady Ba Niamadio"
+],
+[
+"53'",
+"Génération Foot",
+"Mohamed Diao"
+],
+[
+"92'",
+"Génération Foot",
+"Alioune Diop Dieng"
+]
+],
 "score": "3 – 0"
 },
 {
@@ -606,6 +1119,23 @@
 "home": "Guédiawaye FC",
 "away": "Dakar Sacré-Cœur",
 "status": "completed",
+"goals": [
+[
+"22'",
+"Guédiawaye FC",
+"Abdou Manga"
+],
+[
+"73'",
+"Guédiawaye FC",
+"Pape Idrissa Lo"
+],
+[
+"9'",
+"Dakar Sacré-Cœur",
+"Mohamed Sall"
+]
+],
 "score": "2 – 1"
 },
 {
@@ -614,6 +1144,13 @@
 "home": "Essamaye",
 "away": "Diambars",
 "status": "completed",
+"goals": [
+[
+"16'",
+"Diambars",
+"Assane Ndao"
+]
+],
 "score": "0 – 1"
 },
 {
@@ -622,6 +1159,28 @@
 "home": "HLM Dakar",
 "away": "Casa Sports",
 "status": "completed",
+"goals": [
+[
+"14'",
+"HLM Dakar",
+"Ibrahima Dione"
+],
+[
+"17'",
+"Casa Sports",
+"Aliou Diémé"
+],
+[
+"66'",
+"HLM Dakar",
+"Ibrahima Diop"
+],
+[
+"7'",
+"Casa Sports",
+"Mohamed Gabriel Waly Seck"
+]
+],
 "score": "2 – 2"
 },
 {
@@ -630,6 +1189,7 @@
 "home": "Wallydaan",
 "away": "Stade de Mbour",
 "status": "completed",
+"goals": [],
 "score": "0 – 0"
 },
 {
@@ -638,6 +1198,18 @@
 "home": "US Gorée",
 "away": "Linguère",
 "status": "completed",
+"goals": [
+[
+"58'",
+"US Gorée",
+"Omar Mamadou Thiam"
+],
+[
+"89'",
+"US Gorée",
+"Pape Cheikh Badiane"
+]
+],
 "score": "2 – 0"
 }
 ],
@@ -739,6 +1311,57 @@
 -6
 ]
 ],
-"scorers": [],
-"fetched": "2026-12-01T18:51:34+00:00"
+"scorers": [
+[
+"Cheikh Cherif Gueye",
+"Diambars",
+4
+],
+[
+"Pape Cheikh Badiane",
+"US Gorée",
+3
+],
+[
+"Ibrahima Dione",
+"HLM Dakar",
+3
+],
+[
+"Moussa Diallo",
+"HLM Dakar",
+3
+],
+[
+"Alioune Diop Dieng",
+"Génération Foot",
+3
+],
+[
+"Abdou Manga",
+"Guédiawaye FC",
+3
+],
+[
+"Mamadou Diop",
+"Linguère",
+3
+],
+[
+"Aliou Diémé",
+"Casa Sports",
+2
+],
+[
+"Mouhamadou Goudiaby",
+"Wallydaan",
+2
+],
+[
+"Ibrahima Samb",
+"Wallydaan",
+2
+]
+],
+"fetched": "2026-12-01T18:52:45+00:00"
 }
