@@ -908,6 +908,8 @@ def render(store, sc=None, ldw=(None, None)):
             return (0, -d.timestamp())
         return (1, d.timestamp()) if upcoming else (2, -d.timestamp())
     rows.sort(key=order)
+    proba = l1_proba(sc)
+
     def tile(m, w):
         sc_ = [x.strip() for x in (m.get("score") or "").split("–")] if m.get("score") else ["", ""]
         if len(sc_) != 2:
@@ -916,10 +918,14 @@ def render(store, sc=None, ldw=(None, None)):
         if sc_[0].isdigit() and sc_[1].isdigit():
             win = (int(sc_[0]) > int(sc_[1])) - (int(sc_[0]) < int(sc_[1]))
         comp = m["comp"].replace("Ligue 1 SN · ", "Ligue 1 · ")
-        return (f'<div class="m{" lv" if w == "EN DIRECT" else ""}"><div class="c"><span>{e(comp)}</span>'
+        pr = proba.get((m["home"], m["away"])) if not m.get("score") and w != "EN DIRECT" else None
+        if pr:
+            sc_ = [f"{pr[0]} %", f"{pr[2]} %"]
+        return (f'<div class="m{" lv" if w == "EN DIRECT" else ""}{" hp" if pr else ""}"><div class="c"><span>{e(comp)}</span>'
                 + (f'<span class="live">{e(w)}</span>' if w == "EN DIRECT" else f'<span>{e(w)}</span>') + '</div>'
                 f'<div class="r{" w" if win > 0 else ""}"><span>{e(m["home"])}</span><b>{e(sc_[0])}</b></div>'
-                f'<div class="r{" w" if win < 0 else ""}"><span>{e(m["away"])}</span><b>{e(sc_[1])}</b></div></div>')
+                f'<div class="r{" w" if win < 0 else ""}"><span>{e(m["away"])}</span><b>{e(sc_[1])}</b></div>'
+                + (f'<div class="pn">Nul {pr[1]} % · estimation XibaarFoot</div>' if pr else "") + '</div>')
     scores = "".join(tile(m, w) for _, _, m, w in rows)
     if sc.get("matches"):
         scores += '<a class="m mall" href="ligue1.html"><span>Programme complet</span><span>Résultats · Classement · Buteurs</span><b>Voir la Ligue 1 →</b></a>'
@@ -1290,6 +1296,53 @@ header p{{margin:10px 0 0;color:#cfe8d6;font:800 11px Inter,sans-serif;letter-sp
 </body></html>"""
 
 
+
+# ---------------------------------------------------------------- estimations 1 N 2 (Ligue 1 sénégalaise)
+def l1_proba(sc):
+    """Modèle de Poisson simple sur les résultats de la saison : attaque/défense de chaque équipe,
+    lissées vers la moyenne (peu de matchs joués), avec l'avantage du terrain. Gratuit et automatique."""
+    played = []
+    for m in sc.get("matches") or []:
+        x = [t.strip() for t in (m.get("score") or "").split("–")]
+        if len(x) == 2 and x[0].isdigit() and x[1].isdigit():
+            played.append((m["home"], m["away"], int(x[0]), int(x[1])))
+    if len(played) < 10:
+        return {}
+    n = len(played)
+    mh = max(sum(p[2] for p in played) / n, 0.3)
+    ma = max(sum(p[3] for p in played) / n, 0.3)
+    st = {}
+    for h, a, gh, ga in played:
+        for t, gf, ga_, home in ((h, gh, ga, True), (a, ga, gh, False)):
+            r = st.setdefault(t, [0.0, 0.0, 0.0, 0.0])   # buts pour, attendus pour, buts contre, attendus contre
+            r[0] += gf; r[1] += mh if home else ma
+            r[2] += ga_; r[3] += ma if home else mh
+    K = 4.0   # lissage : équivaut à 4 matchs « moyens » ajoutés
+    att = {t: (r[0] + K * (mh + ma) / 2) / (r[1] + K * (mh + ma) / 2) for t, r in st.items()}
+    dfn = {t: (r[2] + K * (mh + ma) / 2) / (r[3] + K * (mh + ma) / 2) for t, r in st.items()}
+    import math
+    pois = lambda l, k: math.exp(-l) * l ** k / math.factorial(k)
+    out = {}
+    for m in sc.get("matches") or []:
+        if m.get("score"):
+            continue
+        h, a = m["home"], m["away"]
+        lh = mh * att.get(h, 1) * dfn.get(a, 1)
+        la = ma * att.get(a, 1) * dfn.get(h, 1)
+        p1 = pn = p2 = 0.0
+        for i in range(11):
+            for j in range(11):
+                q = pois(lh, i) * pois(la, j)
+                if i > j: p1 += q
+                elif i == j: pn += q
+                else: p2 += q
+        tot = p1 + pn + p2
+        v = [round(100 * p1 / tot), round(100 * pn / tot)]
+        v.append(100 - v[0] - v[1])
+        out[(h, a)] = v
+    return out
+
+
 def ordj(j):
     return f"{j}{'re' if j == 1 else 'e'} journée"
 
@@ -1311,6 +1364,8 @@ def ligue1_pages(sc, store=()):
     def dlabel(m):
         d = dt.datetime.fromisoformat(m["date"])
         return f"{JCOURT[d.weekday()]} {d.day} {MOIS[d.month - 1]}"
+
+    proba = l1_proba(sc)
 
     def row(m):
         """Match sur deux lignes (domicile / extérieur), score à droite, buteurs sous chaque équipe."""
@@ -1334,9 +1389,13 @@ def ligue1_pages(sc, store=()):
             cls = lambda x, y: " w" if x > y else (" l" if x < y else "")
             return (f'<li class="mx"><div class="tm{cls(a, b)}"><span>{e(m["home"])}</span><b>{a}</b></div>{scorers(m["home"])}'
                     f'<div class="tm{cls(b, a)}"><span>{e(m["away"])}</span><b>{b}</b></div>{scorers(m["away"])}</li>')
+        pr = proba.get((m["home"], m["away"]))
+        bar = (f'<div class="pr" aria-label="Estimation XibaarFoot : victoire {e(m["home"])} {pr[0]} %, nul {pr[1]} %, victoire {e(m["away"])} {pr[2]} %">'
+               f'<span class="p1" style="flex:{max(pr[0], 12)}">1 · {pr[0]} %</span><span class="pn" style="flex:{max(pr[1], 12)}">N · {pr[1]} %</span>'
+               f'<span class="p2" style="flex:{max(pr[2], 12)}">2 · {pr[2]} %</span></div>') if pr else ""
         return (f'<li class="mx up"><div class="tms"><div class="tm"><span>{e(m["home"])}</span></div>'
                 f'<div class="tm"><span>{e(m["away"])}</span></div></div>'
-                f'<div class="hr"><b>{d:%H:%M}</b><span>{JCOURT[d.weekday()]} {d.day} {MOIS[d.month - 1]}</span></div></li>')
+                f'<div class="hr"><b>{d:%H:%M}</b><span>{JCOURT[d.weekday()]} {d.day} {MOIS[d.month - 1]}</span></div>{bar}</li>')
 
     def jblock(j, open_=False, title=None):
         l = sorted(days[j], key=lambda m: m["date"])
@@ -1363,7 +1422,7 @@ nav a{{flex:none;color:#cfe8d6;text-decoration:none;font-weight:700;font-size:14
 h2{{font:800 20px/1.2 'Inter Tight',Inter,sans-serif;margin:22px 0 10px}}
 details{{background:#fff;border-radius:14px;margin-bottom:10px;box-shadow:0 1px 2px #0000000d}}summary{{cursor:pointer;list-style:none;padding:14px 16px;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:10px}}
 summary::-webkit-details-marker{{display:none}}summary span{{font-weight:500;color:#4b5a52;font-size:13px;margin-left:auto}}summary::after{{content:"›";transform:rotate(90deg);color:#9aa59f;font-size:20px;line-height:1}}details[open] summary::after{{transform:rotate(-90deg)}}
-ul{{list-style:none;margin:0;padding:0 14px 6px}}li{{padding:12px 0;border-top:1px solid #eef0ec}}.mx .tm{{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:15px;color:#13201a}}.mx .tm+.tm,.mx .gs+.tm{{margin-top:6px}}.mx .tm span{{min-width:0}}.mx .tm b{{flex:none;min-width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;background:#eef0ec;font:800 16px Inter,sans-serif;font-variant-numeric:tabular-nums}}.mx .tm.w{{font-weight:700}}.mx .tm.w b{{background:#13201a;color:#fff}}.mx .tm.l{{color:#4b5a52}}.mx .gs{{margin:3px 42px 0 0;font-size:12.5px;line-height:1.5;color:#4b5a52}}.mx .gs i{{font-style:normal;color:#7a867f;white-space:nowrap}}.mx .gs::before{{content:"⚽";font-size:10px;margin-right:5px;opacity:.7}}.mx.up{{display:flex;align-items:center;gap:12px}}.mx.up .tms{{flex:1;min-width:0}}.hr{{flex:none;text-align:center;background:#eef0ec;border-radius:10px;padding:6px 10px;min-width:64px}}.hr b{{display:block;font:800 15px/1.2 Inter,sans-serif}}.hr span{{font-size:11px;color:#4b5a52}}
+ul{{list-style:none;margin:0;padding:0 14px 6px}}li{{padding:12px 0;border-top:1px solid #eef0ec}}.mx .tm{{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:15px;color:#13201a}}.mx .tm+.tm,.mx .gs+.tm{{margin-top:6px}}.mx .tm span{{min-width:0}}.mx .tm b{{flex:none;min-width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;background:#eef0ec;font:800 16px Inter,sans-serif;font-variant-numeric:tabular-nums}}.mx .tm.w{{font-weight:700}}.mx .tm.w b{{background:#13201a;color:#fff}}.mx .tm.l{{color:#4b5a52}}.mx .gs{{margin:3px 42px 0 0;font-size:12.5px;line-height:1.5;color:#4b5a52}}.mx .gs i{{font-style:normal;color:#7a867f;white-space:nowrap}}.mx .gs::before{{content:"⚽";font-size:10px;margin-right:5px;opacity:.7}}.mx.up{{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}}.pr{{flex-basis:100%;display:flex;gap:3px;font:700 11.5px/1 Inter,sans-serif;font-variant-numeric:tabular-nums}}.pr span{{padding:6px 7px;border-radius:6px;white-space:nowrap;text-align:center}}.pr .p1{{background:#00853f;color:#fff}}.pr .pn{{background:#e3e7e1;color:#13201a}}.pr .p2{{background:#13201a;color:#fff}}.prn{{font-size:12.5px;color:#4b5a52;margin:-4px 0 10px}}.mx.up .tms{{flex:1;min-width:0}}.hr{{flex:none;text-align:center;background:#eef0ec;border-radius:10px;padding:6px 10px;min-width:64px}}.hr b{{display:block;font:800 15px/1.2 Inter,sans-serif}}.hr span{{font-size:11px;color:#4b5a52}}
 table{{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 1px 2px #0000000d;font-variant-numeric:tabular-nums;margin-top:16px}}
 th,td{{padding:10px 8px;text-align:center;border-bottom:1px solid #eef0ec}}th{{font-size:12px;color:#4b5a52;font-weight:600;background:#fafbf8}}td.tn{{text-align:left}}td small{{display:block;color:#4b5a52;font-size:12px}}
 tr:nth-child(-n+3) td:first-child{{color:#00853f;font-weight:800}}a.pl{{color:inherit;text-decoration:underline;text-decoration-color:#00853f66;text-underline-offset:3px}}a.pl:hover{{color:#00592a;text-decoration-color:#00853f}}td a.pl{{font-weight:600}}.note{{font-size:13px;color:#4b5a52;margin-top:22px}}.back{{display:inline-block;margin-top:12px;font-weight:700}}
@@ -1374,7 +1433,9 @@ tr:nth-child(-n+3) td:first-child{{color:#00853f;font-weight:800}}a.pl{{color:in
 <script>{{let c=null;try{{c=localStorage.getItem("xf_consent")}}catch(e){{}}if(c==="yes"){{window.dataLayer=window.dataLayer||[];window.gtag=function(){{dataLayer.push(arguments)}};gtag("js",new Date());gtag("config","G-DK4P33PS21");const s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id=G-DK4P33PS21";document.head.appendChild(s)}}</script>
 </body></html>"""
 
-    cal = (f'<h2>Prochaine journée</h2>{jblock(nxt, True, ordj(nxt)) if nxt else "<p>Calendrier à venir.</p>"}'
+    leg = ('<p class="prn">Estimations XibaarFoot (1 = victoire à domicile, N = nul, 2 = victoire à l&#39;extérieur), '
+           'calculées automatiquement à partir des résultats de la saison. Simple indication, pas un conseil de pari.</p>') if proba else ""
+    cal = (f'<h2>Prochaine journée</h2>{leg}{jblock(nxt, True, ordj(nxt)) if nxt else "<p>Calendrier à venir.</p>"}'
            + (f'<h2>Journées suivantes</h2>{"".join(jblock(j) for j in upcoming[1:])}' if len(upcoming) > 1 else "")
            + f'<h2>Résultats</h2>{"".join(jblock(j, i == 0) for i, j in enumerate(done)) or "<p>Aucun résultat pour l&#39;instant.</p>"}')
     trows = "".join(f'<tr><td>{i + 1}</td><td class="tn">{e(r[0])}</td><td>{r[1]}</td><td>{"+" if isinstance(r[3], int) and r[3] > 0 else ""}{r[3]}</td><td><b>{r[2]}</b></td></tr>'
