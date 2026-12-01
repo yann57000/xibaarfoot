@@ -391,9 +391,15 @@ TEAM_NAMES = {"US GORÉE": "US Gorée", "HLM DE DAKAR": "HLM Dakar", "ASC JARAAF
               "DAKAR SACRÉ COEUR": "Dakar Sacré-Cœur", "CASA SPORTS": "Casa Sports"}
 
 
+TEAM_FIX = {"Guelwaars Fc": "Guelwaars FC", "Ucst Port": "UCST Port", "As Bambey": "AS Bambey", "Asc Camberene": "ASC Cambérène",
+            "As Douanes": "AS Douanes", "Asc Saloum": "ASC Saloum", "Dakar Fc": "Dakar FC", "Amitie Fc": "Amitié FC", "Asfa": "ASFA",
+            "Teranga Sc": "Teranga SC", "Oslo": "Oslo FA", "Duc": "DUC", "Ngb": "NGB", "As Kaffrine": "AS Kaffrine"}
+
+
 def team(n):
     n = (n or "").strip()
-    return TEAM_NAMES.get(n.upper(), n.title())
+    t = TEAM_NAMES.get(n.upper(), n.title())
+    return TEAM_FIX.get(t, t)
 
 
 def parse_scoresn(raw, comp="Ligue 1 SN"):
@@ -1705,7 +1711,12 @@ def club_registry(sc, other):
     for r in sc.get("table") or []:
         reg[r[0]] = {"n": r[0], "lg": "Ligue 1"}
     for lg in ("Ligue 2", "National 1"):
-        for r in (other.get(lg) or {}).get("table") or []:
+        o = other.get(lg) or {}
+        for r in o.get("table") or []:
+            r[0] = team(r[0])
+        for m in o.get("matches") or []:
+            m["home"], m["away"] = team(m["home"]), team(m["away"])
+        for r in o.get("table") or []:
             if r[0] not in reg:
                 reg[r[0]] = {"n": r[0], "lg": lg}
         for c in cfg.get("leagues", {}).get(lg, []):

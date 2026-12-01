@@ -1,10 +1,7 @@
 {
- "_aide": "Clubs indexés. Ligue 1 et Ligue 2 sont complétées automatiquement par les classements Score.sn. Ajouter ici les clubs manquants (surtout National 1) : nom affiché, ville si connue. 'wiki' = titre exact de la page Wikipédia en français si la recherche automatique se trompe.",
+ "_aide": "Clubs indexés. Ligue 1 et Ligue 2 sont remplies automatiquement par les classements Score.sn. National 1 n'est pas sur Score.sn : ajouter les clubs ici, ex. {\"n\": \"ASC Thiès\", \"ville\": \"Thiès\"}. 'wiki' = titre exact de la page Wikipédia en français si la recherche automatique se trompe ou ne trouve rien.",
  "leagues": {
-  "Ligue 2": [
-   {"n": "Sonacos", "ville": "Diourbel"},
-   {"n": "ASC Cambérène", "ville": "Dakar"}
-  ],
+  "Ligue 2": [],
   "National 1": []
  },
  "fix": {}
