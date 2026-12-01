@@ -1,11 +1,11 @@
 {
- "run": "2026-12-01T15:30:51+00:00",
+ "run": "2026-12-01T15:40:40+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
    "ok": true,
    "items": 20,
-   "new": 0
+   "new": 1
   },
   {
    "source": "DSPORTS",
@@ -71,7 +71,7 @@
    "source": "AFRICA TOP SPORTS",
    "ok": true,
    "items": 10,
-   "new": 1
+   "new": 0
   },
   {
    "source": "13FOOTBALL",
@@ -227,7 +227,7 @@
    "source": "LIVEFOOT",
    "ok": true,
    "items": 30,
-   "new": 0
+   "new": 1
   },
   {
    "source": "LENSOIS",
