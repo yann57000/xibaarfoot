@@ -2223,6 +2223,13 @@ def main():
     mv = match_videos(scores, vstore)
     clubs = club_pages(scores, other, reg, club_wikidata(reg, offline), store, mv)
     write_site(page, n, store, player_news(offline), wa_page(store, scores), scores, mv, clubs)
+    if not offline:
+        try:
+            sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+            import cv
+            cv.probe(DATA)
+        except Exception as ex:
+            print("cv:", ex)
     ok = sum(1 for s in status if s["ok"])
     new = sum(s.get("new", 0) for s in status)
     print(f"{NOW:%Y-%m-%d %H:%M} · {ok}/{len(status)} sources OK · {new} nouveaux · {n} articles affichés")
