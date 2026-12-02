@@ -1,10 +1,11 @@
 {
- "run": "2026-12-02T03:20:42+00:00",
+ "run": "2026-12-02T03:26:46+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
-   "ok": false,
-   "error": "HTTPError: HTTP Error 403: Forbidden"
+   "ok": true,
+   "items": 20,
+   "new": 0
   },
   {
    "source": "DSPORTS",
@@ -20,9 +21,8 @@
   },
   {
    "source": "GALSENFOOT",
-   "ok": true,
-   "items": 10,
-   "new": 3
+   "ok": false,
+   "error": "URLError: <urlopen error timed out>"
   },
   {
    "source": "SPORT221",
@@ -92,9 +92,8 @@
   },
   {
    "source": "LE QUOTIDIEN",
-   "ok": true,
-   "items": 10,
-   "new": 0
+   "ok": false,
+   "error": "HTTPError: HTTP Error 403: Forbidden"
   },
   {
    "source": "EMEDIA",
@@ -146,9 +145,8 @@
   },
   {
    "source": "ALLAFRICA",
-   "ok": true,
-   "items": 30,
-   "new": 0
+   "ok": false,
+   "error": "URLError: <urlopen error [Errno 111] Connection refused>"
   },
   {
    "source": "AFRIK-FOOT",
