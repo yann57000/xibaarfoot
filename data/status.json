@@ -1,10 +1,11 @@
 {
- "run": "2026-12-02T20:17:41+00:00",
+ "run": "2026-12-02T20:20:16+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
-   "ok": false,
-   "error": "HTTPError: HTTP Error 403: Forbidden"
+   "ok": true,
+   "items": 20,
+   "new": 0
   },
   {
    "source": "DSPORTS",
@@ -16,7 +17,7 @@
    "source": "SUNUSPORT",
    "ok": true,
    "items": 10,
-   "new": 2
+   "new": 1
   },
   {
    "source": "GALSENFOOT",
@@ -34,7 +35,7 @@
    "source": "SENEGO",
    "ok": true,
    "items": 40,
-   "new": 1
+   "new": 0
   },
   {
    "source": "SENENEWS",
@@ -146,8 +147,9 @@
   },
   {
    "source": "ALLAFRICA",
-   "ok": false,
-   "error": "URLError: <urlopen error [Errno 111] Connection refused>"
+   "ok": true,
+   "items": 30,
+   "new": 0
   },
   {
    "source": "AFRIK-FOOT",
@@ -158,7 +160,7 @@
   {
    "source": "FOOT MERCATO",
    "ok": true,
-   "items": 49,
+   "items": 48,
    "new": 0
   },
   {
