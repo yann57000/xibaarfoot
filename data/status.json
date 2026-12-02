@@ -1,5 +1,5 @@
 {
- "run": "2026-12-02T13:30:48+00:00",
+ "run": "2026-12-02T13:40:34+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -149,7 +149,7 @@
    "source": "ALLAFRICA",
    "ok": true,
    "items": 30,
-   "new": 2
+   "new": 0
   },
   {
    "source": "AFRIK-FOOT",
@@ -207,8 +207,9 @@
   },
   {
    "source": "LE 10 SPORT",
-   "ok": false,
-   "error": "HTTPError: HTTP Error 403: Forbidden"
+   "ok": true,
+   "items": 20,
+   "new": 0
   },
   {
    "source": "BUT!",
@@ -226,7 +227,7 @@
    "source": "LIVEFOOT",
    "ok": true,
    "items": 30,
-   "new": 1
+   "new": 8
   },
   {
    "source": "LENSOIS",
