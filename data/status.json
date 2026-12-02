@@ -1,23 +1,23 @@
 {
- "run": "2026-12-02T15:20:41+00:00",
+ "run": "2026-12-02T15:30:53+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
    "ok": true,
    "items": 20,
-   "new": 0
+   "new": 1
   },
   {
    "source": "DSPORTS",
    "ok": true,
    "items": 20,
-   "new": 1
+   "new": 0
   },
   {
    "source": "SUNUSPORT",
    "ok": true,
    "items": 10,
-   "new": 2
+   "new": 1
   },
   {
    "source": "GALSENFOOT",
