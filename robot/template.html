@@ -203,7 +203,7 @@ main .une a:hover .t{text-decoration:underline;text-decoration-thickness:2px;tex
 
 @media(max-width:900px){.une-d{display:none}.une-m{display:block;margin:6px 0 10px;padding:14px 16px;background:var(--card);border-radius:14px;box-shadow:0 1px 2px #0000000d,0 6px 18px #00000012}
 .une-m .t{margin-top:8px;font-size:16px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.une-m .by{display:none}.wa-box{display:none}}
-@media(max-width:900px){main.wrap{grid-template-columns:minmax(0,1fr)}.lds-d{display:none}.lds-m{display:block;margin:0 0 12px}}
+@media(max-width:900px){main.wrap{grid-template-columns:minmax(0,1fr)}.lds-d{display:none}.lds-m{display:block;margin:0 0 12px}#feed .lds-m{margin:14px 0 6px}}
 @media(max-width:600px){.top{padding:12px 0 10px;gap:10px}.logo small{display:none}.logo{font-size:34px}.logo .mark{width:40px}
 .search input{height:40px}nav.scroll{padding-bottom:12px}nav button{height:36px;font-size:14px;padding:0 13px}
 .scores .wrap{padding-top:8px;padding-bottom:8px}.m{padding:6px 10px}
@@ -351,7 +351,9 @@ function render(){
     `<p class="note">${list.length?list.length+" article"+(list.length>1?"s":"")+" sur les 60 derniers jours, ci-dessous.":"Aucun article pour l'instant : ils apparaîtront ici dès qu'un média en parle."}</p>`+
     `<div class="pl"><a href="https://news.google.com/search?q=${encodeURIComponent((p.n+" "+p.c).trim())}&hl=fr" target="_blank" rel="noopener">Toutes ses actus sur le web</a></div></div>`}).join("");
   const web=k?`<a class="inl" href="https://news.google.com/search?q=${encodeURIComponent(q.trim()+" football")}&hl=fr" target="_blank" rel="noopener"><span>Chercher « ${esc(q.trim())} » sur tout le web</span><span>Google Actus ›</span></a>`:"";
+  const LM=document.querySelector(".lds-m");if(LM&&$("feed").contains(LM))$("feed").before(LM);
   $("feed").innerHTML=cards+web+(html||(best.length?"":`<p class="empty">Aucune actu pour « ${esc(q)} » sur les 60 derniers jours.</p>`));
+  if(LM){const its=$("feed").querySelectorAll("article.item");if(its.length>3)its[2].after(LM)}
   $("title").textContent=cat==="Tout"?"Le fil du foot sénégalais":cat;
   const IC={"cal": "<svg viewBox=\"0 0 24 24\"><rect x=\"3.5\" y=\"5\" width=\"17\" height=\"15\" rx=\"3\"/><path d=\"M3.5 10h17M8 3v4M16 3v4\"/></svg>", "tab": "<svg viewBox=\"0 0 24 24\"><path d=\"M5 20V11M12 20V5M19 20v-7\"/></svg>", "ball": "<svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"m12 7.5 3.8 2.8-1.5 4.4H9.7l-1.5-4.4z\"/></svg>", "news": "<svg viewBox=\"0 0 24 24\"><rect x=\"4\" y=\"4.5\" width=\"16\" height=\"15\" rx=\"2.5\"/><path d=\"M8 9h8M8 12.5h8M8 16h5\"/></svg>", "globe": "<svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M3.5 12h17M12 3.5c2.5 2.6 3.6 5.4 3.6 8.5s-1.1 5.9-3.6 8.5c-2.5-2.6-3.6-5.4-3.6-8.5S9.5 6.1 12 3.5z\"/></svg>"};
   const HUB={"Ligue 1 & foot local":[["ligue1.html","cal","Programme","Calendrier"],["ligue1-classement.html","tab","Classement",D.L1LEAD?"Leader : "+D.L1LEAD:"Ligue 1"],["ligue1-buteurs.html","ball","Buteurs","Top saison"],["ligue1-actu.html","news","Toute l'actu","Articles L1"]],
