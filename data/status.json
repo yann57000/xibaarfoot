@@ -1,5 +1,5 @@
 {
- "run": "2026-12-02T09:20:39+00:00",
+ "run": "2026-12-02T09:30:49+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -63,8 +63,9 @@
   },
   {
    "source": "ENQUÊTE+",
-   "ok": false,
-   "error": "HTTPError: HTTP Error 500: Service unavailable (with message)"
+   "ok": true,
+   "items": 10,
+   "new": 0
   },
   {
    "source": "AFRICA TOP SPORTS",
@@ -226,7 +227,7 @@
    "source": "LIVEFOOT",
    "ok": true,
    "items": 30,
-   "new": 0
+   "new": 1
   },
   {
    "source": "LENSOIS",
