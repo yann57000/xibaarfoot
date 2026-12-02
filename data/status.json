@@ -1,5 +1,5 @@
 {
- "run": "2026-12-02T14:43:08+00:00",
+ "run": "2026-12-02T14:47:06+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -119,7 +119,7 @@
    "source": "REWMI",
    "ok": true,
    "items": 10,
-   "new": 1
+   "new": 0
   },
   {
    "source": "DAKARMATIN",
