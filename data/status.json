@@ -1,11 +1,11 @@
 {
- "run": "2026-12-02T10:01:00+00:00",
+ "run": "2026-12-02T10:10:38+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
    "ok": true,
    "items": 20,
-   "new": 0
+   "new": 1
   },
   {
    "source": "DSPORTS",
@@ -47,7 +47,7 @@
    "source": "DAKARACTU",
    "ok": true,
    "items": 20,
-   "new": 1
+   "new": 0
   },
   {
    "source": "XALIMA",
@@ -57,9 +57,8 @@
   },
   {
    "source": "LE SOLEIL",
-   "ok": true,
-   "items": 24,
-   "new": 0
+   "ok": false,
+   "error": "TimeoutError: The read operation timed out"
   },
   {
    "source": "ENQUÊTE+",
@@ -83,7 +82,7 @@
    "source": "PRESSAFRIK",
    "ok": true,
    "items": 20,
-   "new": 0
+   "new": 1
   },
   {
    "source": "SENEPLUS",
