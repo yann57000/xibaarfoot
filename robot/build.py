@@ -969,7 +969,7 @@ def render(store, sc=None, ldw=(None, None)):
          "isPartOf": {"@id": SITE + "#site"}, "dateModified": NOW.isoformat(),
          "mainEntity": {"@type": "ItemList", "itemListElement": [
              {"@type": "ListItem", "position": i + 1, "url": n[5], "name": n[2]} for i, n in enumerate(news[:20])]}}]}
-    data = {"CATS": CATS, "NEWS": news, "PLAYERS": [{**p, "c": p["c"] or ("" if p["n"] in CLUB_DISTRUST else CLUBS.get(p["n"], ""))} for p in PLAYERS_DIR], "LIONS": [], "CLUBS": CLUBS_DIR, "L1LEAD": (sc.get("table") or [[""]])[0][0], "DAYS": days, "COUNT": upd, "UPD": NOW.isoformat()}
+    data = {"CATS": CATS, "NEWS": news, "PLAYERS": [{**p, "c": p["c"] or ("" if p["n"] in CLUB_DISTRUST else CLUBS.get(p["n"], ""))} for p in PLAYERS_DIR], "LIONS": [], "CLUBS": CLUBS_DIR, "L1LEAD": (sc.get("table") or [[""]])[0][0], "LLOC": lion_card(ldw[1], "loc") if ldw and ldw[1] else "", "DAYS": days, "COUNT": upd, "UPD": NOW.isoformat()}
     cdays = max(0, (dt.date(2027, 6, 19) - NOW.date()).days)
 
     page = open(os.path.join(ROBOT, "template.html"), encoding="utf-8").read()
@@ -1569,6 +1569,10 @@ table{{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;ov
 th,td{{padding:10px 8px;text-align:center;border-bottom:1px solid #eef0ec}}th{{font-size:12px;color:#4b5a52;font-weight:600;background:#fafbf8}}td.tn{{text-align:left}}td small{{display:block;color:#4b5a52;font-size:12px}}
 tr:nth-child(-n+3) td:first-child{{color:#00853f;font-weight:800}}a.pl{{color:inherit;text-decoration:underline;text-decoration-color:#00853f66;text-underline-offset:3px}}a.pl:hover{{color:#00592a;text-decoration-color:#00853f}}td a.pl{{font-weight:600}}.note{{font-size:13px;color:#4b5a52;margin-top:22px}}.back{{display:inline-block;margin-top:12px;font-weight:700}}
 {NEWS_CSS}{VD_CSS}
+.llc{{display:flex;align-items:center;gap:12px;background:#13201a;color:#fff;border-radius:16px;padding:10px 14px 10px 10px;margin:18px 0 0;text-decoration:none}}
+.llc img{{width:64px;height:64px;border-radius:12px;object-fit:cover;object-position:50% 15%;display:block}}.llc span{{flex:1;min-width:0;display:flex;flex-direction:column}}
+.llc small{{font:800 10.5px/1.2 Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#fdef42}}.llc b{{font:800 20px/1.2 'Inter Tight',Inter,sans-serif}}
+.llc em{{font-style:normal;font-size:13px;color:#cfe8d6}}.llc i{{font-style:normal;font-size:26px;color:#fdef42}}
 </style></head>
 <body><header><div class="in"><a class="lg" href="./">Xibaar<span>Foot</span></a><p>Sénégal · Ligue 1 · 2026-2027</p><h1>{e(h1)}</h1><nav>{nav}</nav></div></header>
 <main>{body}<p class="note">{"Articles repris des médias sportifs" if active == "ligue1-actu.html" else "Données : Score.sn"} · mise à jour automatique toutes les 10 minutes.</p><a class="back" href="./">← Toute l'actu du foot sénégalais</a></main>
@@ -1584,10 +1588,18 @@ tr:nth-child(-n+3) td:first-child{{color:#00853f;font-weight:800}}a.pl{{color:in
                     for i, r in enumerate(sc.get("table") or []))
     cla = (f'<h2>{"Après la " + ordj(jmax) if jmax else "Classement"}</h2>'
            f'<table><thead><tr><th>#</th><th style="text-align:left">Équipe</th><th>J</th><th>Diff</th><th>Pts</th></tr></thead><tbody>{trows}</tbody></table>')
+    lloc_card = ""
+    if lion_loc:
+        im = lion_img(lion_loc["n"])
+        st_ = lion_loc.get("stats") or []
+        lloc_card = (f'<a class="llc" href="lions/{e(lion_slug(wk, lion_loc))}.html">'
+                     + (f'<picture><source srcset="{im}.webp" type="image/webp"><img src="{im}.jpg" alt="" loading="lazy"></picture>' if im else "")
+                     + f'<span><small>🦁 Lion local de la semaine</small><b>{e(lion_loc["n"])}</b><em>{e(lion_loc.get("c", ""))}'
+                     + (f' · {e(st_[0][0])} {e(st_[0][1])}' if st_ else "") + '</em></span><i>›</i></a>')
     pages = {
         "ligue1-actu.html": shell("ligue1-actu.html", "Ligue 1 sénégalaise : toute l'actu", "Actu de la Ligue 1",
                                   "Toute l'actualité de la Ligue 1 sénégalaise et du foot local : clubs, joueurs, matchs, mise à jour automatiquement.",
-                                  "ligue1-actu.html", news_list(cat_items(store, "Ligue 1 & foot local"))),
+                                  "ligue1-actu.html", lloc_card + news_list(cat_items(store, "Ligue 1 & foot local"))),
         "ligue1.html": shell("ligue1.html", "Ligue 1 sénégalaise : calendrier et résultats", "Calendrier & résultats",
                              "Programme de la prochaine journée et résultats de toutes les journées de la Ligue 1 sénégalaise, avec les buteurs.", "ligue1.html", cal),
         "ligue1-classement.html": shell("ligue1-classement.html", "Classement de la Ligue 1 sénégalaise", "Classement",
