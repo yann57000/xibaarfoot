@@ -1,5 +1,5 @@
 {
- "run": "2026-12-02T20:55:30+00:00",
+ "run": "2026-12-02T21:01:00+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -83,7 +83,7 @@
    "source": "PRESSAFRIK",
    "ok": true,
    "items": 20,
-   "new": 1
+   "new": 0
   },
   {
    "source": "SENEPLUS",
@@ -155,7 +155,7 @@
    "source": "AFRIK-FOOT",
    "ok": true,
    "items": 20,
-   "new": 1
+   "new": 0
   },
   {
    "source": "FOOT MERCATO",
@@ -227,7 +227,7 @@
    "source": "LIVEFOOT",
    "ok": true,
    "items": 30,
-   "new": 2
+   "new": 1
   },
   {
    "source": "LENSOIS",
