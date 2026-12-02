@@ -1,5 +1,5 @@
 {
- "run": "2026-12-02T10:50:35+00:00",
+ "run": "2026-12-02T11:01:09+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -57,14 +57,14 @@
   },
   {
    "source": "LE SOLEIL",
-   "ok": false,
-   "error": "URLError: <urlopen error _ssl.c:994: The handshake operation timed out>"
+   "ok": true,
+   "items": 24,
+   "new": 0
   },
   {
    "source": "ENQUÊTE+",
-   "ok": true,
-   "items": 10,
-   "new": 0
+   "ok": false,
+   "error": "HTTPError: HTTP Error 500: Service unavailable (with message)"
   },
   {
    "source": "AFRICA TOP SPORTS",
@@ -146,9 +146,8 @@
   },
   {
    "source": "ALLAFRICA",
-   "ok": true,
-   "items": 30,
-   "new": 0
+   "ok": false,
+   "error": "URLError: <urlopen error [Errno 111] Connection refused>"
   },
   {
    "source": "AFRIK-FOOT",
