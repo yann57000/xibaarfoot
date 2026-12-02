@@ -2136,7 +2136,11 @@ def write_site(page, n, store=(), pnews=None, wa="", sc=None, mv=None, clubs=Non
     with open(os.path.join(OUT, "index.html"), "w", encoding="utf-8") as f:
         f.write(page)
     for f in os.listdir(os.path.join(ROOT, "static")):
-        shutil.copy(os.path.join(ROOT, "static", f), OUT)
+        src = os.path.join(ROOT, "static", f)
+        if os.path.isdir(src):          # ex. static/cv/<joueur>/ : pages privées (noindex, hors sitemap)
+            shutil.copytree(src, os.path.join(OUT, f))
+        else:
+            shutil.copy(src, OUT)
     with open(os.path.join(OUT, "CNAME"), "w") as f:
         f.write(DOMAIN + "\n")
     with open(os.path.join(OUT, "robots.txt"), "w") as f:
