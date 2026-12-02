@@ -1,11 +1,11 @@
 {
- "run": "2026-12-02T10:10:38+00:00",
+ "run": "2026-12-02T10:20:36+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
    "ok": true,
    "items": 20,
-   "new": 1
+   "new": 0
   },
   {
    "source": "DSPORTS",
@@ -23,7 +23,7 @@
    "source": "GALSENFOOT",
    "ok": true,
    "items": 10,
-   "new": 3
+   "new": 5
   },
   {
    "source": "SPORT221",
@@ -82,7 +82,7 @@
    "source": "PRESSAFRIK",
    "ok": true,
    "items": 20,
-   "new": 1
+   "new": 0
   },
   {
    "source": "SENEPLUS",
