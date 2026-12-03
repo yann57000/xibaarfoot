@@ -1730,9 +1730,9 @@ tr:nth-child(-n+3) td:first-child{{color:#00853f;font-weight:800}}a.pl{{color:in
     pages = {} if not l1 else {
         "ligue1-actu.html": shell("ligue1-actu.html", "Ligue 1 sénégalaise : toute l'actu", "Actu de la Ligue 1",
                                   "Toute l'actualité de la Ligue 1 sénégalaise et du foot local : clubs, joueurs, matchs, mise à jour automatiquement.",
-                                  "ligue1-actu.html", lloc_card + news_list(cat_items(store, "Ligue 1 & foot local")))}
+                                  "ligue1-actu.html", lloc_card + videos_block(sc) + news_list(cat_items(store, "Ligue 1 & foot local")))}
     pages[f"{pre}.html"] = shell(f"{pre}.html", f"Ligue {lg} sénégalaise : calendrier et résultats", "Calendrier & résultats",
-                                 f"Programme de la prochaine journée et résultats de toutes les journées de la Ligue {lg} sénégalaise, avec les buteurs.", f"{pre}.html", cal)
+                                 f"Programme de la prochaine journée et résultats de toutes les journées de la Ligue {lg} sénégalaise, avec les buteurs et les buts en vidéo.", f"{pre}.html", (videos_block(sc, 4) if l1 else "") + cal)
     pages[f"{pre}-classement.html"] = shell(f"{pre}-classement.html", f"Classement de la Ligue {lg} sénégalaise", "Classement",
                                             f"Classement de la Ligue {lg} sénégalaise, mis à jour automatiquement après chaque match.", f"{pre}-classement.html", cla)
     if scor:
@@ -1784,12 +1784,64 @@ def get_videos(sc, offline=False):
                 if vid and tit and vid.group(1) not in store["vids"]:
                     store["vids"][vid.group(1)] = {"t": html.unescape(tit.group(1)).strip(), "d": pub.group(1) if pub else "", "ch": ch}
                     n_new += 1
+        n_new += facebook_videos(store)
         with open(path, "w", encoding="utf-8") as f:
             json.dump(store, f, ensure_ascii=False, indent=0)
         status = {"source": "YOUTUBE (résumés)", "ok": True, "items": len(store["vids"]), "new": n_new}
     except Exception as ex:
         status["error"] = f"{type(ex).__name__}: {ex}"[:200]
     return store, status
+
+
+FB_UA = "facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)"
+
+
+def fb_meta(url):
+    """Titre, image et adresse définitive d'une vidéo Facebook (Facebook sert ces infos aux robots d'aperçu)."""
+    req = urllib.request.Request(url, headers={"User-Agent": FB_UA, "Accept-Language": "fr-FR,fr;q=0.9"})
+    with urllib.request.urlopen(req, timeout=25) as r:
+        final, raw = r.geturl(), r.read().decode("utf-8", "replace")
+    og = lambda k: (re.search(r'<meta[^>]+property="og:%s"[^>]+content="([^"]*)"' % k, raw) or
+                    re.search(r'<meta[^>]+content="([^"]*)"[^>]+property="og:%s"' % k, raw))
+    get = lambda k: html.unescape(og(k).group(1)).strip() if og(k) else ""
+    canon = get("url") or final
+    if "/login" in canon or "facebook.com" not in canon:
+        canon = final if "/login" not in final else url
+    pub = re.search(r'"(?:publish_time|creation_time)":(\d{9,11})', raw)
+    return {"t": get("title") or get("description")[:120], "desc": get("description"), "img": get("image"), "url": canon,
+            "d": dt.datetime.fromtimestamp(int(pub.group(1)), dt.timezone.utc).isoformat() if pub else ""}
+
+
+def facebook_videos(store):
+    """Vidéos Facebook ajoutées à la main dans robot/videos.json (« facebook »). Le robot récupère titre et date,
+    puis les rattache au bon match comme les résumés YouTube. Champ « match » facultatif pour forcer le match."""
+    n = 0
+    for it in load(os.path.join(ROBOT, "videos.json"), {}).get("facebook", []):
+        it = {"url": it} if isinstance(it, str) else it
+        url = (it.get("url") or "").strip()
+        if not url:
+            continue
+        key = "fb:" + url
+        v = store["vids"].get(key)
+        if v and v.get("ok"):
+            v["t"] = it.get("match") or v.get("ft") or v["t"]
+            continue
+        v = v or {"t": "", "d": NOW.isoformat(), "ch": "facebook", "src": url, "tries": 0}
+        n += 0 if key in store["vids"] else 1
+        try:
+            meta = fb_meta(url)
+            v.update({"ft": meta["t"], "img": meta["img"], "src": meta["url"] or url, "ok": True})
+            if meta["d"]:
+                v["d"] = meta["d"]
+        except Exception as ex:
+            v["tries"] = v.get("tries", 0) + 1
+            v["ok"] = v["tries"] >= 6          # après 6 essais, on garde la vidéo telle quelle
+            print("   facebook :", url, ex)
+        if it.get("date"):
+            v["d"] = it["date"]
+        v["t"] = it.get("match") or v.get("ft") or "Les buts en vidéo"
+        store["vids"][key] = v
+    return n
 
 
 def match_videos(sc, vstore):
@@ -1819,27 +1871,64 @@ def match_videos(sc, vstore):
     return out
 
 
+VIDS = {}   # data/videos.json « vids » (rempli dans main) : pour retrouver la source d'une vidéo Facebook
+
+
+def vsrc(vid):
+    """Adresse du lecteur intégré (YouTube ou Facebook)."""
+    if vid.startswith("fb:"):
+        u = (VIDS.get(vid) or {}).get("src") or vid[3:]
+        return "https://www.facebook.com/plugins/video.php?href=" + urllib.parse.quote(u, safe="") + "&show_text=false&autoplay=true"
+    return f"https://www.youtube-nocookie.com/embed/{vid}?autoplay=1"
+
+
+def vthumb(vid):
+    if vid.startswith("fb:"):
+        return (VIDS.get(vid) or {}).get("img") or ""
+    return f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg"
+
+
 def yt_embed(vid, title, cls="vd"):
-    """Vignette cliquable : le lecteur YouTube ne se charge qu'au clic (page rapide)."""
-    return (f'<button type="button" class="{cls}" data-v="{e(vid)}" aria-label="Voir le résumé : {e(title)}" '
-            f'onclick="this.outerHTML=\'<div class=&quot;{cls} on&quot;><iframe src=&quot;https://www.youtube-nocookie.com/embed/\'+this.dataset.v+\'?autoplay=1&quot; '
-            f'title=&quot;Résumé&quot; allow=&quot;autoplay; encrypted-media; picture-in-picture&quot; allowfullscreen></iframe></div>\'">'
-            f'<img src="https://i.ytimg.com/vi/{e(vid)}/hqdefault.jpg" alt="" loading="lazy"><span class="pl">▶</span>'
-            f'<span class="cap">Résumé vidéo · {e(title)}</span></button>')
+    """Vignette cliquable : le lecteur (YouTube ou Facebook) ne se charge qu'au clic (page rapide)."""
+    th = vthumb(vid)
+    lab = "Les buts en vidéo" if vid.startswith("fb:") else "Résumé vidéo"
+    return (f'<button type="button" class="{cls}" data-v="{e(vsrc(vid))}" aria-label="Voir la vidéo : {e(title)}" '
+            f'onclick="this.outerHTML=\'<div class=&quot;{cls} on&quot;><iframe src=&quot;\'+this.dataset.v+\'&quot; '
+            f'title=&quot;Vidéo&quot; allow=&quot;autoplay; encrypted-media; picture-in-picture; web-share&quot; allowfullscreen></iframe></div>\'">'
+            + (f'<img src="{e(th)}" alt="" loading="lazy" referrerpolicy="no-referrer">' if th else '<span class="ph0">⚽</span>')
+            + f'<span class="pl">▶</span><span class="cap">{lab}{" · " + e(title) if title != lab else ""}</span></button>')
 
 
 def yt_pill(vid, title):
     """Petit bouton « ▶ Résumé vidéo » qui ouvre le lecteur à sa place."""
-    return (f'<button type="button" class="vp" data-v="{e(vid)}" aria-label="Voir le résumé : {e(title)}" '
-            f'onclick="this.outerHTML=\'<div class=&quot;vd on&quot;><iframe src=&quot;https://www.youtube-nocookie.com/embed/\'+this.dataset.v+\'?autoplay=1&quot; '
-            f'title=&quot;Résumé&quot; allow=&quot;autoplay; encrypted-media; picture-in-picture&quot; allowfullscreen></iframe></div>\'">▶ Résumé vidéo</button>')
+    return (f'<button type="button" class="vp" data-v="{e(vsrc(vid))}" aria-label="Voir la vidéo : {e(title)}" '
+            f'onclick="this.outerHTML=\'<div class=&quot;vd on&quot;><iframe src=&quot;\'+this.dataset.v+\'&quot; '
+            f'title=&quot;Vidéo&quot; allow=&quot;autoplay; encrypted-media; picture-in-picture; web-share&quot; allowfullscreen></iframe></div>\'">'
+            f'▶ {"Les buts en vidéo" if vid.startswith("fb:") else "Résumé vidéo"}</button>')
+
+
+def videos_block(sc, n=6):
+    """« Les buts en vidéo » : dernières vidéos de Ligue 1 (Facebook et YouTube), en tête des pages Ligue 1."""
+    vids = sorted(VIDS.items(), key=lambda kv: kv[1].get("d", ""), reverse=True)
+    linked = set(match_videos(sc, {"vids": VIDS}).values())   # YouTube : seulement les vidéos rattachées à un match
+    out = []
+    for vid, v in vids:
+        if not vid.startswith("fb:") and vid not in linked:
+            continue
+        out.append(yt_embed(vid, v["t"]))
+        if len(out) >= n:
+            break
+    if not out:
+        return ""
+    return ('<h2 class="dl">⚽ Les buts en vidéo</h2><div class="vgrid">' + "".join(out) + "</div>")
 
 
 VD_CSS = (".vd{display:block;position:relative;width:100%;aspect-ratio:16/9;border:0;padding:0;margin:10px 0 0;border-radius:12px;overflow:hidden;background:#13201a;cursor:pointer}"
           ".vd img{width:100%;height:100%;object-fit:cover;opacity:.85}.vd .pl{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;"
           "background:#fdef42;color:#00592a;font-size:24px;display:flex;align-items:center;justify-content:center;padding-left:4px;box-shadow:0 4px 18px #0006}"
           ".vd .cap{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 9px;background:linear-gradient(#0000,#000c);color:#fff;font:600 12.5px/1.3 Inter,sans-serif;text-align:left}"
-          ".vd.on iframe{width:100%;height:100%;border:0;display:block}")
+          ".vd.on iframe{width:100%;height:100%;border:0;display:block}.vd .ph0{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:64px;opacity:.25;background:#00592a}"
+          ".vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}.vgrid .vd{margin:0}")
 VD_CSS += (".vp{display:inline-flex;align-items:center;gap:6px;margin-top:8px;border:0;border-radius:16px;padding:6px 12px;background:#fdef42;color:#00592a;font:700 12.5px Inter,sans-serif;cursor:pointer}.vp:hover{background:#fff4a3}.vd.on{margin-top:8px}")
 
 
@@ -2630,6 +2719,7 @@ def main():
     page, n = render(store, scores, lions_of_week(store, offline, scores))
     vstore, vst = get_videos(scores, offline)
     status.append(vst)
+    VIDS.update(vstore.get("vids", {}))
     mv = match_videos(scores, vstore)
     clubs = club_pages(scores, other, reg, club_wikidata(reg, offline), store, mv)
     write_site(page, n, store, player_news(offline), wa_page(store, scores), scores, mv, clubs)

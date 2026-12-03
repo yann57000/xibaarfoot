@@ -1,4 +1,11 @@
 {
- "_aide": "Chaînes YouTube surveillées pour les résumés de Ligue 1 (identifiant @ de la chaîne). Ajouter les chaînes des clubs ici.",
- "channels": ["@lsfptv996"]
+ "_aide": "Chaînes YouTube surveillées pour les résumés de Ligue 1 (identifiant @ de la chaîne). Ajouter les chaînes des clubs ici. « facebook » : coller les liens des vidéos de buts (le robot trouve le titre et le match tout seul ; « match » facultatif pour le forcer, ex. \"Jaraaf - US Gorée\").",
+ "channels": [
+  "@lsfptv996"
+ ],
+ "facebook": [
+  {
+   "url": "https://www.facebook.com/share/v/1J8QW7PAMZ/"
+  }
+ ]
 }
