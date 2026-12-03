@@ -1,5 +1,5 @@
 {
- "run": "2026-12-03T20:01:16+00:00",
+ "run": "2026-12-03T20:10:52+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -59,7 +59,7 @@
    "source": "LE SOLEIL",
    "ok": true,
    "items": 24,
-   "new": 0
+   "new": 1
   },
   {
    "source": "ENQUÊTE+",
