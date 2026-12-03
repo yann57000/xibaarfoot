@@ -45,9 +45,12 @@ def current_slot(now):
 
 
 # ---------------------------------------------------------------- image
-def _font(w, size):
+def _font(w, size, disp=False):
     from PIL import ImageFont
-    return ImageFont.truetype(os.path.join(FONTS, f"Inter-{w}.otf"), size)
+    f = f"InterDisplay-{w}.otf" if disp else f"Inter-{w}.otf"
+    if not os.path.exists(os.path.join(FONTS, f)):
+        f = "Inter-ExtraBold.otf"
+    return ImageFont.truetype(os.path.join(FONTS, f), size)
 
 
 def _wrap(d, text, font, width):
@@ -65,44 +68,128 @@ def _wrap(d, text, font, width):
     return lines
 
 
-def draw(label, items, path, big=False):
-    """Carte 1080×1350 (format Instagram 4:5) aux couleurs XibaarFoot."""
+TAGS_CAT = {"🦁": ("LIONS", (227, 27, 35)), "🌍": ("INTERNATIONAL", (37, 99, 235)), "🇸🇳": ("LIGUE 1", (0, 133, 63)),
+            "🔁": ("MERCATO", (234, 88, 12)), "🌱": ("JEUNES", (22, 163, 74)), "👩": ("FÉMININ", (190, 24, 93)),
+            "🏖": ("BEACH SOCCER", (14, 165, 233)), "⚽": ("BUT", (0, 133, 63))}
+G, Y, R, DK, PALE = (0, 89, 42), (253, 239, 66), (227, 27, 35), (19, 32, 26), (207, 232, 214)
+
+
+def _frame(title, sub):
+    """Fond commun : drapeau, logo, gros titre, bandeau bas."""
     from PIL import Image, ImageDraw
     W, H = 1080, 1350
-    G, Y, DK = (0, 89, 42), (253, 239, 66), (19, 32, 26)
     im = Image.new("RGB", (W, H), G)
     d = ImageDraw.Draw(im)
+    # filigrane
+    fw = _font("Black", 420, disp=True)
+    d.text((-40, 760), "XF", font=fw, fill=(4, 99, 50))
+    # drapeau
+    for i, c in enumerate(((0, 133, 63), Y, R)):
+        d.rectangle((i * W // 3, 0, (i + 1) * W // 3, 14), fill=c)
     # logo
-    x0, y0 = 70, 70
-    d.rounded_rectangle((x0, y0, x0 + 92, y0 + 70), 20, fill=Y)
-    d.polygon([(x0 + 16, y0 + 64), (x0 + 9, y0 + 92), (x0 + 40, y0 + 70)], fill=Y)
-    d.ellipse((x0 + 22, y0 + 10, x0 + 70, y0 + 58), fill="white", outline=DK, width=3)
-    d.regular_polygon((x0 + 46, y0 + 35, 9), 5, rotation=0, fill=DK)
-    f = _font("ExtraBold", 54)
-    d.text((x0 + 116, y0 + 6), "Xibaar", font=f, fill="white")
-    d.text((x0 + 116 + d.textlength("Xibaar", font=f), y0 + 6), "Foot", font=f, fill=Y)
-    # étiquette
-    fl = _font("ExtraBold", 34)
-    lw = d.textlength(label, font=fl)
-    d.rounded_rectangle((70, 210, 70 + lw + 56, 274), 32, fill=Y)
-    d.text((98, 222), label, font=fl, fill=G)
-    # contenu
-    y, maxy = 320, H - 170
-    fi = _font("SemiBold", 52 if big else 40)
-    for it in items:
-        lines = _wrap(d, it, fi, W - 140 - 60)
-        hgt = len(lines) * (fi.size + 14) + 44
+    x0, y0 = 70, 64
+    d.rounded_rectangle((x0, y0, x0 + 80, y0 + 60), 18, fill=Y)
+    d.polygon([(x0 + 14, y0 + 54), (x0 + 8, y0 + 80), (x0 + 36, y0 + 60)], fill=Y)
+    d.ellipse((x0 + 19, y0 + 8, x0 + 61, y0 + 50), fill="white", outline=DK, width=3)
+    d.regular_polygon((x0 + 40, y0 + 30, 8), 5, fill=DK)
+    f = _font("ExtraBold", 46)
+    d.text((x0 + 100, y0 + 4), "Xibaar", font=f, fill="white")
+    d.text((x0 + 100 + d.textlength("Xibaar", font=f), y0 + 4), "Foot", font=f, fill=Y)
+    fs = _font("SemiBold", 30)
+    d.text((W - 70 - d.textlength(sub, font=fs), y0 + 16), sub, font=fs, fill=PALE)
+    # titre
+    ft = _font("Black", 104, disp=True)
+    d.text((66, 176), title, font=ft, fill="white")
+    d.rectangle((70, 312, 190, 322), fill=Y)
+    # bas
+    d.rectangle((0, H - 112, W, H), fill=Y)
+    d.text((70, H - 84), "xibaarfoot.live", font=_font("ExtraBold", 42), fill=G)
+    t = "Toute l’actu du foot sénégalais"
+    fm = _font("Medium", 28)
+    d.text((W - 70 - d.textlength(t, font=fm), H - 72), t, font=fm, fill=G)
+    return im, d
+
+
+def _chip(d, x, y, text, col):
+    f = _font("ExtraBold", 22)
+    w = d.textlength(text, font=f)
+    d.rounded_rectangle((x, y, x + w + 28, y + 38), 19, fill=col)
+    d.text((x + 14, y + 7), text, font=f, fill="white")
+
+
+def draw_list(title, sub, items, path):
+    """Réveil / point du soir : 1re info en grand (carte jaune), les suivantes en cartes blanches avec rubrique."""
+    im, d = _frame(title, sub)
+    W, y, maxy = 1080, 356, 1350 - 140
+    for k, (tag, txt) in enumerate(items):
+        big = k == 0
+        fi = _font("ExtraBold" if big else "SemiBold", 46 if big else 34)
+        lines = _wrap(d, txt, fi, W - 140 - 64)[:3 if big else 2]
+        lh = fi.size + 12
+        hgt = 24 + (52 if tag else 0) + len(lines) * lh + 22
         if y + hgt > maxy:
             break
-        d.rounded_rectangle((70, y, W - 70, y + hgt), 26, fill="white")
+        d.rounded_rectangle((70, y, W - 70, y + hgt), 28, fill=Y if big else "white")
+        ty = y + 24
+        if tag:
+            _chip(d, 102, ty, tag[0], tag[1])
+            ty += 52
         for i, ln in enumerate(lines):
-            d.text((100, y + 22 + i * (fi.size + 14)), ln, font=fi, fill=DK)
-        y += hgt + 18
-    d.rectangle((0, H - 120, W, H), fill=Y)
-    d.text((70, H - 88), "xibaarfoot.live", font=_font("ExtraBold", 44), fill=G)
-    fs = _font("Medium", 30)
-    t = "Toute l’actu du foot sénégalais"
-    d.text((W - 70 - d.textlength(t, font=fs), H - 78), t, font=fs, fill=G)
+            d.text((102, ty + i * lh), ln, font=fi, fill=DK)
+        y += hgt + 16
+    im.save(path, optimize=True)
+
+
+def draw_une(sub, txt, nsrc, path):
+    im, d = _frame("À LA UNE", sub)
+    W = 1080
+    fi = _font("Black", 76, disp=True)
+    lines = _wrap(d, txt, fi, W - 140)[:6]
+    y = 400
+    d.text((60, y - 70), "“", font=_font("Black", 200, disp=True), fill=Y)
+    y += 70
+    for i, ln in enumerate(lines):
+        d.text((70, y + i * 92), ln, font=fi, fill="white")
+    y += len(lines) * 92 + 40
+    if nsrc:
+        _chip(d, 70, y, f"{nsrc} MÉDIAS EN PARLENT", R)
+    im.save(path, optimize=True)
+
+
+def draw_results(title, sub, rows, goals, path):
+    """Résultats : une ligne par match (équipes + score), puis les buts des Lions en Europe."""
+    im, d = _frame(title, sub)
+    W, y, maxy = 1080, 356, 1350 - 140
+    if rows:
+        _chip(d, 70, y, "LIGUE 1 SÉNÉGALAISE", (0, 133, 63))
+        y += 56
+        ft, fs = _font("Bold", 34), _font("Black", 40, disp=True)
+        for h, a, sh, sa in rows:
+            if y + 76 > maxy:
+                break
+            d.rounded_rectangle((70, y, W - 70, y + 70), 20, fill="white")
+            wh, wa = (sh > sa), (sa > sh)
+            d.text((100, y + 15), h, font=ft, fill=DK)
+            d.text((W - 100 - d.textlength(a, font=ft), y + 15), a, font=ft, fill=DK)
+            sc = f"{sh} – {sa}"
+            sw = d.textlength(sc, font=fs)
+            d.rounded_rectangle((W / 2 - sw / 2 - 18, y + 9, W / 2 + sw / 2 + 18, y + 61), 14, fill=DK)
+            d.text((W / 2 - sw / 2, y + 12), sc, font=fs, fill=Y)
+            y += 82
+        y += 14
+    if goals and y + 56 + 120 < maxy:
+        _chip(d, 70, y, "NOS LIONS EN EUROPE", (37, 99, 235))
+        y += 56
+        fi = _font("SemiBold", 32)
+        for g in goals:
+            lines = _wrap(d, g, fi, W - 140 - 64)[:2]
+            hgt = 26 + len(lines) * 44 + 14
+            if y + hgt > maxy:
+                break
+            d.rounded_rectangle((70, y, W - 70, y + hgt), 22, fill="white")
+            for i, ln in enumerate(lines):
+                d.text((102, y + 22 + i * 44), ln, font=fi, fill=DK)
+            y += hgt + 14
     im.save(path, optimize=True)
 
 
@@ -118,20 +205,38 @@ def prepare(blocks, out, now=None):
     blk = next((b for b in blocks if b[0].startswith(sl[3])), None)
     if not blk:
         return None
-    text = blk[2].replace("​", "")
-    lines = [l.strip() for l in text.splitlines() if l.strip()]
-    body = [EMOJI.sub("", l).lstrip("•").strip().strip("*") for l in lines[1:] if "xibaarfoot.live" not in l]
-    body = [b for b in body if b and not b.startswith("📰")]
+    text = blk[2].replace("\u200b", "")
+    lines = [l.strip() for l in text.splitlines() if l.strip()][1:]
+    lines = [l for l in lines if "xibaarfoot.live" not in l and not l.startswith("📰")]
     jour = f"{JOURS[now.weekday()]} {now.day} {MOIS[now.month - 1]}"
-    label = {"reveil": f"LE RÉVEIL · {jour.upper()}", "une": "À LA UNE",
-             "soir": ("LES RÉSULTATS · " if "résultats" in blk[0].lower() else "LE POINT DU SOIR · ") + jour.upper()}[key]
-    items = [b for b in body if not b.endswith(("Ligue 1 sénégalaise", "Nos Lions en Europe"))][:6 if key != "une" else 1]
-    if not items:
-        return None
+    sub = jour.capitalize()
+
+    def tagged(l):
+        t = next((v for k, v in TAGS_CAT.items() if l.startswith(k)), None)
+        return t, EMOJI.sub("", l).strip().strip("*").strip()
     try:
         os.makedirs(os.path.join(out, "social"), exist_ok=True)
         img = f"{day}-{key}.png"
-        draw(label, items, os.path.join(out, "social", img), big=(key == "une"))
+        path = os.path.join(out, "social", img)
+        if key == "une":
+            m = re.search(r"(\d+) médias", text)
+            draw_une(sub, EMOJI.sub("", lines[0]).strip(), m and m.group(1), path)
+        elif key == "soir" and "résultats" in blk[0].lower():
+            rows, goals = [], []
+            for l in lines:
+                m = re.match(r"•\s*(.+?)\s+(\d+)\s*–\s*(\d+)\s+(.+)$", l)
+                if m:
+                    rows.append((m.group(1), m.group(4), int(m.group(2)), int(m.group(3))))
+                elif l.startswith("⚽"):
+                    goals.append(EMOJI.sub("", l).strip())
+            if not rows and not goals:
+                return None
+            draw_results("RÉSULTATS", sub, rows, goals, path)
+        else:
+            items = [tagged(l) for l in lines][:5]
+            if not items:
+                return None
+            draw_list("LE RÉVEIL" if key == "reveil" else "LE POINT DU SOIR", sub, items, path)
     except Exception as ex:   # Pillow absent : on ne publie pas, le site continue
         print("   social : image impossible", ex)
         return None
