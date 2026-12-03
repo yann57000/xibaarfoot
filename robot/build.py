@@ -1278,6 +1278,24 @@ def wa_page(store, sc):
             txt += "\n🌍 *Nos Lions en Europe*\n" + "\n".join(f"⚽ {n['title']}" for n in goals) + "\n"
         txt += "\n👉 xibaarfoot.live"
         blocks.append(("🌙 Les résultats", "À publier le soir (21 h – 22 h)", txt))
+    else:
+        # jour sans match : « Le point du soir », seulement des articles parus depuis la fin de matinée (pas de redite du réveil)
+        cut = now_d.replace(hour=10, minute=0, second=0, microsecond=0)
+        if now_d < cut:
+            cut -= dt.timedelta(days=1)
+        ev, eused = [], set()
+        for n in sorted((n for n in recent if dt.datetime.fromisoformat(n["date"]) >= cut and (not une or n["title"] != une["title"])), key=score, reverse=True):
+            ks = entities(n["title"]) - set(COUNTRIES)
+            if ks & eused or len(n["title"]) > 120:
+                continue
+            eused |= ks
+            ev.append(n)
+            if len(ev) == 4:
+                break
+        if len(ev) >= 2:
+            lines = "\n".join(f"{CAT_EMOJI.get(n['cat'], '⚽')} {n['title']}" for n in ev)
+            blocks.append(("🌙 Le point du soir", "À publier le soir (21 h – 22 h), les jours sans match",
+                           f"🌙 *Le point du soir* 🇸🇳\n\n{lines}\n\n👉 Tout le fil : xibaarfoot.live"))
     flash = [n for n in store if n["cat"] == "Lions" and dt.datetime.fromisoformat(n["date"]) >= now_d - dt.timedelta(hours=3)][:1]
     if flash:
         blocks.append(("⚡ Flash Lions", "Seulement si c'est une grosse info (liste, blessure, sélectionneur…)",
