@@ -1964,10 +1964,9 @@ def yt_pill(vid, title):
 def videos_block(sc, n=6):
     """« Les buts en vidéo » : dernières vidéos de Ligue 1 (Facebook et YouTube), en tête des pages Ligue 1."""
     vids = sorted(VIDS.items(), key=lambda kv: kv[1].get("d", ""), reverse=True)
-    linked = set(match_videos(sc, {"vids": VIDS}).values())   # YouTube : seulement les vidéos rattachées à un match
     out = []
     for vid, v in vids:
-        if not vid.startswith("fb:") and vid not in linked:
+        if not vid.startswith("fb:"):          # uniquement les vidéos « tous les buts », pas les résumés de match
             continue
         out.append(yt_embed(vid, v["t"]))
         if len(out) >= n:
@@ -2779,7 +2778,7 @@ def main():
     status.append(vst)
     VIDS.update(vstore.get("vids", {}))
     JVIDS.update(journee_videos(vstore))
-    mv = match_videos(scores, vstore)
+    mv = {k: v for k, v in match_videos(scores, vstore).items() if v.startswith("fb:")}   # pas de résumés YouTube
     for m in scores.get("matches") or []:          # pas de vidéo propre au match : celle de toute la journée
         jm = re.search(r"J(\d+)", m.get("comp", ""))
         if m.get("score") and jm and int(jm.group(1)) in JVIDS:
