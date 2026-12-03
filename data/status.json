@@ -1,11 +1,11 @@
 {
- "run": "2026-12-03T13:10:36+00:00",
+ "run": "2026-12-03T13:20:38+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
    "ok": true,
    "items": 20,
-   "new": 1
+   "new": 0
   },
   {
    "source": "DSPORTS",
@@ -87,9 +87,8 @@
   },
   {
    "source": "SENEPLUS",
-   "ok": true,
-   "items": 10,
-   "new": 0
+   "ok": false,
+   "error": "TimeoutError: The read operation timed out"
   },
   {
    "source": "LE QUOTIDIEN",
@@ -225,8 +224,9 @@
   },
   {
    "source": "LIVEFOOT",
-   "ok": false,
-   "error": "HTTPError: HTTP Error 500: Internal Server Error"
+   "ok": true,
+   "items": 30,
+   "new": 2
   },
   {
    "source": "LENSOIS",
