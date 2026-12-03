@@ -615,7 +615,7 @@ def lion_bio(name, offline):
     return out
 
 
-def lions_of_week(store, offline):
+def lions_of_week(store, offline, sc=None):
     path = os.path.join(DATA, "lions.json")
     cur = load(path, {})
     start = lion_week_start()
@@ -673,9 +673,55 @@ def lions_of_week(store, offline):
             with open(path, "w", encoding="utf-8") as f:
                 json.dump(cur, f, ensure_ascii=False, indent=1)
     loc = manual.get("local") if manual.get("local", {}).get("week") == key else None
+    if not loc:
+        loc = cur.get("local") if (cur.get("local") or {}).get("week") == key else auto_local(sc or {}, start)
+        if loc and not offline and cur.get("local") != loc:
+            cur["local"] = loc
+            with open(path, "w", encoding="utf-8") as f:
+                json.dump(cur, f, ensure_ascii=False, indent=1)
     if loc and not offline:
         lion_archive_put(key, "loc", loc)
     return cur.get("europe") or None, loc
+
+
+def auto_local(sc, start):
+    """Lion local automatique : le joueur de Ligue 1 qui a marqué le plus de buts la semaine passée
+    (départage : buts sur la saison, puis buts décisifs). Uniquement des faits Score.sn."""
+    lo, hi = start - dt.timedelta(days=7), start
+    ms = [m for m in sc.get("matches") or [] if m.get("score") and lo.date().isoformat() <= m["date"][:10] < hi.date().isoformat()]
+    wk = {}
+    for m in ms:
+        for g in m.get("goals") or []:
+            if len(g) > 2 and g[2]:
+                w = wk.setdefault(g[2], {"c": g[1], "g": 0, "m": m})
+                w["g"] += 1
+    if not wk:
+        return None
+    pls = l1_players(sc)
+    scor = sc.get("scorers") or []
+    rank = {r[0]: (i + 1, r[2]) for i, r in enumerate(scor)}
+    season = lambda n: rank.get(n, (0, len(pls.get(n, {}).get("goals", []))))[1]
+    n = max(wk, key=lambda x: (wk[x]["g"], season(x)))
+    w = wk[n]
+    m = w["m"]
+    sg = [int(t.strip()) for t in m["score"].split("–")]
+    me, op = (sg[0], sg[1]) if m["home"] == w["c"] else (sg[1], sg[0])
+    opp = m["away"] if m["home"] == w["c"] else m["home"]
+    res = "victoire" if me > op else ("match nul" if me == op else "défaite")
+    jm = re.search(r"J(\d+)", m["comp"])
+    jt = ordj(int(jm.group(1))) if jm else "dernière journée"
+    g = w["g"]
+    gw = "un " + GOAL_WORD[min(g, 5)] if g >= 2 else "un but"
+    txt = (f"Auteur d'{gw} face à {opp} ({w['c']} {me}-{op} {opp}, {res}) lors de la {jt}, "
+           f"le joueur de {w['c']} est le meilleur buteur de la semaine en Ligue 1 sénégalaise.")
+    tot = season(n)
+    stats = [[str(g), "but" + ("s" if g > 1 else "") + " cette semaine"]]
+    if n in rank:
+        stats.append([f"{rank[n][0]}{'er' if rank[n][0] == 1 else 'e'}", "au classement des buteurs"])
+    if tot:
+        stats.append([str(tot), "buts en Ligue 1"])
+    return {"week": start.date().isoformat(), "n": n, "c": w["c"], "pos": "", "stats": stats[:3], "txt": txt,
+            "goals": g, "lg": "Ligue 1, Sénégal", "auto": True, "url": f"matchs/{match_slug(m)}.html"}
 
 
 def lion_slug(week, l):
@@ -2517,7 +2563,7 @@ def main():
     status += ost
     reg = club_registry(scores, other)
     CLUBS_DIR = [{"n": n, "l": c["lg"], "u": f"clubs/{pslug(n)}.html", "a": [norm(k).strip() for k in club_keys(n)]} for n, c in reg.items()]
-    page, n = render(store, scores, lions_of_week(store, offline))
+    page, n = render(store, scores, lions_of_week(store, offline, scores))
     vstore, vst = get_videos(scores, offline)
     status.append(vst)
     mv = match_videos(scores, vstore)
