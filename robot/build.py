@@ -1736,7 +1736,7 @@ tr:nth-child(-n+3) td:first-child{{color:#00853f;font-weight:800}}a.pl{{color:in
                                   "Toute l'actualité de la Ligue 1 sénégalaise et du foot local : clubs, joueurs, matchs, mise à jour automatiquement.",
                                   "ligue1-actu.html", lloc_card + videos_block(sc) + news_list(cat_items(store, "Ligue 1 & foot local")))}
     pages[f"{pre}.html"] = shell(f"{pre}.html", f"Ligue {lg} sénégalaise : calendrier et résultats", "Calendrier & résultats",
-                                 f"Programme de la prochaine journée et résultats de toutes les journées de la Ligue {lg} sénégalaise, avec les buteurs et les buts en vidéo.", f"{pre}.html", (videos_block(sc, 4) if l1 else "") + cal)
+                                 f"Programme de la prochaine journée et résultats de toutes les journées de la Ligue {lg} sénégalaise, avec les buteurs et les buts en vidéo.", f"{pre}.html", cal)
     pages[f"{pre}-classement.html"] = shell(f"{pre}-classement.html", f"Classement de la Ligue {lg} sénégalaise", "Classement",
                                             f"Classement de la Ligue {lg} sénégalaise, mis à jour automatiquement après chaque match.", f"{pre}-classement.html", cla)
     if scor:
