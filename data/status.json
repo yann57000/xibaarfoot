@@ -1,5 +1,5 @@
 {
- "run": "2026-12-03T09:30:50+00:00",
+ "run": "2026-12-03T09:40:38+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -15,9 +15,8 @@
   },
   {
    "source": "SUNUSPORT",
-   "ok": true,
-   "items": 10,
-   "new": 1
+   "ok": false,
+   "error": "URLError: <urlopen error [Errno -3] Temporary failure in name resolution>"
   },
   {
    "source": "GALSENFOOT",
@@ -95,7 +94,7 @@
    "source": "LE QUOTIDIEN",
    "ok": true,
    "items": 10,
-   "new": 1
+   "new": 0
   },
   {
    "source": "EMEDIA",
