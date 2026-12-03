@@ -197,6 +197,8 @@ def draw_results(title, sub, rows, goals, path):
 def prepare(blocks, out, now=None):
     now = now or dt.datetime.now(dt.timezone.utc)
     sl = current_slot(now)
+    if os.environ.get("XF_FORCE_POST"):        # test manuel : 1er message disponible (une, réveil, soir)
+        sl = next((s for s in (SLOTS[1], SLOTS[0], SLOTS[2]) if any(b[0].startswith(s[3]) for b in blocks)), None)
     if not sl:
         return None
     key, day = sl[0], now.date().isoformat()
