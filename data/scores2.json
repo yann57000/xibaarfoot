@@ -1,0 +1,1516 @@
+{
+"matches": [
+{
+"comp": "Ligue 2 SN · J10",
+"date": "2026-12-21T16:30",
+"home": "ASFA",
+"away": "Amitié FC",
+"status": "scheduled",
+"goals": [],
+"score": ""
+},
+{
+"comp": "Ligue 2 SN · J10",
+"date": "2026-12-20T16:30",
+"home": "Sonacos",
+"away": "UCST Port",
+"status": "scheduled",
+"goals": [],
+"score": ""
+},
+{
+"comp": "Ligue 2 SN · J10",
+"date": "2026-12-20T16:30",
+"home": "AS Douanes",
+"away": "DUC",
+"status": "scheduled",
+"goals": [],
+"score": ""
+},
+{
+"comp": "Ligue 2 SN · J9",
+"date": "2026-12-20T16:30",
+"home": "Guelwaars FC",
+"away": "AS Bambey",
+"status": "scheduled",
+"goals": [],
+"score": ""
+},
+{
+"comp": "Ligue 2 SN · J10",
+"date": "2026-12-20T16:30",
+"home": "Dakar FC",
+"away": "Guelwaars FC",
+"status": "scheduled",
+"goals": [],
+"score": ""
+},
+{
+"comp": "Ligue 2 SN · J10",
+"date": "2026-12-19T16:30",
+"home": "NGB",
+"away": "Jamono Fatick",
+"status": "scheduled",
+"goals": [],
+"score": ""
+},
+{
+"comp": "Ligue 2 SN · J10",
+"date": "2026-12-19T16:30",
+"home": "Teranga SC",
+"away": "Oslo FA",
+"status": "scheduled",
+"goals": [],
+"score": ""
+},
+{
+"comp": "Ligue 2 SN · J10",
+"date": "2026-12-19T16:30",
+"home": "AS Kaffrine",
+"away": "ASC Saloum",
+"status": "scheduled",
+"goals": [],
+"score": ""
+},
+{
+"comp": "Ligue 2 SN · J10",
+"date": "2026-12-19T16:30",
+"home": "AS Bambey",
+"away": "ASC Cambérène",
+"status": "scheduled",
+"goals": [],
+"score": ""
+},
+{
+"comp": "Ligue 2 SN · J9",
+"date": "2026-12-14T17:00",
+"home": "ASC Cambérène",
+"away": "AS Douanes",
+"status": "scheduled",
+"goals": [],
+"score": ""
+},
+{
+"comp": "Ligue 2 SN · J9",
+"date": "2026-12-13T17:00",
+"home": "ASC Saloum",
+"away": "UCST Port",
+"status": "scheduled",
+"goals": [],
+"score": ""
+},
+{
+"comp": "Ligue 2 SN · J9",
+"date": "2026-12-13T16:30",
+"home": "Amitié FC",
+"away": "Dakar FC",
+"status": "scheduled",
+"goals": [],
+"score": ""
+},
+{
+"comp": "Ligue 2 SN · J9",
+"date": "2026-12-12T17:00",
+"home": "Oslo FA",
+"away": "Sonacos",
+"status": "scheduled",
+"goals": [],
+"score": ""
+},
+{
+"comp": "Ligue 2 SN · J8",
+"date": "2026-12-12T16:30",
+"home": "AS Douanes",
+"away": "Dakar FC",
+"status": "scheduled",
+"goals": [],
+"score": ""
+},
+{
+"comp": "Ligue 2 SN · J9",
+"date": "2026-12-12T16:30",
+"home": "AS Kaffrine",
+"away": "NGB",
+"status": "scheduled",
+"goals": [],
+"score": ""
+},
+{
+"comp": "Ligue 2 SN · J9",
+"date": "2026-12-12T16:30",
+"home": "Jamono Fatick",
+"away": "ASFA",
+"status": "scheduled",
+"goals": [],
+"score": ""
+},
+{
+"comp": "Ligue 2 SN · J9",
+"date": "2026-12-12T16:30",
+"home": "DUC",
+"away": "Teranga SC",
+"status": "scheduled",
+"goals": [],
+"score": ""
+},
+{
+"comp": "Ligue 2 SN · J8",
+"date": "2026-12-07T16:30",
+"home": "Teranga SC",
+"away": "ASC Saloum",
+"status": "scheduled",
+"goals": [],
+"score": ""
+},
+{
+"comp": "Ligue 2 SN · J8",
+"date": "2026-12-06T16:30",
+"home": "ASFA",
+"away": "DUC",
+"status": "scheduled",
+"goals": [],
+"score": ""
+},
+{
+"comp": "Ligue 2 SN · J8",
+"date": "2026-12-06T16:30",
+"home": "Sonacos",
+"away": "ASC Cambérène",
+"status": "scheduled",
+"goals": [],
+"score": ""
+},
+{
+"comp": "Ligue 2 SN · J8",
+"date": "2026-12-06T16:30",
+"home": "Amitié FC",
+"away": "Jamono Fatick",
+"status": "scheduled",
+"goals": [],
+"score": ""
+},
+{
+"comp": "Ligue 2 SN · J8",
+"date": "2026-12-05T16:30",
+"home": "Guelwaars FC",
+"away": "NGB",
+"status": "scheduled",
+"goals": [],
+"score": ""
+},
+{
+"comp": "Ligue 2 SN · J8",
+"date": "2026-12-05T16:30",
+"home": "AS Bambey",
+"away": "AS Kaffrine",
+"status": "scheduled",
+"goals": [],
+"score": ""
+},
+{
+"comp": "Ligue 2 SN · J8",
+"date": "2026-12-05T16:30",
+"home": "UCST Port",
+"away": "Oslo FA",
+"status": "scheduled",
+"goals": [],
+"score": ""
+},
+{
+"comp": "Ligue 2 SN · J7",
+"date": "2026-11-30T16:30",
+"home": "ASC Cambérène",
+"away": "Amitié FC",
+"status": "completed",
+"goals": [
+[
+"28'",
+"ASC Cambérène",
+"Vieux Gueye Keïta"
+],
+[
+"79'",
+"ASC Cambérène",
+"Seydina Issa Laye Sow"
+]
+],
+"score": "2 – 0"
+},
+{
+"comp": "Ligue 2 SN · J7",
+"date": "2026-11-29T17:00",
+"home": "ASC Saloum",
+"away": "AS Bambey",
+"status": "completed",
+"goals": [],
+"score": "0 – 0"
+},
+{
+"comp": "Ligue 2 SN · J7",
+"date": "2026-11-29T16:30",
+"home": "AS Kaffrine",
+"away": "Guelwaars FC",
+"status": "completed",
+"goals": [],
+"score": "0 – 0"
+},
+{
+"comp": "Ligue 2 SN · J7",
+"date": "2026-11-29T16:30",
+"home": "Jamono Fatick",
+"away": "Teranga SC",
+"status": "completed",
+"goals": [
+[
+"2'",
+"Jamono Fatick",
+"Balla Fodé Camara"
+],
+[
+"6'",
+"Teranga SC",
+"Issa Badji"
+]
+],
+"score": "1 – 1"
+},
+{
+"comp": "Ligue 2 SN · J7",
+"date": "2026-11-29T16:30",
+"home": "Oslo FA",
+"away": "AS Douanes",
+"status": "completed",
+"goals": [
+[
+"78'",
+"AS Douanes",
+"Baïla Sakho"
+]
+],
+"score": "0 – 1"
+},
+{
+"comp": "Ligue 2 SN · J7",
+"date": "2026-11-27T17:00",
+"home": "NGB",
+"away": "UCST Port",
+"status": "completed",
+"goals": [
+[
+"8'",
+"UCST Port",
+"Aziz Sagna"
+],
+[
+"30'",
+"UCST Port",
+"Macoura Thiaw"
+],
+[
+"44'",
+"UCST Port",
+"Aziz Sagna"
+],
+[
+"66'",
+"UCST Port",
+"Souleymane Baïlo Diallo"
+],
+[
+"69'",
+"NGB",
+"Aboubacrine Diouf"
+],
+[
+"71'",
+"NGB",
+"Mohamed Camara"
+],
+[
+"75'",
+"NGB",
+"Aboubacrine Diouf"
+]
+],
+"score": "3 – 4"
+},
+{
+"comp": "Ligue 2 SN · J7",
+"date": "2026-11-27T16:30",
+"home": "DUC",
+"away": "Sonacos",
+"status": "completed",
+"goals": [
+[
+"18'",
+"DUC",
+"Matar Diatta"
+],
+[
+"89'",
+"Sonacos",
+"Pape Massey3 Niang"
+]
+],
+"score": "1 – 1"
+},
+{
+"comp": "Ligue 2 SN · J7",
+"date": "2026-11-27T16:30",
+"home": "Dakar FC",
+"away": "ASFA",
+"status": "completed",
+"goals": [
+[
+"52'",
+"Dakar FC",
+"Georges Dakosta Samb"
+]
+],
+"score": "1 – 0"
+},
+{
+"comp": "Ligue 2 SN · J6",
+"date": "2026-11-22T16:30",
+"home": "Teranga SC",
+"away": "ASC Cambérène",
+"status": "completed",
+"goals": [
+[
+"88'",
+"ASC Cambérène",
+"Bassirou Yoro Boubane"
+]
+],
+"score": "0 – 1"
+},
+{
+"comp": "Ligue 2 SN · J6",
+"date": "2026-11-22T16:30",
+"home": "Sonacos",
+"away": "AS Kaffrine",
+"status": "completed",
+"goals": [
+[
+"54'",
+"Sonacos",
+"Mansour Camara"
+]
+],
+"score": "1 – 0"
+},
+{
+"comp": "Ligue 2 SN · J6",
+"date": "2026-11-22T16:30",
+"home": "Dakar FC",
+"away": "ASC Saloum",
+"status": "completed",
+"goals": [
+[
+"5'",
+"ASC Saloum",
+"Folomo Beavogui"
+]
+],
+"score": "0 – 1"
+},
+{
+"comp": "Ligue 2 SN · J6",
+"date": "2026-11-21T16:30",
+"home": "ASFA",
+"away": "Oslo FA",
+"status": "completed",
+"goals": [
+[
+"34'",
+"ASFA",
+"Talla Sylla Gueye"
+],
+[
+"45'",
+"Oslo FA",
+"Gora Seck"
+],
+[
+"62'",
+"ASFA",
+"Moussa Sy NDIAYE"
+],
+[
+"94'",
+"ASFA",
+"Ibrahima Bass Sané"
+],
+[
+"97'",
+"Oslo FA",
+"Moussa Diop"
+]
+],
+"score": "3 – 2"
+},
+{
+"comp": "Ligue 2 SN · J6",
+"date": "2026-11-21T16:30",
+"home": "Guelwaars FC",
+"away": "Jamono Fatick",
+"status": "completed",
+"goals": [
+[
+"43'",
+"Jamono Fatick",
+"Pape Cham"
+],
+[
+"58'",
+"Jamono Fatick",
+"Mamour Diop"
+]
+],
+"score": "0 – 2"
+},
+{
+"comp": "Ligue 2 SN · J6",
+"date": "2026-11-21T16:30",
+"home": "AS Douanes",
+"away": "NGB",
+"status": "completed",
+"goals": [
+[
+"8'",
+"AS Douanes",
+"Mouhamed Mbengue"
+],
+[
+"57'",
+"AS Douanes",
+"Mouhamed Mbengue"
+]
+],
+"score": "2 – 0"
+},
+{
+"comp": "Ligue 2 SN · J6",
+"date": "2026-11-21T16:30",
+"home": "UCST Port",
+"away": "DUC",
+"status": "completed",
+"goals": [
+[
+"65'",
+"UCST Port",
+"Souleymane Baïlo Diallo"
+]
+],
+"score": "1 – 0"
+},
+{
+"comp": "Ligue 2 SN · J6",
+"date": "2026-11-21T16:30",
+"home": "AS Bambey",
+"away": "Amitié FC",
+"status": "completed",
+"goals": [
+[
+"20'",
+"AS Bambey",
+"Lamine Mane"
+],
+[
+"49'",
+"AS Bambey",
+"Bocar NDIAYE"
+],
+[
+"89'",
+"AS Bambey",
+"Fleurian Cesar Badji"
+]
+],
+"score": "3 – 0"
+},
+{
+"comp": "Ligue 2 SN · J5",
+"date": "2026-11-16T17:00",
+"home": "NGB",
+"away": "Sonacos",
+"status": "completed",
+"goals": [
+[
+"23'",
+"Sonacos",
+"Bernard Modiane Thiaw"
+]
+],
+"score": "0 – 1"
+},
+{
+"comp": "Ligue 2 SN · J5",
+"date": "2026-11-16T17:00",
+"home": "ASC Cambérène",
+"away": "UCST Port",
+"status": "completed",
+"goals": [
+[
+"8'",
+"UCST Port",
+"Souleymane Baïlo Diallo"
+]
+],
+"score": "0 – 1"
+},
+{
+"comp": "Ligue 2 SN · J5",
+"date": "2026-11-15T17:00",
+"home": "ASC Saloum",
+"away": "Guelwaars FC",
+"status": "completed",
+"goals": [
+[
+"72'",
+"Guelwaars FC",
+"Moussa Sow"
+]
+],
+"score": "0 – 1"
+},
+{
+"comp": "Ligue 2 SN · J5",
+"date": "2026-11-14T17:00",
+"home": "Oslo FA",
+"away": "AS Bambey",
+"status": "completed",
+"goals": [
+[
+"34'",
+"AS Bambey",
+"Pape Saloum Sarré"
+]
+],
+"score": "0 – 1"
+},
+{
+"comp": "Ligue 2 SN · J5",
+"date": "2026-11-14T16:30",
+"home": "DUC",
+"away": "Dakar FC",
+"status": "completed",
+"goals": [
+[
+"10'",
+"Dakar FC",
+"Cheikh Oumar Sy"
+],
+[
+"86'",
+"DUC",
+"Moussa Touré"
+]
+],
+"score": "1 – 1"
+},
+{
+"comp": "Ligue 2 SN · J5",
+"date": "2026-11-14T16:30",
+"home": "AS Kaffrine",
+"away": "Jamono Fatick",
+"status": "completed",
+"goals": [
+[
+"36'",
+"Jamono Fatick",
+"Balla Fodé Camara"
+],
+[
+"52'",
+"AS Kaffrine",
+"Babacar Ndiaye Ndoye"
+],
+[
+"46'",
+"Jamono Fatick",
+"Mamour Diop"
+]
+],
+"score": "1 – 2"
+},
+{
+"comp": "Ligue 2 SN · J5",
+"date": "2026-11-14T16:30",
+"home": "Amitié FC",
+"away": "Teranga SC",
+"status": "completed",
+"goals": [
+[
+"9'",
+"Teranga SC",
+"Papi Gana Sene"
+],
+[
+"33'",
+"Amitié FC",
+"Pape Cheikh Camara"
+],
+[
+"38'",
+"Amitié FC",
+"Moussa Ndione"
+],
+[
+"80'",
+"Amitié FC",
+"Galass Ndiaye"
+]
+],
+"score": "3 – 1"
+},
+{
+"comp": "Ligue 2 SN · J5",
+"date": "2026-11-14T16:30",
+"home": "AS Douanes",
+"away": "ASFA",
+"status": "completed",
+"goals": [],
+"score": "0 – 0"
+},
+{
+"comp": "Ligue 2 SN · J4",
+"date": "2026-11-09T16:30",
+"home": "ASFA",
+"away": "ASC Cambérène",
+"status": "completed",
+"goals": [
+[
+"15'",
+"ASC Cambérène",
+"Cheikh Ndour"
+]
+],
+"score": "0 – 1"
+},
+{
+"comp": "Ligue 2 SN · J4",
+"date": "2026-11-08T16:30",
+"home": "Sonacos",
+"away": "ASC Saloum",
+"status": "completed",
+"goals": [
+[
+"10'",
+"ASC Saloum",
+"Folomo Beavogui"
+],
+[
+"30'",
+"ASC Saloum",
+"Cheikh Ahmadou Bamba Top"
+],
+[
+"38'",
+"ASC Saloum",
+"Théophile Daniele Preira"
+],
+[
+"70'",
+"ASC Saloum",
+"Modou Ciss"
+],
+[
+"55'",
+"Sonacos",
+"Mansour Camara"
+]
+],
+"score": "1 – 4"
+},
+{
+"comp": "Ligue 2 SN · J4",
+"date": "2026-11-08T16:30",
+"home": "Jamono Fatick",
+"away": "Oslo FA",
+"status": "completed",
+"goals": [
+[
+"32'",
+"Jamono Fatick",
+"Pape Cham"
+],
+[
+"38'",
+"Jamono Fatick",
+"Mamour Diop"
+],
+[
+"42'",
+"Jamono Fatick",
+"Mamour Diop"
+],
+[
+"71'",
+"Jamono Fatick",
+"Balla Fodé Camara"
+],
+[
+"75'",
+"Jamono Fatick",
+"Cheikh Tidiane Diop"
+],
+[
+"45'",
+"Oslo FA",
+"Gora Seck"
+]
+],
+"score": "5 – 1"
+},
+{
+"comp": "Ligue 2 SN · J4",
+"date": "2026-11-08T16:30",
+"home": "Dakar FC",
+"away": "NGB",
+"status": "completed",
+"goals": [
+[
+"31'",
+"Dakar FC",
+"Georges Dakosta Samb"
+],
+[
+"64'",
+"Dakar FC",
+"Ousseynou Balde"
+],
+[
+"76'",
+"NGB",
+"Joueur 21 NGB"
+]
+],
+"score": "2 – 1"
+},
+{
+"comp": "Ligue 2 SN · J4",
+"date": "2026-11-07T16:30",
+"home": "Teranga SC",
+"away": "AS Kaffrine",
+"status": "completed",
+"goals": [],
+"score": "0 – 0"
+},
+{
+"comp": "Ligue 2 SN · J4",
+"date": "2026-11-07T16:30",
+"home": "AS Bambey",
+"away": "AS Douanes",
+"status": "completed",
+"goals": [
+[
+"28'",
+"AS Bambey",
+"Lamine Mane"
+]
+],
+"score": "1 – 0"
+},
+{
+"comp": "Ligue 2 SN · J4",
+"date": "2026-11-07T16:30",
+"home": "UCST Port",
+"away": "Amitié FC",
+"status": "completed",
+"goals": [
+[
+"10'",
+"Amitié FC",
+"Souleymane Camara"
+],
+[
+"47'",
+"Amitié FC",
+"Souleymane Camara"
+],
+[
+"51'",
+"Amitié FC",
+"Moussa Ndione"
+],
+[
+"71'",
+"Amitié FC",
+"Bouyagui Ndiaye"
+],
+[
+"81'",
+"UCST Port",
+"Souleymane Baïlo Diallo"
+],
+[
+"84'",
+"UCST Port",
+"Mouhamed Ndiaye"
+]
+],
+"score": "2 – 4"
+},
+{
+"comp": "Ligue 2 SN · J4",
+"date": "2026-11-07T16:30",
+"home": "Guelwaars FC",
+"away": "DUC",
+"status": "completed",
+"goals": [
+[
+"43'",
+"Guelwaars FC",
+"Cheikh Beye"
+],
+[
+"80'",
+"Guelwaars FC",
+"Babacar Sarr Faye"
+]
+],
+"score": "2 – 0"
+},
+{
+"comp": "Ligue 2 SN · J3",
+"date": "2026-11-03T17:00",
+"home": "NGB",
+"away": "Teranga SC",
+"status": "completed",
+"goals": [
+[
+"20'",
+"NGB",
+"Babacar Faye"
+],
+[
+"80'",
+"Teranga SC",
+"Mamadou Mary"
+]
+],
+"score": "1 – 1"
+},
+{
+"comp": "Ligue 2 SN · J3",
+"date": "2026-11-02T17:00",
+"home": "Oslo FA",
+"away": "Dakar FC",
+"status": "completed",
+"goals": [
+[
+"9'",
+"Oslo FA",
+"Thierno Samba Sarr"
+],
+[
+"49'",
+"Dakar FC",
+"Georges Dakosta Samb"
+],
+[
+"64'",
+"Dakar FC",
+"Elise Mendy"
+],
+[
+"83'",
+"Dakar FC",
+"Georges Dakosta Samb"
+]
+],
+"score": "1 – 3"
+},
+{
+"comp": "Ligue 2 SN · J3",
+"date": "2026-11-02T16:30",
+"home": "AS Kaffrine",
+"away": "UCST Port",
+"status": "completed",
+"goals": [
+[
+"61'",
+"UCST Port",
+"Amadou Ndiaye Mbaye"
+],
+[
+"77'",
+"UCST Port",
+"Souleymane Baïlo Diallo"
+]
+],
+"score": "0 – 2"
+},
+{
+"comp": "Ligue 2 SN · J3",
+"date": "2026-11-01T16:30",
+"home": "AS Bambey",
+"away": "ASFA",
+"status": "completed",
+"goals": [
+[
+"18'",
+"AS Bambey",
+"Bocar NDIAYE"
+],
+[
+"21'",
+"ASFA",
+"Talla Sylla Gueye"
+]
+],
+"score": "1 – 1"
+},
+{
+"comp": "Ligue 2 SN · J3",
+"date": "2026-11-01T16:30",
+"home": "Amitié FC",
+"away": "Guelwaars FC",
+"status": "completed",
+"goals": [
+[
+"10'",
+"Guelwaars FC",
+"Naby Laye Soumah"
+],
+[
+"19'",
+"Guelwaars FC",
+"Mamadou Ndao"
+],
+[
+"83'",
+"Amitié FC",
+"Badara Aly Sagno"
+]
+],
+"score": "1 – 2"
+},
+{
+"comp": "Ligue 2 SN · J3",
+"date": "2026-11-01T16:30",
+"home": "Jamono Fatick",
+"away": "Sonacos",
+"status": "completed",
+"goals": [
+[
+"77'",
+"Sonacos",
+"Moussa Kote"
+],
+[
+"95'",
+"Jamono Fatick",
+"Mamour Diop"
+]
+],
+"score": "1 – 1"
+},
+{
+"comp": "Ligue 2 SN · J3",
+"date": "2026-11-01T16:30",
+"home": "DUC",
+"away": "ASC Cambérène",
+"status": "completed",
+"goals": [
+[
+"27'",
+"DUC",
+"Moussa Sané"
+]
+],
+"score": "1 – 0"
+},
+{
+"comp": "Ligue 2 SN · J3",
+"date": "2026-11-01T16:30",
+"home": "ASC Saloum",
+"away": "AS Douanes",
+"status": "completed",
+"goals": [
+[
+"80'",
+"AS Douanes",
+"Chérif Tine"
+]
+],
+"score": "0 – 1"
+},
+{
+"comp": "Ligue 2 SN · J2",
+"date": "2026-10-26T16:30",
+"home": "UCST Port",
+"away": "AS Bambey",
+"status": "completed",
+"goals": [
+[
+"5'",
+"UCST Port",
+"Souleymane Baïlo Diallo"
+],
+[
+"20'",
+"UCST Port",
+"Doudou Dieye"
+]
+],
+"score": "2 – 0"
+},
+{
+"comp": "Ligue 2 SN · J2",
+"date": "2026-10-26T16:30",
+"home": "Dakar FC",
+"away": "Jamono Fatick",
+"status": "completed",
+"goals": [
+[
+"19'",
+"Jamono Fatick",
+"Balla Fodé Camara"
+],
+[
+"45'",
+"Jamono Fatick",
+"Baye Djiby Diop"
+],
+[
+"86'",
+"Dakar FC",
+"Mohamed Naby Sene"
+]
+],
+"score": "1 – 2"
+},
+{
+"comp": "Ligue 2 SN · J2",
+"date": "2026-10-25T17:00",
+"home": "ASC Cambérène",
+"away": "AS Kaffrine",
+"status": "completed",
+"goals": [
+[
+"45'",
+"ASC Cambérène",
+"Bassirou Yoro Boubane"
+],
+[
+"78'",
+"ASC Cambérène",
+"Ousmane Sarr"
+]
+],
+"score": "2 – 0"
+},
+{
+"comp": "Ligue 2 SN · J2",
+"date": "2026-10-25T17:00",
+"home": "ASFA",
+"away": "Guelwaars FC",
+"status": "completed",
+"goals": [
+[
+"39'",
+"Guelwaars FC",
+"Lamine Barry"
+]
+],
+"score": "0 – 1"
+},
+{
+"comp": "Ligue 2 SN · J2",
+"date": "2026-10-25T17:00",
+"home": "Sonacos",
+"away": "Amitié FC",
+"status": "completed",
+"goals": [
+[
+"62'",
+"Sonacos",
+"Mansour Camara"
+]
+],
+"score": "1 – 0"
+},
+{
+"comp": "Ligue 2 SN · J2",
+"date": "2026-10-24T16:30",
+"home": "DUC",
+"away": "ASC Saloum",
+"status": "completed",
+"goals": [
+[
+"2'",
+"ASC Saloum",
+"Folomo Beavogui"
+],
+[
+"22'",
+"ASC Saloum",
+"Théophile Daniele Preira"
+],
+[
+"28'",
+"ASC Saloum",
+"Massa Traoré"
+],
+[
+"30'",
+"DUC",
+"Jean Michel Barboza"
+],
+[
+"56'",
+"DUC",
+"Pape Assane Ciss"
+]
+],
+"score": "2 – 3"
+},
+{
+"comp": "Ligue 2 SN · J2",
+"date": "2026-10-24T16:30",
+"home": "AS Douanes",
+"away": "Teranga SC",
+"status": "completed",
+"goals": [],
+"score": "0 – 0"
+},
+{
+"comp": "Ligue 2 SN · J2",
+"date": "2026-10-23T16:30",
+"home": "NGB",
+"away": "Oslo FA",
+"status": "completed",
+"goals": [
+[
+"51'",
+"Oslo FA",
+"Thierno Samba Sarr"
+]
+],
+"score": "0 – 1"
+},
+{
+"comp": "Ligue 2 SN · J1",
+"date": "2026-10-19T17:00",
+"home": "Teranga SC",
+"away": "Sonacos",
+"status": "completed",
+"goals": [
+[
+"54'",
+"Teranga SC",
+"Bruno Gabriel Mané"
+]
+],
+"score": "1 – 0"
+},
+{
+"comp": "Ligue 2 SN · J1",
+"date": "2026-10-19T17:00",
+"home": "Oslo FA",
+"away": "ASC Cambérène",
+"status": "completed",
+"goals": [
+[
+"4'",
+"Oslo FA",
+"Bara Gueye"
+],
+[
+"55'",
+"Oslo FA",
+"Bara Gueye"
+],
+[
+"62'",
+"Oslo FA",
+"Malang Mendy"
+],
+[
+"88'",
+"Oslo FA",
+"Thierno Samba Sarr"
+],
+[
+"72'",
+"ASC Cambérène",
+"Bassirou Yoro Boubane"
+],
+[
+"94'",
+"ASC Cambérène",
+"Bassirou Yoro Boubane"
+]
+],
+"score": "4 – 2"
+},
+{
+"comp": "Ligue 2 SN · J1",
+"date": "2026-10-18T17:00",
+"home": "Amitié FC",
+"away": "DUC",
+"status": "completed",
+"goals": [
+[
+"38'",
+"Amitié FC",
+"Landing Ndiaye"
+]
+],
+"score": "1 – 0"
+},
+{
+"comp": "Ligue 2 SN · J1",
+"date": "2026-10-18T17:00",
+"home": "Guelwaars FC",
+"away": "UCST Port",
+"status": "completed",
+"goals": [
+[
+"31'",
+"Guelwaars FC",
+"Mamadou Ndao"
+],
+[
+"59'",
+"Guelwaars FC",
+"Abdoul Boubou Ba"
+]
+],
+"score": "2 – 0"
+},
+{
+"comp": "Ligue 2 SN · J1",
+"date": "2026-10-18T17:00",
+"home": "ASC Saloum",
+"away": "NGB",
+"status": "completed",
+"goals": [
+[
+"7'",
+"NGB",
+"Mansour Camara"
+],
+[
+"78'",
+"NGB",
+"Mohamed Camara"
+],
+[
+"43'",
+"ASC Saloum",
+"Théophile Daniele Preira"
+]
+],
+"score": "1 – 2"
+},
+{
+"comp": "Ligue 2 SN · J1",
+"date": "2026-10-17T17:00",
+"home": "AS Bambey",
+"away": "Dakar FC",
+"status": "completed",
+"goals": [
+[
+"50'",
+"AS Bambey",
+"Babacar A. Ndiaye"
+],
+[
+"72'",
+"AS Bambey",
+"Bocar NDIAYE"
+],
+[
+"25'",
+"Dakar FC",
+"Mohamed Lo Gueye"
+]
+],
+"score": "2 – 1"
+},
+{
+"comp": "Ligue 2 SN · J1",
+"date": "2026-10-17T17:00",
+"home": "AS Kaffrine",
+"away": "ASFA",
+"status": "completed",
+"goals": [
+[
+"72'",
+"ASFA",
+"Talla Sylla Gueye"
+]
+],
+"score": "0 – 1"
+},
+{
+"comp": "Ligue 2 SN · J1",
+"date": "2026-10-17T17:00",
+"home": "Jamono Fatick",
+"away": "AS Douanes",
+"status": "completed",
+"goals": [
+[
+"45'",
+"Jamono Fatick",
+"Souleymane Pouye"
+]
+],
+"score": "1 – 0"
+}
+],
+"table": [
+[
+"Jamono Fatick",
+7,
+17,
+9
+],
+[
+"Guelwaars FC",
+7,
+16,
+5
+],
+[
+"UCST Port",
+7,
+15,
+3
+],
+[
+"AS Bambey",
+7,
+14,
+4
+],
+[
+"ASC Cambérène",
+7,
+12,
+2
+],
+[
+"AS Douanes",
+7,
+11,
+2
+],
+[
+"Sonacos",
+7,
+11,
+-1
+],
+[
+"ASC Saloum",
+7,
+10,
+2
+],
+[
+"Dakar FC",
+7,
+10,
+1
+],
+[
+"Amitié FC",
+7,
+9,
+-2
+],
+[
+"ASFA",
+7,
+8,
+-1
+],
+[
+"Teranga SC",
+7,
+7,
+-2
+],
+[
+"Oslo FA",
+7,
+6,
+-6
+],
+[
+"DUC",
+7,
+5,
+-4
+],
+[
+"NGB",
+7,
+4,
+-5
+],
+[
+"AS Kaffrine",
+7,
+2,
+-7
+]
+],
+"scorers": [
+[
+"Souleymane Baïlo Diallo",
+"UCST Port",
+6
+],
+[
+"Mamour Diop",
+"Jamono Fatick",
+5
+],
+[
+"Balla Fodé Camara",
+"Jamono Fatick",
+4
+],
+[
+"Bassirou Yoro Boubane",
+"ASC Cambérène",
+4
+],
+[
+"Georges Dakosta Samb",
+"Dakar FC",
+4
+],
+[
+"Thierno Samba Sarr",
+"Oslo FA",
+3
+],
+[
+"Bocar NDIAYE",
+"AS Bambey",
+3
+],
+[
+"Mansour Camara",
+"Sonacos",
+3
+],
+[
+"Théophile Daniele Preira",
+"ASC Saloum",
+3
+],
+[
+"Folomo Beavogui",
+"ASC Saloum",
+3
+]
+],
+"fetched": "2026-12-03T08:55:58+00:00"
+}
