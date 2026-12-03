@@ -1673,7 +1673,7 @@ def ligue1_pages(sc, store=(), mv=None, lg=1, other=False):
         l = sorted(days[j], key=lambda m: m["date"])
         jv = JVIDS.get(j) if l1 else None
         return (f'<details{" open" if open_ else ""} id="j{j}"><summary>{e(title or ordj(j))}<span>{e(dlabel(l[0]))}</span></summary>'
-                + (f'<div class="jv">{yt_pill(jv, "Tous les buts de la " + ordj(j))} <span>Tous les buts de la journée</span></div>' if jv else "")
+                + (f'<div class="jv">{yt_embed(jv, "Tous les buts de la " + ordj(j))}</div>' if jv else "")
                 + f'<ul>{"".join(row(m) for m in l)}</ul></details>')
 
     jmax = max((r[1] for r in sc.get("table") or []), default=0)
@@ -1950,7 +1950,7 @@ def yt_embed(vid, title, cls="vd"):
             f'onclick="this.outerHTML=\'<div class=&quot;{cls} on&quot;><iframe src=&quot;\'+this.dataset.v+\'&quot; '
             f'title=&quot;Vidéo&quot; allow=&quot;autoplay; encrypted-media; picture-in-picture; web-share&quot; allowfullscreen></iframe></div>\'">'
             + (f'<img src="{e(th)}" alt="" loading="lazy" referrerpolicy="no-referrer">' if th else '<span class="ph0">⚽</span>')
-            + f'<span class="pl">▶</span><span class="cap">{lab}{" · " + e(title) if title != lab else ""}</span></button>')
+            + f'<span class="pl">▶︎</span><span class="cap">{lab}{" · " + e(title) if title != lab else ""}</span></button>')
 
 
 def yt_pill(vid, title):
@@ -1958,7 +1958,7 @@ def yt_pill(vid, title):
     return (f'<button type="button" class="vp" data-v="{e(vsrc(vid))}" aria-label="Voir la vidéo : {e(title)}" '
             f'onclick="this.outerHTML=\'<div class=&quot;vd on{" rl" if is_reel(vid) else ""}&quot;><iframe src=&quot;\'+this.dataset.v+\'&quot; '
             f'title=&quot;Vidéo&quot; allow=&quot;autoplay; encrypted-media; picture-in-picture; web-share&quot; allowfullscreen></iframe></div>\'">'
-            f'▶ {"Les buts en vidéo" if vid.startswith("fb:") else "Résumé vidéo"}</button>')
+            f'▶︎ {"Les buts en vidéo" if vid.startswith("fb:") else "Résumé vidéo"}</button>')
 
 
 def videos_block(sc, n=6):
@@ -1982,8 +1982,8 @@ VD_CSS = (".vd{display:block;position:relative;width:100%;aspect-ratio:16/9;bord
           ".vd .cap{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 9px;background:linear-gradient(#0000,#000c);color:#fff;font:600 12.5px/1.3 Inter,sans-serif;text-align:left}"
           ".vd.on iframe{width:100%;height:100%;border:0;display:block}.vd .ph0{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:64px;opacity:.25;background:#00592a}"
           ".vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}.vgrid .vd{margin:0}"
-          ".vd.rl img{object-position:50% 30%}.vd.rl.on{aspect-ratio:9/16;max-width:380px;margin-left:auto;margin-right:auto}"
-          ".jv{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:4px 0 10px}.jv span{font-size:13px;color:#4b5a52}.jv .vd.on{flex-basis:100%}")
+          ".vd.rl img{object-position:50% 50%}.vd.rl.on{aspect-ratio:9/16;max-width:380px;margin-left:auto;margin-right:auto}"
+          ".jv{margin:2px 0 12px}.jv .vd{margin:0}.jv .vd.rl:not(.on){aspect-ratio:16/10}")
 VD_CSS += (".vp{display:inline-flex;align-items:center;gap:6px;margin-top:8px;border:0;border-radius:16px;padding:6px 12px;background:#fdef42;color:#00592a;font:700 12.5px Inter,sans-serif;cursor:pointer}.vp:hover{background:#fff4a3}.vd.on{margin-top:8px}")
 
 
