@@ -25,6 +25,7 @@ SLOTS = [  # (créneau, début, fin en heures UTC, préfixe du bloc WhatsApp)
     ("une", 12.5, 15.0, ("🔥",)),
     ("soir", 20.5, 23.5, ("🌙",)),
 ]
+VEILLE = (17.5, 20.25)   # affiche « demain en Ligue 1 » : la veille des matchs, vers 18 h
 MOIS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."]
 JOURS = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"]
 TAGS = "#Sénégal #FootSénégal #LionsDuSénégal #Ligue1Sénégal #Football"
@@ -191,6 +192,82 @@ def draw_results(title, sub, rows, goals, path):
                 d.text((102, y + 22 + i * 44), ln, font=fi, fill=DK)
             y += hgt + 14
     im.save(path, optimize=True)
+
+
+def draw_veille(sub, chip, matches, path):
+    """Affiche de la veille : un bloc par match (heure, équipes, barre 1 N 2)."""
+    im, d = _frame("DEMAIN", sub)
+    W, y, maxy = 1080, 356, 1350 - 140
+    _chip(d, 70, y, chip, (0, 133, 63))
+    y += 58
+    ft, fh, fp = _font("ExtraBold", 36), _font("Black", 30, disp=True), _font("ExtraBold", 22)
+    shown = 0
+    for m in matches:
+        hgt = 140 if m.get("p") else 92
+        if y + hgt > maxy - (50 if shown < len(matches) - 1 else 0):
+            break
+        d.rounded_rectangle((70, y, W - 70, y + hgt), 24, fill="white")
+        t = m["t"]
+        tw = d.textlength(t, font=fh)
+        d.rounded_rectangle((W / 2 - tw / 2 - 16, y + 18, W / 2 + tw / 2 + 16, y + 62), 12, fill=Y)
+        d.text((W / 2 - tw / 2, y + 22), t, font=fh, fill=G)
+        for name, right in ((m["h"], False), (m["a"], True)):
+            f = ft
+            while d.textlength(name, font=f) > (W - 140) / 2 - 110 and f.size > 24:
+                f = _font("ExtraBold", f.size - 2)
+            x = W - 100 - d.textlength(name, font=f) if right else 100
+            d.text((x, y + 22 + (36 - f.size) // 2), name, font=f, fill=DK)
+        if m.get("p"):
+            p1, pn, p2 = m["p"]
+            x0, x1, by = 100, W - 100, y + 84
+            tot = max(p1, 12) + max(pn, 12) + max(p2, 12)
+            x = x0
+            for val, col, fg in ((p1, (0, 133, 63), "white"), (pn, (227, 231, 225), DK), (p2, DK, "white")):
+                w = (x1 - x0 - 8) * max(val, 12) / tot
+                d.rounded_rectangle((x, by, x + w, by + 40), 10, fill=col)
+                lab = f"{val} %"
+                d.text((x + w / 2 - d.textlength(lab, font=fp) / 2, by + 8), lab, font=fp, fill=fg)
+                x += w + 4
+        y += hgt + 12
+        shown += 1
+    if shown < len(matches):
+        d.text((70, y + 4), f"+ {len(matches) - shown} autre{'s' if len(matches) - shown > 1 else ''} match{'s' if len(matches) - shown > 1 else ''} : programme complet sur le site",
+               font=_font("SemiBold", 28), fill=PALE)
+    else:
+        d.text((70, y + 4), "Estimation XibaarFoot : 1 · N · 2", font=_font("Medium", 26), fill=PALE)
+    im.save(path, optimize=True)
+
+
+def prepare_veille(matches, jtxt, out, now=None):
+    """matches : [{"h","a","t","p":(p1,pn,p2) ou None,"url"}] pour demain. Publie vers 18 h la veille."""
+    now = now or dt.datetime.now(dt.timezone.utc)
+    h = now.hour + now.minute / 60
+    if not matches or not (VEILLE[0] <= h < VEILLE[1]) or os.environ.get("XF_FORCE_POST"):
+        return None
+    day = now.date().isoformat()
+    if load(STATE, {}).get("veille") == day:
+        return None
+    tom = now + dt.timedelta(days=1)
+    sub = f"{JOURS[tom.weekday()].capitalize()} {tom.day} {MOIS[tom.month - 1]}"
+    try:
+        os.makedirs(os.path.join(out, "social"), exist_ok=True)
+        img = f"{day}-veille.png"
+        draw_veille(sub, f"LIGUE 1 · {jtxt.upper()}", matches, os.path.join(out, "social", img))
+    except Exception as ex:
+        print("   social : image impossible", ex)
+        return None
+    lines = []
+    for m in matches:
+        pr = f" (1 : {m['p'][0]} % · N : {m['p'][1]} % · 2 : {m['p'][2]} %)" if m.get("p") else ""
+        lines.append(f"🕓 {m['t']} · {m['h']} – {m['a']}{pr}")
+    head = f"⚽ Demain en Ligue 1 🇸🇳 ({jtxt})\n\n" + "\n".join(lines)
+    url = SITE + (matches[0]["url"] if len(matches) == 1 else "ligue1.html")
+    fb = head + f"\n\n📊 Pronostics, forme et stats de chaque match : {url}"
+    ig = head + "\n\n📊 Pronostics, forme et stats : lien en bio\n\n" + TAGS
+    p = {"slot": "veille", "day": day, "image": f"social/{img}", "fb": fb, "ig": ig}
+    with open(os.path.join(out, "social", "pending.json"), "w", encoding="utf-8") as f:
+        json.dump(p, f, ensure_ascii=False)
+    return p
 
 
 # ---------------------------------------------------------------- étape 1 : préparer (pendant la construction)

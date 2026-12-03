@@ -2444,6 +2444,13 @@ def write_site(page, n, store=(), pnews=None, wa="", sc=None, mv=None, clubs=Non
     try:                                # publication Facebook/Instagram : image + texte du créneau en cours
         import social
         social.prepare(WA_BLOCKS, OUT)
+        tom = (NOW + dt.timedelta(days=1)).date().isoformat()
+        ms_t = sorted((m for m in (sc or {}).get("matches") or [] if not m.get("score") and m["date"][:10] == tom), key=lambda m: m["date"])
+        if ms_t:
+            pr = l1_proba(sc)
+            jm = re.search(r"J(\d+)", ms_t[0]["comp"])
+            social.prepare_veille([{"h": m["home"], "a": m["away"], "t": m["date"][11:16], "p": pr.get((m["home"], m["away"])),
+                                    "url": f"matchs/{match_slug(m)}.html"} for m in ms_t], ordj(int(jm.group(1))) if jm else "Ligue 1", OUT)
     except Exception as ex:
         print("   social :", ex)
 
