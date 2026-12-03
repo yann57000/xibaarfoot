@@ -2314,6 +2314,48 @@ table{{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;ov
     return pages
 
 
+# ---------------------------------------------------------------- page « liens » (lien en bio Instagram / TikTok)
+def links_page(sc):
+    """Mini-page mobile : prochains matchs, derniers résultats, gros boutons vers les rubriques. Mise à jour à chaque passage."""
+    ms = sorted(sc.get("matches") or [], key=lambda m: m["date"])
+    up = [m for m in ms if not m.get("score")][:4]
+    done = [m for m in ms if m.get("score")][-4:][::-1]
+    pr = l1_proba(sc) if up else {}
+
+    def mrow(m, res):
+        d = dt.datetime.fromisoformat(m["date"])
+        mid = f'<b class="sc">{e(m["score"])}</b>' if res else f'<b class="hr">{JCOURT[d.weekday()]} {d:%H:%M}</b>'
+        p = pr.get((m["home"], m["away"])) if not res else None
+        sub = f'<small>Pronostic : 1 · {p[0]} % — N · {p[1]} % — 2 · {p[2]} %</small>' if p else ""
+        return f'<a class="m" href="matchs/{match_slug(m)}.html"><span>{e(m["home"])}</span>{mid}<span class="r">{e(m["away"])}</span>{sub}</a>'
+    arc = load(os.path.join(DATA, "lions_archive.json"), [])
+    lion = next((a for a in arc if a["kind"] == "eu"), None) or (arc[0] if arc else None)
+    btn = [("📅", "Calendrier & résultats", "ligue1.html"), ("🏆", "Classement Ligue 1", "ligue1-classement.html"),
+           ("⚽", "Meilleurs buteurs", "ligue1-buteurs.html"), ("🌍", "Nos Lions en Europe", "senegalais-europe.html")]
+    if lion:
+        btn.append(("🦁", f"Lion de la semaine : {lion['l']['n']}", f"lions/{lion_slug(lion['week'], lion['l'])}.html"))
+    btn += [("📰", "Toute l’actu du jour", "./"), ("🏟️", "Tous les clubs", "clubs.html")]
+    bh = "".join(f'<a class="b" href="{u}"><i>{ic}</i>{e(t)}<em>›</em></a>' for ic, t, u in btn)
+    return f"""<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>XibaarFoot : liens utiles</title><meta name="robots" content="noindex"><link rel="icon" href="mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Inter+Tight:wght@800&display=swap" rel="stylesheet">
+<style>body{{margin:0;background:#00592a;color:#13201a;font:15px/1.4 Inter,system-ui,sans-serif}}main{{max-width:480px;margin:0 auto;padding:22px 16px 40px}}
+.top{{text-align:center;color:#fff}}.top img{{width:64px;height:64px}}.top h1{{margin:6px 0 2px;font:800 30px 'Inter Tight',Inter,sans-serif}}.top h1 span{{color:#fdef42}}.top p{{margin:0;color:#cfe8d6}}
+h2{{color:#fdef42;font:800 12px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;margin:24px 0 8px}}
+.m{{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;background:#fff;border-radius:14px;padding:11px 12px;margin-bottom:8px;text-decoration:none;color:#13201a;font-weight:700;font-size:14px}}
+.m .r{{text-align:right}}.m b{{border-radius:8px;padding:5px 8px;font:800 13px Inter,sans-serif;white-space:nowrap}}.m .hr{{background:#fdef42;color:#00592a}}.m .sc{{background:#13201a;color:#fff}}
+.m small{{grid-column:1/-1;text-align:center;font-weight:600;color:#4b5a52;font-size:12px}}
+.b{{display:flex;align-items:center;gap:12px;background:#fdef42;color:#00592a;border-radius:14px;padding:15px 16px;margin-bottom:10px;text-decoration:none;font-weight:800;font-size:16px}}
+.b i{{font-style:normal;font-size:20px}}.b em{{margin-left:auto;font-style:normal;font-size:22px}}
+.f{{display:flex;gap:10px}}.f a{{flex:1;text-align:center;border-radius:14px;padding:13px;color:#fff;font-weight:800;text-decoration:none}}.wa{{background:#25d366}}.fb{{background:#1877f2}}</style></head>
+<body><main><div class="top"><img src="mark.svg" alt=""><h1>Xibaar<span>Foot</span></h1><p>Toute l’actu du foot sénégalais, au même endroit</p></div>
+{('<h2>Prochains matchs · Ligue 1</h2>' + "".join(mrow(m, False) for m in up)) if up else ''}
+{('<h2>Derniers résultats</h2>' + "".join(mrow(m, True) for m in done)) if done else ''}
+<h2>Accès rapide</h2>{bh}
+<h2>Suivre XibaarFoot</h2><div class="f"><a class="wa" href="https://whatsapp.com/channel/0029VbECsEC9MF8tq3mf8q0O" target="_blank" rel="noopener">WhatsApp</a><a class="fb" href="https://www.facebook.com/share/1MZT1Uhfus/" target="_blank" rel="noopener">Facebook</a></div>
+</main><script>{{let c=null;try{{c=localStorage.getItem("xf_consent")}}catch(e){{}}if(c==="yes"){{window.dataLayer=window.dataLayer||[];window.gtag=function(){{dataLayer.push(arguments)}};gtag("js",new Date());gtag("config","G-DK4P33PS21");const s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id=G-DK4P33PS21";document.head.appendChild(s)}}}}</script></body></html>"""
+
+
 # ---------------------------------------------------------------- SEO : finitions appliquées à toutes les pages
 BREAD = {"matchs": ("Ligue 1", "ligue1.html"), "clubs": ("Clubs", "clubs.html"), "joueurs": ("Buteurs Ligue 1", "ligue1-buteurs.html"), "lions": ("Lions de la semaine", None)}
 
@@ -2400,6 +2442,8 @@ def write_site(page, n, store=(), pnews=None, wa="", sc=None, mv=None, clubs=Non
             fn = os.path.join(OUT, "clubs.html") if sl == "__index__" else os.path.join(OUT, "clubs", sl + ".html")
             with open(fn, "w", encoding="utf-8") as f:
                 f.write(html_)
+    with open(os.path.join(OUT, "liens.html"), "w", encoding="utf-8") as f:
+        f.write(links_page(sc or {}))
     mp = match_pages(sc or {}, store, mv)
     if mp:
         os.makedirs(os.path.join(OUT, "matchs"), exist_ok=True)
