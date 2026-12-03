@@ -11,6 +11,8 @@ import datetime as dt
 import json
 import os
 import re
+import shutil
+import subprocess
 import sys
 import time
 import urllib.parse
@@ -28,6 +30,12 @@ SLOTS = [  # (créneau, début, fin en heures UTC, préfixe du bloc WhatsApp)
 VEILLE = (17.5, 20.25)   # affiche « demain en Ligue 1 » : la veille des matchs, vers 18 h
 MOIS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."]
 JOURS = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"]
+ASK = {"reveil": "👇 Quelle info t'intéresse le plus ce matin ? Dis-le en commentaire.",
+       "une": "💬 Ton avis sur le sujet ? Réponds en commentaire 👇",
+       "veille": "🔮 Ton pronostic ? Écris 1, N ou 2 pour chaque match en commentaire 👇",
+       "veille1": "🔮 Ton pronostic ? 1, N ou 2 en commentaire 👇",
+       "res": "⚽ Quel résultat t'a le plus surpris ? 👇",
+       "soir": "💬 Laquelle de ces infos te marque le plus ? 👇"}
 TAGS = "#Sénégal #FootSénégal #LionsDuSénégal #Ligue1Sénégal #Football"
 EMOJI = re.compile("[\U0001F000-\U0001FAFF☀-➿️‍\U0001F1E6-\U0001F1FF]+")
 
@@ -262,11 +270,39 @@ def prepare_veille(matches, jtxt, out, now=None):
         lines.append(f"🕓 {m['t']} · {m['h']} – {m['a']}{pr}")
     head = f"⚽ Demain en Ligue 1 🇸🇳 ({jtxt})\n\n" + "\n".join(lines)
     url = SITE + (matches[0]["url"] if len(matches) == 1 else "ligue1.html")
-    fb = head + f"\n\n📊 Pronostics, forme et stats de chaque match : {url}"
-    ig = head + "\n\n📊 Pronostics, forme et stats : lien en bio\n\n" + TAGS
-    p = {"slot": "veille", "day": day, "image": f"social/{img}", "fb": fb, "ig": ig}
+    ask = ASK["veille1" if len(matches) == 1 else "veille"]
+    fb = head + f"\n\n{ask}\n\n📊 Pronostics, forme et stats de chaque match : {url}"
+    ig = head + f"\n\n{ask}\n\n📊 Pronostics, forme et stats : lien en bio\n\n" + TAGS
+    p = _with_reel({"slot": "veille", "day": day, "image": f"social/{img}", "fb": fb, "ig": ig}, out)
     with open(os.path.join(out, "social", "pending.json"), "w", encoding="utf-8") as f:
         json.dump(p, f, ensure_ascii=False)
+    return p
+
+
+def make_reel(png, mp4, secs=12):
+    """Reel 1080×1920 : l'affiche avec un léger zoom, piste audio silencieuse (exigée par certains lecteurs)."""
+    if not shutil.which("ffmpeg"):
+        return False
+    fr = secs * 30
+    vf = (f"[0:v]scale=1080:1350,zoompan=z='min(zoom+0.0005,1.06)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={fr}:s=1080x1350:fps=30,"
+          "pad=1080:1920:0:285:color=0x00592a,format=yuv420p[v]")
+    cmd = ["ffmpeg", "-y", "-loglevel", "error", "-loop", "1", "-i", png, "-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo",
+           "-filter_complex", vf, "-map", "[v]", "-map", "1:a", "-t", str(secs), "-c:v", "libx264", "-preset", "veryfast", "-crf", "23",
+           "-c:a", "aac", "-b:a", "64k", "-shortest", "-movflags", "+faststart", mp4]
+    try:
+        subprocess.run(cmd, check=True, timeout=180)
+        return os.path.exists(mp4)
+    except Exception as ex:
+        print("   social : reel impossible", ex)
+        return False
+
+
+def _with_reel(p, out):
+    """Les affiches de match (veille, résultats) partent aussi en Reel sur Instagram : c'est ce qui touche de nouveaux abonnés."""
+    png = os.path.join(out, p["image"])
+    mp4 = png[:-4] + ".mp4"
+    if make_reel(png, mp4):
+        p["video"] = p["image"][:-4] + ".mp4"
     return p
 
 
@@ -320,9 +356,13 @@ def prepare(blocks, out, now=None):
         print("   social : image impossible", ex)
         return None
     plain = re.sub(r"\*([^*]+)\*", r"\1", text).strip()
+    ask = ASK["res" if key == "soir" and "résultats" in blk[0].lower() else key]
+    plain = re.sub(r"\n\n(👉[^\n]*)$", lambda m_: f"\n\n{ask}\n\n{m_.group(1)}", plain) if "👉" in plain else plain + "\n\n" + ask
     fb = plain.replace("👉 Tout le fil : xibaarfoot.live", "👉 Tout le fil : " + SITE).replace("👉 xibaarfoot.live", "👉 " + SITE)
     ig = re.sub(r"👉.*xibaarfoot\.live", "👉 Toute l’actu en direct : lien en bio", plain) + "\n\n" + TAGS
     p = {"slot": key, "day": day, "image": f"social/{img}", "fb": fb, "ig": ig}
+    if key == "soir" and "résultats" in blk[0].lower():
+        p = _with_reel(p, out)
     with open(os.path.join(out, "social", "pending.json"), "w", encoding="utf-8") as f:
         json.dump(p, f, ensure_ascii=False)
     return p
@@ -366,11 +406,28 @@ def publish():
         print("::warning::facebook :", getattr(ex, "read", lambda: b"")().decode()[:300] or ex)
     if ig:
         try:
-            c = api(f"{ig}/media", image_url=img, caption=p["ig"], access_token=tok)["id"]
-            for _ in range(10):
-                if api_get(c, fields="status_code", access_token=tok).get("status_code") == "FINISHED":
-                    break
-                time.sleep(3)
+            c = None
+            if p.get("video"):
+                try:
+                    c = api(f"{ig}/media", media_type="REELS", video_url=SITE + p["video"], caption=p["ig"], share_to_feed="true", access_token=tok)["id"]
+                    for _ in range(40):          # la vidéo met 30 s à 2 min à être traitée
+                        st_ = api_get(c, fields="status_code", access_token=tok).get("status_code")
+                        if st_ == "FINISHED":
+                            break
+                        if st_ == "ERROR":
+                            raise RuntimeError("reel refusé")
+                        time.sleep(5)
+                    else:
+                        raise RuntimeError("reel trop long à traiter")
+                except Exception as ex:
+                    print("::warning::reel :", ex, "→ image à la place")
+                    c = None
+            if not c:
+                c = api(f"{ig}/media", image_url=img, caption=p["ig"], access_token=tok)["id"]
+                for _ in range(10):
+                    if api_get(c, fields="status_code", access_token=tok).get("status_code") == "FINISHED":
+                        break
+                    time.sleep(3)
             r = api(f"{ig}/media_publish", creation_id=c, access_token=tok)
             print("instagram :", r.get("id"))
             ok = True

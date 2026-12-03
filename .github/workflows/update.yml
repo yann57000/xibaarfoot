@@ -31,8 +31,11 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Outil d'images (publications Facebook / Instagram)
-        run: pip install -q pillow || true
+      - name: Outils d'images et de vidéo (publications Facebook / Instagram)
+        run: |
+          pip install -q pillow || true
+          H=$(date -u +%H)
+          if ! command -v ffmpeg >/dev/null; then case "$H" in 17|18|19|20|21|22|23) sudo apt-get install -y -qq ffmpeg >/dev/null || true;; esac; fi
 
       - name: Lire les sources et générer le site
         env:
@@ -88,7 +91,7 @@ jobs:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
         run: |
           sleep 45
-          python robot/social.py
+          timeout 600 python robot/social.py || true
 
       - name: Garder la trace des publications
         run: |

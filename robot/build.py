@@ -2434,12 +2434,12 @@ h2{{color:#fdef42;font:800 12px Inter,sans-serif;letter-spacing:.1em;text-transf
 .m small{{grid-column:1/-1;text-align:center;font-weight:600;color:#4b5a52;font-size:12px}}
 .b{{display:flex;align-items:center;gap:12px;background:#fdef42;color:#00592a;border-radius:14px;padding:15px 16px;margin-bottom:10px;text-decoration:none;font-weight:800;font-size:16px}}
 .b i{{font-style:normal;font-size:20px}}.b em{{margin-left:auto;font-style:normal;font-size:22px}}
-.f{{display:flex;gap:10px}}.f a{{flex:1;text-align:center;border-radius:14px;padding:13px;color:#fff;font-weight:800;text-decoration:none}}.wa{{background:#25d366}}.fb{{background:#1877f2}}</style></head>
+.f{{display:flex;gap:10px}}.f a{{flex:1;text-align:center;border-radius:14px;padding:13px;color:#fff;font-weight:800;text-decoration:none}}.wa{{background:#25d366}}.fb{{background:#1877f2}}.ig{{background:linear-gradient(45deg,#f09433,#dc2743 50%,#bc1888)}}</style></head>
 <body><main><div class="top"><img src="mark.svg" alt=""><h1>Xibaar<span>Foot</span></h1><p>Toute l’actu du foot sénégalais, au même endroit</p></div>
 {('<h2>Prochains matchs · Ligue 1</h2>' + "".join(mrow(m, False) for m in up)) if up else ''}
 {('<h2>Derniers résultats</h2>' + "".join(mrow(m, True) for m in done)) if done else ''}
 <h2>Accès rapide</h2>{bh}
-<h2>Suivre XibaarFoot</h2><div class="f"><a class="wa" href="https://whatsapp.com/channel/0029VbECsEC9MF8tq3mf8q0O" target="_blank" rel="noopener">WhatsApp</a><a class="fb" href="https://www.facebook.com/share/1MZT1Uhfus/" target="_blank" rel="noopener">Facebook</a></div>
+<h2>Suivre XibaarFoot</h2><div class="f"><a class="wa" href="https://whatsapp.com/channel/0029VbECsEC9MF8tq3mf8q0O" target="_blank" rel="noopener">WhatsApp</a><a class="fb" href="https://www.facebook.com/share/1MZT1Uhfus/" target="_blank" rel="noopener">Facebook</a><a class="ig" href="https://www.instagram.com/xibaarfoot/" target="_blank" rel="noopener">Instagram</a></div>
 </main><script>{{let c=null;try{{c=localStorage.getItem("xf_consent")}}catch(e){{}}if(c==="yes"){{window.dataLayer=window.dataLayer||[];window.gtag=function(){{dataLayer.push(arguments)}};gtag("js",new Date());gtag("config","G-DK4P33PS21");const s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id=G-DK4P33PS21";document.head.appendChild(s)}}}}</script></body></html>"""
 
 
