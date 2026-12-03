@@ -1,11 +1,10 @@
 {
- "run": "2026-12-03T09:40:38+00:00",
+ "run": "2026-12-03T09:50:40+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
-   "ok": true,
-   "items": 20,
-   "new": 0
+   "ok": false,
+   "error": "HTTPError: HTTP Error 403: Forbidden"
   },
   {
    "source": "DSPORTS",
@@ -15,14 +14,15 @@
   },
   {
    "source": "SUNUSPORT",
-   "ok": false,
-   "error": "URLError: <urlopen error [Errno -3] Temporary failure in name resolution>"
+   "ok": true,
+   "items": 10,
+   "new": 1
   },
   {
    "source": "GALSENFOOT",
    "ok": true,
    "items": 10,
-   "new": 5
+   "new": 4
   },
   {
    "source": "SPORT221",
@@ -82,7 +82,7 @@
    "source": "PRESSAFRIK",
    "ok": true,
    "items": 20,
-   "new": 1
+   "new": 0
   },
   {
    "source": "SENEPLUS",
