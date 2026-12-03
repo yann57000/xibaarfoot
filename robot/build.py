@@ -1219,6 +1219,7 @@ def player_news(offline):
 
 
 # ---------------------------------------------------------------- messages WhatsApp prêts à copier
+WA_BLOCKS = []
 WA_PAGE = "wa-x7k2q9.html"          # page privée (non listée, noindex)
 CAT_EMOJI = {"Lions": "🦁", "Sénégalais d'Europe": "🌍", "Ligue 1 & foot local": "🇸🇳", "Mercato": "🔁",
              "Jeunes": "🌱", "Féminin": "👩", "Beach soccer": "🏖️", "CAF & Afrique": "🌍"}
@@ -1300,6 +1301,8 @@ def wa_page(store, sc):
     if flash:
         blocks.append(("⚡ Flash Lions", "Seulement si c'est une grosse info (liste, blessure, sélectionneur…)",
                        f"⚡ *FLASH LIONS*\n\n{flash[0]['title']}\n\n👉 xibaarfoot.live"))
+    global WA_BLOCKS
+    WA_BLOCKS = blocks
     cards = "".join(
         f'<section><h2>{e(t)}</h2><p class="when">{e(w)}</p><pre id="m{i}">{e(x.replace(chr(8203), ""))}</pre>'
         f'<button onclick="cp({i},this)">Copier</button></section>' for i, (t, w, x) in enumerate(blocks))
@@ -2438,6 +2441,11 @@ def write_site(page, n, store=(), pnews=None, wa="", sc=None, mv=None, clubs=Non
     if wa:
         with open(os.path.join(OUT, WA_PAGE), "w", encoding="utf-8") as f:
             f.write(wa)
+    try:                                # publication Facebook/Instagram : image + texte du créneau en cours
+        import social
+        social.prepare(WA_BLOCKS, OUT)
+    except Exception as ex:
+        print("   social :", ex)
 
 
 def main():
