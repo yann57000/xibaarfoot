@@ -1524,6 +1524,8 @@ def ligue1_pages(sc, store=(), mv=None, lg=1, other=False):
             return f'<div class="du">{lion}<div class="dk">Joueur à suivre</div><div class="dc one">{pc(h or a)}</div></div>'
         return f'<div class="du">{lion}</div>' if lion else ""
 
+    mlink = lambda m, t: f'<a class="mf" href="matchs/{match_slug(m)}.html">{t} ›</a>' if l1 else ""
+
     def row(m):
         """Match sur deux lignes (domicile / extérieur), score à droite, buteurs sous chaque équipe."""
         sc_ = [x.strip() for x in (m.get("score") or "").split("–")]
@@ -1549,14 +1551,14 @@ def ligue1_pages(sc, store=(), mv=None, lg=1, other=False):
             return (f'<li class="mx"><div class="tm{cls(a, b)}"><span>{e(m["home"])}</span><b>{a}</b></div>'
                     f'<div class="tm{cls(b, a)}"><span>{e(m["away"])}</span><b>{b}</b></div>'
                     + (f'<div class="gx">{gx}</div>' if gx else "")
-                    + (yt_pill(v, f'{m["home"]} {a}-{b} {m["away"]}') if v else "") + '</li>')
+                    + (yt_pill(v, f'{m["home"]} {a}-{b} {m["away"]}') if v else "") + mlink(m, "Fiche du match") + '</li>')
         pr = proba.get((m["home"], m["away"]))
         bar = (f'<div class="pr" aria-label="Estimation XibaarFoot : victoire {e(m["home"])} {pr[0]} %, nul {pr[1]} %, victoire {e(m["away"])} {pr[2]} %">'
                f'<span class="p1" style="flex:{max(pr[0], 12)}">1 · {pr[0]} %</span><span class="pn" style="flex:{max(pr[1], 12)}">N · {pr[1]} %</span>'
                f'<span class="p2" style="flex:{max(pr[2], 12)}">2 · {pr[2]} %</span></div>') if pr else ""
         return (f'<li class="mx up"><div class="tms"><div class="tm"><span>{e(m["home"])}</span></div>'
                 f'<div class="tm"><span>{e(m["away"])}</span></div></div>'
-                f'<div class="hr"><b>{d:%H:%M}</b><span>{JCOURT[d.weekday()]} {d.day} {MOIS[d.month - 1]}</span></div>{bar}{duel(m)}</li>')
+                f'<div class="hr"><b>{d:%H:%M}</b><span>{JCOURT[d.weekday()]} {d.day} {MOIS[d.month - 1]}</span></div>{bar}{duel(m)}{mlink(m, "Pronostic & stats")}</li>')
 
     def jblock(j, open_=False, title=None):
         l = sorted(days[j], key=lambda m: m["date"])
@@ -1586,7 +1588,7 @@ nav a{{flex:none;color:#cfe8d6;text-decoration:none;font-weight:700;font-size:14
 h2{{font:800 20px/1.2 'Inter Tight',Inter,sans-serif;margin:22px 0 10px}}
 details{{background:#fff;border-radius:14px;margin-bottom:10px;box-shadow:0 1px 2px #0000000d}}summary{{cursor:pointer;list-style:none;padding:14px 16px;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:10px}}
 summary::-webkit-details-marker{{display:none}}summary span{{font-weight:500;color:#4b5a52;font-size:13px;margin-left:auto}}summary::after{{content:"›";transform:rotate(90deg);color:#9aa59f;font-size:20px;line-height:1}}details[open] summary::after{{transform:rotate(-90deg)}}
-ul{{list-style:none;margin:0;padding:0 10px 10px}}li{{padding:12px 0;border-top:1px solid #eef0ec}}li.mx{{background:#f6f7f4;border:0;border-radius:12px;padding:12px 14px;margin-top:8px}}li.mx:first-child{{margin-top:0}}.mx .tm{{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:15px;color:#13201a}}.mx .tm+.tm{{margin-top:6px}}.mx .tm span{{min-width:0}}.mx .tm b{{flex:none;min-width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;background:#e6e9e3;font:800 16px Inter,sans-serif;font-variant-numeric:tabular-nums}}.mx .tm.w{{font-weight:700}}.mx .tm.w b{{background:#13201a;color:#fff}}.mx .tm.l{{color:#4b5a52}}.mx .gx{{margin-top:10px;padding-top:9px;border-top:1px dashed #d5dad2}}.mx .gs{{font-size:12.5px;line-height:1.55;color:#4b5a52}}.mx .gs+.gs{{margin-top:4px}}.mx .gs>b{{display:block;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:#13201a}}.mx .gs>b::before{{content:"⚽ ";font-size:10px}}.mx .gs i{{font-style:normal;color:#7a867f;white-space:nowrap}}.mx.up{{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}}.pr{{flex-basis:100%;display:flex;gap:3px;font:700 11.5px/1 Inter,sans-serif;font-variant-numeric:tabular-nums}}.pr span{{padding:6px 7px;border-radius:6px;white-space:nowrap;text-align:center}}.pr .p1{{background:#00853f;color:#fff}}.pr .pn{{background:#e3e7e1;color:#13201a}}.pr .p2{{background:#13201a;color:#fff}}.prn{{font-size:12.5px;color:#4b5a52;margin:-4px 0 10px}}.du{{flex-basis:100%;background:#fff;border-radius:12px;padding:10px 12px 12px;box-shadow:0 1px 2px #0000000a}}.dk{{font:800 10px/1 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#7a867f;text-align:center;margin-bottom:8px}}.dc{{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px}}.dc.one{{grid-template-columns:1fr;text-align:center}}.dp{{display:flex;flex-direction:column;min-width:0;text-decoration:none;color:#13201a}}.dp.r{{text-align:right}}.dc.one .dp{{align-items:center}}.dp b{{font-size:13.5px;line-height:1.2;font-weight:700}}.dp:hover b{{text-decoration:underline;text-decoration-color:#00853f}}.dp span{{font-size:12px;color:#7a867f;margin-top:2px}}.dp em{{font-style:normal;font-weight:800;color:#00853f}}.dp.r em{{color:#13201a}}.dv{{font:800 11px Inter,sans-serif;color:#7a867f;letter-spacing:.04em}}.dbar{{display:flex;gap:3px;height:4px;margin-top:10px}}.dbar i{{border-radius:2px;background:#00853f}}.dbar i+i{{background:#13201a}}.dlion{{font-size:12.5px;color:#13201a;background:#fff8c4;border-radius:8px;padding:6px 9px;margin-bottom:10px;text-align:center}}.mx.up .tms{{flex:1;min-width:0}}.hr{{flex:none;text-align:center;background:#eef0ec;border-radius:10px;padding:6px 10px;min-width:64px}}.hr b{{display:block;font:800 15px/1.2 Inter,sans-serif}}.hr span{{font-size:11px;color:#4b5a52}}
+ul{{list-style:none;margin:0;padding:0 10px 10px}}li{{padding:12px 0;border-top:1px solid #eef0ec}}li.mx{{background:#f6f7f4;border:0;border-radius:12px;padding:12px 14px;margin-top:8px}}li.mx:first-child{{margin-top:0}}.mx .tm{{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:15px;color:#13201a}}.mx .tm+.tm{{margin-top:6px}}.mx .tm span{{min-width:0}}.mx .tm b{{flex:none;min-width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;background:#e6e9e3;font:800 16px Inter,sans-serif;font-variant-numeric:tabular-nums}}.mx .tm.w{{font-weight:700}}.mx .tm.w b{{background:#13201a;color:#fff}}.mx .tm.l{{color:#4b5a52}}.mx .gx{{margin-top:10px;padding-top:9px;border-top:1px dashed #d5dad2}}.mx .gs{{font-size:12.5px;line-height:1.55;color:#4b5a52}}.mx .gs+.gs{{margin-top:4px}}.mx .gs>b{{display:block;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:#13201a}}.mx .gs>b::before{{content:"⚽ ";font-size:10px}}.mx .gs i{{font-style:normal;color:#7a867f;white-space:nowrap}}.mx.up{{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}}.pr{{flex-basis:100%;display:flex;gap:3px;font:700 11.5px/1 Inter,sans-serif;font-variant-numeric:tabular-nums}}.pr span{{padding:6px 7px;border-radius:6px;white-space:nowrap;text-align:center}}.pr .p1{{background:#00853f;color:#fff}}.pr .pn{{background:#e3e7e1;color:#13201a}}.pr .p2{{background:#13201a;color:#fff}}.prn{{font-size:12.5px;color:#4b5a52;margin:-4px 0 10px}}.du{{flex-basis:100%;background:#fff;border-radius:12px;padding:10px 12px 12px;box-shadow:0 1px 2px #0000000a}}.dk{{font:800 10px/1 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#7a867f;text-align:center;margin-bottom:8px}}.dc{{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px}}.dc.one{{grid-template-columns:1fr;text-align:center}}.dp{{display:flex;flex-direction:column;min-width:0;text-decoration:none;color:#13201a}}.dp.r{{text-align:right}}.dc.one .dp{{align-items:center}}.dp b{{font-size:13.5px;line-height:1.2;font-weight:700}}.dp:hover b{{text-decoration:underline;text-decoration-color:#00853f}}.dp span{{font-size:12px;color:#7a867f;margin-top:2px}}.dp em{{font-style:normal;font-weight:800;color:#00853f}}.dp.r em{{color:#13201a}}.dv{{font:800 11px Inter,sans-serif;color:#7a867f;letter-spacing:.04em}}.dbar{{display:flex;gap:3px;height:4px;margin-top:10px}}.dbar i{{border-radius:2px;background:#00853f}}.dbar i+i{{background:#13201a}}.dlion{{font-size:12.5px;color:#13201a;background:#fff8c4;border-radius:8px;padding:6px 9px;margin-bottom:10px;text-align:center}}.mx.up .tms{{flex:1;min-width:0}}.hr{{flex:none;text-align:center;background:#eef0ec;border-radius:10px;padding:6px 10px;min-width:64px}}.hr b{{display:block;font:800 15px/1.2 Inter,sans-serif}}.hr span{{font-size:11px;color:#4b5a52}}.mf{{display:block;flex-basis:100%;margin-top:8px;font:700 12.5px Inter,sans-serif;color:#00592a;text-decoration:none;text-align:right}}.mf:hover{{text-decoration:underline}}
 table{{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 1px 2px #0000000d;font-variant-numeric:tabular-nums;margin-top:16px}}
 th,td{{padding:10px 8px;text-align:center;border-bottom:1px solid #eef0ec}}th{{font-size:12px;color:#4b5a52;font-weight:600;background:#fafbf8}}td.tn{{text-align:left}}td small{{display:block;color:#4b5a52;font-size:12px}}
 tr:nth-child(-n+3) td:first-child{{color:#00853f;font-weight:800}}a.pl{{color:inherit;text-decoration:underline;text-decoration-color:#00853f66;text-underline-offset:3px}}a.pl:hover{{color:#00592a;text-decoration-color:#00853f}}td a.pl{{font-weight:600}}.note{{font-size:13px;color:#4b5a52;margin-top:22px}}.back{{display:inline-block;margin-top:12px;font-weight:700}}
@@ -2099,8 +2101,200 @@ h2{{font:800 20px/1.2 'Inter Tight',Inter,sans-serif;margin:24px 0 10px}}h2 smal
 
 
 
+# ---------------------------------------------------------------- pages match (une page par rencontre de Ligue 1 : pronostic, stats, résultat)
+JLONG = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"]
+
+
+def match_slug(m):
+    return f'{m["date"][:10]}-{pslug(m["home"])}-{pslug(m["away"])}'
+
+
+def _goals_of(m):
+    x = [t.strip() for t in (m.get("score") or "").split("–")]
+    return (int(x[0]), int(x[1])) if len(x) == 2 and x[0].isdigit() and x[1].isdigit() else None
+
+
+def match_pages(sc, store=(), mv=None):
+    ms = sorted(sc.get("matches") or [], key=lambda m: m["date"])
+    if not ms:
+        return {}
+    jn = lambda m: int(re.search(r"J(\d+)", m["comp"]).group(1)) if re.search(r"J(\d+)", m["comp"]) else 0
+    table = sc.get("table") or []
+    pos = {r[0]: (i + 1, r) for i, r in enumerate(table)}
+    proba = l1_proba(sc)
+    pred = load(os.path.join(DATA, "predictions.json"), {})
+    pls = l1_players(sc)
+    topsc = {}
+    for pn, pp in pls.items():
+        g = len(pp["goals"])
+        if g and (pp["c"] not in topsc or g > topsc[pp["c"]][1]):
+            topsc[pp["c"]] = (pn, g)
+    clubs_ok = {c["u"] for c in (CLUBS_DIR or [])}
+    clink = lambda n: (f'<a href="../clubs/{pslug(n)}.html">{e(n)}</a>' if f"clubs/{pslug(n)}.html" in clubs_ok else e(n))
+    plink = lambda n: f'<a href="../joueurs/{pslug(n)}.html">{e(n)}</a>' if n in pls else e(n)
+    ordn = lambda p: f'{p}{"er" if p == 1 else "e"}'
+
+    def form(t, before):
+        out = []
+        for m in ms:
+            if m["date"] >= before or t not in (m["home"], m["away"]):
+                continue
+            g = _goals_of(m)
+            if not g:
+                continue
+            me, op = (g[0], g[1]) if m["home"] == t else (g[1], g[0])
+            out.append(("V" if me > op else ("D" if me < op else "N"), m))
+        return out[-5:]
+
+    def fbox(t, before):
+        f = form(t, before)
+        if not f:
+            return ""
+        chips = "".join(f'<a class="rs {r}" href="{match_slug(m)}.html" title="{e(m["home"])} {e(m["score"])} {e(m["away"])}">{r}</a>' for r, m in f)
+        return f'<div class="fm"><b>{clink(t)}</b><span>{chips}</span></div>'
+
+    pages = {}
+    for m in ms:
+        h, a = m["home"], m["away"]
+        d = dt.datetime.fromisoformat(m["date"])
+        j = jn(m)
+        sl = match_slug(m)
+        g = _goals_of(m)
+        when = f"{JLONG[d.weekday()]} {d.day} {MOIS_LONG[d.month - 1]} {d.year}"
+        jtxt = ordj(j) if j else "Ligue 1"
+        ph, pa = pos.get(h), pos.get(a)
+        sit = lambda t, p: f"{e(t)} ({ordn(p[0])}, {p[1][2]} pts)" if p else e(t)
+        pk = f'{m["date"]}|{h}|{a}'
+        pr = proba.get((h, a)) if not g else (pred.get(pk) or {}).get("p")
+        # texte (modèle de phrases, données uniquement)
+        if g:
+            if g[0] == g[1]:
+                lead = f"{e(h)} et {e(a)} se sont séparés sur un match nul {g[0]}-{g[1]}"
+            else:
+                w, l_ = (h, a) if g[0] > g[1] else (a, h)
+                lead = f"{e(w)} s&#39;est imposé {max(g)}-{min(g)} {'à domicile ' if w == h else 'à l&#39;extérieur '}face à {e(l_)}"
+            txt = f"<p>{lead}, le {when}, lors de la {jtxt} de Ligue 1 sénégalaise.</p>"
+            if pr:
+                fav = max(range(3), key=lambda i: pr[i])
+                r = 0 if g[0] > g[1] else (1 if g[0] == g[1] else 2)
+                lab = [f"une victoire de {e(h)}", "un match nul", f"une victoire de {e(a)}"]
+                txt += (f"<p>Avant le coup d&#39;envoi, notre modèle donnait {lab[fav]} comme issue la plus probable ({pr[fav]} %). "
+                        + ("Le pronostic s&#39;est vérifié." if fav == r else f"Le résultat a déjoué l&#39;estimation ({pr[r]} % pour cette issue).") + "</p>")
+        else:
+            txt = f"<p>{sit(h, ph)} reçoit {sit(a, pa)} le {when} à {d:%H:%M} (heure de Dakar), pour la {jtxt} de Ligue 1 sénégalaise.</p>"
+            if pr:
+                lab = [f"une victoire de {e(h)}", "un match nul", f"une victoire de {e(a)}"]
+                fav = max(range(3), key=lambda i: pr[i])
+                txt += (f"<p>Selon le modèle statistique de XibaarFoot, l&#39;issue la plus probable est {lab[fav]} ({pr[fav]} %). "
+                        f"Victoire de {e(h)} : {pr[0]} % · nul : {pr[1]} % · victoire de {e(a)} : {pr[2]} %.</p>")
+            fh, fa = form(h, m["date"]), form(a, m["date"])
+            if fh and fa:
+                pt = lambda f: sum(3 if r == "V" else (1 if r == "N" else 0) for r, _ in f)
+                txt += (f"<p>Sur ses {len(fh)} derniers matchs, {e(h)} a pris {pt(fh)} points ; "
+                        f"{e(a)} en a pris {pt(fa)} sur ses {len(fa)} derniers.</p>")
+        # bloc score / horaire
+        if g:
+            cls = lambda x, y: " w" if x > y else ""
+            hero = (f'<div class="sb"><div class="t{cls(*g)}">{e(h)}</div><div class="s">{g[0]}<i>–</i>{g[1]}</div><div class="t{cls(g[1], g[0])}">{e(a)}</div></div>'
+                    f'<p class="cl">Terminé · {when}</p>')
+        else:
+            hero = (f'<div class="sb"><div class="t">{e(h)}</div><div class="s up">{d:%H:%M}</div><div class="t">{e(a)}</div></div>'
+                    f'<p class="cl">{when}</p>')
+        bar = ""
+        if pr:
+            bar = (f'<h2>{"Notre estimation avant le match" if g else "Pronostic XibaarFoot"}</h2><div class="pr">'
+                   f'<span class="p1" style="flex:{max(pr[0], 14)}">1 · {pr[0]} %</span><span class="pn" style="flex:{max(pr[1], 14)}">N · {pr[1]} %</span>'
+                   f'<span class="p2" style="flex:{max(pr[2], 14)}">2 · {pr[2]} %</span></div>'
+                   f'<p class="src">Modèle statistique (buts marqués et encaissés, forme récente, avantage du terrain). Une estimation, pas une certitude.</p>')
+        # buteurs
+        gls = ""
+        if g:
+            by = {h: [], a: []}
+            for x in m.get("goals") or []:
+                if len(x) > 1 and x[1] in by:
+                    by[x[1]].append(x)
+            col = lambda t: "".join(f'<li>{plink(x[2]) if len(x) > 2 and x[2] else "But"} <i>{e(x[0])}</i></li>' for x in by[t]) or '<li class="z">—</li>'
+            if by[h] or by[a]:
+                gls = f'<h2>Les buteurs</h2><div class="gg"><div><b>{e(h)}</b><ul>{col(h)}</ul></div><div><b>{e(a)}</b><ul>{col(a)}</ul></div></div>'
+        v = (mv or {}).get((h, a, m["date"])) if g else None
+        vid = (f'<h2>Le résumé vidéo</h2>{yt_pill(v, f"{h} {g[0]}-{g[1]} {a}")}' if v else "")
+        # classement des deux équipes
+        cmp_ = ""
+        if ph and pa:
+            row = lambda t, p: (f'<tr><td>{p[0]}</td><td class="tn">{clink(t)}</td><td>{p[1][1]}</td>'
+                                f'<td>{"+" if isinstance(p[1][3], int) and p[1][3] > 0 else ""}{p[1][3]}</td><td><b>{p[1][2]}</b></td></tr>')
+            cmp_ = (f'<h2>Au classement</h2><table><thead><tr><th>#</th><th style="text-align:left">Équipe</th><th>J</th><th>Diff</th><th>Pts</th></tr></thead>'
+                    f'<tbody>{row(h, ph)}{row(a, pa)}</tbody></table>')
+        frm = fbox(h, m["date"]) + fbox(a, m["date"])
+        frm = f'<h2>Forme (5 derniers matchs)</h2><div class="fms">{frm}</div>' if frm else ""
+        # duel de buteurs
+        th, ta = topsc.get(h), topsc.get(a)
+        duel = ""
+        if th or ta:
+            cell = lambda t, x: (f'<div><span>{e(t)}</span><b>{plink(x[0])}</b><em>{x[1]} but{"s" if x[1] > 1 else ""}</em></div>' if x else f'<div><span>{e(t)}</span><b>—</b></div>')
+            duel = f'<h2>Meilleurs buteurs des deux clubs</h2><div class="du">{cell(h, th)}{cell(a, ta)}</div>'
+        # confrontations de la saison
+        h2h = [x for x in ms if x is not m and {x["home"], x["away"]} == {h, a} and _goals_of(x)]
+        h2h_h = ("<h2>Confrontation cette saison</h2><ul class=\"ml\">" + "".join(
+            f'<li><a href="{match_slug(x)}.html"><b>{e(x["home"])} {e(x["score"])} {e(x["away"])}</b><span>{e(ordj(jn(x)))} · {dt.datetime.fromisoformat(x["date"]).day} {MOIS[dt.datetime.fromisoformat(x["date"]).month - 1]}</span></a></li>' for x in h2h) + "</ul>") if h2h else ""
+        # autres matchs de la journée
+        oth = [x for x in ms if jn(x) == j and x is not m]
+        oth_h = (f"<h2>Les autres matchs de la {e(jtxt)}</h2><ul class=\"ml\">" + "".join(
+            f'<li><a href="{match_slug(x)}.html"><b>{e(x["home"])} {e(x["score"]) if x.get("score") else "–"} {e(x["away"])}</b>'
+            f'<span>{"Terminé" if x.get("score") else JCOURT[dt.datetime.fromisoformat(x["date"]).weekday()] + " " + dt.datetime.fromisoformat(x["date"]).strftime("%H:%M")}</span></a></li>' for x in oth) + "</ul>") if oth else ""
+        # presse
+        strict = {"Dakar Sacré-Cœur": ["sacre coeur", "sacre-coeur", "dsc "], "Casa Sports": ["casa sport", "casa "]}
+        kh, ka = strict.get(h) or club_keys(h), strict.get(a) or club_keys(a)
+        tt = lambda x: " " + norm(x["title"]) + " "
+        near = lambda x: abs((dt.datetime.fromisoformat(x["date"][:16]) - d).total_seconds())
+        both = sorted((x for x in store if has(tt(x), kh) and has(tt(x), ka)), key=near)
+        one = sorted((x for x in store if x not in both and (has(tt(x), kh) or has(tt(x), ka))), key=near)
+        arts = (both + one)[:6]
+        art_h = ("<h2>Dans la presse</h2><ul class=\"ml\">" + "".join(
+            f'<li><a href="{e(x["url"])}" target="_blank" rel="noopener"><b>{e(x["title"])}</b><span>{e(x["src"])} · {e(day_label(dt.datetime.fromisoformat(x["date"])))}</span></a></li>' for x in arts) + "</ul>") if arts else ""
+        title = f"{h} – {a} : {'résultat et buteurs' if g else 'pronostic et stats'} (Ligue 1)"
+        desc = (f"{h} {g[0]}-{g[1]} {a}, {jtxt} de Ligue 1 sénégalaise : score, buteurs, résumé vidéo et classement." if g else
+                f"{h} – {a}, {jtxt} de Ligue 1 sénégalaise le {d.day} {MOIS_LONG[d.month - 1]} à {d:%H:%M} : pronostic, forme, classement et buteurs.")
+        ld = {"@context": "https://schema.org", "@type": "SportsEvent", "name": f"{h} – {a}", "sport": "Football",
+              "startDate": m["date"] + ":00+00:00", "eventStatus": "https://schema.org/EventScheduled",
+              "homeTeam": {"@type": "SportsTeam", "name": h}, "awayTeam": {"@type": "SportsTeam", "name": a},
+              "location": {"@type": "Place", "name": "Sénégal", "address": "Sénégal"},
+              "superEvent": {"@type": "SportsEvent", "name": "Ligue 1 sénégalaise 2026-2027"}}
+        pages[sl] = f"""<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{e(title)} | XibaarFoot</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{SITE}matchs/{sl}.html">
+<link rel="icon" href="../mark.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Inter+Tight:wght@800&display=swap" rel="stylesheet">
+<style>body{{margin:0;background:#f4f5f1;color:#13201a;font:16px/1.6 Inter,system-ui,sans-serif}}a{{color:#00592a}}
+header{{background:#00592a;padding:14px 18px}}header a{{color:#fff;text-decoration:none;font:800 24px 'Inter Tight',Inter,sans-serif;letter-spacing:-.02em}}header a span{{color:#fdef42}}
+main{{max-width:720px;margin:0 auto;padding:20px 18px 40px}}.k{{font:800 12px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#00853f}}
+.hero{{border-radius:18px;background:#00592a;color:#fff;padding:22px 16px 18px;margin:10px 0 0}}
+h1{{margin:0 0 16px;font:800 24px/1.15 'Inter Tight',Inter,sans-serif;letter-spacing:-.02em;text-align:center}}
+.sb{{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px}}.sb .t{{font:700 16px/1.25 Inter,sans-serif;text-align:center;color:#cfe8d6}}.sb .t.w{{color:#fff;font-weight:800}}
+.sb .s{{font:800 40px/1 'Inter Tight',Inter,sans-serif;background:#fff;color:#13201a;border-radius:14px;padding:10px 16px;font-variant-numeric:tabular-nums}}.sb .s i{{font-style:normal;color:#9aa59f;margin:0 6px}}.sb .s.up{{font-size:26px;background:#fdef42;color:#00592a}}
+.cl{{margin:14px 0 0;text-align:center;font-weight:600;color:#fdef42;font-size:14px}}
+h2{{font:800 21px/1.2 'Inter Tight',Inter,sans-serif;margin:28px 0 10px}}ul{{list-style:none;padding:0;margin:0}}
+.pr{{display:flex;gap:4px;font:700 13px/1 Inter,sans-serif;font-variant-numeric:tabular-nums}}.pr span{{padding:10px 8px;border-radius:8px;text-align:center;white-space:nowrap}}.pr .p1{{background:#00853f;color:#fff}}.pr .pn{{background:#e3e7e1}}.pr .p2{{background:#13201a;color:#fff}}
+.src{{font-size:12.5px;color:#4b5a52;margin:8px 0 0}}
+.gg{{display:grid;grid-template-columns:1fr 1fr;gap:8px}}.gg>div{{background:#fff;border-radius:12px;padding:12px 14px}}.gg b{{display:block;font-size:12px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:4px}}.gg li{{font-size:14.5px;padding:2px 0}}.gg li i{{font-style:normal;color:#7a867f;font-size:13px}}.gg li.z{{color:#9aa59f}}.gg a{{font-weight:600;text-decoration:none}}
+table{{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;font-variant-numeric:tabular-nums}}th,td{{padding:10px 8px;text-align:center;border-bottom:1px solid #eef0ec}}th{{font-size:12px;color:#4b5a52;font-weight:600;background:#fafbf8}}td.tn{{text-align:left}}td a{{font-weight:600;text-decoration:none}}
+.fms{{display:grid;gap:8px}}.fm{{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff;border-radius:12px;padding:10px 14px}}.fm b a{{text-decoration:none}}.fm span{{display:flex;gap:4px;flex:none}}
+.rs{{width:26px;height:26px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;font:800 12px Inter,sans-serif;color:#fff;text-decoration:none}}.rs.V{{background:#00853f}}.rs.N{{background:#9aa59f}}.rs.D{{background:#c8102e}}
+.du{{display:grid;grid-template-columns:1fr 1fr;gap:8px}}.du div{{background:#fff;border-radius:12px;padding:12px 14px;display:flex;flex-direction:column}}.du span{{font-size:12px;color:#4b5a52}}.du b{{font-size:15px;line-height:1.3}}.du b a{{text-decoration:none}}.du em{{font-style:normal;font-weight:800;color:#00853f;font-size:13px}}
+.ml li a{{display:block;background:#fff;border-radius:12px;padding:11px 14px;margin-bottom:8px;text-decoration:none;color:#13201a}}.ml li a:hover{{outline:2px solid #00853f}}.ml b{{display:block;font-size:14.5px;font-weight:600;line-height:1.35}}.ml span{{font-size:12.5px;color:#4b5a52}}
+.note{{font-size:13px;color:#4b5a52;margin-top:30px}}.back{{display:inline-block;margin-top:14px;font-weight:700;margin-right:16px}}{VD_CSS}</style>
+<script type="application/ld+json">{js(ld)}</script>
+</head><body><header><a href="../">Xibaar<span>Foot</span></a></header><main>
+<div class="k">Ligue 1 · {e(jtxt)}</div>
+<div class="hero"><h1>{e(h)} – {e(a)}</h1>{hero}</div>
+{txt}{gls}{vid}{bar}{cmp_}{frm}{duel}{h2h_h}{art_h}{oth_h}
+<p class="note">Page mise à jour automatiquement · données : Score.sn · estimation : modèle XibaarFoot.</p>
+<a class="back" href="../ligue1.html">← Calendrier & résultats</a><a class="back" href="../ligue1-classement.html">Classement</a></main>
+<script>{{let c=null;try{{c=localStorage.getItem("xf_consent")}}catch(e){{}}if(c==="yes"){{window.dataLayer=window.dataLayer||[];window.gtag=function(){{dataLayer.push(arguments)}};gtag("js",new Date());gtag("config","G-DK4P33PS21");const s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id=G-DK4P33PS21";document.head.appendChild(s)}}}}</script>
+</body></html>"""
+    return pages
+
+
 # ---------------------------------------------------------------- SEO : finitions appliquées à toutes les pages
-BREAD = {"clubs": ("Clubs", "clubs.html"), "joueurs": ("Buteurs Ligue 1", "ligue1-buteurs.html"), "lions": ("Lions de la semaine", None)}
+BREAD = {"matchs": ("Ligue 1", "ligue1.html"), "clubs": ("Clubs", "clubs.html"), "joueurs": ("Buteurs Ligue 1", "ligue1-buteurs.html"), "lions": ("Lions de la semaine", None)}
 
 
 def seo_finish(h, rel):
@@ -2185,6 +2379,12 @@ def write_site(page, n, store=(), pnews=None, wa="", sc=None, mv=None, clubs=Non
             fn = os.path.join(OUT, "clubs.html") if sl == "__index__" else os.path.join(OUT, "clubs", sl + ".html")
             with open(fn, "w", encoding="utf-8") as f:
                 f.write(html_)
+    mp = match_pages(sc or {}, store, mv)
+    if mp:
+        os.makedirs(os.path.join(OUT, "matchs"), exist_ok=True)
+        for sl, html_ in mp.items():
+            with open(os.path.join(OUT, "matchs", sl + ".html"), "w", encoding="utf-8") as f:
+                f.write(html_)
     lp = lion_pages()
     if lp:
         os.makedirs(os.path.join(OUT, "lions"), exist_ok=True)
@@ -2199,6 +2399,7 @@ def write_site(page, n, store=(), pnews=None, wa="", sc=None, mv=None, clubs=Non
                 + (f"  <url><loc>{SITE}clubs.html</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>\n" if cp else "")
                 + "".join(f"  <url><loc>{SITE}clubs/{sl}.html</loc><lastmod>{NOW.date().isoformat()}</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>\n" for sl in cp if sl != "__index__")
                 + "".join(f"  <url><loc>{SITE}joueurs/{sl}.html</loc><changefreq>weekly</changefreq><priority>0.5</priority></url>\n" for sl in pp)
+                + "".join(f"  <url><loc>{SITE}matchs/{sl}.html</loc><changefreq>daily</changefreq><priority>0.6</priority></url>\n" for sl in mp)
                 + "".join(f"  <url><loc>{SITE}lions/{sl}.html</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>\n" for sl in lp)
                 + "</urlset>\n")
     for root, _, fs in os.walk(OUT):
