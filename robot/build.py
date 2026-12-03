@@ -681,6 +681,12 @@ def lions_of_week(store, offline, sc=None):
                 json.dump(cur, f, ensure_ascii=False, indent=1)
     if loc and not offline:
         lion_archive_put(key, "loc", loc)
+    for kind_, l_ in (("eu", cur.get("europe")), ("loc", loc)):
+        if l_ and l_.get("n"):
+            try:
+                lion_gen_card(l_, kind_)
+            except Exception as ex:
+                print("   carte Lion :", ex)
     return cur.get("europe") or None, loc
 
 
@@ -836,7 +842,7 @@ li{{background:#fff;border-radius:12px;padding:12px 14px;margin-bottom:8px}}li s
 <script type="application/ld+json">{js({"@context": "https://schema.org", "@type": "Article", "headline": title, "datePublished": week, "inLanguage": "fr", "about": {"@type": "Person", "name": l["n"]}, "publisher": {"@type": "Organization", "name": "XibaarFoot", "url": SITE}})}</script>
 </head><body><header><a href="../">Xibaar<span>Foot</span></a></header><main>
 <div class="k">{'Lion local · Ligue 1 sénégalaise' if kind == 'loc' else 'Lion de la semaine · Sénégalais d’Europe'}</div>
-<div class="hero{' hasph' if lion_img(l['n']) else ''}">{f'<picture class="ph"><source srcset="../{lion_img(l["n"])}.webp" type="image/webp"><img src="../{lion_img(l["n"])}.jpg" alt="Illustration de {e(l["n"])}"></picture><span class="il">Illustration</span>' if lion_img(l['n']) else f'<span class="big" aria-hidden="true">{e(l.get("goals") or "")}</span>'}<span class="tg">{'Lion local' if kind == 'loc' else 'Lion de la semaine'}</span>
+<div class="hero{' hasph' if lion_img(l['n']) else ''}">{f'<picture class="ph"><source srcset="../{lion_img(l["n"])}.webp" type="image/webp"><img src="../{lion_img(l["n"])}.jpg" alt="Illustration de {e(l["n"])}"></picture>' + ('<span class="il">Illustration</span>' if os.path.exists(os.path.join(ROOT, "static", lion_img(l["n"]) + ".webp")) else '') if lion_img(l['n']) else f'<span class="big" aria-hidden="true">{e(l.get("goals") or "")}</span>'}<span class="tg">{'Lion local' if kind == 'loc' else 'Lion de la semaine'}</span>
 <h1><small>{e(first)}</small>{e(last)}</h1><p class="cl">{e(' · '.join(x for x in [l.get('c', ''), lion_league(l, kind), l.get('pos', '')] if x))}</p></div>
 {f'<div class="st">{st}</div>' if st else ''}
 <h2>Pourquoi il est le Lion de la semaine</h2>{''.join(f'<p>{p}</p>' for p in ps)}
@@ -861,10 +867,44 @@ def lion_pages():
     return pages
 
 
+LION_GEN = os.path.join(DATA, "lioncards")   # cartes graphiques automatiques (quand pas d'illustration)
+
+
 def lion_img(name):
-    """Illustration fournie à la main : static/lion-<nom>.webp (+ .jpg)."""
+    """Illustration fournie à la main (static/lion-<nom>.webp + .jpg), sinon carte graphique automatique."""
     sl = re.sub(r"[^a-z0-9]+", "-", norm(name)).strip("-")
-    return f"lion-{sl}" if os.path.exists(os.path.join(ROOT, "static", f"lion-{sl}.webp")) else ""
+    if os.path.exists(os.path.join(ROOT, "static", f"lion-{sl}.webp")) or os.path.exists(os.path.join(LION_GEN, f"lion-{sl}.webp")):
+        return f"lion-{sl}"
+    return ""
+
+
+def lion_gen_card(l, kind):
+    """Carte sans visage : initiales, nom, club, buts. Dessinée une fois puis gardée dans data/lioncards/."""
+    sl = re.sub(r"[^a-z0-9]+", "-", norm(l["n"])).strip("-")
+    if os.path.exists(os.path.join(ROOT, "static", f"lion-{sl}.webp")) or os.path.exists(os.path.join(LION_GEN, f"lion-{sl}.webp")):
+        return
+    try:
+        from PIL import Image, ImageDraw, ImageFont
+    except ImportError:
+        return
+    F = lambda w, n: ImageFont.truetype(os.path.join(ROBOT, "fonts", w), n)
+    W = 900
+    G, Y, R, DK = (0, 89, 42), (253, 239, 66), (227, 27, 35), (19, 32, 26)
+    im = Image.new("RGB", (W, W), G)
+    d = ImageDraw.Draw(im)
+    for i, c in enumerate(((0, 133, 63), Y, R)):
+        d.rectangle((i * W // 3, 0, (i + 1) * W // 3, 16), fill=c)
+    d.ellipse((W / 2 - 290, 90, W / 2 + 290, 670), fill=(4, 99, 50))
+    words = [w for w in re.split(r"[\s-]+", l["n"]) if w]
+    ini = (words[0][0] + (words[-1][0] if len(words) > 1 else "")).upper()
+    fb = F("InterDisplay-Black.otf", 300)
+    d.text((W / 2, 370), ini, font=fb, fill=Y, anchor="mm")
+    # motif discret : rayures diagonales en bas (le nom et le club sont affichés par la page par-dessus)
+    for k in range(-W, W, 60):
+        d.line((k, W, k + 300, W - 300), fill=(3, 80, 38), width=14)
+    os.makedirs(LION_GEN, exist_ok=True)
+    im.save(os.path.join(LION_GEN, f"lion-{sl}.webp"), quality=85)
+    im.save(os.path.join(LION_GEN, f"lion-{sl}.jpg"), quality=85)
 
 
 CLUB_LEAGUE = {
@@ -1873,7 +1913,8 @@ def player_pages(sc, store=(), mv=None):
                         f'<span>{e(n["src"])} · {e(day_label(dt.datetime.fromisoformat(n["date"])))}</span></li>' for n in arts)
         st = "".join(f"<div><b>{e(v)}</b><span>{e(k)}</span></div>" for v, k in stats)
         desc = f"{name} ({p['c']}) : {nb} but{'s' if nb > 1 else ''} en Ligue 1 sénégalaise 2026-2027. Ses buts, son classement et son actu."
-        hero = (f'<picture class="ph"><source srcset="../{img}.webp" type="image/webp"><img src="../{img}.jpg" alt="Illustration de {e(name)}"></picture><span class="il">Illustration</span>'
+        hero = ((f'<picture class="ph"><source srcset="../{img}.webp" type="image/webp"><img src="../{img}.jpg" alt="Illustration de {e(name)}"></picture>'
+                 + ('<span class="il">Illustration</span>' if os.path.exists(os.path.join(ROOT, "static", img + ".webp")) else ''))
                 if img else f'<span class="big" aria-hidden="true">{e(nb)}</span>')
         pages[sl] = f"""<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(name)} ({e(p['c'])}) : fiche joueur Ligue 1 | XibaarFoot</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{SITE}joueurs/{sl}.html">
@@ -2465,6 +2506,9 @@ def write_site(page, n, store=(), pnews=None, wa="", sc=None, mv=None, clubs=Non
             shutil.copytree(src, os.path.join(OUT, f))
         else:
             shutil.copy(src, OUT)
+    if os.path.isdir(LION_GEN):
+        for f in os.listdir(LION_GEN):
+            shutil.copy(os.path.join(LION_GEN, f), OUT)
     with open(os.path.join(OUT, "CNAME"), "w") as f:
         f.write(DOMAIN + "\n")
     with open(os.path.join(OUT, "robots.txt"), "w") as f:
