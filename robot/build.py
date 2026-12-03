@@ -2421,7 +2421,8 @@ def links_page(sc):
            ("⚽", "Meilleurs buteurs", "ligue1-buteurs.html"), ("🌍", "Nos Lions en Europe", "senegalais-europe.html")]
     if lion:
         btn.append(("🦁", f"Lion de la semaine : {lion['l']['n']}", f"lions/{lion_slug(lion['week'], lion['l'])}.html"))
-    btn += [("📰", "Toute l’actu du jour", "./"), ("🏟️", "Tous les clubs", "clubs.html")]
+    btn += [("🦁", "Fiches des Lions", "lions-teranga.html"), ("🔁", "Mercato des Sénégalais", "mercato.html"),
+            ("📖", "Histoire des Lions", "histoire.html"), ("📰", "Toute l’actu du jour", "./"), ("🏟️", "Tous les clubs", "clubs.html")]
     bh = "".join(f'<a class="b" href="{u}"><i>{ic}</i>{e(t)}<em>›</em></a>' for ic, t, u in btn)
     return f"""<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>XibaarFoot : liens utiles</title><meta name="robots" content="noindex"><link rel="icon" href="mark.svg">
@@ -2444,7 +2445,8 @@ h2{{color:#fdef42;font:800 12px Inter,sans-serif;letter-spacing:.1em;text-transf
 
 
 # ---------------------------------------------------------------- SEO : finitions appliquées à toutes les pages
-BREAD = {"matchs": ("Ligue 1", "ligue1.html"), "clubs": ("Clubs", "clubs.html"), "joueurs": ("Buteurs Ligue 1", "ligue1-buteurs.html"), "lions": ("Lions de la semaine", None)}
+BREAD = {"matchs": ("Ligue 1", "ligue1.html"), "clubs": ("Clubs", "clubs.html"), "joueurs": ("Buteurs Ligue 1", "ligue1-buteurs.html"), "lions": ("Lions de la semaine", None),
+         "internationaux": ("Les Lions", "lions-teranga.html"), "histoire": ("Histoire", "histoire.html")}
 
 
 def seo_finish(h, rel):
@@ -2546,6 +2548,18 @@ def write_site(page, n, store=(), pnews=None, wa="", sc=None, mv=None, clubs=Non
         for sl, html_ in lp.items():
             with open(os.path.join(OUT, "lions", sl + ".html"), "w", encoding="utf-8") as f:
                 f.write(html_)
+    gp = {}
+    try:                                # rubriques « croissance » : fiches Lions, mercato, histoire, appli
+        import croissance
+        gp = croissance.pages(sys.modules[__name__], store, pnews)
+        for rel, html_ in gp.items():
+            fp = os.path.join(OUT, rel)
+            os.makedirs(os.path.dirname(fp), exist_ok=True)
+            with open(fp, "w", encoding="utf-8") as f:
+                f.write(html_)
+        croissance.pwa_files(OUT, os.path.join(ROBOT, "fonts"))
+    except Exception as ex:
+        print("   croissance :", ex)
     with open(os.path.join(OUT, "sitemap.xml"), "w") as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                 f"  <url><loc>{SITE}</loc><lastmod>{NOW.isoformat()}</lastmod><changefreq>hourly</changefreq>"
@@ -2556,6 +2570,7 @@ def write_site(page, n, store=(), pnews=None, wa="", sc=None, mv=None, clubs=Non
                 + "".join(f"  <url><loc>{SITE}joueurs/{sl}.html</loc><changefreq>weekly</changefreq><priority>0.5</priority></url>\n" for sl in pp)
                 + "".join(f"  <url><loc>{SITE}matchs/{sl}.html</loc><changefreq>daily</changefreq><priority>0.6</priority></url>\n" for sl in mp)
                 + "".join(f"  <url><loc>{SITE}lions/{sl}.html</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>\n" for sl in lp)
+                + "".join(f"  <url><loc>{SITE}{rel}</loc><lastmod>{NOW.date().isoformat()}</lastmod><changefreq>{'monthly' if rel.startswith('histoire/') else 'daily'}</changefreq><priority>{'0.8' if '/' not in rel else '0.6'}</priority></url>\n" for rel in gp)
                 + "</urlset>\n")
     for root, _, fs in os.walk(OUT):
         for fn in fs:
@@ -2564,6 +2579,11 @@ def write_site(page, n, store=(), pnews=None, wa="", sc=None, mv=None, clubs=Non
                 with open(fp, encoding="utf-8") as f:
                     h0 = f.read()
                 h1_ = seo_finish(h0, os.path.relpath(fp, OUT).replace(os.sep, "/"))
+                try:
+                    import croissance
+                    h1_ = croissance.finish(h1_)
+                except Exception:
+                    pass
                 if h1_ != h0:
                     with open(fp, "w", encoding="utf-8") as f:
                         f.write(h1_)
