@@ -1,5 +1,5 @@
 {
- "run": "2026-12-03T18:42:36+00:00",
+ "run": "2026-12-03T18:50:50+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -63,8 +63,9 @@
   },
   {
    "source": "ENQUÊTE+",
-   "ok": false,
-   "error": "TimeoutError: The read operation timed out"
+   "ok": true,
+   "items": 10,
+   "new": 0
   },
   {
    "source": "AFRICA TOP SPORTS",
@@ -154,7 +155,7 @@
    "source": "AFRIK-FOOT",
    "ok": true,
    "items": 20,
-   "new": 0
+   "new": 1
   },
   {
    "source": "FOOT MERCATO",
