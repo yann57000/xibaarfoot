@@ -1,11 +1,11 @@
 {
- "run": "2026-12-03T10:35:12+00:00",
+ "run": "2026-12-03T10:40:40+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
    "ok": true,
    "items": 20,
-   "new": 1
+   "new": 0
   },
   {
    "source": "DSPORTS",
@@ -227,7 +227,7 @@
    "source": "LIVEFOOT",
    "ok": true,
    "items": 30,
-   "new": 3
+   "new": 4
   },
   {
    "source": "LENSOIS",
