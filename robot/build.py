@@ -384,6 +384,7 @@ def collect(offline=False):
 
 # ---------------------------------------------------------------- scores Ligue 1 (Score.sn)
 SCORESN = "https://www.score.sn/competitions/ligue-1"
+SCORESN2 = "https://www.score.sn/competitions/ligue-2"
 TEAM_NAMES = {"US GORÉE": "US Gorée", "HLM DE DAKAR": "HLM Dakar", "ASC JARAAF": "Jaraaf", "AJEL": "AJEL Rufisque",
               "GÉNÉRATION FOOT": "Génération Foot", "GUEDIAWAYE FC": "Guédiawaye FC", "DIAMBARS FC": "Diambars",
               "US OUAKAM": "US Ouakam", "ESSAMAYE FC": "Essamaye", "LA LINGUERE": "Linguère", "WALLYDAAN FC": "Wallydaan",
@@ -484,6 +485,22 @@ def get_scores(offline=False):
         except Exception as e:
             status["error"] = f"{type(e).__name__}: {e}"[:200]
     return load(path, {"matches": [], "table": []}), status
+
+
+def get_scores2(offline=False):
+    """Ligue 2 (Score.sn) : seulement pour les pages Ligue 2, pas pour le bandeau de l'accueil."""
+    path = os.path.join(DATA, "scores2.json")
+    if not offline:
+        try:
+            s2 = parse_scoresn(fetch(SCORESN2), "Ligue 2 SN")
+            if not s2.get("scorers"):
+                s2["scorers"] = load(path, {}).get("scorers", [])
+            with open(path, "w", encoding="utf-8") as f:
+                json.dump(s2, f, ensure_ascii=False, indent=0)
+            return s2
+        except Exception as ex:
+            print("   ERR SCORE.SN Ligue 2", type(ex).__name__, str(ex)[:120])
+    return load(path, {"matches": [], "table": []})
 
 
 # ---------------------------------------------------------------- à la une
@@ -1461,8 +1478,10 @@ def ordj(j):
     return f"{j}{'re' if j == 1 else 'e'} journée"
 
 
-def ligue1_pages(sc, store=(), mv=None):
-    """Trois pages Ligue 1 : calendrier & résultats, classement, buteurs."""
+def ligue1_pages(sc, store=(), mv=None, lg=1, other=False):
+    """Pages par division (ligue1*.html, ligue2*.html) : calendrier & résultats, classement, buteurs (+ actu en Ligue 1)."""
+    pre = f"ligue{lg}"
+    l1 = lg == 1
     ms = sc.get("matches") or []
     if not ms:
         return {}
@@ -1479,9 +1498,9 @@ def ligue1_pages(sc, store=(), mv=None):
         d = dt.datetime.fromisoformat(m["date"])
         return f"{JCOURT[d.weekday()]} {d.day} {MOIS[d.month - 1]}"
 
-    proba = l1_proba(sc)
-    bilan = track_predictions(sc, proba)
-    pls = l1_players(sc)
+    proba = l1_proba(sc) if l1 else {}
+    bilan = track_predictions(sc, proba) if l1 else None
+    pls = l1_players(sc) if l1 else {}
     topsc = {}
     for pn, pp in pls.items():
         g = len(pp["goals"])
@@ -1489,7 +1508,7 @@ def ligue1_pages(sc, store=(), mv=None):
             topsc[pp["c"]] = (pn, g)
     arc = load(os.path.join(DATA, "lions_archive.json"), [])
     wk = lion_week_start().date().isoformat()
-    lion_loc = next((a["l"] for a in arc if a["kind"] == "loc" and a["week"] == wk), None)
+    lion_loc = next((a["l"] for a in arc if a["kind"] == "loc" and a["week"] == wk), None) if l1 else None
 
     def duel(m):
         h, a = topsc.get(m["home"]), topsc.get(m["away"])
@@ -1519,13 +1538,13 @@ def ligue1_pages(sc, store=(), mv=None):
             out = []
             for n, mins in by.items():
                 mm = ", ".join(mins)
-                out.append(f'<a class="pl" href="joueurs/{pslug(n)}.html">{e(n)}</a> <i>{e(mm)}</i>' if n else f"<i>{e(mm)}</i>")
+                out.append((f'<a class="pl" href="joueurs/{pslug(n)}.html">{e(n)}</a> <i>{e(mm)}</i>' if l1 else f'{e(n)} <i>{e(mm)}</i>') if n else f"<i>{e(mm)}</i>")
             return f'<div class="gs"><b>{e(t)}</b> {" · ".join(out)}</div>' if out else ""
 
         if played(m) and len(sc_) == 2 and sc_[0].isdigit() and sc_[1].isdigit():
             a, b = int(sc_[0]), int(sc_[1])
             cls = lambda x, y: " w" if x > y else (" l" if x < y else "")
-            v = (mv or {}).get((m["home"], m["away"], m["date"]))
+            v = (mv or {}).get((m["home"], m["away"], m["date"])) if l1 else None
             gx = scorers(m["home"]) + scorers(m["away"])
             return (f'<li class="mx"><div class="tm{cls(a, b)}"><span>{e(m["home"])}</span><b>{a}</b></div>'
                     f'<div class="tm{cls(b, a)}"><span>{e(m["away"])}</span><b>{b}</b></div>'
@@ -1548,16 +1567,19 @@ def ligue1_pages(sc, store=(), mv=None):
     scor = sc.get("scorers") or []
 
     def shell(fn, title, h1, desc, active, body):
-        tabs = [("ligue1-actu.html", "Actu"), ("ligue1.html", "Calendrier & résultats"), ("ligue1-classement.html", "Classement")]
+        tabs = ([("ligue1-actu.html", "Actu")] if l1 else []) + [(f"{pre}.html", "Calendrier & résultats"), (f"{pre}-classement.html", "Classement")]
         if scor:
-            tabs.append(("ligue1-buteurs.html", "Buteurs"))
+            tabs.append((f"{pre}-buteurs.html", "Buteurs"))
+        suf = active[len(pre):] if active != "ligue1-actu.html" else ".html"
+        sw = ('<div class="sw">' + "".join(f'<a href="ligue{k}{suf}"{" aria-current=\"page\"" if k == lg else ""}>Ligue {k}</a>' for k in (1, 2)) + "</div>") if other else ""
         nav = "".join(f'<a href="{u}"{" aria-current=\"page\"" if u == active else ""}>{t}</a>' for u, t in tabs)
         return f"""<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)} | XibaarFoot</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{SITE}{fn}"><link rel="icon" href="mark.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Inter+Tight:wght@800&display=swap" rel="stylesheet">
 <style>body{{margin:0;background:#f4f5f1;color:#13201a;font:15px/1.5 Inter,system-ui,sans-serif}}a{{color:#00592a}}
 header{{background:#00592a;padding:14px 16px 0}}header .lg{{color:#fff;text-decoration:none;font:800 24px 'Inter Tight',Inter,sans-serif;letter-spacing:-.02em}}header .lg span{{color:#fdef42}}
-header p{{margin:10px 0 0;color:#cfe8d6;font:800 11px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase}}header h1{{margin:2px 0 10px;color:#fff;font:800 28px/1.1 'Inter Tight',Inter,sans-serif;letter-spacing:-.02em}}
+.hd{{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px}}.sw{{flex:none;display:flex;background:#00000033;border-radius:999px;padding:3px}}.sw a{{color:#cfe8d6;text-decoration:none;font:700 12px Inter,sans-serif;padding:6px 11px;border-radius:999px}}.sw a[aria-current]{{background:#fdef42;color:#00592a}}
+header p{{margin:0;color:#cfe8d6;font:800 11px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase}}header h1{{margin:2px 0 10px;color:#fff;font:800 28px/1.1 'Inter Tight',Inter,sans-serif;letter-spacing:-.02em}}
 nav{{display:flex;gap:4px;overflow-x:auto;margin:0 -16px;padding:0 12px;scrollbar-width:none}}nav::-webkit-scrollbar{{display:none}}
 nav a{{flex:none;color:#cfe8d6;text-decoration:none;font-weight:700;font-size:14px;padding:10px 10px 12px;border-bottom:3px solid transparent}}nav a[aria-current]{{color:#fff;border-bottom-color:#fdef42}}
 .in{{max-width:760px;margin:0 auto}}main{{max-width:760px;margin:0 auto;padding:6px 16px 40px}}
@@ -1574,7 +1596,7 @@ tr:nth-child(-n+3) td:first-child{{color:#00853f;font-weight:800}}a.pl{{color:in
 .llc small{{font:800 10.5px/1.2 Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#fdef42}}.llc b{{font:800 20px/1.2 'Inter Tight',Inter,sans-serif}}
 .llc em{{font-style:normal;font-size:13px;color:#cfe8d6}}.llc i{{font-style:normal;font-size:26px;color:#fdef42}}
 </style></head>
-<body><header><div class="in"><a class="lg" href="./">Xibaar<span>Foot</span></a><p>Sénégal · Ligue 1 · 2026-2027</p><h1>{e(h1)}</h1><nav>{nav}</nav></div></header>
+<body><header><div class="in"><a class="lg" href="./">Xibaar<span>Foot</span></a><div class="hd"><p>Sénégal · Ligue {lg} · 2026-2027</p>{sw}</div><h1>{e(h1)}</h1><nav>{nav}</nav></div></header>
 <main>{body}<p class="note">{"Articles repris des médias sportifs" if active == "ligue1-actu.html" else "Données : Score.sn"} · mise à jour automatique toutes les 10 minutes.</p><a class="back" href="./">← Toute l'actu du foot sénégalais</a></main>
 <script>{{let c=null;try{{c=localStorage.getItem("xf_consent")}}catch(e){{}}if(c==="yes"){{window.dataLayer=window.dataLayer||[];window.gtag=function(){{dataLayer.push(arguments)}};gtag("js",new Date());gtag("config","G-DK4P33PS21");const s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id=G-DK4P33PS21";document.head.appendChild(s)}}</script>
 </body></html>"""
@@ -1584,7 +1606,7 @@ tr:nth-child(-n+3) td:first-child{{color:#00853f;font-weight:800}}a.pl{{color:in
     cal = (f'<h2>Prochaine journée</h2>{leg}{jblock(nxt, True, ordj(nxt)) if nxt else "<p>Calendrier à venir.</p>"}'
            + (f'<h2>Journées suivantes</h2>{"".join(jblock(j) for j in upcoming[1:])}' if len(upcoming) > 1 else "")
            + f'<h2>Résultats</h2>{"".join(jblock(j, i == 0) for i, j in enumerate(done)) or "<p>Aucun résultat pour l&#39;instant.</p>"}')
-    trows = "".join(f'<tr><td>{i + 1}</td><td class="tn"><a class="pl" href="clubs/{pslug(r[0])}.html">{e(r[0])}</a></td><td>{r[1]}</td><td>{"+" if isinstance(r[3], int) and r[3] > 0 else ""}{r[3]}</td><td><b>{r[2]}</b></td></tr>'
+    trows = "".join(f'<tr><td>{i + 1}</td><td class="tn">{f"""<a class="pl" href="clubs/{pslug(r[0])}.html">{e(r[0])}</a>""" if l1 else e(r[0])}</td><td>{r[1]}</td><td>{"+" if isinstance(r[3], int) and r[3] > 0 else ""}{r[3]}</td><td><b>{r[2]}</b></td></tr>'
                     for i, r in enumerate(sc.get("table") or []))
     cla = (f'<h2>{"Après la " + ordj(jmax) if jmax else "Classement"}</h2>'
            f'<table><thead><tr><th>#</th><th style="text-align:left">Équipe</th><th>J</th><th>Diff</th><th>Pts</th></tr></thead><tbody>{trows}</tbody></table>')
@@ -1596,19 +1618,18 @@ tr:nth-child(-n+3) td:first-child{{color:#00853f;font-weight:800}}a.pl{{color:in
                      + (f'<picture><source srcset="{im}.webp" type="image/webp"><img src="{im}.jpg" alt="" loading="lazy"></picture>' if im else "")
                      + f'<span><small>🦁 Lion local de la semaine</small><b>{e(lion_loc["n"])}</b><em>{e(lion_loc.get("c", ""))}'
                      + (f' · {e(st_[0][0])} {e(st_[0][1])}' if st_ else "") + '</em></span><i>›</i></a>')
-    pages = {
+    pages = {} if not l1 else {
         "ligue1-actu.html": shell("ligue1-actu.html", "Ligue 1 sénégalaise : toute l'actu", "Actu de la Ligue 1",
                                   "Toute l'actualité de la Ligue 1 sénégalaise et du foot local : clubs, joueurs, matchs, mise à jour automatiquement.",
-                                  "ligue1-actu.html", lloc_card + news_list(cat_items(store, "Ligue 1 & foot local"))),
-        "ligue1.html": shell("ligue1.html", "Ligue 1 sénégalaise : calendrier et résultats", "Calendrier & résultats",
-                             "Programme de la prochaine journée et résultats de toutes les journées de la Ligue 1 sénégalaise, avec les buteurs.", "ligue1.html", cal),
-        "ligue1-classement.html": shell("ligue1-classement.html", "Classement de la Ligue 1 sénégalaise", "Classement",
-                                        "Classement de la Ligue 1 sénégalaise, mis à jour automatiquement après chaque match.", "ligue1-classement.html", cla),
-    }
+                                  "ligue1-actu.html", lloc_card + news_list(cat_items(store, "Ligue 1 & foot local")))}
+    pages[f"{pre}.html"] = shell(f"{pre}.html", f"Ligue {lg} sénégalaise : calendrier et résultats", "Calendrier & résultats",
+                                 f"Programme de la prochaine journée et résultats de toutes les journées de la Ligue {lg} sénégalaise, avec les buteurs.", f"{pre}.html", cal)
+    pages[f"{pre}-classement.html"] = shell(f"{pre}-classement.html", f"Classement de la Ligue {lg} sénégalaise", "Classement",
+                                            f"Classement de la Ligue {lg} sénégalaise, mis à jour automatiquement après chaque match.", f"{pre}-classement.html", cla)
     if scor:
-        srows = "".join(f'<tr><td>{i + 1}</td><td class="tn"><a class="pl" href="joueurs/{pslug(r[0])}.html">{e(r[0])}</a><small>{e(r[1])}</small></td><td><b>{r[2]}</b></td></tr>' for i, r in enumerate(scor))
-        pages["ligue1-buteurs.html"] = shell("ligue1-buteurs.html", "Meilleurs buteurs de la Ligue 1 sénégalaise", "Buteurs",
-                                             "Classement des meilleurs buteurs de la Ligue 1 sénégalaise.", "ligue1-buteurs.html",
+        srows = "".join(f'<tr><td>{i + 1}</td><td class="tn">{f"""<a class="pl" href="joueurs/{pslug(r[0])}.html">{e(r[0])}</a>""" if l1 else e(r[0])}<small>{e(r[1])}</small></td><td><b>{r[2]}</b></td></tr>' for i, r in enumerate(scor))
+        pages[f"{pre}-buteurs.html"] = shell(f"{pre}-buteurs.html", f"Meilleurs buteurs de la Ligue {lg} sénégalaise", "Buteurs",
+                                             f"Classement des meilleurs buteurs de la Ligue {lg} sénégalaise.", f"{pre}-buteurs.html",
                                              f'<table><thead><tr><th>#</th><th style="text-align:left">Joueur</th><th>Buts</th></tr></thead><tbody>{srows}</tbody></table>')
     return pages
 
@@ -2145,7 +2166,8 @@ def write_site(page, n, store=(), pnews=None, wa="", sc=None, mv=None, clubs=Non
         f.write(DOMAIN + "\n")
     with open(os.path.join(OUT, "robots.txt"), "w") as f:
         f.write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\n")
-    l1 = ligue1_pages(sc or {}, store, mv)
+    sc2 = get_scores2("--offline" in sys.argv)
+    l1 = {**ligue1_pages(sc or {}, store, mv, 1, bool(sc2.get("matches"))), **ligue1_pages(sc2, (), None, 2, True)}
     l1["senegalais-europe.html"] = europe_page(store)
     for fn, html_ in l1.items():
         with open(os.path.join(OUT, fn), "w", encoding="utf-8") as f:
