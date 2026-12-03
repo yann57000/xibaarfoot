@@ -1,11 +1,10 @@
 {
- "run": "2026-12-03T20:10:52+00:00",
+ "run": "2026-12-03T20:21:26+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
-   "ok": true,
-   "items": 20,
-   "new": 0
+   "ok": false,
+   "error": "HTTPError: HTTP Error 403: Forbidden"
   },
   {
    "source": "DSPORTS",
@@ -59,7 +58,7 @@
    "source": "LE SOLEIL",
    "ok": true,
    "items": 24,
-   "new": 1
+   "new": 0
   },
   {
    "source": "ENQUÊTE+",
