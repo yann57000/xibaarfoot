@@ -1654,6 +1654,8 @@ def ligue1_pages(sc, store=(), mv=None, lg=1, other=False):
             a, b = int(sc_[0]), int(sc_[1])
             cls = lambda x, y: " w" if x > y else (" l" if x < y else "")
             v = (mv or {}).get((m["home"], m["away"], m["date"])) if l1 else None
+            if v and v == JVIDS.get(jn(m)):
+                v = None                       # déjà proposée en tête de la journée
             gx = scorers(m["home"]) + scorers(m["away"])
             return (f'<li class="mx"><div class="tm{cls(a, b)}"><span>{e(m["home"])}</span><b>{a}</b></div>'
                     f'<div class="tm{cls(b, a)}"><span>{e(m["away"])}</span><b>{b}</b></div>'
@@ -1669,8 +1671,10 @@ def ligue1_pages(sc, store=(), mv=None, lg=1, other=False):
 
     def jblock(j, open_=False, title=None):
         l = sorted(days[j], key=lambda m: m["date"])
+        jv = JVIDS.get(j) if l1 else None
         return (f'<details{" open" if open_ else ""} id="j{j}"><summary>{e(title or ordj(j))}<span>{e(dlabel(l[0]))}</span></summary>'
-                f'<ul>{"".join(row(m) for m in l)}</ul></details>')
+                + (f'<div class="jv">{yt_pill(jv, "Tous les buts de la " + ordj(j))} <span>Tous les buts de la journée</span></div>' if jv else "")
+                + f'<ul>{"".join(row(m) for m in l)}</ul></details>')
 
     jmax = max((r[1] for r in sc.get("table") or []), default=0)
     scor = sc.get("scorers") or []
@@ -1808,8 +1812,37 @@ def fb_meta(url):
     if "/login" in canon or "facebook.com" not in canon:
         canon = final if "/login" not in final else url
     pub = re.search(r'"(?:publish_time|creation_time)":(\d{9,11})', raw)
-    return {"t": get("title") or get("description")[:120], "desc": get("description"), "img": get("image"), "url": canon,
+    t = (get("title") or get("description")).split("\n")[0]
+    parts = [x.strip() for x in t.split(" | ") if x.strip()]
+    parts = [x for x in parts if not re.search(r"(?i)\b(vues|views|réactions|reactions|j.aime)\b", x)]
+    if len(parts) > 1:
+        parts = parts[:-1]                 # dernier morceau = nom de la page Facebook
+    t = " | ".join(parts)[:140].strip(" |")
+    return {"t": t, "desc": get("description"), "img": get("image"), "url": canon,
             "d": dt.datetime.fromtimestamp(int(pub.group(1)), dt.timezone.utc).isoformat() if pub else ""}
+
+
+VTHUMBS = os.path.join(DATA, "vthumbs")
+
+
+def fb_thumb(img, url):
+    """Les images Facebook expirent : on garde une copie (vthumbs/…jpg) publiée avec le site."""
+    if not img:
+        return ""
+    try:
+        import hashlib, io
+        from PIL import Image
+        req = urllib.request.Request(img, headers={"User-Agent": UA})
+        with urllib.request.urlopen(req, timeout=25) as r:
+            im = Image.open(io.BytesIO(r.read())).convert("RGB")
+        im.thumbnail((720, 900))
+        os.makedirs(VTHUMBS, exist_ok=True)
+        fn = "v" + hashlib.md5(url.encode()).hexdigest()[:10] + ".jpg"
+        im.save(os.path.join(VTHUMBS, fn), quality=82)
+        return "vthumbs/" + fn
+    except Exception as ex:
+        print("   vignette facebook :", ex)
+        return ""
 
 
 def facebook_videos(store):
@@ -1823,25 +1856,39 @@ def facebook_videos(store):
             continue
         key = "fb:" + url
         v = store["vids"].get(key)
-        if v and v.get("ok"):
+        if v and v.get("ok") and v.get("v") == 2:
             v["t"] = it.get("match") or v.get("ft") or v["t"]
             continue
         v = v or {"t": "", "d": NOW.isoformat(), "ch": "facebook", "src": url, "tries": 0}
         n += 0 if key in store["vids"] else 1
         try:
             meta = fb_meta(url)
-            v.update({"ft": meta["t"], "img": meta["img"], "src": meta["url"] or url, "ok": True})
+            v.update({"ft": meta["t"], "img": fb_thumb(meta["img"], url), "src": meta["url"] or url, "ok": True, "v": 2})
             if meta["d"]:
                 v["d"] = meta["d"]
         except Exception as ex:
             v["tries"] = v.get("tries", 0) + 1
             v["ok"] = v["tries"] >= 6          # après 6 essais, on garde la vidéo telle quelle
+            v["v"] = 2 if v["ok"] else 0
             print("   facebook :", url, ex)
         if it.get("date"):
             v["d"] = it["date"]
         v["t"] = it.get("match") or v.get("ft") or "Les buts en vidéo"
         store["vids"][key] = v
     return n
+
+
+def journee_videos(vstore):
+    """{numéro de journée: id_vidéo} pour les vidéos « tous les buts de la Ne journée »."""
+    out = {}
+    for vid, v in sorted((vstore or {}).get("vids", {}).items(), key=lambda kv: kv[1].get("d", "")):
+        m = re.search(r"(\d{1,2})\s*\S{0,3}\s*journee", norm(v.get("t", "")))
+        if m and vid.startswith("fb:"):
+            out[int(m.group(1))] = vid
+    return out
+
+
+JVIDS = {}
 
 
 def match_videos(sc, vstore):
@@ -1884,13 +1931,20 @@ def vsrc(vid):
 
 def vthumb(vid):
     if vid.startswith("fb:"):
-        return (VIDS.get(vid) or {}).get("img") or ""
+        im = (VIDS.get(vid) or {}).get("img") or ""
+        return ("/" + im) if im.startswith("vthumbs/") else (im if "fbcdn" not in im else "")
     return f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg"
+
+
+def is_reel(vid):
+    return vid.startswith("fb:") and "/reel" in ((VIDS.get(vid) or {}).get("src") or vid)
 
 
 def yt_embed(vid, title, cls="vd"):
     """Vignette cliquable : le lecteur (YouTube ou Facebook) ne se charge qu'au clic (page rapide)."""
     th = vthumb(vid)
+    if is_reel(vid):
+        cls += " rl"
     lab = "Les buts en vidéo" if vid.startswith("fb:") else "Résumé vidéo"
     return (f'<button type="button" class="{cls}" data-v="{e(vsrc(vid))}" aria-label="Voir la vidéo : {e(title)}" '
             f'onclick="this.outerHTML=\'<div class=&quot;{cls} on&quot;><iframe src=&quot;\'+this.dataset.v+\'&quot; '
@@ -1902,7 +1956,7 @@ def yt_embed(vid, title, cls="vd"):
 def yt_pill(vid, title):
     """Petit bouton « ▶ Résumé vidéo » qui ouvre le lecteur à sa place."""
     return (f'<button type="button" class="vp" data-v="{e(vsrc(vid))}" aria-label="Voir la vidéo : {e(title)}" '
-            f'onclick="this.outerHTML=\'<div class=&quot;vd on&quot;><iframe src=&quot;\'+this.dataset.v+\'&quot; '
+            f'onclick="this.outerHTML=\'<div class=&quot;vd on{" rl" if is_reel(vid) else ""}&quot;><iframe src=&quot;\'+this.dataset.v+\'&quot; '
             f'title=&quot;Vidéo&quot; allow=&quot;autoplay; encrypted-media; picture-in-picture; web-share&quot; allowfullscreen></iframe></div>\'">'
             f'▶ {"Les buts en vidéo" if vid.startswith("fb:") else "Résumé vidéo"}</button>')
 
@@ -1928,7 +1982,9 @@ VD_CSS = (".vd{display:block;position:relative;width:100%;aspect-ratio:16/9;bord
           "background:#fdef42;color:#00592a;font-size:24px;display:flex;align-items:center;justify-content:center;padding-left:4px;box-shadow:0 4px 18px #0006}"
           ".vd .cap{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 9px;background:linear-gradient(#0000,#000c);color:#fff;font:600 12.5px/1.3 Inter,sans-serif;text-align:left}"
           ".vd.on iframe{width:100%;height:100%;border:0;display:block}.vd .ph0{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:64px;opacity:.25;background:#00592a}"
-          ".vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}.vgrid .vd{margin:0}")
+          ".vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}.vgrid .vd{margin:0}"
+          ".vd.rl img{object-position:50% 30%}.vd.rl.on{aspect-ratio:9/16;max-width:380px;margin-left:auto;margin-right:auto}"
+          ".jv{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:4px 0 10px}.jv span{font-size:13px;color:#4b5a52}.jv .vd.on{flex-basis:100%}")
 VD_CSS += (".vp{display:inline-flex;align-items:center;gap:6px;margin-top:8px;border:0;border-radius:16px;padding:6px 12px;background:#fdef42;color:#00592a;font:700 12.5px Inter,sans-serif;cursor:pointer}.vp:hover{background:#fff4a3}.vd.on{margin-top:8px}")
 
 
@@ -2597,6 +2653,8 @@ def write_site(page, n, store=(), pnews=None, wa="", sc=None, mv=None, clubs=Non
             shutil.copytree(src, os.path.join(OUT, f))
         else:
             shutil.copy(src, OUT)
+    if os.path.isdir(VTHUMBS):
+        shutil.copytree(VTHUMBS, os.path.join(OUT, "vthumbs"))
     if os.path.isdir(LION_GEN):
         for f in os.listdir(LION_GEN):
             shutil.copy(os.path.join(LION_GEN, f), OUT)
@@ -2720,7 +2778,12 @@ def main():
     vstore, vst = get_videos(scores, offline)
     status.append(vst)
     VIDS.update(vstore.get("vids", {}))
+    JVIDS.update(journee_videos(vstore))
     mv = match_videos(scores, vstore)
+    for m in scores.get("matches") or []:          # pas de vidéo propre au match : celle de toute la journée
+        jm = re.search(r"J(\d+)", m.get("comp", ""))
+        if m.get("score") and jm and int(jm.group(1)) in JVIDS:
+            mv.setdefault((m["home"], m["away"], m["date"]), JVIDS[int(jm.group(1))])
     clubs = club_pages(scores, other, reg, club_wikidata(reg, offline), store, mv)
     write_site(page, n, store, player_news(offline), wa_page(store, scores), scores, mv, clubs)
     ok = sum(1 for s in status if s["ok"])
