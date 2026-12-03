@@ -1925,8 +1925,8 @@ def vsrc(vid):
     """Adresse du lecteur intégré (YouTube ou Facebook)."""
     if vid.startswith("fb:"):
         u = (VIDS.get(vid) or {}).get("src") or vid[3:]
-        return "https://www.facebook.com/plugins/video.php?href=" + urllib.parse.quote(u, safe="") + "&show_text=false&autoplay=true"
-    return f"https://www.youtube-nocookie.com/embed/{vid}?autoplay=1"
+        return "https://www.facebook.com/plugins/video.php?href=" + urllib.parse.quote(u, safe="") + "&show_text=false&autoplay=true&width="   # largeur ajoutée au clic
+    return f"https://www.youtube-nocookie.com/embed/{vid}?autoplay=1&w="
 
 
 def vthumb(vid):
@@ -1947,7 +1947,7 @@ def yt_embed(vid, title, cls="vd"):
         cls += " rl"
     lab = "Les buts en vidéo" if vid.startswith("fb:") else "Résumé vidéo"
     return (f'<button type="button" class="{cls}" data-v="{e(vsrc(vid))}" aria-label="Voir la vidéo : {e(title)}" '
-            f'onclick="this.outerHTML=\'<div class=&quot;{cls} on&quot;><iframe src=&quot;\'+this.dataset.v+\'&quot; '
+            f'onclick="this.outerHTML=\'<div class=&quot;{cls} on&quot;><iframe src=&quot;\'+this.dataset.v+this.offsetWidth+\'&quot; '
             f'title=&quot;Vidéo&quot; allow=&quot;autoplay; encrypted-media; picture-in-picture; web-share&quot; allowfullscreen></iframe></div>\'">'
             + (f'<img src="{e(th)}" alt="" loading="lazy" referrerpolicy="no-referrer">' if th else '<span class="ph0">⚽</span>')
             + f'<span class="pl">▶︎</span><span class="cap">{lab}{" · " + e(title) if title != lab else ""}</span></button>')
@@ -1956,7 +1956,7 @@ def yt_embed(vid, title, cls="vd"):
 def yt_pill(vid, title):
     """Petit bouton « ▶ Résumé vidéo » qui ouvre le lecteur à sa place."""
     return (f'<button type="button" class="vp" data-v="{e(vsrc(vid))}" aria-label="Voir la vidéo : {e(title)}" '
-            f'onclick="this.outerHTML=\'<div class=&quot;vd on{" rl" if is_reel(vid) else ""}&quot;><iframe src=&quot;\'+this.dataset.v+\'&quot; '
+            f'onclick="this.outerHTML=\'<div class=&quot;vd on{" rl" if is_reel(vid) else ""}&quot;><iframe src=&quot;\'+this.dataset.v+this.parentNode.offsetWidth+\'&quot; '
             f'title=&quot;Vidéo&quot; allow=&quot;autoplay; encrypted-media; picture-in-picture; web-share&quot; allowfullscreen></iframe></div>\'">'
             f'▶︎ {"Les buts en vidéo" if vid.startswith("fb:") else "Résumé vidéo"}</button>')
 
@@ -1982,8 +1982,8 @@ VD_CSS = (".vd{display:block;position:relative;width:100%;aspect-ratio:16/9;bord
           ".vd .cap{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 9px;background:linear-gradient(#0000,#000c);color:#fff;font:600 12.5px/1.3 Inter,sans-serif;text-align:left}"
           ".vd.on iframe{width:100%;height:100%;border:0;display:block}.vd .ph0{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:64px;opacity:.25;background:#00592a}"
           ".vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}.vgrid .vd{margin:0}"
-          ".vd.rl img{object-position:50% 50%}.vd.rl.on{aspect-ratio:9/16;max-width:380px;margin-left:auto;margin-right:auto}"
-          ".jv{margin:2px 0 12px}.jv .vd{margin:0}.jv .vd.rl:not(.on){aspect-ratio:16/10}")
+          ".vd.rl img{object-position:50% 50%}"
+          ".jv{margin:2px 0 12px}.jv .vd{margin:0}")
 VD_CSS += (".vp{display:inline-flex;align-items:center;gap:6px;margin-top:8px;border:0;border-radius:16px;padding:6px 12px;background:#fdef42;color:#00592a;font:700 12.5px Inter,sans-serif;cursor:pointer}.vp:hover{background:#fff4a3}.vd.on{margin-top:8px}")
 
 
