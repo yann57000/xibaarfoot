@@ -1,5 +1,5 @@
 {
- "run": "2026-12-03T21:06:20+00:00",
+ "run": "2026-12-03T21:18:56+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -51,8 +51,9 @@
   },
   {
    "source": "XALIMA",
-   "ok": false,
-   "error": "HTTPError: HTTP Error 503: Service Unavailable"
+   "ok": true,
+   "items": 10,
+   "new": 0
   },
   {
    "source": "LE SOLEIL",
