@@ -1105,14 +1105,14 @@ def render(store, sc=None, ldw=(None, None)):
             rk = lambda t: f'<small>{rank[t]}{"er" if rank[t] == 1 else "e"} · {next(r[2] for r in sc["table"] if r[0] == t)} pts</small>' if t in rank else ""
             bar = (f'<div class="wpb"><span style="flex:{max(pr[0], 14)}">{pr[0]} %</span><span style="flex:{max(pr[1], 14)}">Nul {pr[1]} %</span>'
                    f'<span style="flex:{max(pr[2], 14)}">{pr[2]} %</span></div>') if pr else ""
-            week_aff = (f'<a class="waff" href="ligue1.html{"#j" + jn.group(1) if jn else ""}"><span class="wk">L\'affiche de la semaine · Ligue 1</span>'
+            week_aff = (f'<a class="waff" href="ligue1.html{"#j" + jn.group(1) if jn else ""}"><span class="wk">L\'affiche du week-end · Ligue 1</span>'
                         f'<span class="wt"><span class="wh"><b>{e(m["home"])}</b>{rk(m["home"])}</span><span class="wv">VS</span>'
                         f'<span class="wh wa2"><b>{e(m["away"])}</b>{rk(m["away"])}</span></span>'
                         f'<span class="wd">{JOURS[d.weekday()]} {d.day} {MOIS_LONG[d.month - 1]} · {d:%H:%M}{" · " + ordj(int(jn.group(1))) if jn else ""}</span>{bar}'
                         f'<span class="wg">Programme de la journée ›</span></a>')
     if week_aff:
-        lds = {"LDS_M": f'<section class="lds lds-m" aria-label="L\'affiche de la semaine">{week_aff}</section>',
-               "LDS_D": f'<section class="lds lds-d" aria-label="L\'affiche de la semaine">{week_aff}</section>'}
+        lds = {"LDS_M": f'<section class="lds lds-m" aria-label="L\'affiche du week-end">{week_aff}</section>',
+               "LDS_D": f'<section class="lds lds-d" aria-label="L\'affiche du week-end">{week_aff}</section>'}
         affiche = ""
     sdir = os.path.join(ROOT, "static")
     banners = sorted(f[:-5] for f in os.listdir(sdir) if re.fullmatch(r"banner(-\d+)?\.webp", f)
