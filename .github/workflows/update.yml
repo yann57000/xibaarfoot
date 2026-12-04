@@ -35,7 +35,7 @@ jobs:
         run: |
           pip install -q pillow || true
           H=$(date -u +%H)
-          if ! command -v ffmpeg >/dev/null; then case "$H" in 17|18|19|20|21|22|23) sudo apt-get install -y -qq ffmpeg >/dev/null || true;; esac; fi
+          if ! command -v ffmpeg >/dev/null; then case "$H" in 07|08|09|10|12|13|14|17|18|19|20|21|22|23) sudo apt-get install -y -qq ffmpeg >/dev/null || true;; esac; fi
 
       - name: Lire les sources et générer le site
         env:
