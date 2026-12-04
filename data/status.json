@@ -1,5 +1,5 @@
 {
- "run": "2026-12-04T08:01:13+00:00",
+ "run": "2026-12-04T08:10:42+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -51,8 +51,9 @@
   },
   {
    "source": "XALIMA",
-   "ok": false,
-   "error": "HTTPError: HTTP Error 500: Internal Server Error"
+   "ok": true,
+   "items": 10,
+   "new": 0
   },
   {
    "source": "LE SOLEIL",
@@ -226,7 +227,7 @@
    "source": "LIVEFOOT",
    "ok": true,
    "items": 30,
-   "new": 3
+   "new": 4
   },
   {
    "source": "LENSOIS",
@@ -242,8 +243,9 @@
   },
   {
    "source": "MIDI LIBRE",
-   "ok": false,
-   "error": "URLError: <urlopen error _ssl.c:994: The handshake operation timed out>"
+   "ok": true,
+   "items": 25,
+   "new": 0
   },
   {
    "source": "SCORE.SN (scores)",
