@@ -1,5 +1,5 @@
 {
- "run": "2026-12-04T18:40:52+00:00",
+ "run": "2026-12-04T18:51:43+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -63,9 +63,8 @@
   },
   {
    "source": "ENQUÊTE+",
-   "ok": true,
-   "items": 10,
-   "new": 0
+   "ok": false,
+   "error": "HTTPError: HTTP Error 500: Service unavailable (with message)"
   },
   {
    "source": "AFRICA TOP SPORTS",
@@ -149,7 +148,7 @@
    "source": "ALLAFRICA",
    "ok": true,
    "items": 30,
-   "new": 0
+   "new": 2
   },
   {
    "source": "AFRIK-FOOT",
@@ -227,7 +226,7 @@
    "source": "LIVEFOOT",
    "ok": true,
    "items": 30,
-   "new": 3
+   "new": 4
   },
   {
    "source": "LENSOIS",
