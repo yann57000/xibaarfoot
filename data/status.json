@@ -1,5 +1,5 @@
 {
- "run": "2026-12-04T18:23:05+00:00",
+ "run": "2026-12-04T18:32:04+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -35,7 +35,7 @@
    "source": "SENEGO",
    "ok": true,
    "items": 40,
-   "new": 1
+   "new": 0
   },
   {
    "source": "SENENEWS",
@@ -83,7 +83,7 @@
    "source": "PRESSAFRIK",
    "ok": true,
    "items": 20,
-   "new": 0
+   "new": 1
   },
   {
    "source": "SENEPLUS",
@@ -227,7 +227,7 @@
    "source": "LIVEFOOT",
    "ok": true,
    "items": 30,
-   "new": 2
+   "new": 3
   },
   {
    "source": "LENSOIS",
