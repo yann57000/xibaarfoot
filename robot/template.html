@@ -353,7 +353,7 @@ function render(){
   let html="",day="";
   vis.forEach(([d,t,h,s,c,u,,m],i)=>{
     if(d!==day){day=d;html+=`<h2 class="day">${esc(d)}</h2>`}
-    html+=`<article class="item"><time>${t?esc(t):"·"}</time><div><h3><a href="${esc(u)}" target="_blank" rel="noopener">${esc(h)}</a></h3>${m?`<p class="sum">${esc(m)}</p>`:""}<div class="meta"><span class="src">${esc(s)}</span><span class="tag">${esc(c)}</span></div></div></article>`;
+    html+=`<article class="item"><time>${t?esc(t):"·"}</time><div><h3><a href="${esc(u)}" target="_blank" rel="noopener">${esc(h)}</a></h3><div class="meta"><span class="src">${esc(s)}</span><span class="tag">${esc(c)}</span></div></div></article>`;
   });
   const cards=best.map(p=>{const l=LIONS.find(x=>norm(x.n)===norm(p.n));
     return `<div class="pcard"><b>${esc(p.n)}</b><span class="pc">${p.p?esc(p.p)+" · ":""}${esc(p.c)}</span>`+

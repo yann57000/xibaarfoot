@@ -1104,7 +1104,7 @@ def render(store, sc=None, ldw=(None, None)):
             day = d
             feed += f'<h2 class="day">{e(d)}</h2>'
         feed += (f'<article class="item"><time>{e(t) if t else "·"}</time><div><h3><a href="{e(u)}" target="_blank" '
-                 f'rel="noopener">{e(h)}</a></h3>{f"<p class=sum>{e(sm)}</p>" if sm else ""}<div class="meta"><span class="src">{e(s)}</span>'
+                 f'rel="noopener">{e(h)}</a></h3><div class="meta"><span class="src">{e(s)}</span>'
                  f'<span class="tag">{e(c)}</span></div></div></article>')
 
     upd = f"mis à jour {JCOURT[NOW.weekday()].lower()} {NOW.day} {MOIS[NOW.month - 1]} à {NOW:%H:%M}"
