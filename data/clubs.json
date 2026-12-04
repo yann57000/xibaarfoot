@@ -1,5 +1,5 @@
 {
-"ts": "2026-12-03T09:50:40+00:00",
+"ts": "2026-12-04T09:50:41+00:00",
 "clubs": {
 "Abdallah Sima": "SK Slavia Prague",
 "Formose Mendy": "Adana Demirspor",
@@ -25,5 +25,31 @@
 "Krépin Diatta": "Watford",
 "Moussa Niakhaté": "Lyon",
 "Ismaïla Sarr": "Crystal Palace"
+},
+"since": {
+"Abdallah Sima": "2020-01-01",
+"Formose Mendy": "2016-01-01",
+"Abdoulaye Seck": "2012-01-01",
+"Habib Diallo": "2014-01-01",
+"Kalidou Koulibaly": "2023-06-25",
+"Yehvann Diouf": "2019-01-01",
+"Mbaye Diagne": "2019-01-01",
+"Mory Diaw": "2015-01-01",
+"Édouard Mendy": "2023-01-01",
+"Amara Diouf": "2026-01-01",
+"Abdou Diallo": "2026-07-01",
+"Iliman Ndiaye": "2026-09-01",
+"Alfred Gomis": "2026-09-24",
+"Mikayil Faye": "2023-01-01",
+"Adama Boiro": "2026-01-01",
+"Idrissa Gana Gueye": "2026-01-01",
+"El Hadji Malick Diouf": "2026-08-01",
+"Nicolas Jackson": "2026-08-28",
+"Ibrahim Mbaye": "2026-09-01",
+"Pape Matar Sarr": "2026-09-01",
+"Boulaye Dia": "2026-09-01",
+"Krépin Diatta": "2026-01-01",
+"Moussa Niakhaté": "2024-07-04",
+"Ismaïla Sarr": "2024-08-01"
 }
 }
