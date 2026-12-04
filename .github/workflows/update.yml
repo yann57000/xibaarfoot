@@ -42,6 +42,9 @@ jobs:
           XF_FORCE_POST: ${{ github.event.inputs.force_post }}
         run: python robot/build.py
 
+      - name: Prévenir Bing / IndexNow
+        run: python robot/indexnow.py _site xibaarfoot.live 93365a14f43bbb72c6cc0d6d755fdaa6 || true
+
       - name: Sauvegarder l'historique des articles
         run: |
           git config user.name "xibaarfoot-robot"
