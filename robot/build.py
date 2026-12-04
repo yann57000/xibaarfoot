@@ -201,8 +201,40 @@ def parse_date(s):
     return d.astimezone(dt.timezone.utc)
 
 
+DESC = {}   # lien -> chapô fourni par le média dans son flux RSS
+
+
+def short_desc(raw, title=""):
+    """Chapô du média, nettoyé et raccourci (1 à 2 phrases, ~220 caractères) : l'essentiel en 5 secondes."""
+    if not raw:
+        return ""
+    t = re.sub(r"<!\[CDATA\[(.*?)\]\]>", r"\1", raw, flags=re.S)
+    t = html.unescape(re.sub(r"<[^>]+>", " ", html.unescape(t)))
+    t = re.sub(r"(The post|L.article|Cet article) .{0,200}? (appeared first on|est apparu en premier sur) .*$", "", t, flags=re.S | re.I)
+    t = re.sub(r"\[(…|\.\.\.|&hellip;)\]|Lire la suite.*$|Read more.*$|Continuer la lecture.*$", "", t, flags=re.I | re.S)
+    t = re.sub(r"\s+", " ", t).strip(" -–—|")
+    if len(t) < 40:
+        return ""
+    nt = re.sub(r"\W+", " ", t.lower()).strip()
+    nh = re.sub(r"\W+", " ", (title or "").lower()).strip()
+    if nh and (nt.startswith(nh) and len(nt) < len(nh) + 30):
+        return ""                                    # simple copie du titre
+    if nh and nt.startswith(nh):
+        t = t[len(title):].lstrip(" :.-–—")
+    out = ""
+    for p in re.split(r"(?<=[.!?])\s+", t):
+        if out and len(out) + len(p) > 220:
+            break
+        out = (out + " " + p).strip()
+        if len(out) >= 120:
+            break
+    if len(out) > 240:
+        out = out[:230].rsplit(" ", 1)[0].rstrip(",;:") + "…"
+    return out
+
+
 def parse_feed(raw):
-    """Renvoie [(titre, lien, date)] pour un flux RSS 2.0 ou Atom."""
+    """Renvoie [(titre, lien, date)] pour un flux RSS 2.0 ou Atom (et garde le chapô dans DESC)."""
     text = raw.decode("utf-8", "replace") if isinstance(raw, bytes) else raw
     text = re.sub(r"^[^<]+", "", text)  # BOM / blancs avant <?xml
     items = []
@@ -213,6 +245,8 @@ def parse_feed(raw):
         for it in root.iter("item"):
             items.append((it.findtext("title"), it.findtext("link"),
                           it.findtext("pubDate") or it.findtext("date")))
+            if it.findtext("link"):
+                DESC[it.findtext("link").strip()] = it.findtext("description") or ""
         for it in root.iter("entry"):
             link = None
             for l in it.findall("link"):
@@ -228,6 +262,8 @@ def parse_feed(raw):
             if t:
                 t = re.sub(r"<!\[CDATA\[(.*?)\]\]>", r"\1", t, flags=re.S)
             items.append((t, g("link"), g("pubDate")))
+            if g("link"):
+                DESC[g("link").strip()] = g("description") or ""
     out = []
     for t, l, d in items:
         t, l = clean(t), (l or "").strip()
@@ -354,6 +390,9 @@ def collect(offline=False):
                     continue
                 fresh.append({"url": l, "title": t, "src": src, "cat": classify(t),
                               "date": d.isoformat(), "seen": NOW.isoformat()})
+                sm = short_desc(DESC.get(l, ""), t)
+                if sm:
+                    fresh[-1]["sum"] = sm
                 known.add(l)
                 kept += 1
             status.append({"source": name, "ok": True, "items": len(items), "new": kept})
@@ -981,7 +1020,7 @@ def render(store, sc=None, ldw=(None, None)):
         if lab not in days:
             days.append(lab)
         t = "" if n.get("notime") else d.strftime("%H:%M")
-        news.append([lab, t, n["title"], n["src"], n["cat"], n["url"]])
+        news.append([lab, t, n["title"], n["src"], n["cat"], n["url"], n["date"][:16], n.get("sum", "")])
 
     # scores : à venir (jusqu'à 3 h après le coup d'envoi) et résultats des 8 derniers jours
     rows, aff = [], None

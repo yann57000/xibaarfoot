@@ -96,6 +96,7 @@ h1{font:700 clamp(30px,4vw,40px)/1.05 "Barlow Condensed",sans-serif;margin:0 0 4
 .item{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
 .item time{font:700 17px "Barlow Condensed",sans-serif;color:var(--mute);white-space:nowrap;padding-top:1px}
 .item h3{margin:0;font-size:17px;line-height:1.35;font-weight:600}
+.item .sum{margin:5px 0 2px;color:#4b5852;font-size:14.5px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .item a{text-decoration:none}
 .item a:hover{text-decoration:underline;text-decoration-color:var(--green)}
 .meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;font-size:13px;color:var(--mute)}
@@ -350,9 +351,9 @@ function render(){
     if(extra.length)list=list.concat(extra).sort((a,b)=>(b[6]||"").localeCompare(a[6]||""))}
   const vis=list.slice(0,shown);
   let html="",day="";
-  vis.forEach(([d,t,h,s,c,u],i)=>{
+  vis.forEach(([d,t,h,s,c,u,,m],i)=>{
     if(d!==day){day=d;html+=`<h2 class="day">${esc(d)}</h2>`}
-    html+=`<article class="item"><time>${t?esc(t):"·"}</time><div><h3><a href="${esc(u)}" target="_blank" rel="noopener">${esc(h)}</a></h3><div class="meta"><span class="src">${esc(s)}</span><span class="tag">${esc(c)}</span></div></div></article>`;
+    html+=`<article class="item"><time>${t?esc(t):"·"}</time><div><h3><a href="${esc(u)}" target="_blank" rel="noopener">${esc(h)}</a></h3>${m?`<p class="sum">${esc(m)}</p>`:""}<div class="meta"><span class="src">${esc(s)}</span><span class="tag">${esc(c)}</span></div></div></article>`;
   });
   const cards=best.map(p=>{const l=LIONS.find(x=>norm(x.n)===norm(p.n));
     return `<div class="pcard"><b>${esc(p.n)}</b><span class="pc">${p.p?esc(p.p)+" · ":""}${esc(p.c)}</span>`+
