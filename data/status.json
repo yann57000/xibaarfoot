@@ -1,5 +1,5 @@
 {
- "run": "2026-12-04T10:35:36+00:00",
+ "run": "2026-12-04T10:40:39+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -29,7 +29,7 @@
    "source": "SPORT221",
    "ok": true,
    "items": 5,
-   "new": 3
+   "new": 2
   },
   {
    "source": "SENEGO",
@@ -141,8 +141,9 @@
   },
   {
    "source": "ACTUSEN",
-   "ok": false,
-   "error": "HTTPError: HTTP Error 503: Service Unavailable"
+   "ok": true,
+   "items": 10,
+   "new": 0
   },
   {
    "source": "ALLAFRICA",
@@ -226,7 +227,7 @@
    "source": "LIVEFOOT",
    "ok": true,
    "items": 30,
-   "new": 5
+   "new": 4
   },
   {
    "source": "LENSOIS",
