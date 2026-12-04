@@ -1,5 +1,5 @@
 {
- "run": "2026-12-04T10:20:49+00:00",
+ "run": "2026-12-04T10:30:55+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -29,7 +29,7 @@
    "source": "SPORT221",
    "ok": true,
    "items": 5,
-   "new": 2
+   "new": 3
   },
   {
    "source": "SENEGO",
@@ -41,7 +41,7 @@
    "source": "SENENEWS",
    "ok": true,
    "items": 32,
-   "new": 0
+   "new": 1
   },
   {
    "source": "DAKARACTU",
@@ -243,8 +243,9 @@
   },
   {
    "source": "MIDI LIBRE",
-   "ok": false,
-   "error": "URLError: <urlopen error _ssl.c:994: The handshake operation timed out>"
+   "ok": true,
+   "items": 25,
+   "new": 0
   },
   {
    "source": "SCORE.SN (scores)",
