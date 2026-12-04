@@ -1,5 +1,5 @@
 {
- "run": "2026-12-04T13:58:18+00:00",
+ "run": "2026-12-04T14:01:18+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -17,7 +17,7 @@
    "source": "SUNUSPORT",
    "ok": true,
    "items": 10,
-   "new": 4
+   "new": 0
   },
   {
    "source": "GALSENFOOT",
@@ -160,7 +160,7 @@
   {
    "source": "FOOT MERCATO",
    "ok": true,
-   "items": 49,
+   "items": 50,
    "new": 0
   },
   {
