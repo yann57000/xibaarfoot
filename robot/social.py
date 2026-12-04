@@ -361,8 +361,7 @@ def prepare(blocks, out, now=None):
     fb = plain.replace("👉 Tout le fil : xibaarfoot.live", "👉 Tout le fil : " + SITE).replace("👉 xibaarfoot.live", "👉 " + SITE)
     ig = re.sub(r"👉.*xibaarfoot\.live", "👉 Toute l’actu en direct : lien en bio", plain) + "\n\n" + TAGS
     p = {"slot": key, "day": day, "image": f"social/{img}", "fb": fb, "ig": ig}
-    if key == "soir" and "résultats" in blk[0].lower():
-        p = _with_reel(p, out)
+    p = _with_reel(p, out)    # tout part en Reel sur Instagram : une photo ne touche que les abonnés, un Reel touche tout le monde
     with open(os.path.join(out, "social", "pending.json"), "w", encoding="utf-8") as f:
         json.dump(p, f, ensure_ascii=False)
     return p

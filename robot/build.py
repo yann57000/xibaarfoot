@@ -1158,7 +1158,7 @@ PLAYERS_DIR = [
     {"n": "Nampalys Mendy", "c": "FC Metz", "p": "", "a": ["nampalys"]},
     {"n": "Cheikhou Kouyaté", "c": "Staff des Lions", "p": "", "a": ["kouyate", "cheikhou"]},
     {"n": "Dion Lopy", "c": "Al-Ittihad", "p": "", "a": ["lopy"]},
-    {"n": "Boulaye Dia", "c": "Lazio", "p": "", "a": ["boulaye"]},
+    {"n": "Boulaye Dia", "c": "Rennes", "p": "", "a": ["boulaye"]},
     {"n": "Habib Diallo", "c": "Le Mans", "p": "", "a": ["habib diallo"]},
     {"n": "Bamba Dieng", "c": "Étoile rouge de Belgrade", "p": "", "a": ["bamba dieng"]},
     {"n": "Chérif Ndiaye", "c": "PAOK", "p": "", "a": ["cherif ndiaye"]},
@@ -1247,11 +1247,27 @@ def club_lookup(offline):
             best[nm] = (short_club(team), start)
     clubs = {k: v[0] for k, v in best.items()}
     if clubs:
-        cache = {"ts": NOW.isoformat(), "clubs": clubs}
+        cache = {"ts": NOW.isoformat(), "clubs": clubs, "since": {k: v[1][:10] for k, v in best.items()}}
         os.makedirs(DATA, exist_ok=True)
         with open(path, "w", encoding="utf-8") as f:
             json.dump(cache, f, ensure_ascii=False, indent=0)
     return clubs or cache.get("clubs", {})
+
+
+def merge_clubs(wd):
+    """Club affiché : la liste des joueurs (vérifiée à la main) fait foi. Wikidata ne la remplace que pour
+    un transfert de la saison en cours (date d'arrivée depuis le 1er juillet), car il garde souvent d'anciens clubs."""
+    try:
+        since = json.load(open(os.path.join(DATA, "clubs.json"), encoding="utf-8")).get("since", {})
+    except (OSError, ValueError):
+        since = {}
+    season = f"{NOW.year if NOW.month >= 7 else NOW.year - 1}-07-01"
+    out = {}
+    for p in PLAYERS_DIR:
+        n, w = p["n"], wd.get(p["n"])
+        recent = w and since.get(n, "") >= season
+        out[n] = w if (recent or (w and not p["c"] and since.get(n))) else p["c"]
+    return {k: v for k, v in out.items() if v}
 
 
 # ---------------------------------------------------------------- actus par joueur (Google Actualités)
@@ -2768,7 +2784,7 @@ def main():
     with open(os.path.join(DATA, "status.json"), "w", encoding="utf-8") as f:
         json.dump({"run": NOW.isoformat(), "sources": status}, f, ensure_ascii=False, indent=1)
     global CLUBS, CLUBS_DIR
-    CLUBS = club_lookup(offline)
+    CLUBS = merge_clubs(club_lookup(offline))
     other, ost = get_other_leagues(offline)
     status += ost
     reg = club_registry(scores, other)
