@@ -1092,7 +1092,7 @@ def render(store, sc=None, ldw=(None, None)):
         for n in euro) or '<p class="note">Pas de nouvelles cette semaine.</p>'
 
     feed, day = "", ""
-    for i, (d, t, h, s, c, u) in enumerate(news[:30]):
+    for i, (d, t, h, s, c, u, *_) in enumerate(news[:30]):
         if d != day:
             day = d
             feed += f'<h2 class="day">{e(d)}</h2>'
