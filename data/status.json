@@ -1,11 +1,11 @@
 {
- "run": "2026-12-04T17:01:12+00:00",
+ "run": "2026-12-04T17:10:11+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
    "ok": true,
    "items": 20,
-   "new": 0
+   "new": 1
   },
   {
    "source": "DSPORTS",
@@ -47,7 +47,7 @@
    "source": "DAKARACTU",
    "ok": true,
    "items": 20,
-   "new": 0
+   "new": 1
   },
   {
    "source": "XALIMA",
@@ -59,7 +59,7 @@
    "source": "LE SOLEIL",
    "ok": true,
    "items": 24,
-   "new": 1
+   "new": 0
   },
   {
    "source": "ENQUÊTE+",
@@ -83,7 +83,7 @@
    "source": "PRESSAFRIK",
    "ok": true,
    "items": 20,
-   "new": 0
+   "new": 1
   },
   {
    "source": "SENEPLUS",
