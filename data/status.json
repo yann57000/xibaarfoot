@@ -1,11 +1,11 @@
 {
- "run": "2026-12-04T12:30:53+00:00",
+ "run": "2026-12-04T12:40:41+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
    "ok": true,
    "items": 20,
-   "new": 0
+   "new": 2
   },
   {
    "source": "DSPORTS",
@@ -95,7 +95,7 @@
    "source": "LE QUOTIDIEN",
    "ok": true,
    "items": 10,
-   "new": 2
+   "new": 0
   },
   {
    "source": "EMEDIA",
@@ -227,7 +227,7 @@
    "source": "LIVEFOOT",
    "ok": true,
    "items": 30,
-   "new": 3
+   "new": 5
   },
   {
    "source": "LENSOIS",
