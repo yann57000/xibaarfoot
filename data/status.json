@@ -1,11 +1,11 @@
 {
- "run": "2026-12-04T10:10:37+00:00",
+ "run": "2026-12-04T10:20:49+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
    "ok": true,
    "items": 20,
-   "new": 1
+   "new": 0
   },
   {
    "source": "DSPORTS",
@@ -23,7 +23,7 @@
    "source": "GALSENFOOT",
    "ok": true,
    "items": 10,
-   "new": 4
+   "new": 3
   },
   {
    "source": "SPORT221",
@@ -227,7 +227,7 @@
    "source": "LIVEFOOT",
    "ok": true,
    "items": 30,
-   "new": 4
+   "new": 5
   },
   {
    "source": "LENSOIS",
@@ -243,9 +243,8 @@
   },
   {
    "source": "MIDI LIBRE",
-   "ok": true,
-   "items": 25,
-   "new": 0
+   "ok": false,
+   "error": "URLError: <urlopen error _ssl.c:994: The handshake operation timed out>"
   },
   {
    "source": "SCORE.SN (scores)",
