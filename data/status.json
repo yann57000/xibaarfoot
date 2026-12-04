@@ -1,5 +1,5 @@
 {
- "run": "2026-12-04T10:40:39+00:00",
+ "run": "2026-12-04T10:50:39+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -29,7 +29,7 @@
    "source": "SPORT221",
    "ok": true,
    "items": 5,
-   "new": 2
+   "new": 1
   },
   {
    "source": "SENEGO",
@@ -83,7 +83,7 @@
    "source": "PRESSAFRIK",
    "ok": true,
    "items": 20,
-   "new": 1
+   "new": 0
   },
   {
    "source": "SENEPLUS",
@@ -160,7 +160,7 @@
   {
    "source": "FOOT MERCATO",
    "ok": true,
-   "items": 48,
+   "items": 49,
    "new": 0
   },
   {
@@ -233,7 +233,7 @@
    "source": "LENSOIS",
    "ok": true,
    "items": 10,
-   "new": 0
+   "new": 1
   },
   {
    "source": "FRANCETVINFO",
