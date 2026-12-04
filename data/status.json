@@ -1,5 +1,5 @@
 {
- "run": "2026-12-04T07:50:39+00:00",
+ "run": "2026-12-04T08:01:13+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -242,9 +242,8 @@
   },
   {
    "source": "MIDI LIBRE",
-   "ok": true,
-   "items": 25,
-   "new": 0
+   "ok": false,
+   "error": "URLError: <urlopen error _ssl.c:994: The handshake operation timed out>"
   },
   {
    "source": "SCORE.SN (scores)",
