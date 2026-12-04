@@ -403,6 +403,10 @@ def collect(offline=False):
     flags = {f["name"]: (f.get("sport", True), f.get("sn_only", False)) for f in feeds}
     kept = []
     for n in sorted(store + fresh, key=lambda n: (not n.get("manual"), n.get("seen", ""), n["date"])):
+        if not n.get("sum") and n["url"] in DESC:          # résumé pour les articles déjà connus
+            sm = short_desc(DESC[n["url"]], n["title"])
+            if sm:
+                n["sum"] = sm
         if not n.get("manual"):
             sport, sn_only = flags.get(n["src"], (True, False))
             if not relevant(n["title"], sport, sn_only):
