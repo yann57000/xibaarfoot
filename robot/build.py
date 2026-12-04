@@ -213,6 +213,8 @@ def short_desc(raw, title=""):
     t = re.sub(r"(The post|L.article|Cet article) .{0,200}? (appeared first on|est apparu en premier sur) .*$", "", t, flags=re.S | re.I)
     t = re.sub(r"\[(…|\.\.\.|&hellip;)\]|Lire la suite.*$|Read more.*$|Continuer la lecture.*$", "", t, flags=re.I | re.S)
     t = re.sub(r"\s+", " ", t).strip(" -–—|")
+    t = re.sub(r"^\(\s*[\w.]+\s*\)\s*[-–—]\s*|^[^-–—]{0,50}\((APS|AFP|AP)\)\s*[-–—]\s*", "", t).strip()
+    t = re.sub(r"\s*\.\.\.$", "…", t)
     if len(t) < 40:
         return ""
     nt = re.sub(r"\W+", " ", t.lower()).strip()
