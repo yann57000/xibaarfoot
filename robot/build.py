@@ -1092,12 +1092,13 @@ def render(store, sc=None, ldw=(None, None)):
         for n in euro) or '<p class="note">Pas de nouvelles cette semaine.</p>'
 
     feed, day = "", ""
-    for i, (d, t, h, s, c, u, *_) in enumerate(news[:30]):
+    for i, (d, t, h, s, c, u, *rest) in enumerate(news[:30]):
+        sm = rest[1] if len(rest) > 1 else ""
         if d != day:
             day = d
             feed += f'<h2 class="day">{e(d)}</h2>'
         feed += (f'<article class="item"><time>{e(t) if t else "·"}</time><div><h3><a href="{e(u)}" target="_blank" '
-                 f'rel="noopener">{e(h)}</a></h3><div class="meta"><span class="src">{e(s)}</span>'
+                 f'rel="noopener">{e(h)}</a></h3>{f"<p class=sum>{e(sm)}</p>" if sm else ""}<div class="meta"><span class="src">{e(s)}</span>'
                  f'<span class="tag">{e(c)}</span></div></div></article>')
 
     upd = f"mis à jour {JCOURT[NOW.weekday()].lower()} {NOW.day} {MOIS[NOW.month - 1]} à {NOW:%H:%M}"
