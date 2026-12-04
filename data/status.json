@@ -1,5 +1,5 @@
 {
- "run": "2026-12-04T21:51:22+00:00",
+ "run": "2026-12-04T22:01:09+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -113,7 +113,7 @@
    "source": "LERAL",
    "ok": true,
    "items": 20,
-   "new": 1
+   "new": 0
   },
   {
    "source": "REWMI",
@@ -131,7 +131,7 @@
    "source": "NDARINFO",
    "ok": true,
    "items": 20,
-   "new": 0
+   "new": 1
   },
   {
    "source": "THIESINFO",
@@ -153,9 +153,8 @@
   },
   {
    "source": "AFRIK-FOOT",
-   "ok": true,
-   "items": 20,
-   "new": 0
+   "ok": false,
+   "error": "TimeoutError: The read operation timed out"
   },
   {
    "source": "FOOT MERCATO",
