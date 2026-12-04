@@ -1,17 +1,17 @@
 {
- "run": "2026-12-04T12:45:02+00:00",
+ "run": "2026-12-04T12:48:13+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
    "ok": true,
    "items": 20,
-   "new": 1
+   "new": 0
   },
   {
    "source": "DSPORTS",
    "ok": true,
    "items": 20,
-   "new": 1
+   "new": 0
   },
   {
    "source": "SUNUSPORT",
