@@ -1,5 +1,5 @@
 {
- "run": "2026-12-05T11:01:06+00:00",
+ "run": "2026-12-05T11:10:40+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -52,7 +52,7 @@
   {
    "source": "XALIMA",
    "ok": false,
-   "error": "HTTPError: HTTP Error 522: <none>"
+   "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
    "source": "LE SOLEIL",
@@ -94,7 +94,7 @@
    "source": "LE QUOTIDIEN",
    "ok": true,
    "items": 10,
-   "new": 1
+   "new": 2
   },
   {
    "source": "EMEDIA",
