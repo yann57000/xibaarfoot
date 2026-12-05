@@ -1,5 +1,5 @@
 {
- "run": "2026-12-05T14:34:01+00:00",
+ "run": "2026-12-05T14:40:56+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -159,7 +159,7 @@
   {
    "source": "FOOT MERCATO",
    "ok": true,
-   "items": 47,
+   "items": 48,
    "new": 0
   },
   {
