@@ -183,6 +183,15 @@
 {
 "comp": "Ligue 1 SN · J8",
 "date": "2026-12-06T16:30",
+"home": "Teungueth FC",
+"away": "Génération Foot",
+"status": "scheduled",
+"goals": [],
+"score": ""
+},
+{
+"comp": "Ligue 1 SN · J8",
+"date": "2026-12-06T16:30",
 "home": "Casa Sports",
 "away": "AJEL Rufisque",
 "status": "scheduled",
@@ -194,9 +203,25 @@
 "date": "2026-12-05T17:00",
 "home": "Wallydaan",
 "away": "AS Pikine",
-"status": "scheduled",
-"goals": [],
-"score": ""
+"status": "completed",
+"goals": [
+[
+"2'",
+"Wallydaan",
+"Mouhamadou Goudiaby"
+],
+[
+"32'",
+"Wallydaan",
+"Mouhamed Tamba"
+],
+[
+"46'",
+"AS Pikine",
+"Sekou Bakary Diedhiou"
+]
+],
+"score": "2 – 1"
 },
 {
 "comp": "Ligue 1 SN · J8",
@@ -222,15 +247,6 @@
 ]
 ],
 "score": "1 – 2"
-},
-{
-"comp": "Ligue 1 SN · J8",
-"date": "2026-12-05T16:30",
-"home": "Teungueth FC",
-"away": "Guédiawaye FC",
-"status": "scheduled",
-"goals": [],
-"score": ""
 },
 {
 "comp": "Ligue 1 SN · J7",
@@ -1243,6 +1259,12 @@
 3
 ],
 [
+"Wallydaan",
+8,
+12,
+3
+],
+[
 "Jaraaf",
 7,
 12,
@@ -1274,21 +1296,15 @@
 ],
 [
 "AS Pikine",
-7,
+8,
 10,
--1
+-2
 ],
 [
 "Génération Foot",
 7,
 9,
 3
-],
-[
-"Wallydaan",
-7,
-9,
-2
 ],
 [
 "Essamaye",
@@ -1349,6 +1365,11 @@
 3
 ],
 [
+"Mouhamadou Goudiaby",
+"Wallydaan",
+3
+],
+[
 "Alioune Diop Dieng",
 "Génération Foot",
 3
@@ -1372,12 +1393,7 @@
 "Seydou Ndiaye",
 "Dakar Sacré-Cœur",
 2
-],
-[
-"Mouhamed Traoré",
-"Dakar Sacré-Cœur",
-2
 ]
 ],
-"fetched": "2026-12-05T19:01:09+00:00"
+"fetched": "2026-12-05T19:10:55+00:00"
 }
