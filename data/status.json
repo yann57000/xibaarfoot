@@ -1,5 +1,5 @@
 {
- "run": "2026-12-05T00:20:37+00:00",
+ "run": "2026-12-05T00:30:52+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -141,8 +141,9 @@
   },
   {
    "source": "ACTUSEN",
-   "ok": false,
-   "error": "HTTPError: HTTP Error 503: Service Unavailable"
+   "ok": true,
+   "items": 10,
+   "new": 0
   },
   {
    "source": "ALLAFRICA",
