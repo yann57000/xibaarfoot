@@ -203,9 +203,25 @@
 "date": "2026-12-05T16:30",
 "home": "Linguère",
 "away": "Dakar Sacré-Cœur",
-"status": "scheduled",
-"goals": [],
-"score": ""
+"status": "completed",
+"goals": [
+[
+"32'",
+"Dakar Sacré-Cœur",
+"Seydou Ndiaye"
+],
+[
+"35'",
+"Linguère",
+"Baba Ngom"
+],
+[
+"79'",
+"Dakar Sacré-Cœur",
+"Mouhamed Traoré"
+]
+],
+"score": "1 – 2"
 },
 {
 "comp": "Ligue 1 SN · J8",
@@ -1251,6 +1267,12 @@
 3
 ],
 [
+"Dakar Sacré-Cœur",
+8,
+10,
+1
+],
+[
 "AS Pikine",
 7,
 10,
@@ -1276,15 +1298,9 @@
 ],
 [
 "Linguère",
-7,
 8,
--2
-],
-[
-"Dakar Sacré-Cœur",
-7,
-7,
-0
+8,
+-3
 ],
 [
 "Teungueth FC",
@@ -1353,15 +1369,15 @@
 2
 ],
 [
-"Mouhamadou Goudiaby",
-"Wallydaan",
+"Seydou Ndiaye",
+"Dakar Sacré-Cœur",
 2
 ],
 [
-"Ibrahima Samb",
-"Wallydaan",
+"Mouhamed Traoré",
+"Dakar Sacré-Cœur",
 2
 ]
 ],
-"fetched": "2026-12-05T18:50:48+00:00"
+"fetched": "2026-12-05T18:58:00+00:00"
 }

@@ -194,27 +194,33 @@
 "date": "2026-12-05T16:30",
 "home": "Guelwaars FC",
 "away": "NGB",
-"status": "scheduled",
+"status": "completed",
 "goals": [],
-"score": ""
+"score": "0 – 0"
 },
 {
 "comp": "Ligue 2 SN · J8",
 "date": "2026-12-05T16:30",
 "home": "AS Bambey",
 "away": "AS Kaffrine",
-"status": "scheduled",
-"goals": [],
-"score": ""
+"status": "completed",
+"goals": [
+[
+"92'",
+"AS Bambey",
+"Fleurian Cesar Badji"
+]
+],
+"score": "1 – 0"
 },
 {
 "comp": "Ligue 2 SN · J8",
 "date": "2026-12-05T16:30",
 "home": "UCST Port",
 "away": "Oslo FA",
-"status": "scheduled",
+"status": "completed",
 "goals": [],
-"score": ""
+"score": "0 – 0"
 },
 {
 "comp": "Ligue 2 SN · J7",
@@ -1370,22 +1376,22 @@
 9
 ],
 [
+"AS Bambey",
+8,
+17,
+5
+],
+[
 "Guelwaars FC",
-7,
-16,
+8,
+17,
 5
 ],
 [
 "UCST Port",
-7,
-15,
+8,
+16,
 3
-],
-[
-"AS Bambey",
-7,
-14,
-4
 ],
 [
 "ASC Cambérène",
@@ -1437,8 +1443,8 @@
 ],
 [
 "Oslo FA",
+8,
 7,
-6,
 -6
 ],
 [
@@ -1449,15 +1455,15 @@
 ],
 [
 "NGB",
-7,
-4,
+8,
+5,
 -5
 ],
 [
 "AS Kaffrine",
-7,
+8,
 2,
--7
+-8
 ]
 ],
 "scorers": [
@@ -1512,5 +1518,5 @@
 3
 ]
 ],
-"fetched": "2026-12-05T18:50:48+00:00"
+"fetched": "2026-12-05T18:58:00+00:00"
 }

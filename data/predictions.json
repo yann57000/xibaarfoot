@@ -1,9 +1,9 @@
 {
 "2026-12-20T16:30|Guédiawaye FC|Diambars": {
 "p": [
-30,
+29,
 41,
-29
+30
 ]
 },
 "2026-12-20T16:30|Teungueth FC|Essamaye": {
@@ -15,22 +15,22 @@
 },
 "2026-12-20T16:30|HLM Dakar|Génération Foot": {
 "p": [
-29,
+28,
 30,
-41
+42
 ]
 },
 "2026-12-20T16:30|AS Pikine|US Gorée": {
 "p": [
-22,
+21,
 47,
-31
+32
 ]
 },
 "2026-12-20T16:30|US Ouakam|Stade de Mbour": {
 "p": [
-49,
-31,
+48,
+32,
 20
 ]
 },
@@ -43,57 +43,57 @@
 },
 "2026-12-19T16:30|Linguère|AJEL Rufisque": {
 "p": [
-19,
-37,
-44
+17,
+33,
+50
 ]
 },
 "2026-12-19T16:30|Dakar Sacré-Cœur|Wallydaan": {
 "p": [
-27,
+29,
 30,
-43
+41
 ]
 },
 "2026-12-13T16:30|HLM Dakar|AS Pikine": {
 "p": [
-36,
+35,
 34,
-30
+31
 ]
 },
 "2026-12-13T16:30|AJEL Rufisque|Teungueth FC": {
 "p": [
 30,
-38,
-32
+39,
+31
 ]
 },
 "2026-12-13T16:30|Jaraaf|Dakar Sacré-Cœur": {
 "p": [
-51,
+47,
 36,
-13
+17
 ]
 },
 "2026-12-12T17:00|US Gorée|Casa Sports": {
 "p": [
 66,
-25,
-9
+26,
+8
 ]
 },
 "2026-12-12T17:00|Wallydaan|Guédiawaye FC": {
 "p": [
-53,
+52,
 32,
-15
+16
 ]
 },
 "2026-12-12T16:30|Diambars|Linguère": {
 "p": [
-48,
-37,
+50,
+35,
 15
 ]
 },
@@ -134,9 +134,9 @@
 },
 "2026-12-06T16:30|Guédiawaye FC|HLM Dakar": {
 "p": [
-31,
+30,
 34,
-35
+36
 ]
 },
 "2026-12-06T16:30|Casa Sports|AJEL Rufisque": {
@@ -158,7 +158,8 @@
 34,
 37,
 29
-]
+],
+"r": 2
 },
 "2026-12-05T16:30|Teungueth FC|Guédiawaye FC": {
 "p": [
