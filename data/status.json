@@ -1,5 +1,5 @@
 {
- "run": "2026-12-05T19:10:55+00:00",
+ "run": "2026-12-05T19:20:48+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -93,9 +93,8 @@
   },
   {
    "source": "LE QUOTIDIEN",
-   "ok": true,
-   "items": 10,
-   "new": 0
+   "ok": false,
+   "error": "HTTPError: HTTP Error 403: Forbidden"
   },
   {
    "source": "EMEDIA",
@@ -123,8 +122,9 @@
   },
   {
    "source": "DAKARMATIN",
-   "ok": false,
-   "error": "HTTPError: HTTP Error 500: Internal Server Error"
+   "ok": true,
+   "items": 10,
+   "new": 0
   },
   {
    "source": "NDARINFO",
@@ -195,7 +195,7 @@
    "source": "LE PARISIEN",
    "ok": true,
    "items": 100,
-   "new": 1
+   "new": 0
   },
   {
    "source": "20 MINUTES",
