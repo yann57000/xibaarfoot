@@ -1,5 +1,5 @@
 {
- "run": "2026-12-05T10:51:25+00:00",
+ "run": "2026-12-05T11:01:06+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -51,9 +51,8 @@
   },
   {
    "source": "XALIMA",
-   "ok": true,
-   "items": 10,
-   "new": 0
+   "ok": false,
+   "error": "HTTPError: HTTP Error 522: <none>"
   },
   {
    "source": "LE SOLEIL",
@@ -95,7 +94,7 @@
    "source": "LE QUOTIDIEN",
    "ok": true,
    "items": 10,
-   "new": 2
+   "new": 1
   },
   {
    "source": "EMEDIA",
@@ -226,7 +225,7 @@
    "source": "LIVEFOOT",
    "ok": true,
    "items": 30,
-   "new": 4
+   "new": 3
   },
   {
    "source": "LENSOIS",
