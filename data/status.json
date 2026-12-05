@@ -1,5 +1,5 @@
 {
- "run": "2026-12-05T05:20:37+00:00",
+ "run": "2026-12-05T05:30:49+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -226,7 +226,7 @@
    "source": "LIVEFOOT",
    "ok": true,
    "items": 30,
-   "new": 6
+   "new": 5
   },
   {
    "source": "LENSOIS",
