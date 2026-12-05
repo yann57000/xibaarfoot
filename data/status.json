@@ -1,5 +1,5 @@
 {
- "run": "2026-12-05T16:00:55+00:00",
+ "run": "2026-12-05T16:10:43+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -11,7 +11,7 @@
    "source": "DSPORTS",
    "ok": true,
    "items": 20,
-   "new": 1
+   "new": 0
   },
   {
    "source": "SUNUSPORT",
@@ -178,7 +178,7 @@
    "source": "L'ÉQUIPE",
    "ok": true,
    "items": 50,
-   "new": 0
+   "new": 1
   },
   {
    "source": "RMC SPORT",
@@ -213,7 +213,7 @@
   {
    "source": "BUT!",
    "ok": true,
-   "items": 0,
+   "items": 20,
    "new": 0
   },
   {
