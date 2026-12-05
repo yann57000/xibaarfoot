@@ -548,6 +548,85 @@ def get_scores2(offline=False):
     return load(path, {"matches": [], "table": []})
 
 
+# ---------------------------------------------------------------- scores trouvés dans la presse
+# Score.sn publie souvent les résultats tard. Les médias sénégalais (Wiwsport, APS, Sunusport…) les donnent
+# dans leurs titres et chapôs quelques minutes après le coup de sifflet : on les reprend pour le bandeau.
+TEAM_ALIAS = {"Dakar Sacré-Cœur": ["dakar sacre coeur", "sacre coeur", "dsc"], "Génération Foot": ["generation foot", "academiciens de deni"],
+              "Guédiawaye FC": ["guediawaye", "gfc"], "AJEL Rufisque": ["ajel"], "HLM Dakar": ["hlm"], "Jaraaf": ["jaraaf", "diaraf"],
+              "US Gorée": ["goree"], "Casa Sports": ["casa sport"], "Wallydaan": ["wally daan", "wallydaan"], "Teungueth FC": ["teungueth", "tfc"],
+              "Linguère": ["linguere"], "Stade de Mbour": ["stade de mbour", "mbour"], "US Ouakam": ["ouakam", "uso"], "AS Pikine": ["pikine"],
+              "Diambars": ["diambars"], "Essamaye": ["essamaye"], "AS Cambérène": ["camberene"], "Sonacos": ["sonacos"], "Jamono Fatick": ["jamono"]}
+
+
+def _plain(s):
+    s = (s or "").replace("œ", "oe").replace("Œ", "Oe")
+    s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower()
+    return re.sub(r"[^a-z0-9]+", " ", s)
+
+
+def _aliases(team):
+    al = TEAM_ALIAS.get(team) or [_plain(team).strip()]
+    return [a for a in al if a]
+
+
+def press_scores(scores, store):
+    path = os.path.join(DATA, "press_scores.json")
+    saved = load(path, {})
+    found = 0
+    for m in scores.get("matches") or []:
+        key = f'{m["date"][:10]}|{m["home"]}|{m["away"]}'
+        if m.get("score"):
+            saved.pop(key, None)
+            continue
+        if key in saved:
+            m.update(saved[key])
+            continue
+        try:
+            ko = dt.datetime.fromisoformat(m["date"]).replace(tzinfo=dt.timezone.utc)
+        except ValueError:
+            continue
+        if not (NOW - dt.timedelta(hours=40) <= ko <= NOW - dt.timedelta(minutes=40)):
+            continue
+        ah, aa = _aliases(m["home"]), _aliases(m["away"])
+        for n in store:
+            try:
+                seen = dt.datetime.fromisoformat(n.get("seen") or n["date"])
+            except ValueError:
+                continue
+            if seen.tzinfo is None:
+                seen = seen.replace(tzinfo=dt.timezone.utc)
+            if not (ko + dt.timedelta(minutes=40) <= seen <= ko + dt.timedelta(hours=40)):
+                continue
+            text = n["title"] + " . " + short_desc(DESC.get(n["url"], ""), "") + " . " + (n.get("sum") or "")
+            for seg in re.split(r"[.;\n•|]", text):
+                p = " " + _plain(seg) + " "
+                sc_ = re.search(r"\b(\d{1,2})\s*[-–:]\s*(\d{1,2})\b", seg)
+                if not sc_:
+                    continue
+                ih = min((p.find(" " + a + " ") for a in ah if " " + a + " " in p), default=-1)
+                ia = min((p.find(" " + a + " ") for a in aa if " " + a + " " in p), default=-1)
+                if ih < 0 or ia < 0:
+                    continue
+                x, y = int(sc_.group(1)), int(sc_.group(2))
+                if x > 9 or y > 9:
+                    continue
+                hs, as_ = (x, y) if ih < ia else (y, x)
+                half = "mi-temps" in p or "mi temps" in p or "pause" in p
+                res = {"score": f"{hs} – {as_}", "status": "live" if half else "completed", "press": n["src"]}
+                m.update(res)
+                if not half:
+                    saved[key] = res
+                found += 1
+                break
+            if m.get("score"):
+                break
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump({k: v for k, v in saved.items() if k[:10] >= (NOW - dt.timedelta(days=10)).date().isoformat()}, f, ensure_ascii=False, indent=0)
+    if found:
+        print(f"   presse : {found} score(s) repris des médias")
+    return {"source": "PRESSE (scores du jour)", "ok": True, "items": found, "new": found}
+
+
 # ---------------------------------------------------------------- à la une
 TOPICS = ["tas ", "can 2025", "can 2027", "beach soccer", "mondial u17", "ballon d'or"]
 
@@ -2841,6 +2920,7 @@ def main():
         json.dump({"run": NOW.isoformat(), "sources": status}, f, ensure_ascii=False, indent=1)
     scores, sst = get_scores(offline)
     status.append(sst)
+    status.append(press_scores(scores, store))
     with open(os.path.join(DATA, "status.json"), "w", encoding="utf-8") as f:
         json.dump({"run": NOW.isoformat(), "sources": status}, f, ensure_ascii=False, indent=1)
     global CLUBS, CLUBS_DIR
