@@ -104,18 +104,21 @@ def _frame(title, sub):
     f = _font("ExtraBold", 46)
     d.text((x0 + 100, y0 + 4), "Xibaar", font=f, fill="white")
     d.text((x0 + 100 + d.textlength("Xibaar", font=f), y0 + 4), "Foot", font=f, fill=Y)
+    # date à droite du logo, côté gauche : en haut à droite, l'icône ▶️ des Reels la cachait sur la grille Instagram
     fs = _font("SemiBold", 30)
-    d.text((W - 70 - d.textlength(sub, font=fs), y0 + 16), sub, font=fs, fill=PALE)
+    xd = x0 + 100 + d.textlength("XibaarFoot", font=f) + 26
+    d.text((xd, y0 + 16), "·  " + sub, font=fs, fill=PALE)
     # titre
     ft = _font("Black", 104, disp=True)
     d.text((66, 176), title, font=ft, fill="white")
     d.rectangle((70, 312, 190, 322), fill=Y)
-    # bas
+    # bas : URL centrée (en bas à gauche, le compteur de vues Instagram la cachait)
     d.rectangle((0, H - 112, W, H), fill=Y)
-    d.text((70, H - 84), "xibaarfoot.live", font=_font("ExtraBold", 42), fill=G)
+    fu = _font("ExtraBold", 42)
+    d.text((W / 2 - d.textlength("xibaarfoot.live", font=fu) / 2, H - 104), "xibaarfoot.live", font=fu, fill=G)
     t = "Toute l’actu du foot sénégalais"
-    fm = _font("Medium", 28)
-    d.text((W - 70 - d.textlength(t, font=fm), H - 72), t, font=fm, fill=G)
+    fm = _font("Medium", 24)
+    d.text((W / 2 - d.textlength(t, font=fm) / 2, H - 46), t, font=fm, fill=G)
     return im, d
 
 

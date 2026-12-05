@@ -552,6 +552,20 @@ def get_scores2(offline=False):
 TOPICS = ["tas ", "can 2025", "can 2027", "beach soccer", "mondial u17", "ballon d'or"]
 
 
+# « Buzz » : un nom de star ou un mot de polémique dans le titre fait monter l'info en tête des posts
+# (constat déc. 2026 : « Vieira snobe Mané » = 124 vues, les autres posts 0 à 39).
+BUZZ_STARS = [" mane", "mendy", "iliman", "jackson", "koulibaly", "vieira", "hakimi", "pape gueye", "gana gueye",
+              "thiaw", "drogba", "el hadji diouf", "salah", "osimhen", "pape matar sarr", "ismaila sarr", "kalidou"]
+BUZZ_WORDS = ["polemique", "snobe", "snob", "clash", "colere", "tacle", "repond", "injustice", "scandale", "conteste",
+              "critique", "recadre", "boycott", "vole", "coup de gueule", "sanction", "denonce", "enquete", "limog",
+              "fiasco", "choc", "zappe", "ecarte", "pique", "humili", "furieux", "accuse", "revele", "verdict"]
+
+
+def buzz(title):
+    x = " " + norm(title) + " "
+    return 3 * any(s in x for s in BUZZ_STARS) + 3 * any(w in x for w in BUZZ_WORDS)
+
+
 def headline(store):
     """Sujet le plus repris par des sources différentes sur les 12 dernières heures (min. 3)."""
     recent = [n for n in store if dt.datetime.fromisoformat(n["date"]) >= NOW - dt.timedelta(hours=12)]
@@ -567,7 +581,7 @@ def headline(store):
     if len(srcs[best]) < 3:
         return None, 0
     hits = [n for n in recent if best in entities(n["title"]) or best in " " + norm(n["title"]) + " "]
-    pick = sorted(hits, key=lambda n: (len(n["title"]) > 90, -dt.datetime.fromisoformat(n["date"]).timestamp()))[0]
+    pick = sorted(hits, key=lambda n: (len(n["title"]) > 90, -buzz(n["title"]), -dt.datetime.fromisoformat(n["date"]).timestamp()))[0]
     return pick, len(srcs[best])
 
 
@@ -1386,7 +1400,7 @@ def wa_page(store, sc):
             srcs.setdefault(k, set()).add(n["src"])
     def score(n):
         pop = max([len(srcs.get(k, ())) for k in entities(n["title"])] or [1])
-        return pop * 2 + CAT_W.get(n["cat"], 1)
+        return pop * 2 + CAT_W.get(n["cat"], 1) + buzz(n["title"])
     top, used = [], set()
     for n in sorted(recent, key=score, reverse=True):
         ks = entities(n["title"]) - set(COUNTRIES)
