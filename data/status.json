@@ -1,5 +1,5 @@
 {
- "run": "2026-12-05T11:10:40+00:00",
+ "run": "2026-12-05T11:20:38+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -51,8 +51,9 @@
   },
   {
    "source": "XALIMA",
-   "ok": false,
-   "error": "HTTPError: HTTP Error 500: Internal Server Error"
+   "ok": true,
+   "items": 10,
+   "new": 0
   },
   {
    "source": "LE SOLEIL",
@@ -94,7 +95,7 @@
    "source": "LE QUOTIDIEN",
    "ok": true,
    "items": 10,
-   "new": 2
+   "new": 1
   },
   {
    "source": "EMEDIA",
