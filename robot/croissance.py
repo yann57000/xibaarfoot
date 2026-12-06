@@ -9,6 +9,7 @@
 Tout est généré automatiquement à chaque passage du robot (build.py appelle pages()).
 """
 import datetime as dt
+import json
 import os
 import re
 
@@ -360,13 +361,53 @@ def finish(h):
     """Appliqué à toutes les pages publiques : appli installable + bouton d'installation."""
     if "noindex" in h or 'rel="manifest"' in h:
         return h
+    ad = (MONEY.get("adsense") or "").strip()
+    if ad and "adsbygoogle" not in h:      # annonces automatiques Google AdSense
+        h = h.replace("</head>", f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={ad}" crossorigin="anonymous"></script></head>', 1)
     h = h.replace("</head>", HEAD_TAGS + "</head>", 1)
     return h.replace("</body>", INSTALL_JS + "</body>", 1) if "</body>" in h else h
 
 
+# ---------------------------------------------------------------- revenus (activés depuis robot/monetize.json)
+def _money():
+    try:
+        return json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "monetize.json"), encoding="utf-8"))
+    except Exception:
+        return {}
+
+
+MONEY = _money()
+
+
+def pub_page(B, store):
+    m = MONEY
+    week = [n for n in store if n.get("seen", n["date"]) >= (B.NOW - dt.timedelta(days=7)).isoformat()]
+    srcs = len({n["src"] for n in store})
+    au = m.get("audience", {})
+    aud = "".join(f"<li><b>{B.e(v)}</b> {lab}</li>" for k, lab in (("visites_mois", "visites par mois"), ("instagram", "abonnés Instagram"),
+                  ("facebook", "abonnés Facebook"), ("whatsapp", "abonnés à la chaîne WhatsApp")) for v in [au.get(k)] if v)
+    mail = m.get("contact", "xibaarfoot@gmail.com")
+    body = f"""<p class="lead">XibaarFoot est le fil d'actualité du football sénégalais : Lions, Ligue 1, Ligue 2, Sénégalais d'Europe, mercato. Le site se met à jour tout seul toutes les 10 minutes, et nos comptes publient chaque jour sur Facebook, Instagram et WhatsApp.</p>
+<h2>Le site en chiffres</h2>
+<ul><li><b>{len(week)}</b> infos publiées ces 7 derniers jours</li><li><b>{srcs}</b> médias suivis en continu</li><li>Scores, classements et buteurs de la Ligue 1 et de la Ligue 2</li><li>Une fiche pour chaque Lion et chaque club de l'élite</li>{aud}</ul>
+<h2>Nos formats</h2>
+<table><tr><th>Format</th><th>Ce que vous obtenez</th></tr>
+<tr><td><b>Bandeau des scores « présenté par »</b></td><td>Votre nom et votre lien sur le bandeau des matchs, en haut de toutes les pages, pendant un mois.</td></tr>
+<tr><td><b>Publication sponsorisée</b></td><td>Une affiche à vos couleurs publiée sur Facebook et Instagram, avec votre lien.</td></tr>
+<tr><td><b>Page partenaire</b></td><td>Une page dédiée à votre offre sur le site, clairement signalée comme partenariat.</td></tr>
+<tr><td><b>Pack week-end de Ligue 1</b></td><td>Votre marque associée aux résultats et au classement du week-end, sur le site et les réseaux.</td></tr></table>
+<p>Tarifs sur demande, selon la durée et la période (CAN, mercato, journées de Ligue 1).</p>
+<h2>Nous contacter</h2>
+<p>Écrivez-nous à <a href="mailto:{B.e(mail)}?subject=Publicité%20XibaarFoot">{B.e(mail)}</a> ou par message privé sur <a href="https://www.instagram.com/xibaarfoot/" target="_blank" rel="noopener">Instagram</a>.</p>
+<p class="note">Les contenus sponsorisés sont toujours signalés comme tels. Pas de publicité pour les jeux d'argent auprès des mineurs.</p>"""
+    return shell(B, 0, "publicite.html", "Publicité et partenariats | XibaarFoot",
+                 "Faites connaître votre marque auprès des passionnés de football sénégalais : bandeau des scores, publications sponsorisées, pages partenaires.",
+                 "publicite.html", "Annonceurs", "Annoncer sur XibaarFoot", body, og_type="website")
+
+
 def pages(B, store, pnews):
     """Toutes les pages croissance : {chemin relatif: html}."""
-    out = {}
+    out = {"publicite.html": pub_page(B, store)}
     lp, lidx = lion_pages(B, store, pnews)
     out["lions-teranga.html"] = lidx
     for sl, h in lp.items():

@@ -1260,7 +1260,7 @@ def render(store, sc=None, ldw=(None, None)):
     rep = {**unes, **lds, "BANNERS": json.dumps(banners or ["banner"]), "SITE": SITE, "JSONLD": js(ld), "CATS": cats, "SCORES": scores, "LIONS": lions, "FEED": feed,
            "COUNT": e(f"{len(news)} articles · {upd}"), "AFFICHE": affiche, "CDAYS": cdays, "TABLE": table,
            "TABLE_TITLE": e(table_title), "SOURCES": e(", ".join(srcs)), "DATA": js(data),
-           "HIDE_SCORES": "" if scores else "hidden", "HIDE_AFFICHE": "" if affiche else "hidden"}
+           "HIDE_SCORES": "" if scores else "hidden", "HIDE_AFFICHE": "" if affiche else "hidden", "SPONSOR": sponsor_html()}
     for k, v in rep.items():
         page = page.replace(f"%%{k}%%", str(v))
     assert "%%" not in page, "placeholder restant"
@@ -2749,6 +2749,19 @@ BREAD = {"matchs": ("Ligue 1", "ligue1.html"), "clubs": ("Clubs", "clubs.html"),
          "internationaux": ("Les Lions", "lions-teranga.html"), "histoire": ("Histoire", "histoire.html")}
 
 
+def sponsor_html():
+    """« Scores présentés par … » : activé en remplissant robot/monetize.json."""
+    try:
+        import croissance
+        sp = croissance.MONEY.get("sponsor") or {}
+    except Exception:
+        return ""
+    if not sp.get("name"):
+        return ""
+    lien = f'<a href="{e(sp["url"])}" target="_blank" rel="sponsored noopener">{e(sp["name"])}</a>' if sp.get("url") else e(sp["name"])
+    return f'<div class="wrap" style="font-size:12px;opacity:.85;padding:0 0 8px">Scores présentés par {lien}</div>'
+
+
 def seo_finish(h, rel):
     """Titre ≤ 62 caractères, balises Open Graph / Twitter complètes, fil d'Ariane (BreadcrumbList)."""
     if "noindex" in h:
@@ -2890,6 +2903,14 @@ def write_site(page, n, store=(), pnews=None, wa="", sc=None, mv=None, clubs=Non
                     with open(fp, "w", encoding="utf-8") as f:
                         f.write(h1_)
     open(os.path.join(OUT, ".nojekyll"), "w").close()
+    try:                                # ads.txt pour Google AdSense (si activé)
+        import croissance
+        ad = (croissance.MONEY.get("adsense") or "").strip()
+        if ad:
+            with open(os.path.join(OUT, "ads.txt"), "w") as f:
+                f.write(f"google.com, {ad.replace('ca-pub-', 'pub-')}, DIRECT, f08c47fec0942fa0\n")
+    except Exception:
+        pass
     with open(os.path.join(OUT, "search.json"), "w", encoding="utf-8") as f:
         json.dump(search_index(store), f, ensure_ascii=False, separators=(",", ":"))
     with open(os.path.join(OUT, "players.json"), "w", encoding="utf-8") as f:

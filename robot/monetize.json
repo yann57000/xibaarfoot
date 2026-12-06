@@ -1,0 +1,7 @@
+{
+ "_aide": "Remplir pour activer. adsense : identifiant ca-pub-XXXXXXXXXXXXXXXX (Google AdSense). sponsor : partenaire qui « présente » le bandeau des scores. audience : chiffres affichés sur la page Publicité (laisser vide pour ne pas afficher).",
+ "adsense": "",
+ "sponsor": {"name": "", "url": ""},
+ "contact": "xibaarfoot@gmail.com",
+ "audience": {"instagram": "", "facebook": "", "whatsapp": "", "visites_mois": ""}
+}
