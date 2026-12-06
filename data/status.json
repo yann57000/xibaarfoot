@@ -1,5 +1,5 @@
 {
- "run": "2026-12-06T00:50:37+00:00",
+ "run": "2026-12-06T01:01:05+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -142,7 +142,7 @@
   {
    "source": "ACTUSEN",
    "ok": false,
-   "error": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1011)>"
+   "error": "HTTPError: HTTP Error 404: Not Found"
   },
   {
    "source": "ALLAFRICA",
