@@ -1,5 +1,5 @@
 {
- "run": "2026-12-06T01:20:48+00:00",
+ "run": "2026-12-06T01:30:49+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -142,13 +142,12 @@
   {
    "source": "ACTUSEN",
    "ok": false,
-   "error": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'actusen.sn'. (_ssl.c:1011)>"
+   "error": "HTTPError: HTTP Error 404: Not Found"
   },
   {
    "source": "ALLAFRICA",
-   "ok": true,
-   "items": 31,
-   "new": 0
+   "ok": false,
+   "error": "URLError: <urlopen error timed out>"
   },
   {
    "source": "AFRIK-FOOT",
