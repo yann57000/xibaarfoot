@@ -165,10 +165,26 @@
 "date": "2026-12-06T17:00",
 "home": "Jaraaf",
 "away": "US Gorée",
-"status": "scheduled",
+"status": "completed",
 "minute": "",
-"goals": [],
-"score": ""
+"goals": [
+[
+"2'",
+"US Gorée",
+"Ousmane Mbengue"
+],
+[
+"13'",
+"Jaraaf",
+"Seydina Madione Mbaye"
+],
+[
+"93'",
+"Jaraaf",
+"Moustapha Fané"
+]
+],
+"score": "2 – 1"
 },
 {
 "comp": "Ligue 1 SN · J8",
@@ -1361,9 +1377,15 @@
 "table": [
 [
 "US Gorée",
-7,
+8,
 15,
-6
+5
+],
+[
+"Jaraaf",
+8,
+15,
+4
 ],
 [
 "HLM Dakar",
@@ -1392,12 +1414,6 @@
 [
 "Wallydaan",
 8,
-12,
-3
-],
-[
-"Jaraaf",
-7,
 12,
 3
 ],
@@ -1508,5 +1524,5 @@
 2
 ]
 ],
-"fetched": "2026-12-06T19:01:11+00:00"
+"fetched": "2026-12-06T19:10:46+00:00"
 }

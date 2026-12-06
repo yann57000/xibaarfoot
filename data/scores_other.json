@@ -217,10 +217,16 @@
 "date": "2026-12-06T16:30",
 "home": "Amitié FC",
 "away": "Jamono Fatick",
-"status": "scheduled",
+"status": "completed",
 "minute": "",
-"goals": [],
-"score": ""
+"goals": [
+[
+"31'",
+"Amitié FC",
+"Souleymane V Camara"
+]
+],
+"score": "1 – 0"
 },
 {
 "comp": "L2 SN · J8",
@@ -1463,9 +1469,9 @@
 "table": [
 [
 "Jamono Fatick",
-7,
+8,
 17,
-9
+8
 ],
 [
 "AS Bambey",
@@ -1498,6 +1504,12 @@
 2
 ],
 [
+"Amitié FC",
+8,
+12,
+-1
+],
+[
 "Sonacos",
 7,
 11,
@@ -1514,12 +1526,6 @@
 8,
 10,
 -1
-],
-[
-"Amitié FC",
-7,
-9,
--2
 ],
 [
 "ASFA",
@@ -1595,6 +1601,11 @@
 3
 ],
 [
+"Souleymane V Camara",
+"Amitié FC",
+3
+],
+[
 "Mansour Camara",
 "Sonacos",
 3
@@ -1603,13 +1614,8 @@
 "Théophile Daniele Preira",
 "ASC Saloum",
 3
-],
-[
-"Folomo Beavogui",
-"ASC Saloum",
-3
 ]
 ],
-"fetched": "2026-12-06T19:01:11+00:00"
+"fetched": "2026-12-06T19:10:46+00:00"
 }
 }
