@@ -1,11 +1,10 @@
 {
- "run": "2026-12-06T07:10:48+00:00",
+ "run": "2026-12-06T07:21:08+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
-   "ok": true,
-   "items": 20,
-   "new": 0
+   "ok": false,
+   "error": "HTTPError: HTTP Error 403: Forbidden"
   },
   {
    "source": "DSPORTS",
@@ -147,9 +146,8 @@
   },
   {
    "source": "ALLAFRICA",
-   "ok": true,
-   "items": 31,
-   "new": 0
+   "ok": false,
+   "error": "URLError: <urlopen error [Errno 111] Connection refused>"
   },
   {
    "source": "AFRIK-FOOT",
