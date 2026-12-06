@@ -197,20 +197,32 @@
 "date": "2026-12-06T16:30",
 "home": "ASFA",
 "away": "DUC",
-"status": "scheduled",
+"status": "completed",
 "minute": "",
-"goals": [],
-"score": ""
+"goals": [
+[
+"64'",
+"ASFA",
+"Moussa Sy Ndiaye"
+]
+],
+"score": "1 – 0"
 },
 {
 "comp": "L2 SN · J8",
 "date": "2026-12-06T16:30",
 "home": "Sonacos",
 "away": "ASC Cambérène",
-"status": "scheduled",
+"status": "completed",
 "minute": "",
-"goals": [],
-"score": ""
+"goals": [
+[
+"7'",
+"Sonacos",
+"Alioune Badara Sané"
+]
+],
+"score": "1 – 0"
 },
 {
 "comp": "L2 SN · J8",
@@ -1498,10 +1510,16 @@
 4
 ],
 [
+"Sonacos",
+8,
+14,
+0
+],
+[
 "ASC Cambérène",
-7,
+8,
 12,
-2
+1
 ],
 [
 "Amitié FC",
@@ -1510,10 +1528,10 @@
 -1
 ],
 [
-"Sonacos",
-7,
+"ASFA",
+8,
 11,
--1
+0
 ],
 [
 "ASC Saloum",
@@ -1525,12 +1543,6 @@
 "Dakar FC",
 8,
 10,
--1
-],
-[
-"ASFA",
-7,
-8,
 -1
 ],
 [
@@ -1546,13 +1558,13 @@
 -6
 ],
 [
-"DUC",
-7,
+"NGB",
+8,
 5,
--4
+-5
 ],
 [
-"NGB",
+"DUC",
 8,
 5,
 -5
@@ -1616,6 +1628,6 @@
 3
 ]
 ],
-"fetched": "2026-12-06T19:10:46+00:00"
+"fetched": "2026-12-06T19:20:59+00:00"
 }
 }
