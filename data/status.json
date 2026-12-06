@@ -1,5 +1,5 @@
 {
- "run": "2026-12-06T16:40:50+00:00",
+ "run": "2026-12-06T16:46:10+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -160,7 +160,7 @@
   {
    "source": "FOOT MERCATO",
    "ok": true,
-   "items": 47,
+   "items": 46,
    "new": 0
   },
   {
@@ -227,7 +227,7 @@
    "source": "LIVEFOOT",
    "ok": true,
    "items": 30,
-   "new": 3
+   "new": 4
   },
   {
    "source": "LENSOIS",
