@@ -1,17 +1,17 @@
 {
- "run": "2026-12-06T20:01:13+00:00",
+ "run": "2026-12-06T20:10:50+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
    "ok": true,
    "items": 20,
-   "new": 2
+   "new": 1
   },
   {
    "source": "DSPORTS",
    "ok": true,
    "items": 20,
-   "new": 1
+   "new": 0
   },
   {
    "source": "SUNUSPORT",
@@ -23,7 +23,7 @@
    "source": "GALSENFOOT",
    "ok": true,
    "items": 10,
-   "new": 1
+   "new": 0
   },
   {
    "source": "SPORT221",
@@ -59,7 +59,7 @@
    "source": "LE SOLEIL",
    "ok": true,
    "items": 24,
-   "new": 0
+   "new": 1
   },
   {
    "source": "ENQUÊTE+",
@@ -77,7 +77,7 @@
    "source": "13FOOTBALL",
    "ok": true,
    "items": 10,
-   "new": 0
+   "new": 1
   },
   {
    "source": "PRESSAFRIK",
@@ -89,7 +89,7 @@
    "source": "SENEPLUS",
    "ok": true,
    "items": 10,
-   "new": 0
+   "new": 1
   },
   {
    "source": "LE QUOTIDIEN",
@@ -113,13 +113,13 @@
    "source": "LERAL",
    "ok": true,
    "items": 20,
-   "new": 1
+   "new": 0
   },
   {
    "source": "REWMI",
    "ok": true,
    "items": 10,
-   "new": 0
+   "new": 1
   },
   {
    "source": "DAKARMATIN",
