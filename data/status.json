@@ -1,5 +1,5 @@
 {
- "run": "2026-12-06T15:14:50+00:00",
+ "run": "2026-12-06T15:20:37+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -117,13 +117,15 @@
   },
   {
    "source": "REWMI",
-   "ok": false,
-   "error": "URLError: <urlopen error timed out>"
+   "ok": true,
+   "items": 10,
+   "new": 0
   },
   {
    "source": "DAKARMATIN",
-   "ok": false,
-   "error": "URLError: <urlopen error timed out>"
+   "ok": true,
+   "items": 10,
+   "new": 0
   },
   {
    "source": "NDARINFO",
@@ -147,7 +149,7 @@
    "source": "ALLAFRICA",
    "ok": true,
    "items": 31,
-   "new": 1
+   "new": 0
   },
   {
    "source": "AFRIK-FOOT",
@@ -212,7 +214,7 @@
   {
    "source": "BUT!",
    "ok": true,
-   "items": 0,
+   "items": 20,
    "new": 0
   },
   {
@@ -225,7 +227,7 @@
    "source": "LIVEFOOT",
    "ok": true,
    "items": 30,
-   "new": 0
+   "new": 2
   },
   {
    "source": "LENSOIS",
