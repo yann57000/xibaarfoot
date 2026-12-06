@@ -1,10 +1,11 @@
 {
- "run": "2026-12-06T23:35:28+00:00",
+ "run": "2026-12-06T23:41:00+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
-   "ok": false,
-   "error": "HTTPError: HTTP Error 403: Forbidden"
+   "ok": true,
+   "items": 20,
+   "new": 1
   },
   {
    "source": "DSPORTS",
