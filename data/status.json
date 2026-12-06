@@ -1,11 +1,11 @@
 {
- "run": "2026-12-06T18:31:11+00:00",
+ "run": "2026-12-06T18:40:50+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
    "ok": true,
    "items": 20,
-   "new": 0
+   "new": 1
   },
   {
    "source": "DSPORTS",
@@ -17,7 +17,7 @@
    "source": "SUNUSPORT",
    "ok": true,
    "items": 10,
-   "new": 0
+   "new": 1
   },
   {
    "source": "GALSENFOOT",
@@ -35,7 +35,7 @@
    "source": "SENEGO",
    "ok": true,
    "items": 40,
-   "new": 0
+   "new": 1
   },
   {
    "source": "SENENEWS",
@@ -47,7 +47,7 @@
    "source": "DAKARACTU",
    "ok": true,
    "items": 20,
-   "new": 0
+   "new": 1
   },
   {
    "source": "XALIMA",
@@ -71,7 +71,7 @@
    "source": "AFRICA TOP SPORTS",
    "ok": true,
    "items": 10,
-   "new": 0
+   "new": 1
   },
   {
    "source": "13FOOTBALL",
