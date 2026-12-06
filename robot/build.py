@@ -469,6 +469,7 @@ def parse_scoresn(raw, comp="Ligue 1 SN"):
                                     "date": f'{x["date"]}T{x.get("time") or "16:30"}',
                                     "home": team(x["homeTeam"]["name"]), "away": team(x["awayTeam"]["name"]),
                                     "status": x.get("status", ""),
+                                    "minute": str(next((x[k] for k in ("minute", "elapsed", "currentMinute", "clock") if x.get(k) not in (None, "")), "")),
                                     "goals": [[str(ev.get("time", "")), team(ev.get("team", "")), " ".join(w[:1].upper() + w[1:] for w in str(ev.get("player", "")).split())]
                                               for ev in (x.get("events") or []) if isinstance(ev, dict) and ev.get("type") == "goal" and ev.get("player")],
                                     "score": (f'{x["homeScore"]} – {x["awayScore"]}'
@@ -1168,7 +1169,7 @@ def render(store, sc=None, ldw=(None, None)):
         pr = None   # estimations : seulement sur la page Calendrier, pas dans le bandeau de l'accueil
         if pr:
             sc_ = [f"{pr[0]} %", f"{pr[2]} %"]
-        return (f'<div class="m{" lv" if w == "EN DIRECT" else ""}{" hp" if pr else ""}"><div class="c"><span>{e(comp)}</span>'
+        return (f'<div class="m{" lv" if w == "EN DIRECT" else ""}{" hp" if pr else ""}" data-h="{e(m["home"])}" data-a="{e(m["away"])}" data-d="{e(m["date"])}"><div class="c"><span>{e(comp)}</span>'
                 + (f'<span class="live">{e(w)}</span>' if w == "EN DIRECT" else f'<span>{e(w)}</span>') + '</div>'
                 f'<div class="r{" w" if win > 0 else ""}"><span>{e(m["home"])}</span><b>{e(sc_[0])}</b></div>'
                 f'<div class="r{" w" if win < 0 else ""}"><span>{e(m["away"])}</span><b>{e(sc_[1])}</b></div>'

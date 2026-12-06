@@ -414,5 +414,50 @@ const load=()=>{window.dataLayer=window.dataLayer||[];window.gtag=function(){dat
 const set=v=>{try{localStorage.setItem("xf_consent",v)}catch(e){}box.style.display="none";if(v==="yes")load()};
 if(c==="yes")load();else if(c!=="no")box.style.display="flex";
 box.querySelector(".ok").onclick=()=>set("yes");box.querySelector(".no").onclick=()=>set("no")}</script>
+<script>/* Scores en direct : Ligue 1/2 SN (branche « live » du dépôt) + Sénégal et CAN (ESPN), sans recharger la page */
+{const box=document.getElementById("scores");if(box){
+const sec=box.closest("section"),REPO="yann57000/xibaarfoot",
+API="https://api.github.com/repos/"+REPO+"/contents/live.json?ref=live",RAW="https://raw.githubusercontent.com/"+REPO+"/live/live.json",
+ESPN="https://site.api.espn.com/apis/site/v2/sports/soccer/",
+LG={"caf.nations":"CAN","caf.nations_qual":"Qualif. CAN","fifa.worldq.caf":"Qualif. Mondial","fifa.friendly":"Amical","fifa.world":"Coupe du monde"},
+FR={"Senegal":"Sénégal","Ivory Coast":"Côte d'Ivoire","Morocco":"Maroc","Algeria":"Algérie","Tunisia":"Tunisie","Egypt":"Égypte","Cameroon":"Cameroun","Guinea":"Guinée","Guinea-Bissau":"Guinée-Bissau","Equatorial Guinea":"Guinée équatoriale","Gambia":"Gambie","The Gambia":"Gambie","Mauritania":"Mauritanie","South Africa":"Afrique du Sud","Cape Verde":"Cap-Vert","Cape Verde Islands":"Cap-Vert","DR Congo":"RD Congo","Congo DR":"RD Congo","Zambia":"Zambie","Uganda":"Ouganda","Tanzania":"Tanzanie","Ethiopia":"Éthiopie","Sudan":"Soudan","Libya":"Libye","Benin":"Bénin","Comoros":"Comores","Namibia":"Namibie","Brazil":"Brésil","Spain":"Espagne","Germany":"Allemagne","England":"Angleterre","Belgium":"Belgique","Netherlands":"Pays-Bas","Italy":"Italie","Argentina":"Argentine","United States":"États-Unis","Mexico":"Mexique","Japan":"Japon","South Korea":"Corée du Sud","Saudi Arabia":"Arabie saoudite"},
+x=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])),
+k=(h,a)=>(h+"|"+a).toLowerCase(),ymd=d=>d.toISOString().slice(0,10).replace(/-/g,""),
+hm=d=>d.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});
+const near=[...box.querySelectorAll(".m[data-d]")].some(t=>{const d=new Date(t.dataset.d+"Z")-Date.now();return d<36e5*1.5&&d>-36e5*3});
+let espnLg=Object.keys(LG),espnOn=true,ghOn=true,fromEspn=false;
+function tile(m){let t=[...box.querySelectorAll(".m[data-h]")].find(e=>k(e.dataset.h,e.dataset.a)===k(m.home,m.away));
+ if(!t){if(m.state==="pre"&&new Date(m.date+"Z")-Date.now()>12*36e5)return null;
+  t=document.createElement("div");t.className="m";t.dataset.h=m.home;t.dataset.a=m.away;
+  t.innerHTML=`<div class="c"><span>${x(m.comp)}</span><span></span></div><div class="r"><span>${x(m.home)}</span><b></b></div><div class="r"><span>${x(m.away)}</span><b></b></div>`;
+  if(m.state==="in")box.prepend(t);else box.insertBefore(t,box.querySelector(".mall"));if(sec)sec.hidden=false}
+ return t}
+function apply(m){const t=tile(m);if(!t)return;const r=t.querySelectorAll(".r"),lab=t.querySelector(".c span:last-child");
+ if(m.state!=="pre"&&m.hs!==""&&m.as!==""){r[0].querySelector("b").textContent=m.hs;r[1].querySelector("b").textContent=m.as;
+  const w=(+m.hs>+m.as)-(+m.hs<+m.as);r[0].classList.toggle("w",w>0);r[1].classList.toggle("w",w<0)}
+ t.classList.toggle("lv",m.state==="in");
+ if(m.state==="in"){lab.className="live";lab.textContent="EN DIRECT"+(m.min?" · "+m.min:"");if(t!==box.firstElementChild&&!box.firstElementChild.classList.contains("lv"))box.prepend(t)}
+ else if(m.state==="post"){lab.className="";lab.textContent="Terminé"}
+ else if(!lab.textContent){lab.textContent=hm(new Date(m.date+"Z"))}}
+async function gh(){if(!ghOn)return;let j=null;
+ /* même adresse pour tous les visiteurs pendant une minute : le cache de GitHub sert tout le monde, fraîcheur ≤ 1 min */
+ try{const r=await fetch(RAW+"?m="+Math.floor(Date.now()/6e4));if(r.ok)j=await r.json()}catch(e){}
+ if(!j)try{const r=await fetch(API,{headers:{Accept:"application/vnd.github.raw+json"},cache:"no-store"});if(r.ok)j=await r.json()}catch(e){}
+ const fresh=j&&Date.now()-new Date(j.updated)<20*6e4,ms=fresh?j.matches||[]:[];
+ ms.forEach(m=>{if(m.src==="sn"||!fromEspn)apply(m)});
+ if(!near&&!ms.some(m=>m.state==="in"||(m.state==="pre"&&new Date(m.date+"Z")-Date.now()<36e5)))ghOn=false}
+async function espn(){if(!espnOn)return;const keep=[],d=ymd(new Date());let any=false;
+ await Promise.all(espnLg.map(async lg=>{try{const r=await fetch(ESPN+lg+"/scoreboard?dates="+d);if(!r.ok)return;any=true;
+  for(const ev of (await r.json()).events||[]){const c=ev.competitions&&ev.competitions[0];if(!c)continue;
+   const s={};c.competitors.forEach(t=>s[t.homeAway]=t);if(!s.home||!s.away)continue;
+   const h=s.home.team.displayName,a=s.away.team.displayName;if(lg!=="caf.nations"&&h!=="Senegal"&&a!=="Senegal")continue;
+   const st=(ev.status&&ev.status.type)||{},state=st.state||"pre",ht=/^(HT|Halftime)$/i.test(st.shortDetail||"");
+   if(!keep.includes(lg))keep.push(lg);
+   apply({comp:LG[lg],home:FR[h]||h,away:FR[a]||a,date:(ev.date||"").slice(0,16),state,min:state==="in"?(ht?"MT":ev.status.displayClock||""):"",hs:s.home.score,as:s.away.score})}}catch(e){}}));
+ if(any)fromEspn=true;espnLg=keep;if(!keep.length)espnOn=false}
+const run=f=>{if(!document.hidden)f()};
+gh();espn();setInterval(()=>run(gh),90e3);setInterval(()=>run(espn),45e3);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden){gh();espn()}});
+}}</script>
 </body>
 </html>

@@ -1,0 +1,30 @@
+name: Scores en direct
+
+# Toutes les 30 min, le robot regarde s'il y a un match (Ligue 1 / Ligue 2 SN, Sénégal, CAN) dans l'heure.
+# Si non, il s'arrête en quelques secondes. Si oui, il reste allumé jusqu'à la fin des matchs
+# et publie live.json sur la branche « live » chaque minute où quelque chose change.
+on:
+  schedule:
+    - cron: "5,35 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: xibaarfoot-live
+  cancel-in-progress: false   # si un suivi est déjà en cours, le suivant attend
+
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Suivre les matchs en direct
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python -u robot/live.py
