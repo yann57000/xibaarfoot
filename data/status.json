@@ -1,5 +1,5 @@
 {
- "run": "2026-12-06T22:54:06+00:00",
+ "run": "2026-12-06T23:01:16+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -29,7 +29,7 @@
    "source": "SPORT221",
    "ok": true,
    "items": 5,
-   "new": 3
+   "new": 0
   },
   {
    "source": "SENEGO",
@@ -53,7 +53,7 @@
    "source": "XALIMA",
    "ok": true,
    "items": 10,
-   "new": 0
+   "new": 1
   },
   {
    "source": "LE SOLEIL",
@@ -155,7 +155,7 @@
    "source": "AFRIK-FOOT",
    "ok": true,
    "items": 20,
-   "new": 0
+   "new": 1
   },
   {
    "source": "FOOT MERCATO",
