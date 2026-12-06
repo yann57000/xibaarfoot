@@ -7,6 +7,7 @@
 "home": "ASFA",
 "away": "Amitié FC",
 "status": "scheduled",
+"minute": "",
 "goals": [],
 "score": ""
 },
@@ -16,6 +17,7 @@
 "home": "Sonacos",
 "away": "UCST Port",
 "status": "scheduled",
+"minute": "",
 "goals": [],
 "score": ""
 },
@@ -25,6 +27,7 @@
 "home": "AS Douanes",
 "away": "DUC",
 "status": "scheduled",
+"minute": "",
 "goals": [],
 "score": ""
 },
@@ -34,6 +37,7 @@
 "home": "Guelwaars FC",
 "away": "AS Bambey",
 "status": "scheduled",
+"minute": "",
 "goals": [],
 "score": ""
 },
@@ -43,6 +47,7 @@
 "home": "Dakar FC",
 "away": "Guelwaars FC",
 "status": "scheduled",
+"minute": "",
 "goals": [],
 "score": ""
 },
@@ -52,6 +57,7 @@
 "home": "NGB",
 "away": "Jamono Fatick",
 "status": "scheduled",
+"minute": "",
 "goals": [],
 "score": ""
 },
@@ -61,6 +67,7 @@
 "home": "Teranga SC",
 "away": "Oslo FA",
 "status": "scheduled",
+"minute": "",
 "goals": [],
 "score": ""
 },
@@ -70,6 +77,7 @@
 "home": "AS Kaffrine",
 "away": "ASC Saloum",
 "status": "scheduled",
+"minute": "",
 "goals": [],
 "score": ""
 },
@@ -79,6 +87,7 @@
 "home": "AS Bambey",
 "away": "ASC Cambérène",
 "status": "scheduled",
+"minute": "",
 "goals": [],
 "score": ""
 },
@@ -88,6 +97,7 @@
 "home": "ASC Cambérène",
 "away": "AS Douanes",
 "status": "scheduled",
+"minute": "",
 "goals": [],
 "score": ""
 },
@@ -97,6 +107,7 @@
 "home": "ASC Saloum",
 "away": "UCST Port",
 "status": "scheduled",
+"minute": "",
 "goals": [],
 "score": ""
 },
@@ -106,6 +117,7 @@
 "home": "Amitié FC",
 "away": "Dakar FC",
 "status": "scheduled",
+"minute": "",
 "goals": [],
 "score": ""
 },
@@ -115,6 +127,7 @@
 "home": "Oslo FA",
 "away": "Sonacos",
 "status": "scheduled",
+"minute": "",
 "goals": [],
 "score": ""
 },
@@ -124,6 +137,7 @@
 "home": "AS Douanes",
 "away": "Dakar FC",
 "status": "completed",
+"minute": "",
 "goals": [
 [
 "64'",
@@ -144,6 +158,7 @@
 "home": "AS Kaffrine",
 "away": "NGB",
 "status": "scheduled",
+"minute": "",
 "goals": [],
 "score": ""
 },
@@ -153,6 +168,7 @@
 "home": "Jamono Fatick",
 "away": "ASFA",
 "status": "scheduled",
+"minute": "",
 "goals": [],
 "score": ""
 },
@@ -162,6 +178,7 @@
 "home": "DUC",
 "away": "Teranga SC",
 "status": "scheduled",
+"minute": "",
 "goals": [],
 "score": ""
 },
@@ -171,6 +188,7 @@
 "home": "Teranga SC",
 "away": "ASC Saloum",
 "status": "scheduled",
+"minute": "",
 "goals": [],
 "score": ""
 },
@@ -180,6 +198,7 @@
 "home": "ASFA",
 "away": "DUC",
 "status": "scheduled",
+"minute": "",
 "goals": [],
 "score": ""
 },
@@ -189,6 +208,7 @@
 "home": "Sonacos",
 "away": "ASC Cambérène",
 "status": "scheduled",
+"minute": "",
 "goals": [],
 "score": ""
 },
@@ -198,6 +218,7 @@
 "home": "Amitié FC",
 "away": "Jamono Fatick",
 "status": "scheduled",
+"minute": "",
 "goals": [],
 "score": ""
 },
@@ -207,6 +228,7 @@
 "home": "Guelwaars FC",
 "away": "NGB",
 "status": "completed",
+"minute": "",
 "goals": [],
 "score": "0 – 0"
 },
@@ -216,6 +238,7 @@
 "home": "AS Bambey",
 "away": "AS Kaffrine",
 "status": "completed",
+"minute": "",
 "goals": [
 [
 "92'",
@@ -231,6 +254,7 @@
 "home": "UCST Port",
 "away": "Oslo FA",
 "status": "completed",
+"minute": "",
 "goals": [],
 "score": "0 – 0"
 },
@@ -240,6 +264,7 @@
 "home": "ASC Cambérène",
 "away": "Amitié FC",
 "status": "completed",
+"minute": "",
 "goals": [
 [
 "28'",
@@ -260,6 +285,7 @@
 "home": "ASC Saloum",
 "away": "AS Bambey",
 "status": "completed",
+"minute": "",
 "goals": [],
 "score": "0 – 0"
 },
@@ -269,6 +295,7 @@
 "home": "AS Kaffrine",
 "away": "Guelwaars FC",
 "status": "completed",
+"minute": "",
 "goals": [],
 "score": "0 – 0"
 },
@@ -278,6 +305,7 @@
 "home": "Jamono Fatick",
 "away": "Teranga SC",
 "status": "completed",
+"minute": "",
 "goals": [
 [
 "2'",
@@ -298,6 +326,7 @@
 "home": "Oslo FA",
 "away": "AS Douanes",
 "status": "completed",
+"minute": "",
 "goals": [
 [
 "78'",
@@ -313,6 +342,7 @@
 "home": "NGB",
 "away": "UCST Port",
 "status": "completed",
+"minute": "",
 "goals": [
 [
 "8'",
@@ -358,6 +388,7 @@
 "home": "DUC",
 "away": "Sonacos",
 "status": "completed",
+"minute": "",
 "goals": [
 [
 "18'",
@@ -378,6 +409,7 @@
 "home": "Dakar FC",
 "away": "ASFA",
 "status": "completed",
+"minute": "",
 "goals": [
 [
 "52'",
@@ -393,6 +425,7 @@
 "home": "Teranga SC",
 "away": "ASC Cambérène",
 "status": "completed",
+"minute": "",
 "goals": [
 [
 "88'",
@@ -408,6 +441,7 @@
 "home": "Sonacos",
 "away": "AS Kaffrine",
 "status": "completed",
+"minute": "",
 "goals": [
 [
 "54'",
@@ -423,6 +457,7 @@
 "home": "Dakar FC",
 "away": "ASC Saloum",
 "status": "completed",
+"minute": "",
 "goals": [
 [
 "5'",
@@ -438,6 +473,7 @@
 "home": "ASFA",
 "away": "Oslo FA",
 "status": "completed",
+"minute": "",
 "goals": [
 [
 "34'",
@@ -473,6 +509,7 @@
 "home": "Guelwaars FC",
 "away": "Jamono Fatick",
 "status": "completed",
+"minute": "",
 "goals": [
 [
 "43'",
@@ -493,6 +530,7 @@
 "home": "AS Douanes",
 "away": "NGB",
 "status": "completed",
+"minute": "",
 "goals": [
 [
 "8'",
@@ -513,6 +551,7 @@
 "home": "UCST Port",
 "away": "DUC",
 "status": "completed",
+"minute": "",
 "goals": [
 [
 "65'",
@@ -528,6 +567,7 @@
 "home": "AS Bambey",
 "away": "Amitié FC",
 "status": "completed",
+"minute": "",
 "goals": [
 [
 "20'",
@@ -553,6 +593,7 @@
 "home": "NGB",
 "away": "Sonacos",
 "status": "completed",
+"minute": "",
 "goals": [
 [
 "23'",
@@ -568,6 +609,7 @@
 "home": "ASC Cambérène",
 "away": "UCST Port",
 "status": "completed",
+"minute": "",
 "goals": [
 [
 "8'",
@@ -583,6 +625,7 @@
 "home": "ASC Saloum",
 "away": "Guelwaars FC",
 "status": "completed",
+"minute": "",
 "goals": [
 [
 "72'",
@@ -598,6 +641,7 @@
 "home": "Oslo FA",
 "away": "AS Bambey",
 "status": "completed",
+"minute": "",
 "goals": [
 [
 "34'",
@@ -613,6 +657,7 @@
 "home": "DUC",
 "away": "Dakar FC",
 "status": "completed",
+"minute": "",
 "goals": [
 [
 "10'",
@@ -633,6 +678,7 @@
 "home": "AS Kaffrine",
 "away": "Jamono Fatick",
 "status": "completed",
+"minute": "",
 "goals": [
 [
 "36'",
@@ -658,6 +704,7 @@
 "home": "Amitié FC",
 "away": "Teranga SC",
 "status": "completed",
+"minute": "",
 "goals": [
 [
 "9'",
@@ -688,6 +735,7 @@
 "home": "AS Douanes",
 "away": "ASFA",
 "status": "completed",
+"minute": "",
 "goals": [],
 "score": "0 – 0"
 },
@@ -697,6 +745,7 @@
 "home": "ASFA",
 "away": "ASC Cambérène",
 "status": "completed",
+"minute": "",
 "goals": [
 [
 "15'",
@@ -712,6 +761,7 @@
 "home": "Sonacos",
 "away": "ASC Saloum",
 "status": "completed",
+"minute": "",
 "goals": [
 [
 "10'",
@@ -747,6 +797,7 @@
 "home": "Jamono Fatick",
 "away": "Oslo FA",
 "status": "completed",
+"minute": "",
 "goals": [
 [
 "32'",
@@ -787,6 +838,7 @@
 "home": "Dakar FC",
 "away": "NGB",
 "status": "completed",
+"minute": "",
 "goals": [
 [
 "31'",
@@ -812,6 +864,7 @@
 "home": "Teranga SC",
 "away": "AS Kaffrine",
 "status": "completed",
+"minute": "",
 "goals": [],
 "score": "0 – 0"
 },
@@ -821,6 +874,7 @@
 "home": "AS Bambey",
 "away": "AS Douanes",
 "status": "completed",
+"minute": "",
 "goals": [
 [
 "28'",
@@ -836,6 +890,7 @@
 "home": "UCST Port",
 "away": "Amitié FC",
 "status": "completed",
+"minute": "",
 "goals": [
 [
 "10'",
@@ -876,6 +931,7 @@
 "home": "Guelwaars FC",
 "away": "DUC",
 "status": "completed",
+"minute": "",
 "goals": [
 [
 "43'",
@@ -896,6 +952,7 @@
 "home": "NGB",
 "away": "Teranga SC",
 "status": "completed",
+"minute": "",
 "goals": [
 [
 "20'",
@@ -916,6 +973,7 @@
 "home": "Oslo FA",
 "away": "Dakar FC",
 "status": "completed",
+"minute": "",
 "goals": [
 [
 "9'",
@@ -946,6 +1004,7 @@
 "home": "AS Kaffrine",
 "away": "UCST Port",
 "status": "completed",
+"minute": "",
 "goals": [
 [
 "61'",
@@ -966,6 +1025,7 @@
 "home": "AS Bambey",
 "away": "ASFA",
 "status": "completed",
+"minute": "",
 "goals": [
 [
 "18'",
@@ -986,6 +1046,7 @@
 "home": "Amitié FC",
 "away": "Guelwaars FC",
 "status": "completed",
+"minute": "",
 "goals": [
 [
 "10'",
@@ -1011,6 +1072,7 @@
 "home": "Jamono Fatick",
 "away": "Sonacos",
 "status": "completed",
+"minute": "",
 "goals": [
 [
 "77'",
@@ -1031,6 +1093,7 @@
 "home": "DUC",
 "away": "ASC Cambérène",
 "status": "completed",
+"minute": "",
 "goals": [
 [
 "27'",
@@ -1046,6 +1109,7 @@
 "home": "ASC Saloum",
 "away": "AS Douanes",
 "status": "completed",
+"minute": "",
 "goals": [
 [
 "80'",
@@ -1061,6 +1125,7 @@
 "home": "UCST Port",
 "away": "AS Bambey",
 "status": "completed",
+"minute": "",
 "goals": [
 [
 "5'",
@@ -1081,6 +1146,7 @@
 "home": "Dakar FC",
 "away": "Jamono Fatick",
 "status": "completed",
+"minute": "",
 "goals": [
 [
 "19'",
@@ -1106,6 +1172,7 @@
 "home": "ASC Cambérène",
 "away": "AS Kaffrine",
 "status": "completed",
+"minute": "",
 "goals": [
 [
 "45'",
@@ -1126,6 +1193,7 @@
 "home": "ASFA",
 "away": "Guelwaars FC",
 "status": "completed",
+"minute": "",
 "goals": [
 [
 "39'",
@@ -1141,6 +1209,7 @@
 "home": "Sonacos",
 "away": "Amitié FC",
 "status": "completed",
+"minute": "",
 "goals": [
 [
 "62'",
@@ -1156,6 +1225,7 @@
 "home": "DUC",
 "away": "ASC Saloum",
 "status": "completed",
+"minute": "",
 "goals": [
 [
 "2'",
@@ -1191,6 +1261,7 @@
 "home": "AS Douanes",
 "away": "Teranga SC",
 "status": "completed",
+"minute": "",
 "goals": [],
 "score": "0 – 0"
 },
@@ -1200,6 +1271,7 @@
 "home": "NGB",
 "away": "Oslo FA",
 "status": "completed",
+"minute": "",
 "goals": [
 [
 "51'",
@@ -1215,6 +1287,7 @@
 "home": "Teranga SC",
 "away": "Sonacos",
 "status": "completed",
+"minute": "",
 "goals": [
 [
 "54'",
@@ -1230,6 +1303,7 @@
 "home": "Oslo FA",
 "away": "ASC Cambérène",
 "status": "completed",
+"minute": "",
 "goals": [
 [
 "4'",
@@ -1270,6 +1344,7 @@
 "home": "Amitié FC",
 "away": "DUC",
 "status": "completed",
+"minute": "",
 "goals": [
 [
 "38'",
@@ -1285,6 +1360,7 @@
 "home": "Guelwaars FC",
 "away": "UCST Port",
 "status": "completed",
+"minute": "",
 "goals": [
 [
 "31'",
@@ -1305,6 +1381,7 @@
 "home": "ASC Saloum",
 "away": "NGB",
 "status": "completed",
+"minute": "",
 "goals": [
 [
 "7'",
@@ -1330,6 +1407,7 @@
 "home": "AS Bambey",
 "away": "Dakar FC",
 "status": "completed",
+"minute": "",
 "goals": [
 [
 "50'",
@@ -1355,6 +1433,7 @@
 "home": "AS Kaffrine",
 "away": "ASFA",
 "status": "completed",
+"minute": "",
 "goals": [
 [
 "72'",
@@ -1370,6 +1449,7 @@
 "home": "Jamono Fatick",
 "away": "AS Douanes",
 "status": "completed",
+"minute": "",
 "goals": [
 [
 "45'",
@@ -1530,6 +1610,6 @@
 3
 ]
 ],
-"fetched": "2026-12-06T17:10:52+00:00"
+"fetched": "2026-12-06T17:17:15+00:00"
 }
 }
