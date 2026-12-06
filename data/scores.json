@@ -175,10 +175,10 @@
 "date": "2026-12-06T16:30",
 "home": "Stade de Mbour",
 "away": "Essamaye",
-"status": "scheduled",
+"status": "completed",
 "minute": "",
 "goals": [],
-"score": ""
+"score": "0 – 0"
 },
 {
 "comp": "Ligue 1 SN · J8",
@@ -201,30 +201,57 @@
 "date": "2026-12-06T16:30",
 "home": "Guédiawaye FC",
 "away": "HLM Dakar",
-"status": "scheduled",
+"status": "completed",
 "minute": "",
-"goals": [],
-"score": ""
+"goals": [
+[
+"15'",
+"Guédiawaye FC",
+"Bernard Sow"
+],
+[
+"69'",
+"HLM Dakar",
+"Moussa Diallo"
+]
+],
+"score": "1 – 1"
 },
 {
 "comp": "Ligue 1 SN · J8",
 "date": "2026-12-06T16:30",
 "home": "Teungueth FC",
 "away": "Génération Foot",
-"status": "scheduled",
+"status": "completed",
 "minute": "",
-"goals": [],
-"score": ""
+"goals": [
+[
+"10'",
+"Génération Foot",
+"Amady Ba Niamadio"
+],
+[
+"49'",
+"Génération Foot",
+"Christiano J. Cabo"
+],
+[
+"74'",
+"Teungueth FC",
+"Ibrahima Aidara"
+]
+],
+"score": "1 – 2"
 },
 {
 "comp": "Ligue 1 SN · J8",
 "date": "2026-12-06T16:30",
 "home": "Casa Sports",
 "away": "AJEL Rufisque",
-"status": "scheduled",
+"status": "completed",
 "minute": "",
 "goals": [],
-"score": ""
+"score": "0 – 0"
 },
 {
 "comp": "Ligue 1 SN · J8",
@@ -1340,14 +1367,26 @@
 ],
 [
 "HLM Dakar",
-7,
-14,
+8,
+15,
 3
 ],
 [
 "Diambars",
 8,
 13,
+4
+],
+[
+"AJEL Rufisque",
+8,
+13,
+1
+],
+[
+"Génération Foot",
+8,
+12,
 4
 ],
 [
@@ -1363,15 +1402,9 @@
 3
 ],
 [
-"AJEL Rufisque",
-7,
-12,
-1
-],
-[
 "Guédiawaye FC",
-7,
-11,
+8,
+12,
 -1
 ],
 [
@@ -1387,15 +1420,9 @@
 -2
 ],
 [
-"Génération Foot",
-7,
-9,
-3
-],
-[
 "Essamaye",
-7,
 8,
+9,
 -1
 ],
 [
@@ -1406,9 +1433,9 @@
 ],
 [
 "Teungueth FC",
+8,
 7,
-7,
--1
+-2
 ],
 [
 "US Ouakam",
@@ -1418,22 +1445,32 @@
 ],
 [
 "Stade de Mbour",
-7,
-4,
+8,
+5,
 -5
 ],
 [
 "Casa Sports",
-7,
-3,
+8,
+4,
 -6
 ]
 ],
 "scorers": [
 [
+"Moussa Diallo",
+"HLM Dakar",
+4
+],
+[
 "Cheikh Cherif Gueye",
 "Diambars",
 4
+],
+[
+"Amady Ba Niamadio",
+"Génération Foot",
+3
 ],
 [
 "Pape Cheikh Badiane",
@@ -1442,11 +1479,6 @@
 ],
 [
 "Ibrahima Dione",
-"HLM Dakar",
-3
-],
-[
-"Moussa Diallo",
 "HLM Dakar",
 3
 ],
@@ -1471,15 +1503,10 @@
 3
 ],
 [
-"Aliou Diémé",
-"Casa Sports",
-2
-],
-[
-"Seydou Ndiaye",
-"Dakar Sacré-Cœur",
+"Ibrahima Aidara",
+"Teungueth FC",
 2
 ]
 ],
-"fetched": "2026-12-06T18:50:54+00:00"
+"fetched": "2026-12-06T19:01:11+00:00"
 }
