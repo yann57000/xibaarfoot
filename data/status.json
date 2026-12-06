@@ -1,5 +1,5 @@
 {
- "run": "2026-12-06T18:20:48+00:00",
+ "run": "2026-12-06T18:24:21+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -93,9 +93,8 @@
   },
   {
    "source": "LE QUOTIDIEN",
-   "ok": true,
-   "items": 10,
-   "new": 0
+   "ok": false,
+   "error": "HTTPError: HTTP Error 503: Service Unavailable"
   },
   {
    "source": "EMEDIA",

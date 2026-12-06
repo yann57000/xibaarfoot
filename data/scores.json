@@ -185,10 +185,16 @@
 "date": "2026-12-06T16:30",
 "home": "US Ouakam",
 "away": "Diambars",
-"status": "scheduled",
+"status": "completed",
 "minute": "",
-"goals": [],
-"score": ""
+"goals": [
+[
+"36'",
+"Diambars",
+"Mouhamed Diagne"
+]
+],
+"score": "0 – 1"
 },
 {
 "comp": "Ligue 1 SN · J8",
@@ -1339,6 +1345,12 @@
 3
 ],
 [
+"Diambars",
+8,
+13,
+4
+],
+[
 "Wallydaan",
 8,
 12,
@@ -1361,12 +1373,6 @@
 7,
 11,
 -1
-],
-[
-"Diambars",
-7,
-10,
-3
 ],
 [
 "Dakar Sacré-Cœur",
@@ -1406,9 +1412,9 @@
 ],
 [
 "US Ouakam",
-7,
+8,
 6,
--4
+-5
 ],
 [
 "Stade de Mbour",
@@ -1475,5 +1481,5 @@
 2
 ]
 ],
-"fetched": "2026-12-06T18:20:48+00:00"
+"fetched": "2026-12-06T18:24:21+00:00"
 }
