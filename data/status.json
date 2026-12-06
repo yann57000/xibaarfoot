@@ -1,5 +1,5 @@
 {
- "run": "2026-12-06T12:31:36+00:00",
+ "run": "2026-12-06T12:40:46+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -21,8 +21,9 @@
   },
   {
    "source": "GALSENFOOT",
-   "ok": false,
-   "error": "URLError: <urlopen error timed out>"
+   "ok": true,
+   "items": 10,
+   "new": 0
   },
   {
    "source": "SPORT221",
@@ -148,7 +149,7 @@
    "source": "ALLAFRICA",
    "ok": true,
    "items": 31,
-   "new": 1
+   "new": 0
   },
   {
    "source": "AFRIK-FOOT",
@@ -213,7 +214,7 @@
   {
    "source": "BUT!",
    "ok": true,
-   "items": 0,
+   "items": 20,
    "new": 0
   },
   {
