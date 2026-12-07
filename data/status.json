@@ -1,5 +1,5 @@
 {
- "run": "2026-12-07T05:01:12+00:00",
+ "run": "2026-12-07T05:10:38+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -179,7 +179,7 @@
    "source": "L'ÉQUIPE",
    "ok": true,
    "items": 50,
-   "new": 1
+   "new": 0
   },
   {
    "source": "RMC SPORT",
