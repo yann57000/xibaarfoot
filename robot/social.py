@@ -472,6 +472,8 @@ def fetch_clubs():
     if cur.get("fetched") and now - dt.datetime.fromisoformat(cur["fetched"]) < dt.timedelta(minutes=55):
         return
     conf = load(os.path.join(ROOT, "robot", "clubs_ig.json"), {}).get("comptes", [])
+    if not conf:
+        return
     items, status = [], []
     for c in conf:
         try:
