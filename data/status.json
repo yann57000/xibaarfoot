@@ -1,5 +1,5 @@
 {
- "run": "2026-12-07T06:36:49+00:00",
+ "run": "2026-12-07T06:40:36+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -93,8 +93,9 @@
   },
   {
    "source": "LE QUOTIDIEN",
-   "ok": false,
-   "error": "HTTPError: HTTP Error 403: Forbidden"
+   "ok": true,
+   "items": 10,
+   "new": 0
   },
   {
    "source": "EMEDIA",
@@ -118,7 +119,7 @@
    "source": "REWMI",
    "ok": true,
    "items": 10,
-   "new": 1
+   "new": 2
   },
   {
    "source": "DAKARMATIN",
