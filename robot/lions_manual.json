@@ -1,6 +1,48 @@
 {
- "_aide": "europe : forcer le Lion de la semaine (sinon automatique). local : Lion local, valable seulement pour la semaine indiquée (lundi, AAAA-MM-JJ).",
- "europe": {},
+ "_aide": "europe : forcer le Lion de la semaine, valable seulement pour la semaine indiquée (lundi, AAAA-MM-JJ ; sinon automatique). local : Lion local, valable seulement pour la semaine indiquée (lundi, AAAA-MM-JJ).",
+ "europe": {
+  "week": "2026-12-07",
+  "n": "Ibrahim Mbaye",
+  "c": "Aston Villa",
+  "goals": 1,
+  "arts": 11,
+  "srcs": 9,
+  "txt": "Premier League : Ibrahim Mbaye en héros, un but et une passe décisive pour offrir un nul à Aston Villa (3-3)",
+  "url": "https://www.pressafrik.com/Premier-League-Ibrahim-Mbaye-en-heros-un-but-et-une-passe-decisive-pour-offrir-un-nul-a-Aston-Villa-3-3_a315603.html",
+  "src": "PRESSAFRIK",
+  "heads": [
+   {
+    "t": "Premier League : Ibrahim Mbaye en héros, un but et une passe décisive pour offrir un nul à Aston Villa (3-3)",
+    "s": "PRESSAFRIK",
+    "u": "https://www.pressafrik.com/Premier-League-Ibrahim-Mbaye-en-heros-un-but-et-une-passe-decisive-pour-offrir-un-nul-a-Aston-Villa-3-3_a315603.html",
+    "d": "2026-12-05"
+   },
+   {
+    "t": "Avant d'affronter le PSG, Aston Villa arrache le nul face à Crystal Palace grâce à l'ancien Parisien Ibrahim Mbaye",
+    "s": "L'ÉQUIPE",
+    "u": "https://www.lequipe.fr/Football/Actualites/Avant-d-affronter-le-psg-aston-villa-arrache-le-nul-face-a-crystal-palace-grace-a-l-ancien-parisien-ibrahim-mbaye/1748669#at_medium=RSS_feeds",
+    "d": "2026-12-05"
+   },
+   {
+    "t": "Premier League : Ibrahim Mbaye, héros de la folle remontada d’Aston Villa face à Crystal Palace (3-3)",
+    "s": "GALSENFOOT",
+    "u": "https://galsenfoot.sn/premier-league-ibrahim-mbaye-heros-de-la-folle-remontada-daston-villa-face-a-crystal-palace-3-3/",
+    "d": "2026-12-05"
+   },
+   {
+    "t": "Aston Villa : Ibrahim Mbaye renverse Palace et lance les retrouvailles avec le PSG",
+    "s": "DSPORTS",
+    "u": "https://dsports.sn/aston-villa-ibrahim-mbaye-renverse-palace-et-lance-les-retrouvailles-avec-le-psg/",
+    "d": "2026-12-05"
+   },
+   {
+    "t": "Angleterre : Ibrahim Mbaye transforme une déroute annoncée en remontée spectaculaire",
+    "s": "SUNUSPORT",
+    "u": "https://sunusport.com/angleterre-ibrahim-mbaye-transforme-une-deroute-annoncee-en-remontee-spectaculaire/",
+    "d": "2026-12-06"
+   }
+  ]
+ },
  "local": {
   "week": "2026-11-30",
   "n": "Cheikh Guèye",

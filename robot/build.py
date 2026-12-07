@@ -765,6 +765,8 @@ def lions_of_week(store, offline, sc=None):
     prev_key = (start - dt.timedelta(days=7)).date().isoformat()
     prev_eu = next((a["l"].get("n") for a in load(os.path.join(DATA, "lions_archive.json"), [])
                     if a.get("week") == prev_key and a.get("kind") == "eu"), None)
+    if (manual.get("europe") or {}).get("week") not in (None, "", key):
+        manual["europe"] = {}      # choix manuel d'une autre semaine : on repasse en automatique
     forced_n = (manual.get("europe") or {}).get("n")
     if (cur.get("week") != key or (forced_n and forced_n != cur.get("europe", {}).get("n"))
             or (not forced_n and prev_eu and cur.get("europe", {}).get("n") == prev_eu and not cur.get("europe", {}).get("alone"))):
@@ -812,7 +814,8 @@ def lions_of_week(store, offline, sc=None):
         forced = manual.get("europe") or {}
         if forced.get("n"):
             europe = {"n": forced["n"], "c": forced.get("c", ""), "goals": forced.get("goals", 0), "arts": forced.get("arts", 0),
-                      "srcs": forced.get("srcs", 0), "title": forced.get("txt", ""), "url": forced.get("url", ""), "src": ""}
+                      "srcs": forced.get("srcs", 0), "title": forced.get("txt", ""), "url": forced.get("url", ""), "src": forced.get("src", ""),
+                      **({"heads": forced["heads"]} if forced.get("heads") else {})}
         elif best:
             p = best["p"]
             europe = {"n": p["n"], "c": p["c"] or CLUBS.get(p["n"], ""), "goals": best["goals"], "arts": best["arts"],
