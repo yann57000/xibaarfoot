@@ -1,5 +1,5 @@
 {
- "run": "2026-12-07T16:53:05+00:00",
+ "run": "2026-12-07T17:01:12+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -227,7 +227,7 @@
    "source": "LIVEFOOT",
    "ok": true,
    "items": 30,
-   "new": 5
+   "new": 10
   },
   {
    "source": "LENSOIS",
@@ -246,6 +246,13 @@
    "ok": true,
    "items": 25,
    "new": 0
+  },
+  {
+   "source": "DIAMBARS (Instagram)",
+   "ok": false,
+   "items": 0,
+   "new": 0,
+   "error": "{\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AH2EzGIWkhkd--tRi_LneTQ\"}}"
   },
   {
    "source": "SCORE.SN (scores)",
