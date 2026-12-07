@@ -1,10 +1,11 @@
 {
- "run": "2026-12-07T16:43:12+00:00",
+ "run": "2026-12-07T16:50:37+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
-   "ok": false,
-   "error": "HTTPError: HTTP Error 403: Forbidden"
+   "ok": true,
+   "items": 20,
+   "new": 0
   },
   {
    "source": "DSPORTS",
@@ -34,7 +35,7 @@
    "source": "SENEGO",
    "ok": true,
    "items": 40,
-   "new": 1
+   "new": 0
   },
   {
    "source": "SENENEWS",
@@ -148,7 +149,7 @@
    "source": "ALLAFRICA",
    "ok": true,
    "items": 30,
-   "new": 2
+   "new": 4
   },
   {
    "source": "AFRIK-FOOT",
@@ -226,7 +227,7 @@
    "source": "LIVEFOOT",
    "ok": true,
    "items": 30,
-   "new": 6
+   "new": 5
   },
   {
    "source": "LENSOIS",
