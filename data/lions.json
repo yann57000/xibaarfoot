@@ -81,7 +81,7 @@
     "but cette semaine"
    ],
    [
-    "1er",
+    "1er ex aequo",
     "au classement des buteurs"
    ],
    [
@@ -89,10 +89,42 @@
     "buts en Ligue 1"
    ]
   ],
-  "txt": "Auteur d'un but face à Guédiawaye FC (HLM Dakar 1-1 Guédiawaye FC, match nul) lors de la 8e journée, le joueur de HLM Dakar est le meilleur buteur de la semaine en Ligue 1 sénégalaise.",
+  "txt": "Il a marqué un but sur la pelouse de Guédiawaye FC (Guédiawaye FC 1–1 HLM Dakar, match nul) lors de la 8e journée. 15 joueurs ont marqué un but cette semaine : c'est lui qui compte le plus de buts sur la saison. Avec 4 buts en championnat, il est en tête du classement des buteurs, à égalité avec Cheikh Cherif Gueye. Son club, HLM Dakar, est 3e du championnat avec 15 points en 8 matchs.",
   "goals": 1,
   "lg": "Ligue 1, Sénégal",
   "auto": true,
-  "url": "matchs/2026-12-06-guediawaye-fc-hlm-dakar.html"
+  "url": "matchs/2026-12-06-guediawaye-fc-hlm-dakar.html",
+  "url_t": "Fiche du match : Guédiawaye FC 1–1 HLM Dakar (8e journée)",
+  "season": [
+   {
+    "j": 3,
+    "t": "HLM Dakar 3–2 Stade de Mbour",
+    "min": "54'",
+    "d": "2026-10-30",
+    "url": "matchs/2026-10-30-hlm-dakar-stade-de-mbour.html"
+   },
+   {
+    "j": 4,
+    "t": "Teungueth FC 1–2 HLM Dakar",
+    "min": "48'",
+    "d": "2026-11-08",
+    "url": "matchs/2026-11-08-teungueth-fc-hlm-dakar.html"
+   },
+   {
+    "j": 6,
+    "t": "US Ouakam 0–1 HLM Dakar",
+    "min": "42'",
+    "d": "2026-11-22",
+    "url": "matchs/2026-11-22-us-ouakam-hlm-dakar.html"
+   },
+   {
+    "j": 8,
+    "t": "Guédiawaye FC 1–1 HLM Dakar",
+    "min": "69'",
+    "d": "2026-12-06",
+    "url": "matchs/2026-12-06-guediawaye-fc-hlm-dakar.html"
+   }
+  ],
+  "plink": "joueurs/moussa-diallo.html"
  }
 }
