@@ -3003,6 +3003,46 @@ def write_site(page, n, store=(), pnews=None, wa="", sc=None, mv=None, clubs=Non
         print("   social :", ex)
 
 
+COOKIE_BOX = ('<div id="cookie" role="dialog" aria-label="Statistiques" style="position:fixed;left:12px;right:12px;bottom:12px;z-index:50;'
+              'max-width:560px;margin:0 auto;background:#13201a;color:#fff;border-radius:14px;padding:12px 14px;display:none;gap:10px;'
+              'align-items:center;flex-wrap:wrap;font:14px/1.35 Inter,system-ui,sans-serif;box-shadow:0 8px 30px #0005">'
+              '<p style="margin:0;flex:1 1 100%">XibaarFoot mesure son audience (Google Analytics) pour améliorer le site. Tu acceptes ?</p>'
+              '<button class="no" type="button" style="margin-left:auto;border:0;border-radius:18px;padding:8px 14px;font:600 14px Inter,sans-serif;'
+              'min-height:36px;background:#ffffff1f;color:#fff">Refuser</button>'
+              '<button class="ok" type="button" style="border:0;border-radius:18px;padding:8px 14px;font:600 14px Inter,sans-serif;'
+              'min-height:36px;background:#fdef42;color:#13201a">Accepter</button></div>'
+              '<script>{const GA="G-DK4P33PS21",box=document.getElementById("cookie");let c=null;try{c=localStorage.getItem("xf_consent")}catch(e){}'
+              'const load=()=>{window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag("js",new Date());'
+              'gtag("config",GA);const s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id="+GA;'
+              'document.head.appendChild(s)};const set=v=>{try{localStorage.setItem("xf_consent",v)}catch(e){}box.style.display="none";'
+              'if(v==="yes")load()};if(c==="yes")load();else if(c!=="no")box.style.display="flex";'
+              'box.querySelector(".ok").onclick=()=>set("yes");box.querySelector(".no").onclick=()=>set("no")}</script>')
+GA_ONLY = re.compile(r'<script>\{let c=null;try\{c=localStorage\.getItem\("xf_consent"\)\}.*?</script>', re.S)
+
+
+def consent_everywhere(out):
+    """Le bandeau « Accepter / Refuser » n'existait que sur l'accueil : un visiteur arrivé sur une fiche match
+    ou une page Ligue 1 (Facebook, Google) n'était jamais compté. On le met sur toutes les pages publiques."""
+    n = 0
+    for root, dirs, files in os.walk(out):
+        if os.path.relpath(root, out).split(os.sep)[0] == "cv":
+            continue
+        for fn_ in files:
+            if not fn_.endswith(".html"):
+                continue
+            fp = os.path.join(root, fn_)
+            with open(fp, encoding="utf-8") as f:
+                h = f.read()
+            if 'id="cookie"' in h or "xf_consent" not in h:
+                continue
+            h2, k = GA_ONLY.subn(lambda m: COOKIE_BOX, h, count=1)
+            if k:
+                with open(fp, "w", encoding="utf-8") as f:
+                    f.write(h2)
+                n += 1
+    return n
+
+
 def main():
     offline = "--offline" in sys.argv
     store, status = collect(offline)
@@ -3034,6 +3074,10 @@ def main():
             mv.setdefault((m["home"], m["away"], m["date"]), JVIDS[int(jm.group(1))])
     clubs = club_pages(scores, other, reg, club_wikidata(reg, offline), store, mv)
     write_site(page, n, store, player_news(offline), wa_page(store, scores), scores, mv, clubs)
+    try:
+        consent_everywhere(OUT)
+    except Exception as ex:
+        print("   bandeau statistiques :", ex)
     ok = sum(1 for s in status if s["ok"])
     new = sum(s.get("new", 0) for s in status)
     print(f"{NOW:%Y-%m-%d %H:%M} · {ok}/{len(status)} sources OK · {new} nouveaux · {n} articles affichés")
