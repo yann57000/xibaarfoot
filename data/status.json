@@ -1,5 +1,5 @@
 {
- "run": "2026-12-07T14:31:17+00:00",
+ "run": "2026-12-07T14:42:51+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -17,7 +17,7 @@
    "source": "SUNUSPORT",
    "ok": true,
    "items": 10,
-   "new": 0
+   "new": 2
   },
   {
    "source": "GALSENFOOT",
@@ -51,8 +51,9 @@
   },
   {
    "source": "XALIMA",
-   "ok": false,
-   "error": "HTTPError: HTTP Error 520: <none>"
+   "ok": true,
+   "items": 10,
+   "new": 0
   },
   {
    "source": "LE SOLEIL",
@@ -70,7 +71,7 @@
    "source": "AFRICA TOP SPORTS",
    "ok": true,
    "items": 10,
-   "new": 0
+   "new": 1
   },
   {
    "source": "13FOOTBALL",
@@ -88,7 +89,7 @@
    "source": "SENEPLUS",
    "ok": true,
    "items": 10,
-   "new": 0
+   "new": 1
   },
   {
    "source": "LE QUOTIDIEN",
