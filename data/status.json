@@ -1,5 +1,5 @@
 {
- "run": "2026-12-07T00:40:38+00:00",
+ "run": "2026-12-07T00:50:40+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -35,7 +35,7 @@
    "source": "SENEGO",
    "ok": true,
    "items": 40,
-   "new": 1
+   "new": 0
   },
   {
    "source": "SENENEWS",
@@ -113,7 +113,7 @@
    "source": "LERAL",
    "ok": true,
    "items": 20,
-   "new": 1
+   "new": 0
   },
   {
    "source": "REWMI",
