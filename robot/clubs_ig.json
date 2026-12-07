@@ -1,0 +1,6 @@
+{
+ "_aide": "Comptes Instagram publics de clubs dont les derniers posts entrent automatiquement dans le fil (texte + lien vers le post, jamais l'image). Le compte doit être un compte professionnel (club, créateur). Ajouter une ligne par club : nom du club tel qu'il apparaît sur le site, et identifiant Instagram sans @.",
+ "comptes": [
+  {"club": "Diambars", "ig": "diambarsfc_"}
+ ]
+}

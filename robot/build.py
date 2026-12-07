@@ -400,6 +400,21 @@ def collect(offline=False):
             status.append({"source": name, "ok": True, "items": len(items), "new": kept})
         except Exception as e:  # une source en panne ne bloque pas les autres
             status.append({"source": name, "ok": False, "error": f"{type(e).__name__}: {e}"[:200]})
+    # Posts publics des clubs sur Instagram (récupérés par robot/social.py, qui a la clé Meta)
+    cig = load(os.path.join(DATA, "clubs_ig.json"), {})
+    for c in cig.get("status", []):
+        status.append({"source": f"{c.get('club', '').upper()} (Instagram)", "ok": c.get("ok", False),
+                       "items": c.get("items", 0), "new": 0, **({"error": c["error"]} if c.get("error") else {})})
+    for it in cig.get("items", []):
+        if it["url"] in known:
+            continue
+        d = min(dt.datetime.fromisoformat(it["date"]), NOW)
+        if d < NOW - dt.timedelta(days=KEEP_DAYS):
+            continue
+        t = it["title"] if norm(it["club"]) in norm(it["title"]) else f"{it['club']} : {it['title']}"
+        fresh.append({"url": it["url"], "title": t, "src": it["club"].upper(), "cat": classify(t), "club": True,
+                      "date": d.isoformat(), "seen": NOW.isoformat(), **({"sum": it["sum"]} if it.get("sum") else {})})
+        known.add(it["url"])
     # Repasse sur tout l'historique : filtres et onglets à jour, puis dédoublonnage.
     # Les articles saisis à la main ("manual") sont gardés tels quels.
     flags = {f["name"]: (f.get("sport", True), f.get("sn_only", False)) for f in feeds}
@@ -409,7 +424,9 @@ def collect(offline=False):
             sm = short_desc(DESC[n["url"]], n["title"])
             if sm:
                 n["sum"] = sm
-        if not n.get("manual"):
+        if n.get("club"):              # post officiel d'un club : gardé tel quel (pas de filtre foot)
+            n["cat"] = classify(n["title"])
+        elif not n.get("manual"):
             sport, sn_only = flags.get(n["src"], (True, False))
             if not relevant(n["title"], sport, sn_only):
                 continue

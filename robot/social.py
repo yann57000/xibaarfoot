@@ -443,6 +443,64 @@ def publish():
     return ok
 
 
+# ---------------------------------------------------------------- posts publics des clubs (Instagram)
+CLUBS_IG = os.path.join(ROOT, "data", "clubs_ig.json")
+
+
+def _clean_caption(c):
+    """Première phrase utile d'une légende : sans hashtags, mentions finales ni retours à la ligne."""
+    lines = [re.sub(r"(\s*[#@][\w.À-ÿ]+)+\s*$", "", x).strip() for x in (c or "").splitlines()]
+    lines = [x for x in lines if len(re.sub(r"[^\wÀ-ÿ]", "", x)) >= 12]
+    if not lines:
+        return "", ""
+    t = lines[0]
+    if len(t) > 140:
+        t = t[:140].rsplit(" ", 1)[0] + "…"
+    rest = " ".join(lines[1:])
+    if len(rest) > 220:
+        rest = rest[:220].rsplit(" ", 1)[0] + "…"
+    return t, rest
+
+
+def fetch_clubs():
+    """Une fois par heure : derniers posts publics des clubs (Business Discovery, même clé que les publications)."""
+    tok, ig = (os.environ.get(k, "").strip() for k in ("FB_PAGE_TOKEN", "IG_USER_ID"))
+    cur = load(CLUBS_IG, {})
+    now = dt.datetime.now(dt.timezone.utc)
+    if not tok or not ig:
+        return
+    if cur.get("fetched") and now - dt.datetime.fromisoformat(cur["fetched"]) < dt.timedelta(minutes=55):
+        return
+    conf = load(os.path.join(ROOT, "robot", "clubs_ig.json"), {}).get("comptes", [])
+    items, status = [], []
+    for c in conf:
+        try:
+            f = (f"business_discovery.username({c['ig']}){{username,media.limit(12)"
+                 "{caption,permalink,timestamp,media_type}}")
+            r = api_get(ig, fields=f, access_token=tok)["business_discovery"]
+            n = 0
+            for m in (r.get("media") or {}).get("data", []):
+                d = dt.datetime.strptime(m["timestamp"], "%Y-%m-%dT%H:%M:%S%z")
+                t, rest = _clean_caption(m.get("caption"))
+                if not t or now - d > dt.timedelta(days=4):
+                    continue
+                items.append({"club": c["club"], "ig": c["ig"], "url": m["permalink"], "title": t, "sum": rest,
+                              "date": d.astimezone(dt.timezone.utc).isoformat()})
+                n += 1
+            status.append({"club": c["club"], "ok": True, "items": n})
+        except Exception as ex:
+            err = getattr(ex, "read", lambda: b"")().decode()[:300] or str(ex)
+            print(f"::warning::instagram club {c.get('ig')} :", err)
+            status.append({"club": c.get("club"), "ok": False, "error": err[:200]})
+    print(f"clubs instagram : {len(items)} posts récents")
+    with open(CLUBS_IG, "w", encoding="utf-8") as fh:
+        json.dump({"fetched": now.isoformat(), "status": status, "items": items}, fh, ensure_ascii=False, indent=0)
+
+
 if __name__ == "__main__":
     publish()
+    try:
+        fetch_clubs()
+    except Exception as ex:
+        print("::warning::clubs instagram :", ex)
     sys.exit(0)

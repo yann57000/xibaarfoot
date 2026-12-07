@@ -100,7 +100,7 @@ jobs:
         run: |
           git config user.name "xibaarfoot-robot"
           git config user.email "robot@xibaarfoot.live"
-          git add data/social.json 2>/dev/null || exit 0
+          for f in data/social.json data/clubs_ig.json; do [ -f "$f" ] && git add "$f"; done
           git diff --cached --quiet && exit 0
           git commit -m "Publication réseaux $(date -u +'%d/%m %H:%M') [skip ci]"
           for i in 1 2 3; do
