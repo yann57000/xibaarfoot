@@ -1,5 +1,5 @@
 {
- "run": "2026-12-07T22:11:40+00:00",
+ "run": "2026-12-07T22:39:00+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -29,13 +29,13 @@
    "source": "SPORT221",
    "ok": true,
    "items": 5,
-   "new": 0
+   "new": 2
   },
   {
    "source": "SENEGO",
    "ok": true,
    "items": 40,
-   "new": 1
+   "new": 0
   },
   {
    "source": "SENENEWS",
@@ -117,8 +117,9 @@
   },
   {
    "source": "REWMI",
-   "ok": false,
-   "error": "TimeoutError: The read operation timed out"
+   "ok": true,
+   "items": 10,
+   "new": 1
   },
   {
    "source": "DAKARMATIN",
@@ -160,7 +161,7 @@
    "source": "FOOT MERCATO",
    "ok": true,
    "items": 47,
-   "new": 0
+   "new": 1
   },
   {
    "source": "RFI",
