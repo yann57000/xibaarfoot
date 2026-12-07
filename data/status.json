@@ -1,5 +1,5 @@
 {
- "run": "2026-12-07T10:40:51+00:00",
+ "run": "2026-12-07T10:50:51+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -149,7 +149,7 @@
    "source": "ALLAFRICA",
    "ok": true,
    "items": 30,
-   "new": 0
+   "new": 1
   },
   {
    "source": "AFRIK-FOOT",
@@ -227,7 +227,7 @@
    "source": "LIVEFOOT",
    "ok": true,
    "items": 30,
-   "new": 1
+   "new": 0
   },
   {
    "source": "LENSOIS",
