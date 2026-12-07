@@ -32,23 +32,74 @@
   "week": "2026-12-07",
   "kind": "eu",
   "l": {
-   "n": "Sadio Mané",
-   "c": "Al-Nassr",
-   "goals": 0,
-   "arts": 53,
-   "srcs": 17,
-   "title": "CAF Awards : Moussa Niakhaté, Pape Gueye et Sadio Mané dans l’équipe type de l’année !",
-   "url": "https://wiwsport.com/2026/12/02/caf-awards-moussa-niakhate-pape-gueye-et-sadio-mane-dans-lequipe-type-de-lannee/",
-   "src": "WIWSPORT",
+   "n": "Ibrahim Mbaye",
+   "c": "Aston Villa",
+   "goals": 1,
+   "arts": 11,
+   "srcs": 9,
+   "title": "Premier League : Ibrahim Mbaye en héros, un but et une passe décisive pour offrir un nul à Aston Villa (3-3)",
+   "url": "https://www.pressafrik.com/Premier-League-Ibrahim-Mbaye-en-heros-un-but-et-une-passe-decisive-pour-offrir-un-nul-a-Aston-Villa-3-3_a315603.html",
+   "src": "PRESSAFRIK",
    "heads": [
     {
-     "t": "CAF Awards : Moussa Niakhaté, Pape Gueye et Sadio Mané dans l’équipe type de l’année !",
-     "s": "WIWSPORT",
-     "u": "https://wiwsport.com/2026/12/02/caf-awards-moussa-niakhate-pape-gueye-et-sadio-mane-dans-lequipe-type-de-lannee/",
-     "d": "2026-12-02"
+     "t": "Premier League : Ibrahim Mbaye en héros, un but et une passe décisive pour offrir un nul à Aston Villa (3-3)",
+     "s": "PRESSAFRIK",
+     "u": "https://www.pressafrik.com/Premier-League-Ibrahim-Mbaye-en-heros-un-but-et-une-passe-decisive-pour-offrir-un-nul-a-Aston-Villa-3-3_a315603.html",
+     "d": "2026-12-05"
+    },
+    {
+     "t": "Avant d'affronter le PSG, Aston Villa arrache le nul face à Crystal Palace grâce à l'ancien Parisien Ibrahim Mbaye",
+     "s": "L'ÉQUIPE",
+     "u": "https://www.lequipe.fr/Football/Actualites/Avant-d-affronter-le-psg-aston-villa-arrache-le-nul-face-a-crystal-palace-grace-a-l-ancien-parisien-ibrahim-mbaye/1748669#at_medium=RSS_feeds",
+     "d": "2026-12-05"
+    },
+    {
+     "t": "Premier League : Ibrahim Mbaye, héros de la folle remontada d’Aston Villa face à Crystal Palace (3-3)",
+     "s": "GALSENFOOT",
+     "u": "https://galsenfoot.sn/premier-league-ibrahim-mbaye-heros-de-la-folle-remontada-daston-villa-face-a-crystal-palace-3-3/",
+     "d": "2026-12-05"
+    },
+    {
+     "t": "Aston Villa : Ibrahim Mbaye renverse Palace et lance les retrouvailles avec le PSG",
+     "s": "DSPORTS",
+     "u": "https://dsports.sn/aston-villa-ibrahim-mbaye-renverse-palace-et-lance-les-retrouvailles-avec-le-psg/",
+     "d": "2026-12-05"
+    },
+    {
+     "t": "Angleterre : Ibrahim Mbaye transforme une déroute annoncée en remontée spectaculaire",
+     "s": "SUNUSPORT",
+     "u": "https://sunusport.com/angleterre-ibrahim-mbaye-transforme-une-deroute-annoncee-en-remontee-spectaculaire/",
+     "d": "2026-12-06"
     }
    ],
-   "leagues": {}
+   "birth": "2008-01-24",
+   "year": "2008",
+   "place": "Trappes",
+   "height": "1,85 m",
+   "tm": "1185888",
+   "pos": "Attaquant",
+   "leagues": {
+    "Aston Villa FC": [
+     "championnat d'Angleterre de football",
+     "Royaume-Uni"
+    ],
+    "Paris Saint-Germain FC": [
+     "championnat de France de football",
+     "France"
+    ]
+   },
+   "career": [
+    [
+     "Paris Saint-Germain FC",
+     "2024",
+     "2026"
+    ],
+    [
+     "Aston Villa FC",
+     "2026",
+     ""
+    ]
+   ]
   }
  },
  {
