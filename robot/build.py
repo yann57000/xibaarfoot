@@ -833,7 +833,8 @@ def lions_of_week(store, offline, sc=None):
                 json.dump(cur, f, ensure_ascii=False, indent=1)
     loc = manual.get("local") if manual.get("local", {}).get("week") == key else None
     if not loc:
-        loc = cur.get("local") if (cur.get("local") or {}).get("week") == key else auto_local(sc or {}, start)
+        old_loc = cur.get("local") if (cur.get("local") or {}).get("week") == key else None
+        loc = (auto_local(sc or {}, start) if (not old_loc or old_loc.get("auto")) and (sc or {}).get("matches") else None) or old_loc
         if loc and not offline and cur.get("local") != loc:
             cur["local"] = loc
             with open(path, "w", encoding="utf-8") as f:
@@ -872,21 +873,46 @@ def auto_local(sc, start):
     sg = [int(t.strip()) for t in m["score"].split("–")]
     me, op = (sg[0], sg[1]) if m["home"] == w["c"] else (sg[1], sg[0])
     opp = m["away"] if m["home"] == w["c"] else m["home"]
+    where = "à domicile contre" if m["home"] == w["c"] else "sur la pelouse de"
     res = "victoire" if me > op else ("match nul" if me == op else "défaite")
     jm = re.search(r"J(\d+)", m["comp"])
     jt = ordj(int(jm.group(1))) if jm else "dernière journée"
     g = w["g"]
-    gw = "un " + GOAL_WORD[min(g, 5)] if g >= 2 else "un but"
-    txt = (f"Auteur d'{gw} face à {opp} ({w['c']} {me}-{op} {opp}, {res}) lors de la {jt}, "
-           f"le joueur de {w['c']} est le meilleur buteur de la semaine en Ligue 1 sénégalaise.")
     tot = season(n)
+    # Classement réel des buteurs (égalités comprises)
+    allg = {r[0]: r[2] for r in scor} or {x: len(v.get("goals", [])) for x, v in pls.items()}
+    pos_ = 1 + sum(1 for x, v in allg.items() if v > tot) if tot else 0
+    ties = [x for x, v in allg.items() if v == tot and x != n] if tot else []
+    gw = "un " + GOAL_WORD[min(g, 5)] if g >= 2 else "un but"
+    ph = [f"Il a marqué {gw} {where} {opp} ({m['home']} {m['score'].replace(' ', '')} {m['away']}, {res}) lors de la {jt}."]
+    top_ = [x for x in wk if wk[x]["g"] == g]
+    if len(top_) == 1 and g >= 2:
+        ph.append(f"Personne n'a marqué autant que lui cette semaine en Ligue 1 sénégalaise.")
+    elif len(top_) > 1:
+        ph.append(f"{len(top_)} joueurs ont marqué {'un but' if g == 1 else f'{g} buts'} cette semaine : "
+                  "c'est lui qui compte le plus de buts sur la saison.")
+    if tot:
+        if pos_ == 1:
+            ph.append(f"Avec {tot} buts en championnat, il est en tête du classement des buteurs"
+                      + (f", à égalité avec {' et '.join(ties[:2])}." if ties else "."))
+        else:
+            ph.append(f"Il compte {tot} buts en championnat ({pos_}e{' ex aequo' if ties else ''} au classement des buteurs).")
+    tab = sc.get("table") or []
+    tpos = next((i + 1 for i, r in enumerate(tab) if r[0] == w["c"]), 0)
+    if tpos:
+        r = tab[tpos - 1]
+        ph.append(f"Son club, {w['c']}, est {tpos}{'er' if tpos == 1 else 'e'} du championnat avec {r[2]} points en {r[1]} matchs.")
     stats = [[str(g), "but" + ("s" if g > 1 else "") + " cette semaine"]]
-    if n in rank:
-        stats.append([f"{rank[n][0]}{'er' if rank[n][0] == 1 else 'e'}", "au classement des buteurs"])
+    if pos_:
+        stats.append([f"{pos_}{'er' if pos_ == 1 else 'e'}" + (" ex aequo" if ties else ""), "au classement des buteurs"])
     if tot:
         stats.append([str(tot), "buts en Ligue 1"])
-    return {"week": start.date().isoformat(), "n": n, "c": w["c"], "pos": "", "stats": stats[:3], "txt": txt,
-            "goals": g, "lg": "Ligue 1, Sénégal", "auto": True, "url": f"matchs/{match_slug(m)}.html"}
+    sgoals = [{"j": j, "t": f"{mm['home']} {mm['score'].replace(' ', '')} {mm['away']}", "min": mn, "d": mm["date"][:10],
+               "url": f"matchs/{match_slug(mm)}.html"} for j, mm, mn in pls.get(n, {}).get("goals", []) if mm.get("score")]
+    return {"week": start.date().isoformat(), "n": n, "c": w["c"], "pos": "", "stats": stats[:3], "txt": " ".join(ph),
+            "goals": g, "lg": "Ligue 1, Sénégal", "auto": True, "url": f"matchs/{match_slug(m)}.html",
+            "url_t": f"Fiche du match : {m['home']} {m['score'].replace(' ', '')} {m['away']} ({jt})",
+            "season": sgoals, "plink": f"joueurs/{pslug(n)}.html" if n in pls else ""}
 
 
 def lion_slug(week, l):
@@ -932,7 +958,8 @@ def lion_article(week, kind, l):
         else:
             ps.append(f"<b>{e(name)}</b> est le Lion de la semaine XibaarFoot, pour la semaine {per}. {who[:1].upper() + who[1:]} de {e(club)} a été le Sénégalais d'Europe le plus en vue sur cette période.")
     else:
-        ps.append(f"<b>{e(name)}</b> est le Lion local de la semaine XibaarFoot, pour la semaine {per}. {e(l.get('txt', ''))}")
+        ps.append(f"<b>{e(name)}</b> est le Lion local de la semaine XibaarFoot, pour la semaine {per}.")
+        ps.append(e(l.get("txt", "")))
     bio = []
     if l.get("birth"):
         d = dt.date.fromisoformat(l["birth"])
@@ -967,8 +994,13 @@ def lion_page(week, kind, l, others):
     st = "".join(f"<div><b>{e(v)}</b><span>{e(k)}</span></div>" for v, k in stats)
     heads = "".join(f'<li><a href="{e(h["u"])}" target="_blank" rel="noopener">{e(h["t"])}</a><span>{e(h["s"])} · {fr_date(h["d"])}</span></li>' for h in l.get("heads", []))
     if kind == "loc" and l.get("url"):
-        dom = re.sub(r"^www\.", "", urllib.parse.urlparse(l["url"]).netloc)
-        heads = f'<li><a href="{e(l["url"])}" target="_blank" rel="noopener">{e(l.get("url_t") or "Lire l\'article")}</a><span>{e(dom)}</span></li>'
+        if re.match(r"https?://", l["url"]):
+            dom = re.sub(r"^www\.", "", urllib.parse.urlparse(l["url"]).netloc)
+            heads = f'<li><a href="{e(l["url"])}" target="_blank" rel="noopener">{e(l.get("url_t") or "Lire l\'article")}</a><span>{e(dom)}</span></li>'
+        else:   # page interne (fiche du match) : la page du Lion est dans lions/
+            heads = f'<li><a href="../{e(l["url"])}">{e(l.get("url_t") or "Fiche du match")}</a><span>XibaarFoot · résultat, buteurs, presse</span></li>'
+    sea = "".join(f'<li><a href="../{e(x["url"])}">{e(x["t"])}</a><span>{ordj(x["j"]) if x.get("j") else ""} · {fr_date(x["d"])}{" · " + e(x["min"]) if x.get("min") else ""}</span></li>'
+                  for x in reversed(l.get("season") or []))
     cur_club = norm(l.get("c", ""))
     same = lambda t: cur_club and (norm(t) in cur_club or cur_club in norm(t))
     rows_ = [(t, f"{a} – {b}" if b else (f"depuis {a}" if same(t) else a)) for t, a, b in car]
@@ -1008,9 +1040,11 @@ li{{background:#fff;border-radius:12px;padding:12px 14px;margin-bottom:8px}}li s
 {f'<h2>Bio</h2><p>{" ".join(bio)}</p>' if bio else ''}
 {f'<h2>Parcours</h2><ul class="car">{car_html}</ul>' if car_html else ''}
 {f'<p><a class="tm" href="https://www.transfermarkt.fr/-/profil/spieler/{e(l["tm"])}" target="_blank" rel="noopener">Voir sa fiche Transfermarkt (valeur, contrat, statistiques) →</a></p>' if l.get("tm") else ''}
-{f'<h2>Revue de presse</h2><ul>{heads}</ul>' if heads else ''}
+{f'<h2>Ses buts cette saison</h2><ul>{sea}</ul>' if sea else ''}
+{f'<p><a class="tm" href="../{e(l["plink"])}">Sa fiche joueur Ligue 1 (buts, matchs) →</a></p>' if l.get("plink") else ''}
+{f'<h2>{"Le match" if kind == "loc" and l.get("url") and not re.match(r"https?://", l["url"]) else "Revue de presse"}</h2><ul>{heads}</ul>' if heads else ''}
 {f'<h2>Les autres Lions</h2><ul>{arch}</ul>' if arch else ''}
-<p class="note">Article rédigé automatiquement par XibaarFoot à partir des articles de presse cités et de Wikidata. Aucune information n'est inventée.</p>
+<p class="note">Article rédigé automatiquement par XibaarFoot à partir {"des résultats officiels de la Ligue 1 (Score.sn)" if kind == "loc" else "des articles de presse cités et de Wikidata"}. Aucune information n'est inventée.</p>
 <a class="back" href="../">← Toute l'actu du foot sénégalais</a></main>
 <script>{{let c=null;try{{c=localStorage.getItem("xf_consent")}}catch(e){{}}if(c==="yes"){{window.dataLayer=window.dataLayer||[];window.gtag=function(){{dataLayer.push(arguments)}};gtag("js",new Date());gtag("config","G-DK4P33PS21");const s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id=G-DK4P33PS21";document.head.appendChild(s)}}</script>
 </body></html>"""
