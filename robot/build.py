@@ -760,10 +760,17 @@ def lions_of_week(store, offline, sc=None):
     start = lion_week_start()
     key = start.date().isoformat()
     manual = load(os.path.join(ROBOT, "lions_manual.json"), {})
-    if cur.get("week") != key or (manual.get("europe") and manual["europe"].get("n") != cur.get("europe", {}).get("n")):
+    # Pas deux semaines de suite le même Lion d'Europe : la presse reparle d'un gros exploit
+    # plusieurs jours après, et il serait compté une deuxième fois (ex. quintuplé de Sima).
+    prev_key = (start - dt.timedelta(days=7)).date().isoformat()
+    prev_eu = next((a["l"].get("n") for a in load(os.path.join(DATA, "lions_archive.json"), [])
+                    if a.get("week") == prev_key and a.get("kind") == "eu"), None)
+    forced_n = (manual.get("europe") or {}).get("n")
+    if (cur.get("week") != key or (forced_n and forced_n != cur.get("europe", {}).get("n"))
+            or (not forced_n and prev_eu and cur.get("europe", {}).get("n") == prev_eu and not cur.get("europe", {}).get("alone"))):
         lo, hi = start - dt.timedelta(days=7), start
         week = [n for n in store if lo <= dt.datetime.fromisoformat(n["date"]) < hi]
-        best = None
+        best, best_prev = None, None
         for p in PLAYERS_DIR:
             arts = [n for n in week if lion_hits(p, n["title"])]
             if not arts:
@@ -785,14 +792,22 @@ def lions_of_week(store, offline, sc=None):
                 if w:
                     tops.append((r, n))
             score += 2 * len(srcs)
-            if top and (best is None or score > best["score"]):
+            is_prev = p["n"] == prev_eu
+            ref = best_prev if is_prev else best
+            if top and (ref is None or score > ref["score"]):
                 seen, heads = set(), []
                 for _, n in sorted(tops, key=lambda t: -t[0]):
                     if n["src"] in seen:
                         continue
                     seen.add(n["src"])
                     heads.append({"t": n["title"], "s": n["src"], "u": n["url"], "d": n["date"][:10]})
-                best = {"score": score, "p": p, "goals": goals, "arts": len(arts), "srcs": len(srcs), "top": top[1], "heads": heads[:6]}
+                cand = {"score": score, "p": p, "goals": goals, "arts": len(arts), "srcs": len(srcs), "top": top[1], "heads": heads[:6]}
+                if is_prev:
+                    best_prev = cand
+                else:
+                    best = cand
+        alone = best is None and best_prev is not None
+        best = best or best_prev     # le Lion de la semaine passée seulement s'il n'y a personne d'autre
         europe = None
         forced = manual.get("europe") or {}
         if forced.get("n"):
@@ -803,6 +818,8 @@ def lions_of_week(store, offline, sc=None):
             europe = {"n": p["n"], "c": p["c"] or CLUBS.get(p["n"], ""), "goals": best["goals"], "arts": best["arts"],
                       "srcs": best["srcs"], "title": best["top"]["title"], "url": best["top"]["url"], "src": best["top"]["src"],
                       "heads": best["heads"]}
+            if alone:
+                europe["alone"] = True
         if europe:
             europe.update(lion_bio(europe["n"], offline))
         cur = {"week": key, "europe": europe or {}}
