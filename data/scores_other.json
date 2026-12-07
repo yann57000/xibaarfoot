@@ -187,10 +187,21 @@
 "date": "2026-12-07T16:30",
 "home": "Teranga SC",
 "away": "ASC Saloum",
-"status": "scheduled",
+"status": "completed",
 "minute": "",
-"goals": [],
-"score": ""
+"goals": [
+[
+"30'",
+"Teranga SC",
+"Issa Badji"
+],
+[
+"72'",
+"ASC Saloum",
+"Souleymane Mansal"
+]
+],
+"score": "1 – 1"
 },
 {
 "comp": "L2 SN · J8",
@@ -1528,16 +1539,16 @@
 -1
 ],
 [
+"ASC Saloum",
+8,
+11,
+2
+],
+[
 "ASFA",
 8,
 11,
 0
-],
-[
-"ASC Saloum",
-7,
-10,
-2
 ],
 [
 "Dakar FC",
@@ -1547,8 +1558,8 @@
 ],
 [
 "Teranga SC",
-7,
-7,
+8,
+8,
 -2
 ],
 [
@@ -1628,6 +1639,6 @@
 3
 ]
 ],
-"fetched": "2026-12-07T18:23:19+00:00"
+"fetched": "2026-12-07T18:44:33+00:00"
 }
 }
