@@ -1,11 +1,11 @@
 {
- "run": "2026-12-07T09:04:03+00:00",
+ "run": "2026-12-07T09:10:52+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
    "ok": true,
    "items": 20,
-   "new": 2
+   "new": 1
   },
   {
    "source": "DSPORTS",
@@ -15,14 +15,14 @@
   },
   {
    "source": "SUNUSPORT",
-   "ok": true,
-   "items": 10,
-   "new": 0
+   "ok": false,
+   "error": "HTTPError: HTTP Error 409: Conflict"
   },
   {
    "source": "GALSENFOOT",
-   "ok": false,
-   "error": "URLError: <urlopen error timed out>"
+   "ok": true,
+   "items": 10,
+   "new": 0
   },
   {
    "source": "SPORT221",
@@ -34,7 +34,7 @@
    "source": "SENEGO",
    "ok": true,
    "items": 40,
-   "new": 0
+   "new": 1
   },
   {
    "source": "SENENEWS",
@@ -58,7 +58,7 @@
    "source": "LE SOLEIL",
    "ok": true,
    "items": 24,
-   "new": 1
+   "new": 0
   },
   {
    "source": "ENQUÊTE+",
@@ -94,7 +94,7 @@
    "source": "LE QUOTIDIEN",
    "ok": true,
    "items": 10,
-   "new": 1
+   "new": 0
   },
   {
    "source": "EMEDIA",
