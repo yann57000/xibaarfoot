@@ -1,17 +1,17 @@
 {
- "run": "2026-12-07T11:20:40+00:00",
+ "run": "2026-12-07T11:30:54+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
    "ok": true,
    "items": 20,
-   "new": 1
+   "new": 2
   },
   {
    "source": "DSPORTS",
    "ok": true,
    "items": 20,
-   "new": 0
+   "new": 1
   },
   {
    "source": "SUNUSPORT",
@@ -41,7 +41,7 @@
    "source": "SENENEWS",
    "ok": true,
    "items": 32,
-   "new": 1
+   "new": 0
   },
   {
    "source": "DAKARACTU",
@@ -227,7 +227,7 @@
    "source": "LIVEFOOT",
    "ok": true,
    "items": 30,
-   "new": 0
+   "new": 2
   },
   {
    "source": "LENSOIS",
