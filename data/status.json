@@ -1,5 +1,5 @@
 {
- "run": "2026-12-07T21:30:59+00:00",
+ "run": "2026-12-07T21:40:48+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -71,7 +71,7 @@
    "source": "AFRICA TOP SPORTS",
    "ok": true,
    "items": 10,
-   "new": 0
+   "new": 1
   },
   {
    "source": "13FOOTBALL",
@@ -89,7 +89,7 @@
    "source": "SENEPLUS",
    "ok": true,
    "items": 10,
-   "new": 1
+   "new": 0
   },
   {
    "source": "LE QUOTIDIEN",
@@ -117,9 +117,8 @@
   },
   {
    "source": "REWMI",
-   "ok": true,
-   "items": 10,
-   "new": 0
+   "ok": false,
+   "error": "TimeoutError: The read operation timed out"
   },
   {
    "source": "DAKARMATIN",
