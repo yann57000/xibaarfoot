@@ -36,6 +36,10 @@ ASK = {"reveil": "👇 Quelle info t'intéresse le plus ce matin ? Dis-le en com
        "veille1": "🔮 Ton pronostic ? 1, N ou 2 en commentaire 👇",
        "res": "⚽ Quel résultat t'a le plus surpris ? 👇",
        "soir": "💬 Laquelle de ces infos te marque le plus ? 👇",
+       "classement": "📊 Qui sera champion cette saison ? Ton pronostic en commentaire 👇",
+       "buteurs": "🎯 Qui finira meilleur buteur ? Dis-le en commentaire 👇",
+       "europe": "🌍 Quel Lion t'impressionne le plus en ce moment ? 👇",
+       "mercato": "🔁 Bonne ou mauvaise affaire ? Ton avis en commentaire 👇",
        "lions": "🦁 Bon choix ? Dis-nous qui serait ton Lion de la semaine en commentaire 👇"}
 TAGS = "#Sénégal #FootSénégal #LionsDuSénégal #Ligue1Sénégal #Football"
 EMOJI = re.compile("[\U0001F000-\U0001FAFF☀-➿️‍\U0001F1E6-\U0001F1FF]+")
@@ -154,6 +158,29 @@ def draw_list(title, sub, items, path):
         for i, ln in enumerate(lines):
             d.text((102, ty + i * lh), ln, font=fi, fill=DK)
         y += hgt + 16
+    im.save(path, optimize=True)
+
+
+def draw_table(title, sub, chip, rows, path):
+    """Classement / buteurs : rang, nom, valeur (pts ou buts) ; le 1er en jaune."""
+    im, d = _frame(title, sub)
+    W, y, maxy = 1080, 356, 1350 - 140
+    _chip(d, 70, y, chip, (0, 133, 63))
+    y += 56
+    fr, fn_, fv = _font("Black", 38, disp=True), _font("Bold", 34), _font("Black", 36, disp=True)
+    for rk, name, val in rows:
+        if y + 76 > maxy:
+            break
+        top = rk == "1"
+        d.rounded_rectangle((70, y, W - 70, y + 70), 20, fill=Y if top else "white")
+        d.text((100, y + 13), rk, font=fr, fill=DK)
+        nm = name
+        while d.textlength(nm, font=fn_) > W - 420 and len(nm) > 4:
+            nm = nm[:-2].rstrip() + "…" if not nm.endswith("…") else nm[:-2].rstrip() + "…"
+        d.text((170, y + 15), nm, font=fn_, fill=DK)
+        vw = d.textlength(val, font=fv)
+        d.text((W - 100 - vw, y + 14), val, font=fv, fill=G)
+        y += 82
     im.save(path, optimize=True)
 
 
@@ -355,17 +382,28 @@ def prepare(blocks, out, now=None):
             if not rows and not goals:
                 return None
             draw_results("RÉSULTATS", sub, rows, goals, path)
+        elif key == "soir" and any(k in blk[0].lower() for k in ("classement", "buteurs")):
+            rows = [m_.groups() for l in lines for m_ in [re.match(r"^(\d+)\.\s+(.+?)\s+·\s+(.+)$", l)] if m_]
+            if len(rows) < 5:
+                return None
+            m_ = re.search(r"après la (\d+e journée)", text)
+            draw_table("CLASSEMENT" if "classement" in blk[0].lower() else "BUTEURS", sub,
+                       ("LIGUE 1 · APRÈS LA " + m_.group(1).upper()) if m_ else "LIGUE 1 SÉNÉGALAISE", rows, path)
         else:
             items = [tagged(l) for l in lines][:5]
             if not items:
                 return None
-            draw_list("LE RÉVEIL" if key == "reveil" else ("LIONS DE LA SEMAINE" if "lions" in blk[0].lower() else "LE POINT DU SOIR"),
-                      sub, items, path)
+            bl = blk[0].lower()
+            ttl = ("LE RÉVEIL" if key == "reveil" else "LIONS DE LA SEMAINE" if "lions de la semaine" in bl
+                   else "NOS LIONS EN EUROPE" if "europe" in bl else "MERCATO" if "mercato" in bl else "LE POINT DU SOIR")
+            draw_list(ttl, sub, items, path)
     except Exception as ex:   # Pillow absent : on ne publie pas, le site continue
         print("   social : image impossible", ex)
         return None
     plain = re.sub(r"\*([^*]+)\*", r"\1", text).strip()
-    ask = ASK["res" if key == "soir" and "résultats" in blk[0].lower() else ("lions" if "lions" in blk[0].lower() else key)]
+    bl = blk[0].lower()
+    ask = ASK[next((v for k, v in (("résultats", "res"), ("lions de la semaine", "lions"), ("classement", "classement"),
+                                   ("buteurs", "buteurs"), ("europe", "europe"), ("mercato", "mercato")) if k in bl), key)]
     plain = re.sub(r"\n\n(👉[^\n]*)$", lambda m_: f"\n\n{ask}\n\n{m_.group(1)}", plain) if "👉" in plain else plain + "\n\n" + ask
     fb = plain.replace("👉 Tout le fil : xibaarfoot.live", "👉 Tout le fil : " + SITE).replace("👉 xibaarfoot.live", "👉 " + SITE)
     ig = re.sub(r"👉.*xibaarfoot\.live", "👉 Toute l’actu en direct : lien en bio", plain) + "\n\n" + TAGS

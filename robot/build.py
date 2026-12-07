@@ -1541,6 +1541,57 @@ CAT_W = {"Lions": 5, "Sénégalais d'Europe": 4, "Mercato": 4, "Ligue 1 & foot l
 GOAL_RE = re.compile(r"(?i)buteur|marque|doubl[ée]|tripl[ée]|quintupl|pass(e|eur) d[ée]cisi|d[ée]cisif|but ")
 
 
+def _last_journee(sc):
+    js = [int(m_.group(1)) for m in (sc or {}).get("matches", []) if m.get("score")
+          for m_ in [re.search(r"J(\d+)", m.get("comp", ""))] if m_]
+    return max(js) if js else 0
+
+
+def evening_block(now_d, store, sc):
+    """Format du soir selon le jour, pour varier les publications."""
+    wd = now_d.weekday()
+    if wd == 0:
+        return lions_block(now_d)
+    j = _last_journee(sc)
+    jt = f"après la {ordj(j)}" if j else ""
+    if wd == 1:
+        tab = (sc or {}).get("table") or []
+        if len(tab) >= 6:
+            lines = [f"{i + 1}. {r[0]} · {r[2]} pts" for i, r in enumerate(tab[:8])]
+            return ("🌙 Le classement", "Mardi soir (21 h – 22 h)",
+                    f"🌙 *Le classement de la Ligue 1* {jt} 🇸🇳\n\n" + "\n".join(lines) + "\n\n👉 Tout le fil : xibaarfoot.live")
+    if wd == 2:
+        scor = (sc or {}).get("scorers") or []
+        if len(scor) >= 5:
+            lines = [f"{1 + sum(1 for x in scor if x[2] > r[2])}. {r[0]} ({r[1]}) · {r[2]} but{'s' if r[2] > 1 else ''}" for r in scor[:8]]
+            return ("🌙 Les buteurs", "Mercredi soir (21 h – 22 h)",
+                    f"🌙 *Les meilleurs buteurs de la Ligue 1* {jt} 🇸🇳\n\n" + "\n".join(lines) + "\n\n👉 Tout le fil : xibaarfoot.live")
+    if wd in (3, 4):
+        cat = "Sénégalais d'Europe" if wd == 3 else "Mercato"
+        pool = [n for n in store if n["cat"] == cat and dt.datetime.fromisoformat(n["date"]) >= now_d - dt.timedelta(days=3)
+                and len(n["title"]) <= 110]
+        if wd == 4:     # vrais transferts seulement (pas la politique FIFA/CAF rangée en « Mercato »)
+            pool = [n for n in pool if re.search(r"(?i)transf|signe|signature|rejoint|recrue|prêt|contrat|départ|arriv|piste|offre|mercato|prolong", n["title"])
+                    and not re.search(r"(?i)fifa|caf |pr[ée]siden|[ée]lection|campagne", n["title"])]
+        names = lambda t: {norm(x) for x in re.findall(r"[A-ZÉÈ][\wéèëïô'-]+ [A-ZÉÈ][\wéèëïô'-]+", t)}
+        pick, used, nused = [], set(), set()
+        for n in sorted(pool, key=lambda n: buzz(n["title"]) + (2 if GOAL_RE.search(n["title"]) else 0), reverse=True):
+            ks = entities(n["title"]) - set(COUNTRIES)
+            nm = names(n["title"])
+            if (ks & used) or (nm & nused) or any(is_dup(o["title"], n["title"]) for o in pick):
+                continue
+            used |= ks
+            nused |= nm
+            pick.append(n)
+            if len(pick) == 4:
+                break
+        if len(pick) >= 3:
+            em, name = ("🌍", "Nos Lions en Europe") if wd == 3 else ("🔁", "Mercato")
+            lines = "\n".join(f"{em} {n['title']}" for n in pick)
+            return (f"🌙 {name}", "Soir (21 h – 22 h)", f"🌙 *{name}* 🇸🇳\n\n{lines}\n\n👉 Tout le fil : xibaarfoot.live")
+    return None
+
+
 def lions_block(now_d):
     """Post du lundi soir : Lion de la semaine (Europe) et Lion local."""
     l = load(os.path.join(DATA, "lions.json"), {})
@@ -1617,9 +1668,10 @@ def wa_page(store, sc):
             txt += "\n🌍 *Nos Lions en Europe*\n" + "\n".join(f"⚽ {n['title']}" for n in goals) + "\n"
         txt += "\n👉 xibaarfoot.live"
         blocks.append(("🌙 Les résultats", "À publier le soir (21 h – 22 h)", txt))
-    elif now_d.weekday() == 0 and lions_block(now_d):
-        # lundi (jamais de match) : les Lions de la semaine, désignés le matin même
-        blocks.append(lions_block(now_d))
+    elif evening_block(now_d, store, sc):
+        # soirs sans match : un format différent chaque jour (lundi Lions, mardi classement, mercredi buteurs,
+        # jeudi Lions d'Europe, vendredi mercato) ; à défaut, « Le point du soir »
+        blocks.append(evening_block(now_d, store, sc))
     else:
         # jour sans match : « Le point du soir », seulement des articles parus depuis la fin de matinée (pas de redite du réveil)
         cut = now_d.replace(hour=10, minute=0, second=0, microsecond=0)
