@@ -1,11 +1,10 @@
 {
- "run": "2026-12-07T16:10:40+00:00",
+ "run": "2026-12-07T16:20:50+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
-   "ok": true,
-   "items": 20,
-   "new": 0
+   "ok": false,
+   "error": "HTTPError: HTTP Error 403: Forbidden"
   },
   {
    "source": "DSPORTS",
@@ -147,9 +146,8 @@
   },
   {
    "source": "ALLAFRICA",
-   "ok": true,
-   "items": 30,
-   "new": 2
+   "ok": false,
+   "error": "URLError: <urlopen error [Errno 111] Connection refused>"
   },
   {
    "source": "AFRIK-FOOT",
@@ -179,7 +177,7 @@
    "source": "L'ÉQUIPE",
    "ok": true,
    "items": 50,
-   "new": 1
+   "new": 0
   },
   {
    "source": "RMC SPORT",
@@ -227,7 +225,7 @@
    "source": "LIVEFOOT",
    "ok": true,
    "items": 30,
-   "new": 4
+   "new": 5
   },
   {
    "source": "LENSOIS",
