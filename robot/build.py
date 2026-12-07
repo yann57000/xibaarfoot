@@ -1541,6 +1541,30 @@ CAT_W = {"Lions": 5, "Sénégalais d'Europe": 4, "Mercato": 4, "Ligue 1 & foot l
 GOAL_RE = re.compile(r"(?i)buteur|marque|doubl[ée]|tripl[ée]|quintupl|pass(e|eur) d[ée]cisi|d[ée]cisif|but ")
 
 
+def lions_block(now_d):
+    """Post du lundi soir : Lion de la semaine (Europe) et Lion local."""
+    l = load(os.path.join(DATA, "lions.json"), {})
+    if l.get("week") != now_d.date().isoformat():
+        return None
+    eu, loc = l.get("europe") or {}, l.get("local") or {}
+    lines = []
+    if eu.get("n"):
+        lines.append(f"🦁 {eu['n']} ({eu.get('c', '')}), Lion de la semaine".replace(" ()", ""))
+        hs = [h["t"] for h in eu.get("heads") or [] if len(h["t"]) >= 40] or ([eu["title"]] if eu.get("title") else [])
+        if hs:
+            lines.append("🦁 " + min(hs, key=len))
+    if loc.get("n"):
+        lines.append(f"🇸🇳 {loc['n']} ({loc.get('c', '')}), Lion local de la semaine".replace(" ()", ""))
+        st = [f"{v} {k}" for v, k in (loc.get("stats") or [])[1:]][::-1]
+        if st:
+            t = ", ".join(st)
+            lines.append("🇸🇳 " + t[:1].upper() + t[1:])
+    if len(lines) < 2:
+        return None
+    return ("🌙 Les Lions de la semaine", "À publier le lundi soir (21 h – 22 h)",
+            "🌙 *Les Lions de la semaine* 🇸🇳\n\n" + "\n".join(lines) + "\n\n👉 Tout le fil : xibaarfoot.live")
+
+
 def wa_page(store, sc):
     now_d = NOW
     recent = [n for n in store if dt.datetime.fromisoformat(n["date"]) >= now_d - dt.timedelta(hours=20)]
@@ -1574,7 +1598,8 @@ def wa_page(store, sc):
     res = []
     for m in sorted((sc or {}).get("matches", []), key=lambda m: m["date"]):
         d = dt.datetime.fromisoformat(m["date"]).replace(tzinfo=dt.timezone.utc)
-        if m.get("score") and m.get("status") in ("completed", "finished", None, "") and d >= now_d - dt.timedelta(hours=30):
+        # seulement les matchs du jour (heure de Dakar = UTC) : ceux de la veille ont déjà eu leur post
+        if m.get("score") and m.get("status") in ("completed", "finished", None, "") and d.date() == now_d.date() and d <= now_d:
             res.append(f"• {m['home']} {m['score']} {m['away']}")
     goals, gused = [], set()
     for n in recent:
@@ -1592,6 +1617,9 @@ def wa_page(store, sc):
             txt += "\n🌍 *Nos Lions en Europe*\n" + "\n".join(f"⚽ {n['title']}" for n in goals) + "\n"
         txt += "\n👉 xibaarfoot.live"
         blocks.append(("🌙 Les résultats", "À publier le soir (21 h – 22 h)", txt))
+    elif now_d.weekday() == 0 and lions_block(now_d):
+        # lundi (jamais de match) : les Lions de la semaine, désignés le matin même
+        blocks.append(lions_block(now_d))
     else:
         # jour sans match : « Le point du soir », seulement des articles parus depuis la fin de matinée (pas de redite du réveil)
         cut = now_d.replace(hour=10, minute=0, second=0, microsecond=0)

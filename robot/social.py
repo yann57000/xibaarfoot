@@ -35,7 +35,8 @@ ASK = {"reveil": "👇 Quelle info t'intéresse le plus ce matin ? Dis-le en com
        "veille": "🔮 Ton pronostic ? Écris 1, N ou 2 pour chaque match en commentaire 👇",
        "veille1": "🔮 Ton pronostic ? 1, N ou 2 en commentaire 👇",
        "res": "⚽ Quel résultat t'a le plus surpris ? 👇",
-       "soir": "💬 Laquelle de ces infos te marque le plus ? 👇"}
+       "soir": "💬 Laquelle de ces infos te marque le plus ? 👇",
+       "lions": "🦁 Bon choix ? Dis-nous qui serait ton Lion de la semaine en commentaire 👇"}
 TAGS = "#Sénégal #FootSénégal #LionsDuSénégal #Ligue1Sénégal #Football"
 EMOJI = re.compile("[\U0001F000-\U0001FAFF☀-➿️‍\U0001F1E6-\U0001F1FF]+")
 
@@ -109,8 +110,12 @@ def _frame(title, sub):
     xd = x0 + 100 + d.textlength("XibaarFoot", font=f) + 26
     d.text((xd, y0 + 16), "·  " + sub, font=fs, fill=PALE)
     # titre
-    ft = _font("Black", 104, disp=True)
-    d.text((66, 176), title, font=ft, fill="white")
+    sz = 104
+    ft = _font("Black", sz, disp=True)
+    while sz > 60 and d.textlength(title, font=ft) > W - 132:   # titre long : on réduit pour qu'il tienne
+        sz -= 4
+        ft = _font("Black", sz, disp=True)
+    d.text((66, 176 + (104 - sz) // 2), title, font=ft, fill="white")
     d.rectangle((70, 312, 190, 322), fill=Y)
     # bas : URL centrée (en bas à gauche, le compteur de vues Instagram la cachait)
     d.rectangle((0, H - 112, W, H), fill=Y)
@@ -354,12 +359,13 @@ def prepare(blocks, out, now=None):
             items = [tagged(l) for l in lines][:5]
             if not items:
                 return None
-            draw_list("LE RÉVEIL" if key == "reveil" else "LE POINT DU SOIR", sub, items, path)
+            draw_list("LE RÉVEIL" if key == "reveil" else ("LIONS DE LA SEMAINE" if "lions" in blk[0].lower() else "LE POINT DU SOIR"),
+                      sub, items, path)
     except Exception as ex:   # Pillow absent : on ne publie pas, le site continue
         print("   social : image impossible", ex)
         return None
     plain = re.sub(r"\*([^*]+)\*", r"\1", text).strip()
-    ask = ASK["res" if key == "soir" and "résultats" in blk[0].lower() else key]
+    ask = ASK["res" if key == "soir" and "résultats" in blk[0].lower() else ("lions" if "lions" in blk[0].lower() else key)]
     plain = re.sub(r"\n\n(👉[^\n]*)$", lambda m_: f"\n\n{ask}\n\n{m_.group(1)}", plain) if "👉" in plain else plain + "\n\n" + ask
     fb = plain.replace("👉 Tout le fil : xibaarfoot.live", "👉 Tout le fil : " + SITE).replace("👉 xibaarfoot.live", "👉 " + SITE)
     ig = re.sub(r"👉.*xibaarfoot\.live", "👉 Toute l’actu en direct : lien en bio", plain) + "\n\n" + TAGS
