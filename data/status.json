@@ -1,5 +1,5 @@
 {
- "run": "2026-12-07T14:25:53+00:00",
+ "run": "2026-12-07T14:31:17+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -51,9 +51,8 @@
   },
   {
    "source": "XALIMA",
-   "ok": true,
-   "items": 10,
-   "new": 0
+   "ok": false,
+   "error": "HTTPError: HTTP Error 520: <none>"
   },
   {
    "source": "LE SOLEIL",
