@@ -1,11 +1,10 @@
 {
- "run": "2026-12-08T01:55:37+00:00",
+ "run": "2026-12-08T02:01:09+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
-   "ok": true,
-   "items": 20,
-   "new": 0
+   "ok": false,
+   "error": "HTTPError: HTTP Error 403: Forbidden"
   },
   {
    "source": "DSPORTS",
@@ -227,7 +226,7 @@
    "source": "LIVEFOOT",
    "ok": true,
    "items": 30,
-   "new": 4
+   "new": 5
   },
   {
    "source": "LENSOIS",
