@@ -1,10 +1,11 @@
 {
- "run": "2026-12-08T10:51:08+00:00",
+ "run": "2026-12-08T11:01:12+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
-   "ok": false,
-   "error": "HTTPError: HTTP Error 403: Forbidden"
+   "ok": true,
+   "items": 20,
+   "new": 1
   },
   {
    "source": "DSPORTS",
@@ -34,7 +35,7 @@
    "source": "SENEGO",
    "ok": true,
    "items": 40,
-   "new": 1
+   "new": 0
   },
   {
    "source": "SENENEWS",
@@ -212,7 +213,7 @@
   {
    "source": "BUT!",
    "ok": true,
-   "items": 0,
+   "items": 20,
    "new": 0
   },
   {
