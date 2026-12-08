@@ -1,5 +1,5 @@
 {
- "run": "2026-12-08T21:50:52+00:00",
+ "run": "2026-12-08T22:01:18+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -41,7 +41,7 @@
    "source": "SENENEWS",
    "ok": true,
    "items": 32,
-   "new": 1
+   "new": 0
   },
   {
    "source": "DAKARACTU",
@@ -160,7 +160,7 @@
   {
    "source": "FOOT MERCATO",
    "ok": true,
-   "items": 45,
+   "items": 46,
    "new": 0
   },
   {
