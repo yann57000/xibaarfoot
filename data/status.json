@@ -1,5 +1,5 @@
 {
- "run": "2026-12-08T10:40:52+00:00",
+ "run": "2026-12-08T10:43:20+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -95,7 +95,7 @@
    "source": "LE QUOTIDIEN",
    "ok": true,
    "items": 10,
-   "new": 1
+   "new": 0
   },
   {
    "source": "EMEDIA",
@@ -213,7 +213,7 @@
   {
    "source": "BUT!",
    "ok": true,
-   "items": 20,
+   "items": 0,
    "new": 0
   },
   {
