@@ -1,5 +1,5 @@
 {
- "run": "2026-12-08T14:01:30+00:00",
+ "run": "2026-12-08T14:09:18+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -71,7 +71,7 @@
    "source": "AFRICA TOP SPORTS",
    "ok": true,
    "items": 10,
-   "new": 1
+   "new": 0
   },
   {
    "source": "13FOOTBALL",
@@ -149,7 +149,7 @@
    "source": "ALLAFRICA",
    "ok": true,
    "items": 30,
-   "new": 3
+   "new": 1
   },
   {
    "source": "AFRIK-FOOT",
@@ -195,8 +195,9 @@
   },
   {
    "source": "LE PARISIEN",
-   "ok": false,
-   "error": "HTTPError: HTTP Error 502: Bad Gateway"
+   "ok": true,
+   "items": 100,
+   "new": 0
   },
   {
    "source": "20 MINUTES",
@@ -226,7 +227,7 @@
    "source": "LIVEFOOT",
    "ok": true,
    "items": 30,
-   "new": 2
+   "new": 1
   },
   {
    "source": "LENSOIS",
