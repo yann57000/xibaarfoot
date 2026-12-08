@@ -1,11 +1,10 @@
 {
- "run": "2026-12-08T04:57:01+00:00",
+ "run": "2026-12-08T05:01:09+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
-   "ok": true,
-   "items": 20,
-   "new": 0
+   "ok": false,
+   "error": "HTTPError: HTTP Error 403: Forbidden"
   },
   {
    "source": "DSPORTS",
@@ -237,9 +236,8 @@
   },
   {
    "source": "FRANCETVINFO",
-   "ok": true,
-   "items": 20,
-   "new": 0
+   "ok": false,
+   "error": "HTTPError: HTTP Error 403: Forbidden"
   },
   {
    "source": "MIDI LIBRE",
