@@ -1,5 +1,5 @@
 {
- "run": "2026-12-08T01:20:41+00:00",
+ "run": "2026-12-08T01:30:51+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -17,7 +17,7 @@
    "source": "SUNUSPORT",
    "ok": true,
    "items": 10,
-   "new": 1
+   "new": 0
   },
   {
    "source": "GALSENFOOT",
@@ -129,9 +129,8 @@
   },
   {
    "source": "NDARINFO",
-   "ok": true,
-   "items": 20,
-   "new": 0
+   "ok": false,
+   "error": "HTTPError: HTTP Error 403: Forbidden"
   },
   {
    "source": "THIESINFO",
@@ -227,7 +226,7 @@
    "source": "LIVEFOOT",
    "ok": true,
    "items": 30,
-   "new": 4
+   "new": 5
   },
   {
    "source": "LENSOIS",
