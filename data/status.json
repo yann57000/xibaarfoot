@@ -1,5 +1,5 @@
 {
- "run": "2026-12-08T00:22:34+00:00",
+ "run": "2026-12-08T00:30:48+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -17,7 +17,7 @@
    "source": "SUNUSPORT",
    "ok": true,
    "items": 10,
-   "new": 2
+   "new": 0
   },
   {
    "source": "GALSENFOOT",
