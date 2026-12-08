@@ -1,5 +1,5 @@
 {
- "run": "2026-12-08T09:20:51+00:00",
+ "run": "2026-12-08T09:31:08+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -221,7 +221,7 @@
    "source": "OUEST-FRANCE",
    "ok": true,
    "items": 10,
-   "new": 1
+   "new": 0
   },
   {
    "source": "LIVEFOOT",
