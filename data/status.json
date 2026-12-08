@@ -1,17 +1,17 @@
 {
- "run": "2026-12-08T10:01:37+00:00",
+ "run": "2026-12-08T10:10:57+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
    "ok": true,
    "items": 20,
-   "new": 1
+   "new": 0
   },
   {
    "source": "DSPORTS",
    "ok": true,
    "items": 20,
-   "new": 1
+   "new": 0
   },
   {
    "source": "SUNUSPORT",
@@ -99,9 +99,8 @@
   },
   {
    "source": "EMEDIA",
-   "ok": true,
-   "items": 10,
-   "new": 0
+   "ok": false,
+   "error": "URLError: <urlopen error [Errno -2] Name or service not known>"
   },
   {
    "source": "KEWOULO",
