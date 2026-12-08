@@ -1,5 +1,5 @@
 {
- "run": "2026-12-08T20:40:49+00:00",
+ "run": "2026-12-08T20:51:21+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -21,9 +21,8 @@
   },
   {
    "source": "GALSENFOOT",
-   "ok": true,
-   "items": 10,
-   "new": 2
+   "ok": false,
+   "error": "URLError: <urlopen error timed out>"
   },
   {
    "source": "SPORT221",
@@ -142,7 +141,7 @@
   {
    "source": "ACTUSEN",
    "ok": true,
-   "items": 10,
+   "items": 9,
    "new": 0
   },
   {
@@ -227,7 +226,7 @@
    "source": "LIVEFOOT",
    "ok": true,
    "items": 30,
-   "new": 3
+   "new": 5
   },
   {
    "source": "LENSOIS",
