@@ -1,5 +1,5 @@
 {
- "run": "2026-12-08T05:10:35+00:00",
+ "run": "2026-12-08T05:20:36+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -9,8 +9,9 @@
   },
   {
    "source": "DSPORTS",
-   "ok": false,
-   "error": "HTTPError: HTTP Error 503: Service Unavailable"
+   "ok": true,
+   "items": 20,
+   "new": 0
   },
   {
    "source": "SUNUSPORT",
