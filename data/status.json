@@ -1,5 +1,5 @@
 {
- "run": "2026-12-08T11:50:37+00:00",
+ "run": "2026-12-08T12:01:18+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -166,7 +166,7 @@
    "source": "RFI",
    "ok": true,
    "items": 15,
-   "new": 1
+   "new": 0
   },
   {
    "source": "BBC AFRIQUE",
