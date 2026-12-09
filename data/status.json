@@ -1,11 +1,11 @@
 {
- "run": "2026-12-09T19:40:49+00:00",
+ "run": "2026-12-09T19:50:51+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
    "ok": true,
    "items": 20,
-   "new": 0
+   "new": 1
   },
   {
    "source": "DSPORTS",
@@ -17,7 +17,7 @@
    "source": "SUNUSPORT",
    "ok": true,
    "items": 10,
-   "new": 0
+   "new": 1
   },
   {
    "source": "GALSENFOOT",
@@ -160,7 +160,7 @@
   {
    "source": "FOOT MERCATO",
    "ok": true,
-   "items": 49,
+   "items": 46,
    "new": 0
   },
   {
