@@ -1,5 +1,5 @@
 {
- "run": "2026-12-09T11:28:15+00:00",
+ "run": "2026-12-09T11:31:31+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -28,8 +28,8 @@
   {
    "source": "SPORT221",
    "ok": true,
-   "items": 5,
-   "new": 1
+   "items": 0,
+   "new": 0
   },
   {
    "source": "SENEGO",
@@ -95,7 +95,7 @@
    "source": "LE QUOTIDIEN",
    "ok": true,
    "items": 10,
-   "new": 1
+   "new": 0
   },
   {
    "source": "EMEDIA",
@@ -135,9 +135,8 @@
   },
   {
    "source": "THIESINFO",
-   "ok": true,
-   "items": 10,
-   "new": 0
+   "ok": false,
+   "error": "TimeoutError: The read operation timed out"
   },
   {
    "source": "ACTUSEN",
@@ -226,7 +225,7 @@
    "source": "LIVEFOOT",
    "ok": true,
    "items": 30,
-   "new": 3
+   "new": 2
   },
   {
    "source": "LENSOIS",
