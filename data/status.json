@@ -1,5 +1,5 @@
 {
- "run": "2026-12-09T17:41:30+00:00",
+ "run": "2026-12-09T17:56:19+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -21,8 +21,9 @@
   },
   {
    "source": "GALSENFOOT",
-   "ok": false,
-   "error": "URLError: <urlopen error timed out>"
+   "ok": true,
+   "items": 10,
+   "new": 2
   },
   {
    "source": "SPORT221",
@@ -56,8 +57,9 @@
   },
   {
    "source": "LE SOLEIL",
-   "ok": false,
-   "error": "URLError: <urlopen error timed out>"
+   "ok": true,
+   "items": 24,
+   "new": 0
   },
   {
    "source": "ENQUÊTE+",
@@ -91,8 +93,9 @@
   },
   {
    "source": "LE QUOTIDIEN",
-   "ok": false,
-   "error": "HTTPError: HTTP Error 403: Forbidden"
+   "ok": true,
+   "items": 10,
+   "new": 0
   },
   {
    "source": "EMEDIA",
