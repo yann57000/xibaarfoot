@@ -1,5 +1,5 @@
 {
- "run": "2026-12-09T20:31:03+00:00",
+ "run": "2026-12-09T20:40:55+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -51,9 +51,8 @@
   },
   {
    "source": "XALIMA",
-   "ok": true,
-   "items": 10,
-   "new": 0
+   "ok": false,
+   "error": "TimeoutError: The read operation timed out"
   },
   {
    "source": "LE SOLEIL",
@@ -63,8 +62,9 @@
   },
   {
    "source": "ENQUÊTE+",
-   "ok": false,
-   "error": "TimeoutError: The read operation timed out"
+   "ok": true,
+   "items": 10,
+   "new": 0
   },
   {
    "source": "AFRICA TOP SPORTS",
