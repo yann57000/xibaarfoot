@@ -1,5 +1,5 @@
 {
- "run": "2026-12-09T17:10:54+00:00",
+ "run": "2026-12-09T17:21:00+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -57,9 +57,8 @@
   },
   {
    "source": "LE SOLEIL",
-   "ok": true,
-   "items": 24,
-   "new": 0
+   "ok": false,
+   "error": "URLError: <urlopen error timed out>"
   },
   {
    "source": "ENQUÊTE+",
@@ -227,7 +226,7 @@
    "source": "LIVEFOOT",
    "ok": true,
    "items": 30,
-   "new": 2
+   "new": 0
   },
   {
    "source": "LENSOIS",
