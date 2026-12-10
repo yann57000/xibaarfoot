@@ -1,5 +1,5 @@
 {
- "run": "2026-12-10T16:01:05+00:00",
+ "run": "2026-12-10T16:10:40+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -17,7 +17,7 @@
    "source": "SUNUSPORT",
    "ok": true,
    "items": 10,
-   "new": 1
+   "new": 0
   },
   {
    "source": "GALSENFOOT",
@@ -89,7 +89,7 @@
    "source": "SENEPLUS",
    "ok": true,
    "items": 10,
-   "new": 1
+   "new": 0
   },
   {
    "source": "LE QUOTIDIEN",
@@ -179,7 +179,7 @@
    "source": "L'ÉQUIPE",
    "ok": true,
    "items": 50,
-   "new": 1
+   "new": 0
   },
   {
    "source": "RMC SPORT",
@@ -227,7 +227,7 @@
    "source": "LIVEFOOT",
    "ok": true,
    "items": 30,
-   "new": 3
+   "new": 4
   },
   {
    "source": "LENSOIS",
