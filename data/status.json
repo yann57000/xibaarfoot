@@ -1,5 +1,5 @@
 {
- "run": "2026-12-10T02:40:38+00:00",
+ "run": "2026-12-10T02:45:01+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -21,9 +21,8 @@
   },
   {
    "source": "GALSENFOOT",
-   "ok": true,
-   "items": 10,
-   "new": 2
+   "ok": false,
+   "error": "URLError: <urlopen error timed out>"
   },
   {
    "source": "SPORT221",
