@@ -1,5 +1,5 @@
 {
- "run": "2026-12-10T14:01:21+00:00",
+ "run": "2026-12-10T14:11:21+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -35,13 +35,13 @@
    "source": "SENEGO",
    "ok": true,
    "items": 40,
-   "new": 0
+   "new": 2
   },
   {
    "source": "SENENEWS",
    "ok": true,
    "items": 32,
-   "new": 0
+   "new": 1
   },
   {
    "source": "DAKARACTU",
@@ -179,7 +179,7 @@
    "source": "L'ÉQUIPE",
    "ok": true,
    "items": 50,
-   "new": 0
+   "new": 1
   },
   {
    "source": "RMC SPORT",
@@ -245,7 +245,7 @@
    "source": "MIDI LIBRE",
    "ok": true,
    "items": 25,
-   "new": 0
+   "new": 1
   },
   {
    "source": "SCORE.SN (scores)",
