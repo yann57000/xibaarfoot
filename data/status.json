@@ -1,16 +1,17 @@
 {
- "run": "2026-12-10T15:30:59+00:00",
+ "run": "2026-12-10T15:35:25+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
-   "ok": false,
-   "error": "HTTPError: HTTP Error 403: Forbidden"
+   "ok": true,
+   "items": 20,
+   "new": 0
   },
   {
    "source": "DSPORTS",
    "ok": true,
    "items": 20,
-   "new": 1
+   "new": 0
   },
   {
    "source": "SUNUSPORT",
@@ -20,8 +21,9 @@
   },
   {
    "source": "GALSENFOOT",
-   "ok": false,
-   "error": "URLError: <urlopen error timed out>"
+   "ok": true,
+   "items": 10,
+   "new": 4
   },
   {
    "source": "SPORT221",
@@ -33,7 +35,7 @@
    "source": "SENEGO",
    "ok": true,
    "items": 40,
-   "new": 1
+   "new": 0
   },
   {
    "source": "SENENEWS",
@@ -69,7 +71,7 @@
    "source": "AFRICA TOP SPORTS",
    "ok": true,
    "items": 10,
-   "new": 1
+   "new": 0
   },
   {
    "source": "13FOOTBALL",
@@ -91,8 +93,9 @@
   },
   {
    "source": "LE QUOTIDIEN",
-   "ok": false,
-   "error": "HTTPError: HTTP Error 403: Forbidden"
+   "ok": true,
+   "items": 10,
+   "new": 0
   },
   {
    "source": "EMEDIA",
@@ -114,13 +117,15 @@
   },
   {
    "source": "REWMI",
-   "ok": false,
-   "error": "URLError: <urlopen error timed out>"
+   "ok": true,
+   "items": 10,
+   "new": 0
   },
   {
    "source": "DAKARMATIN",
-   "ok": false,
-   "error": "URLError: <urlopen error timed out>"
+   "ok": true,
+   "items": 10,
+   "new": 0
   },
   {
    "source": "NDARINFO",
@@ -142,14 +147,15 @@
   },
   {
    "source": "ALLAFRICA",
-   "ok": false,
-   "error": "URLError: <urlopen error [Errno 111] Connection refused>"
+   "ok": true,
+   "items": 30,
+   "new": 0
   },
   {
    "source": "AFRIK-FOOT",
    "ok": true,
    "items": 20,
-   "new": 1
+   "new": 0
   },
   {
    "source": "FOOT MERCATO",
@@ -185,7 +191,7 @@
    "source": "SO FOOT",
    "ok": true,
    "items": 50,
-   "new": 1
+   "new": 0
   },
   {
    "source": "LE PARISIEN",
@@ -208,7 +214,7 @@
   {
    "source": "BUT!",
    "ok": true,
-   "items": 0,
+   "items": 20,
    "new": 0
   },
   {
@@ -221,7 +227,7 @@
    "source": "LIVEFOOT",
    "ok": true,
    "items": 30,
-   "new": 4
+   "new": 3
   },
   {
    "source": "LENSOIS",
