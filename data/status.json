@@ -1,5 +1,5 @@
 {
- "run": "2026-12-10T23:01:55+00:00",
+ "run": "2026-12-10T23:10:52+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -17,7 +17,7 @@
    "source": "SUNUSPORT",
    "ok": true,
    "items": 10,
-   "new": 1
+   "new": 0
   },
   {
    "source": "GALSENFOOT",
@@ -35,7 +35,7 @@
    "source": "SENEGO",
    "ok": true,
    "items": 40,
-   "new": 1
+   "new": 0
   },
   {
    "source": "SENENEWS",
@@ -117,15 +117,13 @@
   },
   {
    "source": "REWMI",
-   "ok": true,
-   "items": 10,
-   "new": 1
+   "ok": false,
+   "error": "URLError: <urlopen error timed out>"
   },
   {
    "source": "DAKARMATIN",
-   "ok": true,
-   "items": 10,
-   "new": 0
+   "ok": false,
+   "error": "URLError: <urlopen error timed out>"
   },
   {
    "source": "NDARINFO",
@@ -214,7 +212,7 @@
   {
    "source": "BUT!",
    "ok": true,
-   "items": 20,
+   "items": 0,
    "new": 0
   },
   {
@@ -227,7 +225,7 @@
    "source": "LIVEFOOT",
    "ok": true,
    "items": 30,
-   "new": 2
+   "new": 3
   },
   {
    "source": "LENSOIS",
