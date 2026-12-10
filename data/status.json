@@ -1,10 +1,11 @@
 {
- "run": "2026-12-10T14:20:50+00:00",
+ "run": "2026-12-10T14:30:57+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
-   "ok": false,
-   "error": "HTTPError: HTTP Error 403: Forbidden"
+   "ok": true,
+   "items": 20,
+   "new": 0
   },
   {
    "source": "DSPORTS",
@@ -92,8 +93,9 @@
   },
   {
    "source": "LE QUOTIDIEN",
-   "ok": false,
-   "error": "HTTPError: HTTP Error 403: Forbidden"
+   "ok": true,
+   "items": 10,
+   "new": 0
   },
   {
    "source": "EMEDIA",
@@ -115,13 +117,15 @@
   },
   {
    "source": "REWMI",
-   "ok": false,
-   "error": "URLError: <urlopen error timed out>"
+   "ok": true,
+   "items": 10,
+   "new": 0
   },
   {
    "source": "DAKARMATIN",
-   "ok": false,
-   "error": "URLError: <urlopen error timed out>"
+   "ok": true,
+   "items": 10,
+   "new": 0
   },
   {
    "source": "NDARINFO",
@@ -143,8 +147,9 @@
   },
   {
    "source": "ALLAFRICA",
-   "ok": false,
-   "error": "URLError: <urlopen error [Errno 111] Connection refused>"
+   "ok": true,
+   "items": 30,
+   "new": 0
   },
   {
    "source": "AFRIK-FOOT",
@@ -222,7 +227,7 @@
    "source": "LIVEFOOT",
    "ok": true,
    "items": 30,
-   "new": 3
+   "new": 2
   },
   {
    "source": "LENSOIS",
