@@ -1,5 +1,5 @@
 {
- "run": "2026-12-10T17:19:53+00:00",
+ "run": "2026-12-10T17:24:18+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -165,7 +165,7 @@
    "source": "RFI",
    "ok": true,
    "items": 15,
-   "new": 1
+   "new": 0
   },
   {
    "source": "BBC AFRIQUE",
@@ -225,7 +225,7 @@
    "source": "LIVEFOOT",
    "ok": true,
    "items": 30,
-   "new": 4
+   "new": 2
   },
   {
    "source": "LENSOIS",
