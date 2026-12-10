@@ -1,5 +1,5 @@
 {
- "run": "2026-12-10T12:41:01+00:00",
+ "run": "2026-12-10T12:51:07+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -41,7 +41,7 @@
    "source": "SENENEWS",
    "ok": true,
    "items": 32,
-   "new": 1
+   "new": 0
   },
   {
    "source": "DAKARACTU",
@@ -71,7 +71,7 @@
    "source": "AFRICA TOP SPORTS",
    "ok": true,
    "items": 10,
-   "new": 2
+   "new": 0
   },
   {
    "source": "13FOOTBALL",
@@ -227,7 +227,7 @@
    "source": "LIVEFOOT",
    "ok": true,
    "items": 30,
-   "new": 2
+   "new": 1
   },
   {
    "source": "LENSOIS",
