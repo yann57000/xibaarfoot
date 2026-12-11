@@ -1,5 +1,5 @@
 {
- "run": "2026-12-11T17:10:53+00:00",
+ "run": "2026-12-11T17:37:16+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -149,7 +149,7 @@
    "source": "ALLAFRICA",
    "ok": true,
    "items": 30,
-   "new": 2
+   "new": 0
   },
   {
    "source": "AFRIK-FOOT",
