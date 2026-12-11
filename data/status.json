@@ -1,5 +1,5 @@
 {
- "run": "2026-12-11T15:50:42+00:00",
+ "run": "2026-12-11T16:01:03+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -17,7 +17,7 @@
    "source": "SUNUSPORT",
    "ok": true,
    "items": 10,
-   "new": 1
+   "new": 0
   },
   {
    "source": "GALSENFOOT",
@@ -87,9 +87,8 @@
   },
   {
    "source": "SENEPLUS",
-   "ok": true,
-   "items": 10,
-   "new": 0
+   "ok": false,
+   "error": "TimeoutError: The read operation timed out"
   },
   {
    "source": "LE QUOTIDIEN",
@@ -149,7 +148,7 @@
    "source": "ALLAFRICA",
    "ok": true,
    "items": 30,
-   "new": 1
+   "new": 0
   },
   {
    "source": "AFRIK-FOOT",
