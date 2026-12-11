@@ -1,5 +1,5 @@
 {
- "run": "2026-12-11T17:01:30+00:00",
+ "run": "2026-12-11T17:10:53+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -17,7 +17,7 @@
    "source": "SUNUSPORT",
    "ok": true,
    "items": 10,
-   "new": 2
+   "new": 0
   },
   {
    "source": "GALSENFOOT",
@@ -147,8 +147,9 @@
   },
   {
    "source": "ALLAFRICA",
-   "ok": false,
-   "error": "URLError: <urlopen error [Errno 111] Connection refused>"
+   "ok": true,
+   "items": 30,
+   "new": 2
   },
   {
    "source": "AFRIK-FOOT",
@@ -159,7 +160,7 @@
   {
    "source": "FOOT MERCATO",
    "ok": true,
-   "items": 49,
+   "items": 50,
    "new": 0
   },
   {
