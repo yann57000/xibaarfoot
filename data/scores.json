@@ -82,9 +82,9 @@
 },
 {
 "comp": "Ligue 1 SN · J9",
-"date": "2026-12-13T16:30",
-"home": "HLM Dakar",
-"away": "AS Pikine",
+"date": "2026-12-13T17:00",
+"home": "Jaraaf",
+"away": "Dakar Sacré-Cœur",
 "status": "scheduled",
 "minute": "",
 "goals": [],
@@ -95,16 +95,6 @@
 "date": "2026-12-13T16:30",
 "home": "AJEL Rufisque",
 "away": "Teungueth FC",
-"status": "scheduled",
-"minute": "",
-"goals": [],
-"score": ""
-},
-{
-"comp": "Ligue 1 SN · J9",
-"date": "2026-12-13T16:30",
-"home": "Jaraaf",
-"away": "Dakar Sacré-Cœur",
 "status": "scheduled",
 "minute": "",
 "goals": [],
@@ -135,6 +125,16 @@
 "date": "2026-12-12T16:30",
 "home": "Diambars",
 "away": "Linguère",
+"status": "scheduled",
+"minute": "",
+"goals": [],
+"score": ""
+},
+{
+"comp": "Ligue 1 SN · J9",
+"date": "2026-12-12T16:30",
+"home": "HLM Dakar",
+"away": "AS Pikine",
 "status": "scheduled",
 "minute": "",
 "goals": [],
@@ -1524,5 +1524,5 @@
 2
 ]
 ],
-"fetched": "2026-12-11T16:10:41+00:00"
+"fetched": "2026-12-11T16:16:58+00:00"
 }
