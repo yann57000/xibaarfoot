@@ -1,5 +1,5 @@
 {
- "run": "2026-12-11T10:04:29+00:00",
+ "run": "2026-12-11T10:10:48+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -82,7 +82,7 @@
    "source": "PRESSAFRIK",
    "ok": true,
    "items": 20,
-   "new": 1
+   "new": 0
   },
   {
    "source": "SENEPLUS",
