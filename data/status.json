@@ -1,5 +1,5 @@
 {
- "run": "2026-12-12T03:00:59+00:00",
+ "run": "2026-12-12T03:10:46+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -51,9 +51,8 @@
   },
   {
    "source": "XALIMA",
-   "ok": true,
-   "items": 10,
-   "new": 0
+   "ok": false,
+   "error": "HTTPError: HTTP Error 520: <none>"
   },
   {
    "source": "LE SOLEIL",
@@ -153,9 +152,8 @@
   },
   {
    "source": "AFRIK-FOOT",
-   "ok": true,
-   "items": 20,
-   "new": 0
+   "ok": false,
+   "error": "TimeoutError: The read operation timed out"
   },
   {
    "source": "FOOT MERCATO",
