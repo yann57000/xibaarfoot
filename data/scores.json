@@ -121,10 +121,31 @@
 "date": "2026-12-12T17:00",
 "home": "Wallydaan",
 "away": "Guédiawaye FC",
-"status": "scheduled",
+"status": "completed",
 "minute": "",
-"goals": [],
-"score": ""
+"goals": [
+[
+"4'",
+"Wallydaan",
+"Mouhamadou Goudiaby"
+],
+[
+"18'",
+"Wallydaan",
+"Alioune Ndione"
+],
+[
+"34'",
+"Guédiawaye FC",
+"Saliou Gueye"
+],
+[
+"71'",
+"Guédiawaye FC",
+"Saliou Gueye"
+]
+],
+"score": "2 – 2"
 },
 {
 "comp": "Ligue 1 SN · J9",
@@ -147,10 +168,26 @@
 "date": "2026-12-12T16:30",
 "home": "HLM Dakar",
 "away": "AS Pikine",
-"status": "scheduled",
+"status": "completed",
 "minute": "",
-"goals": [],
-"score": ""
+"goals": [
+[
+"20'",
+"HLM Dakar",
+"Ibrahima Diop"
+],
+[
+"28'",
+"AS Pikine",
+"Lamine Corréa"
+],
+[
+"38'",
+"AS Pikine",
+"Malickou Ndoye"
+]
+],
+"score": "1 – 2"
 },
 {
 "comp": "Ligue 1 SN · J9",
@@ -1430,8 +1467,14 @@
 ],
 [
 "HLM Dakar",
-8,
+9,
 15,
+2
+],
+[
+"Wallydaan",
+9,
+13,
 3
 ],
 [
@@ -1441,10 +1484,16 @@
 1
 ],
 [
-"Wallydaan",
-8,
-12,
-3
+"AS Pikine",
+9,
+13,
+-1
+],
+[
+"Guédiawaye FC",
+9,
+13,
+-1
 ],
 [
 "Essamaye",
@@ -1453,22 +1502,10 @@
 1
 ],
 [
-"Guédiawaye FC",
-8,
-12,
--1
-],
-[
 "Dakar Sacré-Cœur",
 8,
 10,
 1
-],
-[
-"AS Pikine",
-8,
-10,
--2
 ],
 [
 "Linguère",
@@ -1513,6 +1550,11 @@
 4
 ],
 [
+"Mouhamadou Goudiaby",
+"Wallydaan",
+4
+],
+[
 "Cheikh Cherif Gueye",
 "Diambars",
 4
@@ -1525,11 +1567,6 @@
 [
 "Ibrahima Dione",
 "HLM Dakar",
-3
-],
-[
-"Mouhamadou Goudiaby",
-"Wallydaan",
 3
 ],
 [
@@ -1553,5 +1590,5 @@
 2
 ]
 ],
-"fetched": "2026-12-12T23:37:00+00:00"
+"fetched": "2026-12-12T23:40:46+00:00"
 }
