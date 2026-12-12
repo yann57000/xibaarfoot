@@ -1,11 +1,11 @@
 {
- "run": "2026-12-12T17:10:49+00:00",
+ "run": "2026-12-12T17:20:59+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
    "ok": true,
    "items": 20,
-   "new": 0
+   "new": 1
   },
   {
    "source": "DSPORTS",
@@ -21,9 +21,8 @@
   },
   {
    "source": "GALSENFOOT",
-   "ok": true,
-   "items": 10,
-   "new": 4
+   "ok": false,
+   "error": "URLError: <urlopen error timed out>"
   },
   {
    "source": "SPORT221",
@@ -51,9 +50,8 @@
   },
   {
    "source": "XALIMA",
-   "ok": true,
-   "items": 10,
-   "new": 0
+   "ok": false,
+   "error": "HTTPError: HTTP Error 403: Forbidden"
   },
   {
    "source": "LE SOLEIL",
@@ -160,7 +158,7 @@
   {
    "source": "FOOT MERCATO",
    "ok": true,
-   "items": 48,
+   "items": 46,
    "new": 0
   },
   {
@@ -179,7 +177,7 @@
    "source": "L'ÉQUIPE",
    "ok": true,
    "items": 50,
-   "new": 1
+   "new": 0
   },
   {
    "source": "RMC SPORT",
