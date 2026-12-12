@@ -1,5 +1,5 @@
 {
- "run": "2026-12-12T04:50:38+00:00",
+ "run": "2026-12-12T05:01:05+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -21,9 +21,8 @@
   },
   {
    "source": "GALSENFOOT",
-   "ok": true,
-   "items": 10,
-   "new": 4
+   "ok": false,
+   "error": "URLError: <urlopen error timed out>"
   },
   {
    "source": "SPORT221",
@@ -117,15 +116,13 @@
   },
   {
    "source": "REWMI",
-   "ok": true,
-   "items": 10,
-   "new": 0
+   "ok": false,
+   "error": "URLError: <urlopen error timed out>"
   },
   {
    "source": "DAKARMATIN",
-   "ok": true,
-   "items": 10,
-   "new": 0
+   "ok": false,
+   "error": "URLError: <urlopen error timed out>"
   },
   {
    "source": "NDARINFO",
@@ -214,7 +211,7 @@
   {
    "source": "BUT!",
    "ok": true,
-   "items": 20,
+   "items": 0,
    "new": 0
   },
   {
