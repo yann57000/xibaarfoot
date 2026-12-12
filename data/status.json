@@ -1,5 +1,5 @@
 {
- "run": "2026-12-12T00:52:50+00:00",
+ "run": "2026-12-12T01:01:00+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -147,9 +147,8 @@
   },
   {
    "source": "ALLAFRICA",
-   "ok": true,
-   "items": 30,
-   "new": 0
+   "ok": false,
+   "error": "URLError: <urlopen error timed out>"
   },
   {
    "source": "AFRIK-FOOT",
