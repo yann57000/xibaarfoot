@@ -1,5 +1,5 @@
 {
- "run": "2026-12-12T10:50:51+00:00",
+ "run": "2026-12-12T11:01:04+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -57,8 +57,9 @@
   },
   {
    "source": "LE SOLEIL",
-   "ok": false,
-   "error": "URLError: <urlopen error _ssl.c:994: The handshake operation timed out>"
+   "ok": true,
+   "items": 24,
+   "new": 0
   },
   {
    "source": "ENQUÊTE+",
@@ -171,7 +172,7 @@
   {
    "source": "BBC AFRIQUE",
    "ok": true,
-   "items": 35,
+   "items": 36,
    "new": 0
   },
   {
