@@ -1,5 +1,5 @@
 {
- "run": "2026-12-13T18:20:49+00:00",
+ "run": "2026-12-13T18:23:33+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -93,9 +93,8 @@
   },
   {
    "source": "LE QUOTIDIEN",
-   "ok": true,
-   "items": 10,
-   "new": 0
+   "ok": false,
+   "error": "URLError: <urlopen error [Errno 104] Connection reset by peer>"
   },
   {
    "source": "EMEDIA",
