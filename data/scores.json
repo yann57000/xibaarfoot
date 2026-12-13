@@ -85,20 +85,31 @@
 "date": "2026-12-13T17:00",
 "home": "Jaraaf",
 "away": "Dakar Sacré-Cœur",
-"status": "scheduled",
+"status": "completed",
 "minute": "",
 "goals": [],
-"score": ""
+"score": "0 – 0"
 },
 {
 "comp": "Ligue 1 SN · J9",
 "date": "2026-12-13T16:30",
 "home": "AJEL Rufisque",
 "away": "Teungueth FC",
-"status": "scheduled",
+"status": "completed",
 "minute": "",
-"goals": [],
-"score": ""
+"goals": [
+[
+"57'",
+"AJEL Rufisque",
+"Baye Meissa Ndoye"
+],
+[
+"53'",
+"Teungueth FC",
+"Mohamed Ben Diouf"
+]
+],
+"score": "1 – 1"
 },
 {
 "comp": "Ligue 1 SN · J9",
@@ -1454,16 +1465,16 @@
 5
 ],
 [
+"Jaraaf",
+9,
+16,
+4
+],
+[
 "Génération Foot",
 9,
 15,
 5
-],
-[
-"Jaraaf",
-8,
-15,
-4
 ],
 [
 "HLM Dakar",
@@ -1472,16 +1483,16 @@
 2
 ],
 [
+"AJEL Rufisque",
+9,
+14,
+1
+],
+[
 "Wallydaan",
 9,
 13,
 3
-],
-[
-"AJEL Rufisque",
-8,
-13,
-1
 ],
 [
 "AS Pikine",
@@ -1503,21 +1514,21 @@
 ],
 [
 "Dakar Sacré-Cœur",
-8,
-10,
+9,
+11,
 1
+],
+[
+"Teungueth FC",
+9,
+8,
+-2
 ],
 [
 "Linguère",
 9,
 8,
 -4
-],
-[
-"Teungueth FC",
-8,
-7,
--2
 ],
 [
 "US Ouakam",
@@ -1590,5 +1601,5 @@
 2
 ]
 ],
-"fetched": "2026-12-13T19:01:07+00:00"
+"fetched": "2026-12-13T19:11:11+00:00"
 }
