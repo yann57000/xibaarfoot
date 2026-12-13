@@ -1,5 +1,5 @@
 {
- "run": "2026-12-13T14:40:48+00:00",
+ "run": "2026-12-13T14:50:55+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -17,13 +17,13 @@
    "source": "SUNUSPORT",
    "ok": true,
    "items": 10,
-   "new": 0
+   "new": 2
   },
   {
    "source": "GALSENFOOT",
    "ok": true,
    "items": 10,
-   "new": 4
+   "new": 3
   },
   {
    "source": "SPORT221",
@@ -35,7 +35,7 @@
    "source": "SENEGO",
    "ok": true,
    "items": 40,
-   "new": 2
+   "new": 0
   },
   {
    "source": "SENENEWS",
@@ -63,8 +63,9 @@
   },
   {
    "source": "ENQUÊTE+",
-   "ok": false,
-   "error": "HTTPError: HTTP Error 500: Service unavailable (with message)"
+   "ok": true,
+   "items": 10,
+   "new": 0
   },
   {
    "source": "AFRICA TOP SPORTS",
@@ -82,7 +83,7 @@
    "source": "PRESSAFRIK",
    "ok": true,
    "items": 20,
-   "new": 0
+   "new": 1
   },
   {
    "source": "SENEPLUS",
@@ -184,13 +185,13 @@
    "source": "RMC SPORT",
    "ok": true,
    "items": 30,
-   "new": 0
+   "new": 1
   },
   {
    "source": "SO FOOT",
    "ok": true,
    "items": 50,
-   "new": 0
+   "new": 1
   },
   {
    "source": "LE PARISIEN",
@@ -226,7 +227,7 @@
    "source": "LIVEFOOT",
    "ok": true,
    "items": 30,
-   "new": 1
+   "new": 0
   },
   {
    "source": "LENSOIS",
