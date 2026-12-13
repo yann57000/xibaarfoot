@@ -1,5 +1,5 @@
 {
- "run": "2026-12-13T12:10:52+00:00",
+ "run": "2026-12-13T12:20:52+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -35,7 +35,7 @@
    "source": "SENEGO",
    "ok": true,
    "items": 40,
-   "new": 0
+   "new": 1
   },
   {
    "source": "SENENEWS",
@@ -47,7 +47,7 @@
    "source": "DAKARACTU",
    "ok": true,
    "items": 20,
-   "new": 0
+   "new": 1
   },
   {
    "source": "XALIMA",
@@ -57,9 +57,8 @@
   },
   {
    "source": "LE SOLEIL",
-   "ok": true,
-   "items": 24,
-   "new": 0
+   "ok": false,
+   "error": "URLError: <urlopen error timed out>"
   },
   {
    "source": "ENQUÊTE+",
