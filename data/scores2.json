@@ -95,20 +95,37 @@
 "date": "2026-12-13T17:00",
 "home": "ASC Saloum",
 "away": "UCST Port",
-"status": "scheduled",
+"status": "completed",
 "minute": "",
-"goals": [],
-"score": ""
+"goals": [
+[
+"61'",
+"UCST Port",
+"Aziz Sagna"
+],
+[
+"95'",
+"UCST Port",
+"Assimboulol Badiane"
+]
+],
+"score": "0 – 2"
 },
 {
 "comp": "Ligue 2 SN · J9",
 "date": "2026-12-13T16:30",
 "home": "AS Kaffrine",
 "away": "NGB",
-"status": "scheduled",
+"status": "completed",
 "minute": "",
-"goals": [],
-"score": ""
+"goals": [
+[
+"81'",
+"NGB",
+"Mohamed Camara"
+]
+],
+"score": "0 – 1"
 },
 {
 "comp": "Ligue 2 SN · J9",
@@ -125,20 +142,52 @@
 "date": "2026-12-13T16:30",
 "home": "Amitié FC",
 "away": "Dakar FC",
-"status": "scheduled",
+"status": "completed",
 "minute": "",
-"goals": [],
-"score": ""
+"goals": [
+[
+"79'",
+"Dakar FC",
+"Mohamed Seck"
+]
+],
+"score": "0 – 1"
 },
 {
 "comp": "Ligue 2 SN · J9",
 "date": "2026-12-13T16:30",
 "home": "DUC",
 "away": "Teranga SC",
-"status": "scheduled",
+"status": "completed",
 "minute": "",
-"goals": [],
-"score": ""
+"goals": [
+[
+"1'",
+"DUC",
+"Keba D. Diemé"
+],
+[
+"30'",
+"Teranga SC",
+"Jean Pascal Mendy"
+],
+[
+"62'",
+"DUC",
+"Pape Assane Cissé"
+],
+[
+"63'",
+"DUC",
+"Djiby Ba"
+],
+[
+"66'",
+"DUC",
+"Djiby Ba"
+]
+],
+"score": "4 – 1"
 },
 {
 "comp": "Ligue 2 SN · J9",
@@ -1513,6 +1562,12 @@
 9
 ],
 [
+"UCST Port",
+9,
+19,
+5
+],
+[
 "AS Bambey",
 9,
 18,
@@ -1523,12 +1578,6 @@
 9,
 18,
 5
-],
-[
-"UCST Port",
-8,
-16,
-3
 ],
 [
 "Sonacos",
@@ -1543,6 +1592,12 @@
 4
 ],
 [
+"Dakar FC",
+9,
+13,
+0
+],
+[
 "ASC Cambérène",
 8,
 12,
@@ -1550,15 +1605,15 @@
 ],
 [
 "Amitié FC",
-8,
+9,
 12,
--1
+-2
 ],
 [
 "ASC Saloum",
-8,
+9,
 11,
-2
+0
 ],
 [
 "ASFA",
@@ -1567,16 +1622,22 @@
 -1
 ],
 [
-"Dakar FC",
+"DUC",
+9,
 8,
-10,
--1
+-2
+],
+[
+"NGB",
+9,
+8,
+-4
 ],
 [
 "Teranga SC",
+9,
 8,
-8,
--2
+-5
 ],
 [
 "Oslo FA",
@@ -1585,22 +1646,10 @@
 -6
 ],
 [
-"NGB",
-8,
-5,
--5
-],
-[
-"DUC",
-8,
-5,
--5
-],
-[
 "AS Kaffrine",
-8,
+9,
 2,
--8
+-9
 ]
 ],
 "scorers": [
@@ -1645,15 +1694,15 @@
 3
 ],
 [
-"Souleymane V Camara",
-"Amitié FC",
+"Aziz Sagna",
+"UCST Port",
 3
 ],
 [
-"Théophile Daniele Preira",
-"ASC Saloum",
+"Souleymane V Camara",
+"Amitié FC",
 3
 ]
 ],
-"fetched": "2026-12-13T19:11:11+00:00"
+"fetched": "2026-12-13T19:21:04+00:00"
 }
