@@ -1,5 +1,5 @@
 {
- "run": "2026-12-13T21:31:04+00:00",
+ "run": "2026-12-13T21:40:46+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -29,13 +29,13 @@
    "source": "SPORT221",
    "ok": true,
    "items": 5,
-   "new": 0
+   "new": 1
   },
   {
    "source": "SENEGO",
    "ok": true,
    "items": 40,
-   "new": 1
+   "new": 0
   },
   {
    "source": "SENENEWS",
@@ -149,7 +149,7 @@
    "source": "ALLAFRICA",
    "ok": true,
    "items": 30,
-   "new": 0
+   "new": 1
   },
   {
    "source": "AFRIK-FOOT",
