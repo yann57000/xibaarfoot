@@ -1,5 +1,5 @@
 {
- "run": "2026-12-13T09:01:14+00:00",
+ "run": "2026-12-13T09:10:54+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -59,7 +59,7 @@
    "source": "LE SOLEIL",
    "ok": true,
    "items": 24,
-   "new": 1
+   "new": 0
   },
   {
    "source": "ENQUÊTE+",
@@ -93,9 +93,8 @@
   },
   {
    "source": "LE QUOTIDIEN",
-   "ok": true,
-   "items": 10,
-   "new": 0
+   "ok": false,
+   "error": "HTTPError: HTTP Error 403: Forbidden"
   },
   {
    "source": "EMEDIA",
@@ -172,7 +171,7 @@
   {
    "source": "BBC AFRIQUE",
    "ok": true,
-   "items": 35,
+   "items": 36,
    "new": 0
   },
   {
