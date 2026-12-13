@@ -1,11 +1,10 @@
 {
- "run": "2026-12-13T16:30:48+00:00",
+ "run": "2026-12-13T16:40:44+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
-   "ok": true,
-   "items": 20,
-   "new": 0
+   "ok": false,
+   "error": "HTTPError: HTTP Error 403: Forbidden"
   },
   {
    "source": "DSPORTS",
@@ -35,7 +34,7 @@
    "source": "SENEGO",
    "ok": true,
    "items": 40,
-   "new": 1
+   "new": 2
   },
   {
    "source": "SENENEWS",
@@ -89,7 +88,7 @@
    "source": "SENEPLUS",
    "ok": true,
    "items": 10,
-   "new": 0
+   "new": 1
   },
   {
    "source": "LE QUOTIDIEN",
@@ -117,15 +116,13 @@
   },
   {
    "source": "REWMI",
-   "ok": true,
-   "items": 10,
-   "new": 1
+   "ok": false,
+   "error": "URLError: <urlopen error timed out>"
   },
   {
    "source": "DAKARMATIN",
-   "ok": true,
-   "items": 10,
-   "new": 0
+   "ok": false,
+   "error": "URLError: <urlopen error timed out>"
   },
   {
    "source": "NDARINFO",
@@ -147,15 +144,14 @@
   },
   {
    "source": "ALLAFRICA",
-   "ok": true,
-   "items": 30,
-   "new": 1
+   "ok": false,
+   "error": "URLError: <urlopen error [Errno 111] Connection refused>"
   },
   {
    "source": "AFRIK-FOOT",
    "ok": true,
    "items": 20,
-   "new": 1
+   "new": 0
   },
   {
    "source": "FOOT MERCATO",
@@ -185,7 +181,7 @@
    "source": "RMC SPORT",
    "ok": true,
    "items": 30,
-   "new": 0
+   "new": 1
   },
   {
    "source": "SO FOOT",
@@ -214,7 +210,7 @@
   {
    "source": "BUT!",
    "ok": true,
-   "items": 20,
+   "items": 0,
    "new": 0
   },
   {
