@@ -1,5 +1,5 @@
 {
- "run": "2026-12-14T10:10:45+00:00",
+ "run": "2026-12-14T10:20:48+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -23,7 +23,7 @@
    "source": "GALSENFOOT",
    "ok": true,
    "items": 10,
-   "new": 3
+   "new": 2
   },
   {
    "source": "SPORT221",
@@ -35,7 +35,7 @@
    "source": "SENEGO",
    "ok": true,
    "items": 40,
-   "new": 2
+   "new": 0
   },
   {
    "source": "SENENEWS",
@@ -63,9 +63,8 @@
   },
   {
    "source": "ENQUÊTE+",
-   "ok": true,
-   "items": 10,
-   "new": 0
+   "ok": false,
+   "error": "HTTPError: HTTP Error 500: Service unavailable (with message)"
   },
   {
    "source": "AFRICA TOP SPORTS",
