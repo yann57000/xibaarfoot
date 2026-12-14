@@ -1,11 +1,11 @@
 {
- "run": "2026-12-14T09:51:21+00:00",
+ "run": "2026-12-14T10:01:15+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
    "ok": true,
    "items": 20,
-   "new": 1
+   "new": 0
   },
   {
    "source": "DSPORTS",
@@ -23,7 +23,7 @@
    "source": "GALSENFOOT",
    "ok": true,
    "items": 10,
-   "new": 2
+   "new": 3
   },
   {
    "source": "SPORT221",
@@ -155,7 +155,7 @@
    "source": "AFRIK-FOOT",
    "ok": true,
    "items": 20,
-   "new": 0
+   "new": 1
   },
   {
    "source": "FOOT MERCATO",
@@ -227,7 +227,7 @@
    "source": "LIVEFOOT",
    "ok": true,
    "items": 30,
-   "new": 1
+   "new": 2
   },
   {
    "source": "LENSOIS",
