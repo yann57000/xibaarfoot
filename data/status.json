@@ -1,10 +1,11 @@
 {
- "run": "2026-12-14T01:10:46+00:00",
+ "run": "2026-12-14T01:20:36+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
-   "ok": false,
-   "error": "HTTPError: HTTP Error 403: Forbidden"
+   "ok": true,
+   "items": 20,
+   "new": 0
   },
   {
    "source": "DSPORTS",
@@ -92,8 +93,9 @@
   },
   {
    "source": "LE QUOTIDIEN",
-   "ok": false,
-   "error": "HTTPError: HTTP Error 403: Forbidden"
+   "ok": true,
+   "items": 10,
+   "new": 0
   },
   {
    "source": "EMEDIA",
@@ -115,13 +117,15 @@
   },
   {
    "source": "REWMI",
-   "ok": false,
-   "error": "URLError: <urlopen error timed out>"
+   "ok": true,
+   "items": 10,
+   "new": 1
   },
   {
    "source": "DAKARMATIN",
-   "ok": false,
-   "error": "URLError: <urlopen error timed out>"
+   "ok": true,
+   "items": 10,
+   "new": 0
   },
   {
    "source": "NDARINFO",
@@ -215,8 +219,9 @@
   },
   {
    "source": "OUEST-FRANCE",
-   "ok": false,
-   "error": "HTTPError: HTTP Error 403: Forbidden"
+   "ok": true,
+   "items": 10,
+   "new": 0
   },
   {
    "source": "LIVEFOOT",
