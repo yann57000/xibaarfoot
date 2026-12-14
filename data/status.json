@@ -1,5 +1,5 @@
 {
- "run": "2026-12-14T20:42:28+00:00",
+ "run": "2026-12-14T20:51:17+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -41,7 +41,7 @@
    "source": "SENENEWS",
    "ok": true,
    "items": 32,
-   "new": 1
+   "new": 0
   },
   {
    "source": "DAKARACTU",
@@ -83,7 +83,7 @@
    "source": "PRESSAFRIK",
    "ok": true,
    "items": 20,
-   "new": 1
+   "new": 0
   },
   {
    "source": "SENEPLUS",
@@ -93,9 +93,8 @@
   },
   {
    "source": "LE QUOTIDIEN",
-   "ok": true,
-   "items": 10,
-   "new": 0
+   "ok": false,
+   "error": "HTTPError: HTTP Error 403: Forbidden"
   },
   {
    "source": "EMEDIA",
