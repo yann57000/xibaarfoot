@@ -1,5 +1,5 @@
 {
- "run": "2026-12-14T16:20:37+00:00",
+ "run": "2026-12-14T16:31:03+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -117,15 +117,13 @@
   },
   {
    "source": "REWMI",
-   "ok": true,
-   "items": 10,
-   "new": 0
+   "ok": false,
+   "error": "URLError: <urlopen error timed out>"
   },
   {
    "source": "DAKARMATIN",
-   "ok": true,
-   "items": 10,
-   "new": 0
+   "ok": false,
+   "error": "URLError: <urlopen error timed out>"
   },
   {
    "source": "NDARINFO",
@@ -160,7 +158,7 @@
   {
    "source": "FOOT MERCATO",
    "ok": true,
-   "items": 50,
+   "items": 49,
    "new": 0
   },
   {
@@ -214,7 +212,7 @@
   {
    "source": "BUT!",
    "ok": true,
-   "items": 20,
+   "items": 0,
    "new": 0
   },
   {
