@@ -86,10 +86,21 @@
 "date": "2026-12-14T17:00",
 "home": "ASC Cambérène",
 "away": "AS Douanes",
-"status": "scheduled",
+"status": "completed",
 "minute": "",
-"goals": [],
-"score": ""
+"goals": [
+[
+"40'",
+"ASC Cambérène",
+"Vieux Gueye Keïta"
+],
+[
+"64'",
+"AS Douanes",
+"Khalifa Babacar Diouf"
+]
+],
+"score": "1 – 1"
 },
 {
 "comp": "L2 SN · J9",
@@ -1581,28 +1592,28 @@
 5
 ],
 [
+"AS Douanes",
+9,
+15,
+4
+],
+[
 "Sonacos",
 9,
 15,
 0
 ],
 [
-"AS Douanes",
-8,
-14,
-4
+"ASC Cambérène",
+9,
+13,
+1
 ],
 [
 "Dakar FC",
 9,
 13,
 0
-],
-[
-"ASC Cambérène",
-8,
-12,
-1
 ],
 [
 "Amitié FC",
@@ -1705,6 +1716,6 @@
 3
 ]
 ],
-"fetched": "2026-12-14T22:31:08+00:00"
+"fetched": "2026-12-14T22:41:08+00:00"
 }
 }
