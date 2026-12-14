@@ -1,130 +1,106 @@
 {
- "week": "2026-12-07",
+ "week": "2026-12-14",
  "europe": {
-  "n": "Ibrahim Mbaye",
-  "c": "Aston Villa",
-  "goals": 1,
-  "arts": 11,
-  "srcs": 9,
-  "title": "Premier League : Ibrahim Mbaye en héros, un but et une passe décisive pour offrir un nul à Aston Villa (3-3)",
-  "url": "https://www.pressafrik.com/Premier-League-Ibrahim-Mbaye-en-heros-un-but-et-une-passe-decisive-pour-offrir-un-nul-a-Aston-Villa-3-3_a315603.html",
-  "src": "PRESSAFRIK",
+  "n": "Pape Gueye",
+  "c": "Villarreal",
+  "goals": 0,
+  "arts": 37,
+  "srcs": 15,
+  "title": "Villarreal : Pape Gueye dans l’équipe type de la semaine en Ligue des Champions",
+  "url": "https://wiwsport.com/2026/12/10/villarreal-pape-gueye-dans-lequipe-type-de-la-semaine-en-ligue-des-champions/",
+  "src": "WIWSPORT",
   "heads": [
    {
-    "t": "Premier League : Ibrahim Mbaye en héros, un but et une passe décisive pour offrir un nul à Aston Villa (3-3)",
+    "t": "Villarreal : Pape Gueye dans l’équipe type de la semaine en Ligue des Champions",
+    "s": "WIWSPORT",
+    "u": "https://wiwsport.com/2026/12/10/villarreal-pape-gueye-dans-lequipe-type-de-la-semaine-en-ligue-des-champions/",
+    "d": "2026-12-10"
+   },
+   {
+    "t": "Liga : Pape Gueye encore buteur sur une belle frappe, Villarreal domine Rayo Vallecano (2-0)",
     "s": "PRESSAFRIK",
-    "u": "https://www.pressafrik.com/Premier-League-Ibrahim-Mbaye-en-heros-un-but-et-une-passe-decisive-pour-offrir-un-nul-a-Aston-Villa-3-3_a315603.html",
-    "d": "2026-12-05"
+    "u": "https://www.pressafrik.com/Liga-Pape-Gueye-encore-buteur-sur-une-belle-frappe-Villarreal-domine-Rayo-Vallecano-2-0_a315977.html",
+    "d": "2026-12-12"
    },
    {
-    "t": "Avant d'affronter le PSG, Aston Villa arrache le nul face à Crystal Palace grâce à l'ancien Parisien Ibrahim Mbaye",
-    "s": "L'ÉQUIPE",
-    "u": "https://www.lequipe.fr/Football/Actualites/Avant-d-affronter-le-psg-aston-villa-arrache-le-nul-face-a-crystal-palace-grace-a-l-ancien-parisien-ibrahim-mbaye/1748669#at_medium=RSS_feeds",
-    "d": "2026-12-05"
-   },
-   {
-    "t": "Premier League : Ibrahim Mbaye, héros de la folle remontada d’Aston Villa face à Crystal Palace (3-3)",
-    "s": "GALSENFOOT",
-    "u": "https://galsenfoot.sn/premier-league-ibrahim-mbaye-heros-de-la-folle-remontada-daston-villa-face-a-crystal-palace-3-3/",
-    "d": "2026-12-05"
-   },
-   {
-    "t": "Aston Villa : Ibrahim Mbaye renverse Palace et lance les retrouvailles avec le PSG",
-    "s": "DSPORTS",
-    "u": "https://dsports.sn/aston-villa-ibrahim-mbaye-renverse-palace-et-lance-les-retrouvailles-avec-le-psg/",
-    "d": "2026-12-05"
-   },
-   {
-    "t": "Angleterre : Ibrahim Mbaye transforme une déroute annoncée en remontée spectaculaire",
+    "t": "Liga : Pape Gueye illumine Villarreal avec un magnifique but face au Rayo Vallecano !",
     "s": "SUNUSPORT",
-    "u": "https://sunusport.com/angleterre-ibrahim-mbaye-transforme-une-deroute-annoncee-en-remontee-spectaculaire/",
-    "d": "2026-12-06"
+    "u": "https://sunusport.com/liga-pape-gueye-illumine-villarreal-avec-un-magnifique-but-face-au-rayo-vallecano/",
+    "d": "2026-12-12"
+   },
+   {
+    "t": "Pape Gueye marque à la 90e+1, Villarreal signe une sixième victoire consécutive",
+    "s": "SENEGO",
+    "u": "https://senego.com/pape-gueye-marque-a-la-90e1-villarreal-signe-une-sixieme-victoire-consecutive_2034299.html",
+    "d": "2026-12-12"
+   },
+   {
+    "t": "Ibrahim Mbaye, buteur et passeur décisif, ainsi que Pape Guèye, passeur décisif, ont été les Sénégalais les plus en vue du week-end",
+    "s": "REWMI",
+    "u": "https://www.rewmi.com/ibrahim-mbaye-buteur-et-passeur-decisif-ainsi-que-pape-gueye-passeur-decisif-ont-ete-les-senegalais-les-plus-en-vue-du-week-end/",
+    "d": "2026-12-07"
+   },
+   {
+    "t": "Ligue des Champions : Pape Guèye dans l’équipe type de la semaine",
+    "s": "LE QUOTIDIEN",
+    "u": "https://lequotidien.sn/ligue-des-champions-pape-gueye-dans-lequipe-type-de-la-semaine/",
+    "d": "2026-12-11"
    }
   ],
-  "birth": "2008-01-24",
-  "year": "2008",
-  "place": "Trappes",
-  "height": "1,85 m",
-  "tm": "1185888",
-  "pos": "Attaquant",
+  "birth": "1999-01-24",
+  "year": "1999",
+  "place": "Montreuil",
+  "height": "1,89 m",
+  "tm": "485963",
+  "pos": "Milieu de terrain",
   "leagues": {
-   "Aston Villa FC": [
-    "championnat d'Angleterre de football",
-    "Royaume-Uni"
-   ],
-   "Paris Saint-Germain FC": [
-    "championnat de France de football",
-    "France"
+   "Villarreal Club de Fútbol": [
+    "championnat d'Espagne de football",
+    "Espagne"
    ]
-  },
-  "career": [
-   [
-    "Paris Saint-Germain FC",
-    "2024",
-    "2026"
-   ],
-   [
-    "Aston Villa FC",
-    "2026",
-    ""
-   ]
-  ]
+  }
  },
  "local": {
-  "week": "2026-12-07",
-  "n": "Moussa Diallo",
-  "c": "HLM Dakar",
+  "week": "2026-12-14",
+  "n": "Saliou Gueye",
+  "c": "Guédiawaye FC",
   "pos": "",
   "stats": [
    [
-    "1",
-    "but cette semaine"
+    "2",
+    "buts cette semaine"
    ],
    [
-    "1er ex aequo",
+    "10e ex aequo",
     "au classement des buteurs"
    ],
    [
-    "4",
+    "2",
     "buts en Ligue 1"
    ]
   ],
-  "txt": "Il a marqué un but sur la pelouse de Guédiawaye FC (Guédiawaye FC 1–1 HLM Dakar, match nul) lors de la 8e journée. 15 joueurs ont marqué un but cette semaine : c'est lui qui compte le plus de buts sur la saison. Avec 4 buts en championnat, il est en tête du classement des buteurs, à égalité avec Pape Cheikh Badiane et Mouhamadou Goudiaby. Son club, HLM Dakar, est 5e du championnat avec 15 points en 9 matchs.",
-  "goals": 1,
+  "txt": "Il a marqué un doublé sur la pelouse de Wallydaan (Wallydaan 2–2 Guédiawaye FC, match nul) lors de la 9e journée. Personne n'a marqué autant que lui cette semaine en Ligue 1 sénégalaise. Il compte 2 buts en championnat (10e ex aequo au classement des buteurs). Son club, Guédiawaye FC, est 9e du championnat avec 13 points en 9 matchs.",
+  "goals": 2,
   "lg": "Ligue 1, Sénégal",
   "auto": true,
-  "url": "matchs/2026-12-06-guediawaye-fc-hlm-dakar.html",
-  "url_t": "Fiche du match : Guédiawaye FC 1–1 HLM Dakar (8e journée)",
+  "url": "matchs/2026-12-12-wallydaan-guediawaye-fc.html",
+  "url_t": "Fiche du match : Wallydaan 2–2 Guédiawaye FC (9e journée)",
   "season": [
    {
-    "j": 3,
-    "t": "HLM Dakar 3–2 Stade de Mbour",
-    "min": "54'",
-    "d": "2026-10-30",
-    "url": "matchs/2026-10-30-hlm-dakar-stade-de-mbour.html"
+    "j": 9,
+    "t": "Wallydaan 2–2 Guédiawaye FC",
+    "min": "34'",
+    "d": "2026-12-12",
+    "url": "matchs/2026-12-12-wallydaan-guediawaye-fc.html"
    },
    {
-    "j": 4,
-    "t": "Teungueth FC 1–2 HLM Dakar",
-    "min": "48'",
-    "d": "2026-11-08",
-    "url": "matchs/2026-11-08-teungueth-fc-hlm-dakar.html"
-   },
-   {
-    "j": 6,
-    "t": "US Ouakam 0–1 HLM Dakar",
-    "min": "42'",
-    "d": "2026-11-22",
-    "url": "matchs/2026-11-22-us-ouakam-hlm-dakar.html"
-   },
-   {
-    "j": 8,
-    "t": "Guédiawaye FC 1–1 HLM Dakar",
-    "min": "69'",
-    "d": "2026-12-06",
-    "url": "matchs/2026-12-06-guediawaye-fc-hlm-dakar.html"
+    "j": 9,
+    "t": "Wallydaan 2–2 Guédiawaye FC",
+    "min": "71'",
+    "d": "2026-12-12",
+    "url": "matchs/2026-12-12-wallydaan-guediawaye-fc.html"
    }
   ],
-  "plink": "joueurs/moussa-diallo.html"
+  "plink": "joueurs/saliou-gueye.html"
  }
 }

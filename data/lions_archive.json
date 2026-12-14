@@ -1,5 +1,116 @@
 [
  {
+  "week": "2026-12-14",
+  "kind": "loc",
+  "l": {
+   "week": "2026-12-14",
+   "n": "Saliou Gueye",
+   "c": "Guédiawaye FC",
+   "pos": "",
+   "stats": [
+    [
+     "2",
+     "buts cette semaine"
+    ],
+    [
+     "10e ex aequo",
+     "au classement des buteurs"
+    ],
+    [
+     "2",
+     "buts en Ligue 1"
+    ]
+   ],
+   "txt": "Il a marqué un doublé sur la pelouse de Wallydaan (Wallydaan 2–2 Guédiawaye FC, match nul) lors de la 9e journée. Personne n'a marqué autant que lui cette semaine en Ligue 1 sénégalaise. Il compte 2 buts en championnat (10e ex aequo au classement des buteurs). Son club, Guédiawaye FC, est 9e du championnat avec 13 points en 9 matchs.",
+   "goals": 2,
+   "lg": "Ligue 1, Sénégal",
+   "auto": true,
+   "url": "matchs/2026-12-12-wallydaan-guediawaye-fc.html",
+   "url_t": "Fiche du match : Wallydaan 2–2 Guédiawaye FC (9e journée)",
+   "season": [
+    {
+     "j": 9,
+     "t": "Wallydaan 2–2 Guédiawaye FC",
+     "min": "34'",
+     "d": "2026-12-12",
+     "url": "matchs/2026-12-12-wallydaan-guediawaye-fc.html"
+    },
+    {
+     "j": 9,
+     "t": "Wallydaan 2–2 Guédiawaye FC",
+     "min": "71'",
+     "d": "2026-12-12",
+     "url": "matchs/2026-12-12-wallydaan-guediawaye-fc.html"
+    }
+   ],
+   "plink": "joueurs/saliou-gueye.html"
+  }
+ },
+ {
+  "week": "2026-12-14",
+  "kind": "eu",
+  "l": {
+   "n": "Pape Gueye",
+   "c": "Villarreal",
+   "goals": 0,
+   "arts": 37,
+   "srcs": 15,
+   "title": "Villarreal : Pape Gueye dans l’équipe type de la semaine en Ligue des Champions",
+   "url": "https://wiwsport.com/2026/12/10/villarreal-pape-gueye-dans-lequipe-type-de-la-semaine-en-ligue-des-champions/",
+   "src": "WIWSPORT",
+   "heads": [
+    {
+     "t": "Villarreal : Pape Gueye dans l’équipe type de la semaine en Ligue des Champions",
+     "s": "WIWSPORT",
+     "u": "https://wiwsport.com/2026/12/10/villarreal-pape-gueye-dans-lequipe-type-de-la-semaine-en-ligue-des-champions/",
+     "d": "2026-12-10"
+    },
+    {
+     "t": "Liga : Pape Gueye encore buteur sur une belle frappe, Villarreal domine Rayo Vallecano (2-0)",
+     "s": "PRESSAFRIK",
+     "u": "https://www.pressafrik.com/Liga-Pape-Gueye-encore-buteur-sur-une-belle-frappe-Villarreal-domine-Rayo-Vallecano-2-0_a315977.html",
+     "d": "2026-12-12"
+    },
+    {
+     "t": "Liga : Pape Gueye illumine Villarreal avec un magnifique but face au Rayo Vallecano !",
+     "s": "SUNUSPORT",
+     "u": "https://sunusport.com/liga-pape-gueye-illumine-villarreal-avec-un-magnifique-but-face-au-rayo-vallecano/",
+     "d": "2026-12-12"
+    },
+    {
+     "t": "Pape Gueye marque à la 90e+1, Villarreal signe une sixième victoire consécutive",
+     "s": "SENEGO",
+     "u": "https://senego.com/pape-gueye-marque-a-la-90e1-villarreal-signe-une-sixieme-victoire-consecutive_2034299.html",
+     "d": "2026-12-12"
+    },
+    {
+     "t": "Ibrahim Mbaye, buteur et passeur décisif, ainsi que Pape Guèye, passeur décisif, ont été les Sénégalais les plus en vue du week-end",
+     "s": "REWMI",
+     "u": "https://www.rewmi.com/ibrahim-mbaye-buteur-et-passeur-decisif-ainsi-que-pape-gueye-passeur-decisif-ont-ete-les-senegalais-les-plus-en-vue-du-week-end/",
+     "d": "2026-12-07"
+    },
+    {
+     "t": "Ligue des Champions : Pape Guèye dans l’équipe type de la semaine",
+     "s": "LE QUOTIDIEN",
+     "u": "https://lequotidien.sn/ligue-des-champions-pape-gueye-dans-lequipe-type-de-la-semaine/",
+     "d": "2026-12-11"
+    }
+   ],
+   "birth": "1999-01-24",
+   "year": "1999",
+   "place": "Montreuil",
+   "height": "1,89 m",
+   "tm": "485963",
+   "pos": "Milieu de terrain",
+   "leagues": {
+    "Villarreal Club de Fútbol": [
+     "championnat d'Espagne de football",
+     "Espagne"
+    ]
+   }
+  }
+ },
+ {
   "week": "2026-12-07",
   "kind": "loc",
   "l": {
