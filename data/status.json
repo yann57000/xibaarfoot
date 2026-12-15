@@ -1,5 +1,5 @@
 {
- "run": "2026-12-15T13:50:49+00:00",
+ "run": "2026-12-15T14:01:15+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -147,9 +147,8 @@
   },
   {
    "source": "ALLAFRICA",
-   "ok": true,
-   "items": 30,
-   "new": 0
+   "ok": false,
+   "error": "HTTPError: HTTP Error 502: Proxy Error"
   },
   {
    "source": "AFRIK-FOOT",
@@ -160,7 +159,7 @@
   {
    "source": "FOOT MERCATO",
    "ok": true,
-   "items": 47,
+   "items": 48,
    "new": 0
   },
   {
