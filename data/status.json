@@ -1,5 +1,5 @@
 {
- "run": "2026-12-15T21:31:09+00:00",
+ "run": "2026-12-15T21:40:55+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -129,8 +129,9 @@
   },
   {
    "source": "NDARINFO",
-   "ok": false,
-   "error": "HTTPError: HTTP Error 403: Forbidden"
+   "ok": true,
+   "items": 20,
+   "new": 0
   },
   {
    "source": "THIESINFO",
