@@ -1,5 +1,5 @@
 {
- "run": "2026-12-16T18:01:14+00:00",
+ "run": "2026-12-16T18:10:47+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -238,7 +238,7 @@
   {
    "source": "FRANCETVINFO",
    "ok": true,
-   "items": 19,
+   "items": 20,
    "new": 0
   },
   {
