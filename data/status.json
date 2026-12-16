@@ -1,5 +1,5 @@
 {
- "run": "2026-12-16T20:31:17+00:00",
+ "run": "2026-12-16T20:41:09+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -51,9 +51,8 @@
   },
   {
    "source": "XALIMA",
-   "ok": true,
-   "items": 10,
-   "new": 0
+   "ok": false,
+   "error": "HTTPError: HTTP Error 403: Forbidden"
   },
   {
    "source": "LE SOLEIL",
@@ -83,13 +82,12 @@
    "source": "PRESSAFRIK",
    "ok": true,
    "items": 20,
-   "new": 0
+   "new": 1
   },
   {
    "source": "SENEPLUS",
-   "ok": true,
-   "items": 10,
-   "new": 0
+   "ok": false,
+   "error": "TimeoutError: The read operation timed out"
   },
   {
    "source": "LE QUOTIDIEN",
@@ -117,15 +115,13 @@
   },
   {
    "source": "REWMI",
-   "ok": true,
-   "items": 10,
-   "new": 0
+   "ok": false,
+   "error": "URLError: <urlopen error timed out>"
   },
   {
    "source": "DAKARMATIN",
-   "ok": true,
-   "items": 10,
-   "new": 0
+   "ok": false,
+   "error": "URLError: <urlopen error timed out>"
   },
   {
    "source": "NDARINFO",
