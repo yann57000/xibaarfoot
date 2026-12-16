@@ -1,5 +1,5 @@
 {
- "run": "2026-12-16T00:10:36+00:00",
+ "run": "2026-12-16T00:20:36+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -129,9 +129,8 @@
   },
   {
    "source": "NDARINFO",
-   "ok": true,
-   "items": 20,
-   "new": 0
+   "ok": false,
+   "error": "TimeoutError: The read operation timed out"
   },
   {
    "source": "THIESINFO",
