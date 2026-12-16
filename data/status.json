@@ -1,5 +1,5 @@
 {
- "run": "2026-12-16T16:50:38+00:00",
+ "run": "2026-12-16T17:11:45+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -63,9 +63,8 @@
   },
   {
    "source": "ENQUÊTE+",
-   "ok": true,
-   "items": 10,
-   "new": 0
+   "ok": false,
+   "error": "HTTPError: HTTP Error 500: Service unavailable (with message)"
   },
   {
    "source": "AFRICA TOP SPORTS",
@@ -160,7 +159,7 @@
   {
    "source": "FOOT MERCATO",
    "ok": true,
-   "items": 46,
+   "items": 47,
    "new": 0
   },
   {
