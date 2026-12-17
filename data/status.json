@@ -1,5 +1,5 @@
 {
- "run": "2026-12-17T03:20:48+00:00",
+ "run": "2026-12-17T03:30:55+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -117,13 +117,15 @@
   },
   {
    "source": "REWMI",
-   "ok": false,
-   "error": "URLError: <urlopen error timed out>"
+   "ok": true,
+   "items": 10,
+   "new": 0
   },
   {
    "source": "DAKARMATIN",
-   "ok": false,
-   "error": "URLError: <urlopen error timed out>"
+   "ok": true,
+   "items": 10,
+   "new": 0
   },
   {
    "source": "NDARINFO",
@@ -145,8 +147,9 @@
   },
   {
    "source": "ALLAFRICA",
-   "ok": false,
-   "error": "URLError: <urlopen error [Errno 111] Connection refused>"
+   "ok": true,
+   "items": 30,
+   "new": 0
   },
   {
    "source": "AFRIK-FOOT",
@@ -162,8 +165,9 @@
   },
   {
    "source": "RFI",
-   "ok": false,
-   "error": "HTTPError: HTTP Error 403: Forbidden"
+   "ok": true,
+   "items": 15,
+   "new": 0
   },
   {
    "source": "BBC AFRIQUE",
@@ -215,8 +219,9 @@
   },
   {
    "source": "OUEST-FRANCE",
-   "ok": false,
-   "error": "HTTPError: HTTP Error 403: Forbidden"
+   "ok": true,
+   "items": 10,
+   "new": 0
   },
   {
    "source": "LIVEFOOT",
@@ -232,8 +237,9 @@
   },
   {
    "source": "FRANCETVINFO",
-   "ok": false,
-   "error": "HTTPError: HTTP Error 403: Forbidden"
+   "ok": true,
+   "items": 20,
+   "new": 0
   },
   {
    "source": "MIDI LIBRE",
