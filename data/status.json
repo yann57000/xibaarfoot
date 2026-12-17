@@ -1,5 +1,5 @@
 {
- "run": "2026-12-17T07:10:47+00:00",
+ "run": "2026-12-17T07:21:03+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -35,7 +35,7 @@
    "source": "SENEGO",
    "ok": true,
    "items": 40,
-   "new": 1
+   "new": 0
   },
   {
    "source": "SENENEWS",
@@ -165,9 +165,8 @@
   },
   {
    "source": "RFI",
-   "ok": true,
-   "items": 15,
-   "new": 0
+   "ok": false,
+   "error": "URLError: <urlopen error _ssl.c:994: The handshake operation timed out>"
   },
   {
    "source": "BBC AFRIQUE",
