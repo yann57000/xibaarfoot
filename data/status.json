@@ -1,11 +1,11 @@
 {
- "run": "2026-12-17T22:01:22+00:00",
+ "run": "2026-12-17T22:11:02+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
    "ok": true,
    "items": 20,
-   "new": 1
+   "new": 0
   },
   {
    "source": "DSPORTS",
@@ -152,8 +152,9 @@
   },
   {
    "source": "AFRIK-FOOT",
-   "ok": false,
-   "error": "TimeoutError: The read operation timed out"
+   "ok": true,
+   "items": 20,
+   "new": 0
   },
   {
    "source": "FOOT MERCATO",
@@ -223,8 +224,9 @@
   },
   {
    "source": "LIVEFOOT",
-   "ok": false,
-   "error": "TimeoutError: The read operation timed out"
+   "ok": true,
+   "items": 0,
+   "new": 0
   },
   {
    "source": "LENSOIS",
