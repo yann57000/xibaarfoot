@@ -1,11 +1,11 @@
 {
- "run": "2026-12-17T22:11:02+00:00",
+ "run": "2026-12-17T22:18:37+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
    "ok": true,
    "items": 20,
-   "new": 0
+   "new": 1
   },
   {
    "source": "DSPORTS",
@@ -116,15 +116,13 @@
   },
   {
    "source": "REWMI",
-   "ok": true,
-   "items": 10,
-   "new": 0
+   "ok": false,
+   "error": "URLError: <urlopen error timed out>"
   },
   {
    "source": "DAKARMATIN",
-   "ok": true,
-   "items": 10,
-   "new": 0
+   "ok": false,
+   "error": "URLError: <urlopen error timed out>"
   },
   {
    "source": "NDARINFO",
@@ -146,9 +144,8 @@
   },
   {
    "source": "ALLAFRICA",
-   "ok": true,
-   "items": 30,
-   "new": 0
+   "ok": false,
+   "error": "URLError: <urlopen error [Errno 111] Connection refused>"
   },
   {
    "source": "AFRIK-FOOT",
@@ -159,7 +156,7 @@
   {
    "source": "FOOT MERCATO",
    "ok": true,
-   "items": 48,
+   "items": 49,
    "new": 0
   },
   {
