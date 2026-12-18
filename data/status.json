@@ -1,15 +1,17 @@
 {
- "run": "2026-12-18T02:50:56+00:00",
+ "run": "2026-12-18T03:01:29+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
-   "ok": false,
-   "error": "HTTPError: HTTP Error 403: Forbidden"
+   "ok": true,
+   "items": 20,
+   "new": 0
   },
   {
    "source": "DSPORTS",
-   "ok": false,
-   "error": "HTTPError: HTTP Error 503: Service Temporarily Unavailable"
+   "ok": true,
+   "items": 20,
+   "new": 0
   },
   {
    "source": "SUNUSPORT",
@@ -19,9 +21,8 @@
   },
   {
    "source": "GALSENFOOT",
-   "ok": true,
-   "items": 10,
-   "new": 1
+   "ok": false,
+   "error": "URLError: <urlopen error timed out>"
   },
   {
    "source": "SPORT221",
@@ -137,8 +138,9 @@
   },
   {
    "source": "ACTUSEN",
-   "ok": false,
-   "error": "HTTPError: HTTP Error 503: Service Temporarily Unavailable"
+   "ok": true,
+   "items": 10,
+   "new": 0
   },
   {
    "source": "ALLAFRICA",
@@ -209,7 +211,7 @@
   {
    "source": "BUT!",
    "ok": true,
-   "items": 0,
+   "items": 20,
    "new": 0
   },
   {
