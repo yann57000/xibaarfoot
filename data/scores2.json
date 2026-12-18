@@ -12,9 +12,19 @@
 },
 {
 "comp": "Ligue 2 SN · J10",
-"date": "2026-12-20T16:30",
+"date": "2026-12-20T17:00",
 "home": "Sonacos",
 "away": "UCST Port",
+"status": "scheduled",
+"minute": "",
+"goals": [],
+"score": ""
+},
+{
+"comp": "Ligue 2 SN · J10",
+"date": "2026-12-20T16:30",
+"home": "Teranga SC",
+"away": "Oslo FA",
 "status": "scheduled",
 "minute": "",
 "goals": [],
@@ -33,6 +43,16 @@
 {
 "comp": "Ligue 2 SN · J10",
 "date": "2026-12-20T16:30",
+"home": "AS Kaffrine",
+"away": "ASC Saloum",
+"status": "scheduled",
+"minute": "",
+"goals": [],
+"score": ""
+},
+{
+"comp": "Ligue 2 SN · J10",
+"date": "2026-12-20T16:30",
 "home": "Dakar FC",
 "away": "Guelwaars FC",
 "status": "scheduled",
@@ -43,38 +63,18 @@
 {
 "comp": "Ligue 2 SN · J10",
 "date": "2026-12-19T16:30",
-"home": "NGB",
-"away": "Jamono Fatick",
-"status": "scheduled",
-"minute": "",
-"goals": [],
-"score": ""
-},
-{
-"comp": "Ligue 2 SN · J10",
-"date": "2026-12-19T16:30",
-"home": "Teranga SC",
-"away": "Oslo FA",
-"status": "scheduled",
-"minute": "",
-"goals": [],
-"score": ""
-},
-{
-"comp": "Ligue 2 SN · J10",
-"date": "2026-12-19T16:30",
-"home": "AS Kaffrine",
-"away": "ASC Saloum",
-"status": "scheduled",
-"minute": "",
-"goals": [],
-"score": ""
-},
-{
-"comp": "Ligue 2 SN · J10",
-"date": "2026-12-19T16:30",
 "home": "AS Bambey",
 "away": "ASC Cambérène",
+"status": "scheduled",
+"minute": "",
+"goals": [],
+"score": ""
+},
+{
+"comp": "Ligue 2 SN · J10",
+"date": "2026-12-18T16:30",
+"home": "NGB",
+"away": "Jamono Fatick",
 "status": "scheduled",
 "minute": "",
 "goals": [],
@@ -1715,5 +1715,5 @@
 3
 ]
 ],
-"fetched": "2026-12-18T17:53:45+00:00"
+"fetched": "2026-12-18T18:01:59+00:00"
 }
