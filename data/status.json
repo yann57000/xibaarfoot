@@ -1,5 +1,5 @@
 {
- "run": "2026-12-18T23:50:51+00:00",
+ "run": "2026-12-18T23:54:59+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -83,7 +83,7 @@
    "source": "PRESSAFRIK",
    "ok": true,
    "items": 20,
-   "new": 1
+   "new": 0
   },
   {
    "source": "SENEPLUS",
@@ -149,7 +149,7 @@
    "source": "ALLAFRICA",
    "ok": true,
    "items": 30,
-   "new": 1
+   "new": 0
   },
   {
    "source": "AFRIK-FOOT",
