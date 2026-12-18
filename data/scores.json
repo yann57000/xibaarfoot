@@ -1,10 +1,200 @@
 {
 "matches": [
 {
+"comp": "Ligue 1 SN · J14",
+"date": "2027-01-16T16:30",
+"home": "Dakar Sacré-Cœur",
+"away": "Teungueth FC",
+"status": "scheduled",
+"minute": "",
+"goals": [],
+"score": ""
+},
+{
+"comp": "Ligue 1 SN · J14",
+"date": "2027-01-16T16:30",
+"home": "Diambars",
+"away": "Wallydaan",
+"status": "scheduled",
+"minute": "",
+"goals": [],
+"score": ""
+},
+{
+"comp": "Ligue 1 SN · J14",
+"date": "2027-01-16T16:30",
+"home": "Linguère",
+"away": "HLM Dakar",
+"status": "scheduled",
+"minute": "",
+"goals": [],
+"score": ""
+},
+{
+"comp": "Ligue 1 SN · J14",
+"date": "2027-01-16T16:00",
+"home": "Génération Foot",
+"away": "Essamaye",
+"status": "scheduled",
+"minute": "",
+"goals": [],
+"score": ""
+},
+{
+"comp": "Ligue 1 SN · J13",
+"date": "2027-01-10T16:30",
+"home": "US Ouakam",
+"away": "Dakar Sacré-Cœur",
+"status": "scheduled",
+"minute": "",
+"goals": [],
+"score": ""
+},
+{
+"comp": "Ligue 1 SN · J13",
+"date": "2027-01-10T16:30",
+"home": "Stade de Mbour",
+"away": "Linguère",
+"status": "scheduled",
+"minute": "",
+"goals": [],
+"score": ""
+},
+{
+"comp": "Ligue 1 SN · J13",
+"date": "2027-01-10T16:30",
+"home": "Teungueth FC",
+"away": "Guédiawaye FC",
+"status": "scheduled",
+"minute": "",
+"goals": [],
+"score": ""
+},
+{
+"comp": "Ligue 1 SN · J13",
+"date": "2027-01-10T16:30",
+"home": "Casa Sports",
+"away": "AS Pikine",
+"status": "scheduled",
+"minute": "",
+"goals": [],
+"score": ""
+},
+{
+"comp": "Ligue 1 SN · J13",
+"date": "2027-01-10T16:30",
+"home": "Jaraaf",
+"away": "HLM Dakar",
+"status": "scheduled",
+"minute": "",
+"goals": [],
+"score": ""
+},
+{
+"comp": "Ligue 1 SN · J13",
+"date": "2027-01-09T17:00",
+"home": "Wallydaan",
+"away": "Essamaye",
+"status": "scheduled",
+"minute": "",
+"goals": [],
+"score": ""
+},
+{
+"comp": "Ligue 1 SN · J13",
+"date": "2027-01-09T16:30",
+"home": "Diambars",
+"away": "Génération Foot",
+"status": "scheduled",
+"minute": "",
+"goals": [],
+"score": ""
+},
+{
+"comp": "Ligue 1 SN · J13",
+"date": "2027-01-09T16:30",
+"home": "US Gorée",
+"away": "AJEL Rufisque",
+"status": "scheduled",
+"minute": "",
+"goals": [],
+"score": ""
+},
+{
+"comp": "Ligue 1 SN · J12",
+"date": "2027-01-03T16:30",
+"home": "Linguère",
+"away": "Wallydaan",
+"status": "scheduled",
+"minute": "",
+"goals": [],
+"score": ""
+},
+{
+"comp": "Ligue 1 SN · J12",
+"date": "2027-01-03T16:30",
+"home": "HLM Dakar",
+"away": "AJEL Rufisque",
+"status": "scheduled",
+"minute": "",
+"goals": [],
+"score": ""
+},
+{
+"comp": "Ligue 1 SN · J12",
+"date": "2027-01-03T16:30",
+"home": "Teungueth FC",
+"away": "Casa Sports",
+"status": "scheduled",
+"minute": "",
+"goals": [],
+"score": ""
+},
+{
+"comp": "Ligue 1 SN · J12",
+"date": "2027-01-02T16:30",
+"home": "Essamaye",
+"away": "Jaraaf",
+"status": "scheduled",
+"minute": "",
+"goals": [],
+"score": ""
+},
+{
+"comp": "Ligue 1 SN · J12",
+"date": "2027-01-02T16:30",
+"home": "Dakar Sacré-Cœur",
+"away": "Stade de Mbour",
+"status": "scheduled",
+"minute": "",
+"goals": [],
+"score": ""
+},
+{
 "comp": "Ligue 1 SN · J12",
 "date": "2027-01-02T16:30",
 "home": "AS Pikine",
 "away": "Diambars",
+"status": "scheduled",
+"minute": "",
+"goals": [],
+"score": ""
+},
+{
+"comp": "Ligue 1 SN · J12",
+"date": "2027-01-02T16:30",
+"home": "Guédiawaye FC",
+"away": "US Ouakam",
+"status": "scheduled",
+"minute": "",
+"goals": [],
+"score": ""
+},
+{
+"comp": "Ligue 1 SN · J12",
+"date": "2027-01-02T16:00",
+"home": "Génération Foot",
+"away": "US Gorée",
 "status": "scheduled",
 "minute": "",
 "goals": [],
@@ -1691,5 +1881,5 @@
 2
 ]
 ],
-"fetched": "2026-12-18T18:21:39+00:00"
+"fetched": "2026-12-18T18:31:13+00:00"
 }
