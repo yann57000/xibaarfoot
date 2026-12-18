@@ -1,10 +1,60 @@
 {
 "matches": [
 {
+"comp": "Ligue 2 SN · J12",
+"date": "2027-01-02T16:30",
+"home": "AS Douanes",
+"away": "Guelwaars FC",
+"status": "scheduled",
+"minute": "",
+"goals": [],
+"score": ""
+},
+{
+"comp": "Ligue 2 SN · J12",
+"date": "2027-01-02T16:30",
+"home": "AS Bambey",
+"away": "Sonacos",
+"status": "scheduled",
+"minute": "",
+"goals": [],
+"score": ""
+},
+{
 "comp": "Ligue 2 SN · J11",
 "date": "2026-12-28T16:30",
 "home": "ASC Cambérène",
 "away": "Dakar FC",
+"status": "scheduled",
+"minute": "",
+"goals": [],
+"score": ""
+},
+{
+"comp": "Ligue 2 SN · J11",
+"date": "2026-12-27T16:30",
+"home": "Amitié FC",
+"away": "ASC Saloum",
+"status": "scheduled",
+"minute": "",
+"goals": [],
+"score": ""
+},
+{
+"comp": "Ligue 2 SN · J11",
+"date": "2026-12-27T16:30",
+"home": "Sonacos",
+"away": "AS Douanes",
+"status": "scheduled",
+"minute": "",
+"goals": [],
+"score": ""
+},
+{
+"comp": "Ligue 2 SN · J11",
+"date": "2026-12-27T16:30",
+"home": "Jamono Fatick",
+"away": "AS Bambey",
 "status": "scheduled",
 "minute": "",
 "goals": [],
@@ -1765,5 +1815,5 @@
 3
 ]
 ],
-"fetched": "2026-12-18T18:31:13+00:00"
+"fetched": "2026-12-18T18:34:01+00:00"
 }

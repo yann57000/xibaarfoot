@@ -2,6 +2,46 @@
 "matches": [
 {
 "comp": "Ligue 1 SN · J14",
+"date": "2027-01-17T16:30",
+"home": "AS Pikine",
+"away": "Jaraaf",
+"status": "scheduled",
+"minute": "",
+"goals": [],
+"score": ""
+},
+{
+"comp": "Ligue 1 SN · J14",
+"date": "2027-01-17T16:30",
+"home": "Casa Sports",
+"away": "US Ouakam",
+"status": "scheduled",
+"minute": "",
+"goals": [],
+"score": ""
+},
+{
+"comp": "Ligue 1 SN · J14",
+"date": "2027-01-17T16:30",
+"home": "Stade de Mbour",
+"away": "US Gorée",
+"status": "scheduled",
+"minute": "",
+"goals": [],
+"score": ""
+},
+{
+"comp": "Ligue 1 SN · J14",
+"date": "2027-01-16T16:30",
+"home": "AJEL Rufisque",
+"away": "Guédiawaye FC",
+"status": "scheduled",
+"minute": "",
+"goals": [],
+"score": ""
+},
+{
+"comp": "Ligue 1 SN · J14",
 "date": "2027-01-16T16:30",
 "home": "Dakar Sacré-Cœur",
 "away": "Teungueth FC",
@@ -1881,5 +1921,5 @@
 2
 ]
 ],
-"fetched": "2026-12-18T18:31:13+00:00"
+"fetched": "2026-12-18T18:34:01+00:00"
 }

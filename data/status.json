@@ -1,5 +1,5 @@
 {
- "run": "2026-12-18T18:31:13+00:00",
+ "run": "2026-12-18T18:34:01+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -250,7 +250,7 @@
   {
    "source": "SCORE.SN (scores)",
    "ok": true,
-   "items": 108,
+   "items": 112,
    "new": 0
   },
   {

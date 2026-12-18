@@ -2,6 +2,56 @@
 "Ligue 2": {
 "matches": [
 {
+"comp": "L2 SN · J11",
+"date": "2026-12-28T16:30",
+"home": "ASC Cambérène",
+"away": "Dakar FC",
+"status": "scheduled",
+"minute": "",
+"goals": [],
+"score": ""
+},
+{
+"comp": "L2 SN · J11",
+"date": "2026-12-26T16:30",
+"home": "Oslo FA",
+"away": "AS Kaffrine",
+"status": "scheduled",
+"minute": "",
+"goals": [],
+"score": ""
+},
+{
+"comp": "L2 SN · J11",
+"date": "2026-12-26T16:30",
+"home": "DUC",
+"away": "NGB",
+"status": "scheduled",
+"minute": "",
+"goals": [],
+"score": ""
+},
+{
+"comp": "L2 SN · J11",
+"date": "2026-12-26T16:30",
+"home": "UCST Port",
+"away": "ASFA",
+"status": "scheduled",
+"minute": "",
+"goals": [],
+"score": ""
+},
+{
+"comp": "L2 SN · J11",
+"date": "2026-12-26T16:30",
+"home": "Guelwaars FC",
+"away": "Teranga SC",
+"status": "scheduled",
+"minute": "",
+"goals": [],
+"score": ""
+},
+{
 "comp": "L2 SN · J10",
 "date": "2026-12-21T16:30",
 "home": "ASFA",
@@ -1716,6 +1766,6 @@
 3
 ]
 ],
-"fetched": "2026-12-18T18:31:13+00:00"
+"fetched": "2026-12-18T18:34:01+00:00"
 }
 }
