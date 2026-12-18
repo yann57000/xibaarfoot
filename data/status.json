@@ -1,5 +1,5 @@
 {
- "run": "2026-12-18T00:35:05+00:00",
+ "run": "2026-12-18T00:40:42+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -51,8 +51,9 @@
   },
   {
    "source": "XALIMA",
-   "ok": false,
-   "error": "HTTPError: HTTP Error 403: Forbidden"
+   "ok": true,
+   "items": 10,
+   "new": 0
   },
   {
    "source": "LE SOLEIL",
@@ -158,8 +159,9 @@
   },
   {
    "source": "FOOT MERCATO",
-   "ok": false,
-   "error": "HTTPError: HTTP Error 429: Too Many Requests"
+   "ok": true,
+   "items": 49,
+   "new": 0
   },
   {
    "source": "RFI",
