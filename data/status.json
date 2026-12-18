@@ -1,5 +1,5 @@
 {
- "run": "2026-12-18T13:30:59+00:00",
+ "run": "2026-12-18T13:40:50+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -21,9 +21,8 @@
   },
   {
    "source": "GALSENFOOT",
-   "ok": true,
-   "items": 10,
-   "new": 1
+   "ok": false,
+   "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
    "source": "SPORT221",
