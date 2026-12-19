@@ -1,5 +1,5 @@
 {
- "run": "2026-12-19T18:20:54+00:00",
+ "run": "2026-12-19T18:31:23+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -27,9 +27,8 @@
   },
   {
    "source": "SPORT221",
-   "ok": true,
-   "items": 5,
-   "new": 2
+   "ok": false,
+   "error": "TimeoutError: The read operation timed out"
   },
   {
    "source": "SENEGO",
@@ -46,14 +45,13 @@
   {
    "source": "DAKARACTU",
    "ok": true,
-   "items": 20,
+   "items": 0,
    "new": 0
   },
   {
    "source": "XALIMA",
-   "ok": true,
-   "items": 10,
-   "new": 0
+   "ok": false,
+   "error": "HTTPError: HTTP Error 403: Forbidden"
   },
   {
    "source": "LE SOLEIL",
@@ -82,7 +80,7 @@
   {
    "source": "PRESSAFRIK",
    "ok": true,
-   "items": 20,
+   "items": 0,
    "new": 0
   },
   {
@@ -112,32 +110,28 @@
   {
    "source": "LERAL",
    "ok": true,
-   "items": 20,
+   "items": 0,
    "new": 0
   },
   {
    "source": "REWMI",
-   "ok": true,
-   "items": 10,
-   "new": 0
+   "ok": false,
+   "error": "URLError: <urlopen error timed out>"
   },
   {
    "source": "DAKARMATIN",
-   "ok": true,
-   "items": 10,
-   "new": 0
+   "ok": false,
+   "error": "URLError: <urlopen error timed out>"
   },
   {
    "source": "NDARINFO",
-   "ok": true,
-   "items": 20,
-   "new": 0
+   "ok": false,
+   "error": "TimeoutError: The read operation timed out"
   },
   {
    "source": "THIESINFO",
-   "ok": true,
-   "items": 20,
-   "new": 0
+   "ok": false,
+   "error": "TimeoutError: The read operation timed out"
   },
   {
    "source": "ACTUSEN",
@@ -147,9 +141,8 @@
   },
   {
    "source": "ALLAFRICA",
-   "ok": true,
-   "items": 30,
-   "new": 0
+   "ok": false,
+   "error": "URLError: <urlopen error [Errno 111] Connection refused>"
   },
   {
    "source": "AFRIK-FOOT",
@@ -214,7 +207,7 @@
   {
    "source": "BUT!",
    "ok": true,
-   "items": 20,
+   "items": 0,
    "new": 0
   },
   {
