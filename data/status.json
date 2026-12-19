@@ -1,5 +1,5 @@
 {
- "run": "2026-12-19T06:40:39+00:00",
+ "run": "2026-12-19T06:51:00+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -93,9 +93,8 @@
   },
   {
    "source": "LE QUOTIDIEN",
-   "ok": true,
-   "items": 10,
-   "new": 0
+   "ok": false,
+   "error": "HTTPError: HTTP Error 403: Forbidden"
   },
   {
    "source": "EMEDIA",
@@ -117,15 +116,13 @@
   },
   {
    "source": "REWMI",
-   "ok": true,
-   "items": 10,
-   "new": 0
+   "ok": false,
+   "error": "URLError: <urlopen error timed out>"
   },
   {
    "source": "DAKARMATIN",
-   "ok": true,
-   "items": 10,
-   "new": 0
+   "ok": false,
+   "error": "URLError: <urlopen error timed out>"
   },
   {
    "source": "NDARINFO",
@@ -147,9 +144,8 @@
   },
   {
    "source": "ALLAFRICA",
-   "ok": true,
-   "items": 30,
-   "new": 0
+   "ok": false,
+   "error": "URLError: <urlopen error [Errno 111] Connection refused>"
   },
   {
    "source": "AFRIK-FOOT",
@@ -214,7 +210,7 @@
   {
    "source": "BUT!",
    "ok": true,
-   "items": 20,
+   "items": 0,
    "new": 0
   },
   {
