@@ -385,20 +385,62 @@
 "date": "2026-12-19T17:00",
 "home": "Dakar Sacré-Cœur",
 "away": "Wallydaan",
-"status": "scheduled",
+"status": "completed",
 "minute": "",
-"goals": [],
-"score": ""
+"goals": [
+[
+"6'",
+"Wallydaan",
+"Mouhamed Tamba"
+],
+[
+"72'",
+"Wallydaan",
+"Mouhamadou Goudiaby"
+],
+[
+"82'",
+"Dakar Sacré-Cœur",
+"Mouhamed Sall"
+],
+[
+"97'",
+"Dakar Sacré-Cœur",
+"Saliou Junior Diop Mariko"
+]
+],
+"score": "2 – 2"
 },
 {
 "comp": "Ligue 1 SN · J10",
 "date": "2026-12-19T16:30",
 "home": "Linguère",
 "away": "AJEL Rufisque",
-"status": "scheduled",
+"status": "completed",
 "minute": "",
-"goals": [],
-"score": ""
+"goals": [
+[
+"47'",
+"AJEL Rufisque",
+"Sekou Diedhiou"
+],
+[
+"62'",
+"Linguère",
+"Elhadji Ousseynou Ly"
+],
+[
+"70'",
+"AJEL Rufisque",
+"Sekou Diedhiou"
+],
+[
+"85'",
+"AJEL Rufisque",
+"Sekou Diedhiou"
+]
+],
+"score": "1 – 3"
 },
 {
 "comp": "Ligue 1 SN · J9",
@@ -1779,6 +1821,12 @@
 6
 ],
 [
+"AJEL Rufisque",
+10,
+17,
+3
+],
+[
 "Diambars",
 9,
 16,
@@ -1803,15 +1851,9 @@
 2
 ],
 [
-"AJEL Rufisque",
-9,
-14,
-1
-],
-[
 "Wallydaan",
-9,
-13,
+10,
+14,
 3
 ],
 [
@@ -1827,15 +1869,15 @@
 -1
 ],
 [
-"Essamaye",
-9,
+"Dakar Sacré-Cœur",
+10,
 12,
 1
 ],
 [
-"Dakar Sacré-Cœur",
+"Essamaye",
 9,
-11,
+12,
 1
 ],
 [
@@ -1846,9 +1888,9 @@
 ],
 [
 "Linguère",
-9,
+10,
 8,
--4
+-6
 ],
 [
 "US Ouakam",
@@ -1871,13 +1913,13 @@
 ],
 "scorers": [
 [
-"Pape Cheikh Badiane",
-"US Gorée",
-4
-],
-[
 "Mouhamadou Goudiaby",
 "Wallydaan",
+5
+],
+[
+"Pape Cheikh Badiane",
+"US Gorée",
 4
 ],
 [
@@ -1889,6 +1931,21 @@
 "Cheikh Cherif Gueye",
 "Diambars",
 4
+],
+[
+"Mouhamed Tamba",
+"Wallydaan",
+3
+],
+[
+"Mouhamed Sall",
+"Dakar Sacré-Cœur",
+3
+],
+[
+"Sekou Diedhiou",
+"AJEL Rufisque",
+3
 ],
 [
 "Amady Ba Niamadio",
@@ -1904,22 +1961,7 @@
 "Alioune Diop Dieng",
 "Génération Foot",
 3
-],
-[
-"Abdou Manga",
-"Guédiawaye FC",
-3
-],
-[
-"Ibrahima Dione",
-"HLM Dakar",
-3
-],
-[
-"Baye Meissa Ndoye",
-"AJEL Rufisque",
-2
 ]
 ],
-"fetched": "2026-12-19T21:55:08+00:00"
+"fetched": "2026-12-19T22:01:14+00:00"
 }
