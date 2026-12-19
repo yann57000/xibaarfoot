@@ -1,5 +1,5 @@
 {
-"ts": "2026-12-18T10:41:16+00:00",
+"ts": "2026-12-19T10:50:56+00:00",
 "clubs": {
 "Mikayil Faye": "Barcelone B",
 "Adama Boiro": "West Ham United",
@@ -14,17 +14,17 @@
 "Krépin Diatta": "Watford",
 "Moussa Niakhaté": "Lyon",
 "Ismaïla Sarr": "Crystal Palace",
-"Mbaye Diagne": "Galatasaray SK",
-"Mory Diaw": "Clube Desportivo de Mafra",
-"Amara Diouf": "Fenerbahçe Istanbul",
-"Abdou Diallo": "Abha Club",
-"Iliman Ndiaye": "Manchester City",
 "Abdallah Sima": "SK Slavia Prague",
 "Formose Mendy": "Adana Demirspor",
 "Abdoulaye Seck": "RSC Anderlecht",
 "Habib Diallo": "Metz",
 "Kalidou Koulibaly": "Al-Hilal",
-"Yehvann Diouf": "Stade de Reims"
+"Yehvann Diouf": "Stade de Reims",
+"Mbaye Diagne": "Galatasaray SK",
+"Mory Diaw": "Clube Desportivo de Mafra",
+"Amara Diouf": "Fenerbahçe Istanbul",
+"Abdou Diallo": "Abha Club",
+"Iliman Ndiaye": "Manchester City"
 },
 "since": {
 "Mikayil Faye": "2023-01-01",
@@ -40,16 +40,16 @@
 "Krépin Diatta": "2026-01-01",
 "Moussa Niakhaté": "2024-07-04",
 "Ismaïla Sarr": "2024-08-01",
-"Mbaye Diagne": "2019-01-01",
-"Mory Diaw": "2015-01-01",
-"Amara Diouf": "2026-01-01",
-"Abdou Diallo": "2026-07-01",
-"Iliman Ndiaye": "2026-09-01",
 "Abdallah Sima": "2020-01-01",
 "Formose Mendy": "2016-01-01",
 "Abdoulaye Seck": "2012-01-01",
 "Habib Diallo": "2014-01-01",
 "Kalidou Koulibaly": "2023-06-25",
-"Yehvann Diouf": "2019-01-01"
+"Yehvann Diouf": "2019-01-01",
+"Mbaye Diagne": "2019-01-01",
+"Mory Diaw": "2015-01-01",
+"Amara Diouf": "2026-01-01",
+"Abdou Diallo": "2026-07-01",
+"Iliman Ndiaye": "2026-09-01"
 }
 }
