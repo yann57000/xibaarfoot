@@ -1,11 +1,11 @@
 {
- "run": "2026-12-19T19:20:57+00:00",
+ "run": "2026-12-19T19:27:48+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
    "ok": true,
    "items": 20,
-   "new": 1
+   "new": 0
   },
   {
    "source": "DSPORTS",
@@ -28,8 +28,8 @@
   {
    "source": "SPORT221",
    "ok": true,
-   "items": 0,
-   "new": 0
+   "items": 5,
+   "new": 2
   },
   {
    "source": "SENEGO",
@@ -130,13 +130,13 @@
   {
    "source": "NDARINFO",
    "ok": true,
-   "items": 0,
+   "items": 20,
    "new": 0
   },
   {
    "source": "THIESINFO",
    "ok": true,
-   "items": 0,
+   "items": 20,
    "new": 0
   },
   {
