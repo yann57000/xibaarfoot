@@ -1,17 +1,16 @@
 {
- "run": "2026-12-19T14:10:59+00:00",
+ "run": "2026-12-19T14:21:22+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
    "ok": true,
    "items": 20,
-   "new": 1
+   "new": 0
   },
   {
    "source": "DSPORTS",
-   "ok": true,
-   "items": 20,
-   "new": 0
+   "ok": false,
+   "error": "HTTPError: HTTP Error 503: Service Temporarily Unavailable"
   },
   {
    "source": "SUNUSPORT",
@@ -139,9 +138,8 @@
   },
   {
    "source": "ACTUSEN",
-   "ok": true,
-   "items": 10,
-   "new": 0
+   "ok": false,
+   "error": "HTTPError: HTTP Error 503: Service Temporarily Unavailable"
   },
   {
    "source": "ALLAFRICA",
@@ -212,7 +210,7 @@
   {
    "source": "BUT!",
    "ok": true,
-   "items": 20,
+   "items": 0,
    "new": 0
   },
   {
