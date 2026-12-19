@@ -1,5 +1,5 @@
 {
- "run": "2026-12-19T11:30:52+00:00",
+ "run": "2026-12-19T11:37:35+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -29,7 +29,7 @@
    "source": "SPORT221",
    "ok": true,
    "items": 5,
-   "new": 3
+   "new": 4
   },
   {
    "source": "SENEGO",
