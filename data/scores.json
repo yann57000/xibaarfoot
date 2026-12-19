@@ -345,10 +345,26 @@
 "date": "2026-12-20T16:30",
 "home": "HLM Dakar",
 "away": "Génération Foot",
-"status": "scheduled",
+"status": "completed",
 "minute": "",
-"goals": [],
-"score": ""
+"goals": [
+[
+"52'",
+"Génération Foot",
+"Alioune Diop Dieng"
+],
+[
+"58'",
+"HLM Dakar",
+"Maheri Touré"
+],
+[
+"62'",
+"Génération Foot",
+"Mamoudou Coulibaly"
+]
+],
+"score": "1 – 2"
 },
 {
 "comp": "Ligue 1 SN · J10",
@@ -1815,6 +1831,12 @@
 ],
 "table": [
 [
+"Génération Foot",
+10,
+18,
+6
+],
+[
 "US Gorée",
 9,
 18,
@@ -1839,16 +1861,10 @@
 4
 ],
 [
-"Génération Foot",
-9,
-15,
-5
-],
-[
 "HLM Dakar",
-9,
+10,
 15,
-2
+1
 ],
 [
 "Wallydaan",
@@ -1918,6 +1934,11 @@
 5
 ],
 [
+"Alioune Diop Dieng",
+"Génération Foot",
+4
+],
+[
 "Pape Cheikh Badiane",
 "US Gorée",
 4
@@ -1956,12 +1977,7 @@
 "Mamadou Diop",
 "Linguère",
 3
-],
-[
-"Alioune Diop Dieng",
-"Génération Foot",
-3
 ]
 ],
-"fetched": "2026-12-19T22:01:14+00:00"
+"fetched": "2026-12-19T22:10:55+00:00"
 }
