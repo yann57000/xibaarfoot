@@ -345,10 +345,26 @@
 "date": "2026-12-20T16:30",
 "home": "Teranga SC",
 "away": "Oslo FA",
-"status": "scheduled",
+"status": "completed",
 "minute": "",
-"goals": [],
-"score": ""
+"goals": [
+[
+"11'",
+"Teranga SC",
+"Joueur 18 LUSITANA"
+],
+[
+"38'",
+"Teranga SC",
+"Tidiane Ndiaye"
+],
+[
+"51'",
+"Oslo FA",
+"Thierno Samba Sarr"
+]
+],
+"score": "2 – 1"
 },
 {
 "comp": "Ligue 2 SN · J10",
@@ -1964,28 +1980,28 @@
 -1
 ],
 [
+"Teranga SC",
+10,
+11,
+-4
+],
+[
 "DUC",
 9,
 8,
 -2
 ],
 [
-"Teranga SC",
-9,
-8,
--5
-],
-[
-"Oslo FA",
-9,
-8,
--6
-],
-[
 "NGB",
 10,
 8,
 -6
+],
+[
+"Oslo FA",
+10,
+8,
+-7
 ],
 [
 "AS Kaffrine",
@@ -2004,6 +2020,11 @@
 "Mamour Diop",
 "Jamono Fatick",
 5
+],
+[
+"Thierno Samba Sarr",
+"Oslo FA",
+4
 ],
 [
 "Mansour Camara",
@@ -2039,12 +2060,7 @@
 "Souleymane V Camara",
 "Amitié FC",
 3
-],
-[
-"Folomo Beavogui",
-"ASC Saloum",
-3
 ]
 ],
-"fetched": "2026-12-19T21:50:55+00:00"
+"fetched": "2026-12-19T21:55:08+00:00"
 }
