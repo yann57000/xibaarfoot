@@ -386,10 +386,10 @@
 "date": "2026-12-19T16:30",
 "home": "AS Bambey",
 "away": "ASC Cambérène",
-"status": "scheduled",
+"status": "completed",
 "minute": "",
 "goals": [],
-"score": ""
+"score": "0 – 0"
 },
 {
 "comp": "L2 SN · J10",
@@ -1912,8 +1912,8 @@
 ],
 [
 "AS Bambey",
-9,
-18,
+10,
+19,
 5
 ],
 [
@@ -1936,8 +1936,8 @@
 ],
 [
 "ASC Cambérène",
-9,
-13,
+10,
+14,
 1
 ],
 [
@@ -2047,6 +2047,6 @@
 3
 ]
 ],
-"fetched": "2026-12-19T21:40:50+00:00"
+"fetched": "2026-12-19T21:50:55+00:00"
 }
 }
