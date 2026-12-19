@@ -1,11 +1,11 @@
 {
- "run": "2026-12-19T11:20:43+00:00",
+ "run": "2026-12-19T11:30:52+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
    "ok": true,
    "items": 20,
-   "new": 1
+   "new": 0
   },
   {
    "source": "DSPORTS",
@@ -29,7 +29,7 @@
    "source": "SPORT221",
    "ok": true,
    "items": 5,
-   "new": 2
+   "new": 3
   },
   {
    "source": "SENEGO",
