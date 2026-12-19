@@ -1,5 +1,5 @@
 {
- "run": "2026-12-19T22:51:29+00:00",
+ "run": "2026-12-19T22:55:32+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -103,9 +103,8 @@
   },
   {
    "source": "KEWOULO",
-   "ok": true,
-   "items": 10,
-   "new": 0
+   "ok": false,
+   "error": "URLError: <urlopen error [Errno 104] Connection reset by peer>"
   },
   {
    "source": "LERAL",
@@ -202,9 +201,8 @@
   },
   {
    "source": "LE 10 SPORT",
-   "ok": true,
-   "items": 20,
-   "new": 0
+   "ok": false,
+   "error": "URLError: <urlopen error [Errno 104] Connection reset by peer>"
   },
   {
    "source": "BUT!",
