@@ -1,5 +1,5 @@
 {
- "run": "2026-12-20T19:31:07+00:00",
+ "run": "2026-12-20T19:40:53+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -11,7 +11,7 @@
    "source": "DSPORTS",
    "ok": true,
    "items": 20,
-   "new": 2
+   "new": 0
   },
   {
    "source": "SUNUSPORT",
@@ -80,8 +80,9 @@
   },
   {
    "source": "PRESSAFRIK",
-   "ok": false,
-   "error": "TimeoutError: The read operation timed out"
+   "ok": true,
+   "items": 20,
+   "new": 0
   },
   {
    "source": "SENEPLUS",
@@ -109,20 +110,19 @@
   },
   {
    "source": "LERAL",
-   "ok": false,
-   "error": "TimeoutError: The read operation timed out"
+   "ok": true,
+   "items": 20,
+   "new": 0
   },
   {
    "source": "REWMI",
-   "ok": true,
-   "items": 10,
-   "new": 0
+   "ok": false,
+   "error": "URLError: <urlopen error timed out>"
   },
   {
    "source": "DAKARMATIN",
-   "ok": true,
-   "items": 10,
-   "new": 0
+   "ok": false,
+   "error": "URLError: <urlopen error timed out>"
   },
   {
    "source": "NDARINFO",
@@ -211,7 +211,7 @@
   {
    "source": "BUT!",
    "ok": true,
-   "items": 20,
+   "items": 0,
    "new": 0
   },
   {
