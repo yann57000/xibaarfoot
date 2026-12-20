@@ -1,5 +1,5 @@
 {
- "run": "2026-12-20T20:01:18+00:00",
+ "run": "2026-12-20T20:11:01+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -52,7 +52,7 @@
   {
    "source": "XALIMA",
    "ok": false,
-   "error": "TimeoutError: The read operation timed out"
+   "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
    "source": "LE SOLEIL",
