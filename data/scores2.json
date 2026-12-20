@@ -335,10 +335,26 @@
 "date": "2026-12-20T17:00",
 "home": "Sonacos",
 "away": "UCST Port",
-"status": "scheduled",
+"status": "completed",
 "minute": "",
-"goals": [],
-"score": ""
+"goals": [
+[
+"32'",
+"Sonacos",
+"Bernard Modiane Thiaw"
+],
+[
+"63'",
+"Sonacos",
+"Bernard Modiane Thiaw"
+],
+[
+"77'",
+"UCST Port",
+"Souleymane Baïlo Diallo"
+]
+],
+"score": "2 – 1"
 },
 {
 "comp": "Ligue 2 SN · J10",
@@ -371,30 +387,53 @@
 "date": "2026-12-20T16:30",
 "home": "AS Douanes",
 "away": "DUC",
-"status": "scheduled",
+"status": "completed",
 "minute": "",
-"goals": [],
-"score": ""
+"goals": [
+[
+"26'",
+"AS Douanes",
+"Modou Biram Ndiaye"
+],
+[
+"75'",
+"DUC",
+"Keba D. Diemé"
+]
+],
+"score": "1 – 1"
 },
 {
 "comp": "Ligue 2 SN · J10",
 "date": "2026-12-20T16:30",
 "home": "AS Kaffrine",
 "away": "ASC Saloum",
-"status": "scheduled",
+"status": "completed",
 "minute": "",
-"goals": [],
-"score": ""
+"goals": [
+[
+"1'",
+"ASC Saloum",
+"Folomo Beavogui"
+]
+],
+"score": "0 – 1"
 },
 {
 "comp": "Ligue 2 SN · J10",
 "date": "2026-12-20T16:30",
 "home": "Dakar FC",
 "away": "Guelwaars FC",
-"status": "scheduled",
+"status": "completed",
 "minute": "",
-"goals": [],
-"score": ""
+"goals": [
+[
+"47'",
+"Guelwaars FC",
+"Magueye Niang"
+]
+],
+"score": "0 – 1"
 },
 {
 "comp": "Ligue 2 SN · J10",
@@ -1920,10 +1959,10 @@
 11
 ],
 [
-"UCST Port",
-9,
-19,
-5
+"Guelwaars FC",
+10,
+21,
+6
 ],
 [
 "AS Bambey",
@@ -1932,22 +1971,28 @@
 5
 ],
 [
-"Guelwaars FC",
-9,
-18,
-5
-],
-[
-"AS Douanes",
-9,
-15,
+"UCST Port",
+10,
+19,
 4
 ],
 [
 "Sonacos",
-9,
-15,
-0
+10,
+18,
+1
+],
+[
+"AS Douanes",
+10,
+16,
+4
+],
+[
+"ASC Saloum",
+10,
+14,
+1
 ],
 [
 "ASC Cambérène",
@@ -1957,21 +2002,15 @@
 ],
 [
 "Dakar FC",
-9,
+10,
 13,
-0
+-1
 ],
 [
 "Amitié FC",
 9,
 12,
 -2
-],
-[
-"ASC Saloum",
-9,
-11,
-0
 ],
 [
 "ASFA",
@@ -1987,8 +2026,8 @@
 ],
 [
 "DUC",
+10,
 9,
-8,
 -2
 ],
 [
@@ -2005,16 +2044,16 @@
 ],
 [
 "AS Kaffrine",
-9,
+10,
 2,
--9
+-10
 ]
 ],
 "scorers": [
 [
 "Souleymane Baïlo Diallo",
 "UCST Port",
-6
+7
 ],
 [
 "Mamour Diop",
@@ -2024,6 +2063,11 @@
 [
 "Thierno Samba Sarr",
 "Oslo FA",
+4
+],
+[
+"Folomo Beavogui",
+"ASC Saloum",
 4
 ],
 [
@@ -2047,20 +2091,15 @@
 4
 ],
 [
+"Bernard Modiane Thiaw",
+"Sonacos",
+3
+],
+[
 "Aziz Sagna",
 "UCST Port",
 3
-],
-[
-"Mohamed Camara",
-"NGB",
-3
-],
-[
-"Souleymane V Camara",
-"Amitié FC",
-3
 ]
 ],
-"fetched": "2026-12-20T19:21:28+00:00"
+"fetched": "2026-12-20T19:31:07+00:00"
 }

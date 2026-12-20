@@ -373,7 +373,23 @@
 "away": "US Gorée",
 "status": "completed",
 "minute": "",
-"goals": [],
+"goals": [
+[
+"24'",
+"AS Pikine",
+"Lamine Corréa"
+],
+[
+"43'",
+"AS Pikine",
+"Moustapha Kane"
+],
+[
+"87'",
+"US Gorée",
+"Amadou T. Kebe"
+]
+],
 "score": "2 – 1"
 },
 {
@@ -399,7 +415,18 @@
 "away": "Jaraaf",
 "status": "completed",
 "minute": "",
-"goals": [],
+"goals": [
+[
+"61'",
+"Jaraaf",
+"Pierre Jabang"
+],
+[
+"80'",
+"Jaraaf",
+"Ibrahima Diaw"
+]
+],
 "score": "0 – 2"
 },
 {
@@ -1960,6 +1987,11 @@
 4
 ],
 [
+"Lamine Corréa",
+"AS Pikine",
+3
+],
+[
 "Mouhamed Tamba",
 "Wallydaan",
 3
@@ -1978,12 +2010,7 @@
 "Amady Ba Niamadio",
 "Génération Foot",
 3
-],
-[
-"Mamadou Diop",
-"Linguère",
-3
 ]
 ],
-"fetched": "2026-12-20T19:21:28+00:00"
+"fetched": "2026-12-20T19:31:07+00:00"
 }
