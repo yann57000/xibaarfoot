@@ -1,5 +1,5 @@
 {
- "run": "2026-12-20T14:40:51+00:00",
+ "run": "2026-12-20T14:51:17+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -9,9 +9,8 @@
   },
   {
    "source": "DSPORTS",
-   "ok": true,
-   "items": 20,
-   "new": 0
+   "ok": false,
+   "error": "HTTPError: HTTP Error 503: Service Temporarily Unavailable"
   },
   {
    "source": "SUNUSPORT",
@@ -46,7 +45,7 @@
   {
    "source": "DAKARACTU",
    "ok": true,
-   "items": 0,
+   "items": 20,
    "new": 0
   },
   {
@@ -81,8 +80,9 @@
   },
   {
    "source": "PRESSAFRIK",
-   "ok": false,
-   "error": "TimeoutError: The read operation timed out"
+   "ok": true,
+   "items": 20,
+   "new": 0
   },
   {
    "source": "SENEPLUS",
@@ -140,9 +140,8 @@
   },
   {
    "source": "ACTUSEN",
-   "ok": true,
-   "items": 10,
-   "new": 0
+   "ok": false,
+   "error": "HTTPError: HTTP Error 503: Service Temporarily Unavailable"
   },
   {
    "source": "ALLAFRICA",
@@ -213,14 +212,13 @@
   {
    "source": "BUT!",
    "ok": true,
-   "items": 20,
+   "items": 0,
    "new": 0
   },
   {
    "source": "OUEST-FRANCE",
-   "ok": true,
-   "items": 10,
-   "new": 0
+   "ok": false,
+   "error": "HTTPError: HTTP Error 403: Forbidden"
   },
   {
    "source": "LIVEFOOT",
