@@ -1,5 +1,5 @@
 {
- "run": "2026-12-20T21:01:15+00:00",
+ "run": "2026-12-20T21:11:26+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -35,7 +35,7 @@
    "source": "SENEGO",
    "ok": true,
    "items": 40,
-   "new": 1
+   "new": 0
   },
   {
    "source": "SENENEWS",
@@ -45,9 +45,8 @@
   },
   {
    "source": "DAKARACTU",
-   "ok": true,
-   "items": 20,
-   "new": 0
+   "ok": false,
+   "error": "TimeoutError: The read operation timed out"
   },
   {
    "source": "XALIMA",
@@ -82,7 +81,7 @@
   {
    "source": "PRESSAFRIK",
    "ok": true,
-   "items": 20,
+   "items": 0,
    "new": 0
   },
   {
@@ -214,7 +213,7 @@
   {
    "source": "BUT!",
    "ok": true,
-   "items": 20,
+   "items": 0,
    "new": 0
   },
   {
