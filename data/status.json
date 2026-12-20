@@ -1,5 +1,5 @@
 {
- "run": "2026-12-20T17:34:06+00:00",
+ "run": "2026-12-20T17:40:57+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -111,8 +111,9 @@
   },
   {
    "source": "LERAL",
-   "ok": false,
-   "error": "TimeoutError: The read operation timed out"
+   "ok": true,
+   "items": 20,
+   "new": 0
   },
   {
    "source": "REWMI",
