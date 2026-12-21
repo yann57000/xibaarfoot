@@ -465,6 +465,23 @@ def team(n):
     return TEAM_FIX.get(t, t)
 
 
+def drop_ghosts(matches):
+    """Écarte les matchs mal datés par Score.sn : un club ne joue pas deux fois le même jour. Le match à venir de la
+    journée la plus lointaine est ignoré tant que sa date n'est pas corrigée (déc. 2026 : Stade de Mbour – Casa Sports,
+    J11, daté du jour de la J10, annoncé à tort dans « Demain en Ligue 1 »)."""
+    def jr(m):
+        x = re.search(r"J(\d+)", m["comp"])
+        return int(x.group(1)) if x else None
+    first = {}                         # (club, jour) -> plus petite journée ce jour-là
+    for m in matches:
+        if jr(m) is not None:
+            for t in (m["home"], m["away"]):
+                k = (t, m["date"][:10])
+                first[k] = min(first.get(k, 999), jr(m))
+    return [m for m in matches if m["score"] or m["status"] != "scheduled" or jr(m) is None
+            or all(first[(t, m["date"][:10])] == jr(m) for t in (m["home"], m["away"]))]
+
+
 def parse_scoresn(raw, comp="Ligue 1 SN"):
     """Extrait matchs et classement des données intégrées à la page Next.js de Score.sn."""
     text = raw.decode("utf-8", "replace") if isinstance(raw, bytes) else raw
@@ -501,7 +518,7 @@ def parse_scoresn(raw, comp="Ligue 1 SN"):
     if not matches or not table:
         raise ValueError("Score.sn : données introuvables")
     scorers = parse_scorers(data, dec)
-    return {"matches": list(matches.values()), "table": table, "scorers": scorers, "fetched": NOW.isoformat()}
+    return {"matches": drop_ghosts(list(matches.values())), "table": table, "scorers": scorers, "fetched": NOW.isoformat()}
 
 
 def parse_scorers(data, dec):
