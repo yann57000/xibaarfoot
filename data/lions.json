@@ -1,106 +1,173 @@
 {
- "week": "2026-12-14",
+ "week": "2026-12-21",
  "europe": {
-  "n": "Pape Gueye",
-  "c": "Villarreal",
-  "goals": 0,
-  "arts": 37,
-  "srcs": 15,
-  "title": "Villarreal : Pape Gueye dans l’équipe type de la semaine en Ligue des Champions",
-  "url": "https://wiwsport.com/2026/12/10/villarreal-pape-gueye-dans-lequipe-type-de-la-semaine-en-ligue-des-champions/",
-  "src": "WIWSPORT",
+  "n": "Nicolas Jackson",
+  "c": "Aston Villa",
+  "goals": 3,
+  "arts": 17,
+  "srcs": 8,
+  "title": "Triplé de Nicolas Jackson : les précédents de la saison",
+  "url": "https://sportnewsafrica.com/actualites/triple-de-nicolas-jackson-les-precedents-de-la-saison/",
+  "src": "SPORT NEWS AFRICA",
   "heads": [
    {
-    "t": "Villarreal : Pape Gueye dans l’équipe type de la semaine en Ligue des Champions",
-    "s": "WIWSPORT",
-    "u": "https://wiwsport.com/2026/12/10/villarreal-pape-gueye-dans-lequipe-type-de-la-semaine-en-ligue-des-champions/",
-    "d": "2026-12-10"
-   },
-   {
-    "t": "Liga : Pape Gueye encore buteur sur une belle frappe, Villarreal domine Rayo Vallecano (2-0)",
-    "s": "PRESSAFRIK",
-    "u": "https://www.pressafrik.com/Liga-Pape-Gueye-encore-buteur-sur-une-belle-frappe-Villarreal-domine-Rayo-Vallecano-2-0_a315977.html",
-    "d": "2026-12-12"
-   },
-   {
-    "t": "Liga : Pape Gueye illumine Villarreal avec un magnifique but face au Rayo Vallecano !",
-    "s": "SUNUSPORT",
-    "u": "https://sunusport.com/liga-pape-gueye-illumine-villarreal-avec-un-magnifique-but-face-au-rayo-vallecano/",
-    "d": "2026-12-12"
-   },
-   {
-    "t": "Pape Gueye marque à la 90e+1, Villarreal signe une sixième victoire consécutive",
+    "t": "Nicolas Jackson : son triplé contre Coventry lui vaut le titre de la 15e journée",
     "s": "SENEGO",
-    "u": "https://senego.com/pape-gueye-marque-a-la-90e1-villarreal-signe-une-sixieme-victoire-consecutive_2034299.html",
-    "d": "2026-12-12"
+    "u": "https://senego.com/nicolas-jackson-son-triple-contre-coventry-lui-vaut-le-titre-de-la-15e-journee_2035614.html",
+    "d": "2026-12-16"
    },
    {
-    "t": "Ibrahim Mbaye, buteur et passeur décisif, ainsi que Pape Guèye, passeur décisif, ont été les Sénégalais les plus en vue du week-end",
-    "s": "REWMI",
-    "u": "https://www.rewmi.com/ibrahim-mbaye-buteur-et-passeur-decisif-ainsi-que-pape-gueye-passeur-decisif-ont-ete-les-senegalais-les-plus-en-vue-du-week-end/",
-    "d": "2026-12-07"
+    "t": "Triplé de Nicolas Jackson : les précédents de la saison",
+    "s": "SPORT NEWS AFRICA",
+    "u": "https://sportnewsafrica.com/actualites/triple-de-nicolas-jackson-les-precedents-de-la-saison/",
+    "d": "2026-12-14"
    },
    {
-    "t": "Ligue des Champions : Pape Guèye dans l’équipe type de la semaine",
-    "s": "LE QUOTIDIEN",
-    "u": "https://lequotidien.sn/ligue-des-champions-pape-gueye-dans-lequipe-type-de-la-semaine/",
-    "d": "2026-12-11"
+    "t": "Premier League : Nicolas Jackson élu joueur de la semaine après son triplé face à Coventry",
+    "s": "SENENEWS",
+    "u": "https://www.senenews.com/actualites/premier-league-nicolas-jackson-elu-joueur-de-la-semaine-apres-son-triple-face-a-coventry_609747.html",
+    "d": "2026-12-16"
+   },
+   {
+    "t": "Performances des Lions à l'étranger - Jackson s'offre un triplé, Guèye et Iliman Ndiaye buteurs",
+    "s": "ALLAFRICA",
+    "u": "https://fr.allafrica.com/stories/202612140521.html",
+    "d": "2026-12-14"
+   },
+   {
+    "t": "Aston Villa : Nicolas Jackson élu meilleur joueur de la 15e journée de Premier League",
+    "s": "WIWSPORT",
+    "u": "https://wiwsport.com/2026/12/16/aston-villa-nicolas-jackson-elu-meilleur-joueur-de-la-15e-journee-de-premier-league/",
+    "d": "2026-12-16"
+   },
+   {
+    "t": "Football : les Lions brillent en Europe, Nicolas Jackson signe un triplé !",
+    "s": "SUNUSPORT",
+    "u": "https://sunusport.com/football-les-lions-brillent-en-europe-nicolas-jackson-signe-un-triple/",
+    "d": "2026-12-14"
    }
   ],
-  "birth": "1999-01-24",
-  "year": "1999",
-  "place": "Montreuil",
-  "height": "1,89 m",
-  "tm": "485963",
-  "pos": "Milieu de terrain",
+  "birth": "2001-06-20",
+  "year": "2001",
+  "place": "Sénégal",
+  "height": "1,87 m",
+  "tm": "776890",
   "leagues": {
+   "Chelsea FC": [
+    "championnat d'Angleterre de football",
+    "Royaume-Uni"
+   ],
+   "Club Deportivo Mirandés": [
+    "championnat d'Espagne de football de deuxième division",
+    "Espagne"
+   ],
    "Villarreal Club de Fútbol": [
     "championnat d'Espagne de football",
     "Espagne"
+   ],
+   "Bayern Munich": [
+    "championnat d'Allemagne de football",
+    "Allemagne"
+   ],
+   "Aston Villa FC": [
+    "championnat d'Angleterre de football",
+    "Royaume-Uni"
+   ],
+   "Villarreal Club de Fútbol B": [
+    "Championnat d'Espagne de football de troisième division",
+    "Espagne"
+   ],
+   "Casa Sports": [
+    "championnat du Sénégal de football",
+    "Sénégal"
    ]
-  }
+  },
+  "career": [
+   [
+    "Casa Sports",
+    "2018",
+    "2019"
+   ],
+   [
+    "Villarreal Club de Fútbol B",
+    "2019",
+    "2022"
+   ],
+   [
+    "Club Deportivo Mirandés",
+    "2020",
+    "2021"
+   ],
+   [
+    "Villarreal Club de Fútbol",
+    "2021",
+    "2023"
+   ],
+   [
+    "Chelsea FC",
+    "2023",
+    "2026"
+   ],
+   [
+    "Bayern Munich",
+    "2025",
+    "2026"
+   ],
+   [
+    "Aston Villa FC",
+    "2026",
+    ""
+   ]
+  ]
  },
  "local": {
-  "week": "2026-12-14",
-  "n": "Saliou Gueye",
-  "c": "Guédiawaye FC",
+  "week": "2026-12-21",
+  "n": "Sekou Diedhiou",
+  "c": "AJEL Rufisque",
   "pos": "",
   "stats": [
    [
-    "2",
+    "3",
     "buts cette semaine"
    ],
    [
-    "11e",
+    "6e ex aequo",
     "au classement des buteurs"
    ],
    [
-    "2",
+    "3",
     "buts en Ligue 1"
    ]
   ],
-  "txt": "Il a marqué un doublé sur la pelouse de Wallydaan (Wallydaan 2–2 Guédiawaye FC, match nul) lors de la 9e journée. Personne n'a marqué autant que lui cette semaine en Ligue 1 sénégalaise. Il compte 2 buts en championnat (11e au classement des buteurs). Son club, Guédiawaye FC, est 9e du championnat avec 14 points en 10 matchs.",
-  "goals": 2,
+  "txt": "Il a marqué un triplé sur la pelouse de Linguère (Linguère 1–3 AJEL Rufisque, victoire) lors de la 10e journée. Personne n'a marqué autant que lui cette semaine en Ligue 1 sénégalaise. Il compte 3 buts en championnat (6e ex aequo au classement des buteurs). Son club, AJEL Rufisque, est 5e du championnat avec 17 points en 10 matchs.",
+  "goals": 3,
   "lg": "Ligue 1, Sénégal",
   "auto": true,
-  "url": "matchs/2026-12-12-wallydaan-guediawaye-fc.html",
-  "url_t": "Fiche du match : Wallydaan 2–2 Guédiawaye FC (9e journée)",
+  "url": "matchs/2026-12-19-linguere-ajel-rufisque.html",
+  "url_t": "Fiche du match : Linguère 1–3 AJEL Rufisque (10e journée)",
   "season": [
    {
-    "j": 9,
-    "t": "Wallydaan 2–2 Guédiawaye FC",
-    "min": "34'",
-    "d": "2026-12-12",
-    "url": "matchs/2026-12-12-wallydaan-guediawaye-fc.html"
+    "j": 10,
+    "t": "Linguère 1–3 AJEL Rufisque",
+    "min": "47'",
+    "d": "2026-12-19",
+    "url": "matchs/2026-12-19-linguere-ajel-rufisque.html"
    },
    {
-    "j": 9,
-    "t": "Wallydaan 2–2 Guédiawaye FC",
-    "min": "71'",
-    "d": "2026-12-12",
-    "url": "matchs/2026-12-12-wallydaan-guediawaye-fc.html"
+    "j": 10,
+    "t": "Linguère 1–3 AJEL Rufisque",
+    "min": "70'",
+    "d": "2026-12-19",
+    "url": "matchs/2026-12-19-linguere-ajel-rufisque.html"
+   },
+   {
+    "j": 10,
+    "t": "Linguère 1–3 AJEL Rufisque",
+    "min": "85'",
+    "d": "2026-12-19",
+    "url": "matchs/2026-12-19-linguere-ajel-rufisque.html"
    }
   ],
-  "plink": "joueurs/saliou-gueye.html"
+  "plink": "joueurs/sekou-diedhiou.html"
  }
 }
