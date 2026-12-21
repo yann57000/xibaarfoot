@@ -325,10 +325,26 @@
 "date": "2026-12-21T16:30",
 "home": "ASFA",
 "away": "Amitié FC",
-"status": "scheduled",
+"status": "completed",
 "minute": "",
-"goals": [],
-"score": ""
+"goals": [
+[
+"38'",
+"Amitié FC",
+"Galass Ndiaye"
+],
+[
+"79'",
+"ASFA",
+"Habib Miska Dicko"
+],
+[
+"94'",
+"Amitié FC",
+"Baba Diop"
+]
+],
+"score": "1 – 2"
 },
 {
 "comp": "Ligue 2 SN · J10",
@@ -1989,6 +2005,12 @@
 4
 ],
 [
+"Amitié FC",
+10,
+15,
+-1
+],
+[
 "ASC Saloum",
 10,
 14,
@@ -2007,16 +2029,10 @@
 -1
 ],
 [
-"Amitié FC",
-9,
-12,
--2
-],
-[
 "ASFA",
-9,
+10,
 11,
--1
+-2
 ],
 [
 "Teranga SC",
@@ -2101,5 +2117,5 @@
 3
 ]
 ],
-"fetched": "2026-12-21T22:01:21+00:00"
+"fetched": "2026-12-21T22:11:30+00:00"
 }
