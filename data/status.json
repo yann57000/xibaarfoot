@@ -1,5 +1,5 @@
 {
- "run": "2026-12-21T01:50:56+00:00",
+ "run": "2026-12-21T02:01:13+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -21,8 +21,9 @@
   },
   {
    "source": "GALSENFOOT",
-   "ok": false,
-   "error": "URLError: <urlopen error timed out>"
+   "ok": true,
+   "items": 10,
+   "new": 1
   },
   {
    "source": "SPORT221",
@@ -34,7 +35,7 @@
    "source": "SENEGO",
    "ok": true,
    "items": 40,
-   "new": 1
+   "new": 0
   },
   {
    "source": "SENENEWS",
@@ -44,9 +45,8 @@
   },
   {
    "source": "DAKARACTU",
-   "ok": true,
-   "items": 20,
-   "new": 0
+   "ok": false,
+   "error": "TimeoutError: The read operation timed out"
   },
   {
    "source": "XALIMA",
@@ -91,8 +91,9 @@
   },
   {
    "source": "LE QUOTIDIEN",
-   "ok": false,
-   "error": "HTTPError: HTTP Error 403: Forbidden"
+   "ok": true,
+   "items": 10,
+   "new": 0
   },
   {
    "source": "EMEDIA",
@@ -108,18 +109,21 @@
   },
   {
    "source": "LERAL",
-   "ok": false,
-   "error": "TimeoutError: The read operation timed out"
+   "ok": true,
+   "items": 0,
+   "new": 0
   },
   {
    "source": "REWMI",
-   "ok": false,
-   "error": "URLError: <urlopen error timed out>"
+   "ok": true,
+   "items": 10,
+   "new": 0
   },
   {
    "source": "DAKARMATIN",
-   "ok": false,
-   "error": "URLError: <urlopen error timed out>"
+   "ok": true,
+   "items": 10,
+   "new": 0
   },
   {
    "source": "NDARINFO",
