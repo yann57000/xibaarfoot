@@ -1,5 +1,5 @@
 {
- "run": "2026-12-21T01:10:56+00:00",
+ "run": "2026-12-21T01:29:49+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -21,8 +21,9 @@
   },
   {
    "source": "GALSENFOOT",
-   "ok": false,
-   "error": "URLError: <urlopen error timed out>"
+   "ok": true,
+   "items": 10,
+   "new": 1
   },
   {
    "source": "SPORT221",
@@ -44,9 +45,8 @@
   },
   {
    "source": "DAKARACTU",
-   "ok": true,
-   "items": 20,
-   "new": 0
+   "ok": false,
+   "error": "TimeoutError: The read operation timed out"
   },
   {
    "source": "XALIMA",
@@ -80,9 +80,8 @@
   },
   {
    "source": "PRESSAFRIK",
-   "ok": true,
-   "items": 20,
-   "new": 0
+   "ok": false,
+   "error": "TimeoutError: The read operation timed out"
   },
   {
    "source": "SENEPLUS",
@@ -92,8 +91,9 @@
   },
   {
    "source": "LE QUOTIDIEN",
-   "ok": false,
-   "error": "HTTPError: HTTP Error 403: Forbidden"
+   "ok": true,
+   "items": 10,
+   "new": 0
   },
   {
    "source": "EMEDIA",
@@ -161,8 +161,9 @@
   },
   {
    "source": "RFI",
-   "ok": false,
-   "error": "HTTPError: HTTP Error 403: Forbidden"
+   "ok": true,
+   "items": 15,
+   "new": 0
   },
   {
    "source": "BBC AFRIQUE",
@@ -209,13 +210,14 @@
   {
    "source": "BUT!",
    "ok": true,
-   "items": 0,
+   "items": 20,
    "new": 0
   },
   {
    "source": "OUEST-FRANCE",
-   "ok": false,
-   "error": "HTTPError: HTTP Error 403: Forbidden"
+   "ok": true,
+   "items": 10,
+   "new": 0
   },
   {
    "source": "LIVEFOOT",
@@ -231,8 +233,9 @@
   },
   {
    "source": "FRANCETVINFO",
-   "ok": false,
-   "error": "HTTPError: HTTP Error 403: Forbidden"
+   "ok": true,
+   "items": 20,
+   "new": 0
   },
   {
    "source": "MIDI LIBRE",
