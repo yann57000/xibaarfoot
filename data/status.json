@@ -1,5 +1,5 @@
 {
- "run": "2026-12-21T11:20:45+00:00",
+ "run": "2026-12-21T11:24:55+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -51,9 +51,8 @@
   },
   {
    "source": "XALIMA",
-   "ok": true,
-   "items": 10,
-   "new": 0
+   "ok": false,
+   "error": "HTTPError: HTTP Error 403: Forbidden"
   },
   {
    "source": "LE SOLEIL",
@@ -89,7 +88,7 @@
    "source": "SENEPLUS",
    "ok": true,
    "items": 10,
-   "new": 1
+   "new": 0
   },
   {
    "source": "LE QUOTIDIEN",
