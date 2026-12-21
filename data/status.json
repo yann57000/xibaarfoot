@@ -1,5 +1,5 @@
 {
- "run": "2026-12-21T08:55:37+00:00",
+ "run": "2026-12-21T09:01:22+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -41,7 +41,7 @@
    "source": "SENENEWS",
    "ok": true,
    "items": 32,
-   "new": 1
+   "new": 0
   },
   {
    "source": "DAKARACTU",
@@ -82,7 +82,7 @@
   {
    "source": "PRESSAFRIK",
    "ok": true,
-   "items": 0,
+   "items": 20,
    "new": 0
   },
   {
@@ -112,18 +112,20 @@
   {
    "source": "LERAL",
    "ok": true,
-   "items": 0,
+   "items": 20,
    "new": 0
   },
   {
    "source": "REWMI",
-   "ok": false,
-   "error": "URLError: <urlopen error timed out>"
+   "ok": true,
+   "items": 10,
+   "new": 0
   },
   {
    "source": "DAKARMATIN",
-   "ok": false,
-   "error": "URLError: <urlopen error timed out>"
+   "ok": true,
+   "items": 10,
+   "new": 0
   },
   {
    "source": "NDARINFO",
