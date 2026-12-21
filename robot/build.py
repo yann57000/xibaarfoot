@@ -3140,6 +3140,34 @@ def consent_everywhere(out):
     return n
 
 
+# Compteur de visites GoatCounter (gratuit, sans cookies : compte tous les visiteurs, même ceux qui refusent
+# le bandeau). Mettre ici le nom du compte goatcounter.com (ex. "xibaarfoot") ; vide = désactivé.
+GOATCOUNTER = ""
+
+
+def goat_everywhere(out):
+    if not GOATCOUNTER:
+        return 0
+    tag = (f'<script data-goatcounter="https://{GOATCOUNTER}.goatcounter.com/count" '
+           'async src="https://gc.zgo.at/count.js"></script>')
+    n = 0
+    for root, dirs, files in os.walk(out):
+        if os.path.relpath(root, out).split(os.sep)[0] == "cv":   # pages CV privées : non comptées
+            continue
+        for fn_ in files:
+            if not fn_.endswith(".html"):
+                continue
+            fp = os.path.join(root, fn_)
+            with open(fp, encoding="utf-8") as f:
+                h = f.read()
+            if "goatcounter.com/count" in h or "</head>" not in h:
+                continue
+            with open(fp, "w", encoding="utf-8") as f:
+                f.write(h.replace("</head>", tag + "</head>", 1))
+            n += 1
+    return n
+
+
 def main():
     offline = "--offline" in sys.argv
     store, status = collect(offline)
@@ -3175,6 +3203,10 @@ def main():
         consent_everywhere(OUT)
     except Exception as ex:
         print("   bandeau statistiques :", ex)
+    try:
+        goat_everywhere(OUT)
+    except Exception as ex:
+        print("   compteur GoatCounter :", ex)
     ok = sum(1 for s in status if s["ok"])
     new = sum(s.get("new", 0) for s in status)
     print(f"{NOW:%Y-%m-%d %H:%M} · {ok}/{len(status)} sources OK · {new} nouveaux · {n} articles affichés")
