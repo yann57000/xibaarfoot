@@ -311,16 +311,6 @@
 "score": ""
 },
 {
-"comp": "Ligue 1 SN · J11",
-"date": "2026-12-20T16:30",
-"home": "Stade de Mbour",
-"away": "Casa Sports",
-"status": "scheduled",
-"minute": "",
-"goals": [],
-"score": ""
-},
-{
 "comp": "Ligue 1 SN · J10",
 "date": "2026-12-20T16:30",
 "home": "Guédiawaye FC",
@@ -2012,5 +2002,5 @@
 3
 ]
 ],
-"fetched": "2026-12-21T08:51:54+00:00"
+"fetched": "2026-12-21T08:55:37+00:00"
 }
