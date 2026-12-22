@@ -1,5 +1,5 @@
 {
- "run": "2026-12-22T13:21:23+00:00",
+ "run": "2026-12-22T13:36:05+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -71,7 +71,7 @@
    "source": "AFRICA TOP SPORTS",
    "ok": true,
    "items": 10,
-   "new": 1
+   "new": 0
   },
   {
    "source": "13FOOTBALL",
@@ -160,7 +160,7 @@
   {
    "source": "FOOT MERCATO",
    "ok": true,
-   "items": 47,
+   "items": 48,
    "new": 0
   },
   {
