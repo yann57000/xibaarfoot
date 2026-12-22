@@ -1,5 +1,5 @@
 {
- "run": "2026-12-22T11:02:52+00:00",
+ "run": "2026-12-22T11:10:45+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -23,7 +23,7 @@
    "source": "GALSENFOOT",
    "ok": true,
    "items": 10,
-   "new": 4
+   "new": 3
   },
   {
    "source": "SPORT221",
@@ -47,7 +47,7 @@
    "source": "DAKARACTU",
    "ok": true,
    "items": 20,
-   "new": 1
+   "new": 0
   },
   {
    "source": "XALIMA",
@@ -58,7 +58,7 @@
   {
    "source": "LE SOLEIL",
    "ok": true,
-   "items": 0,
+   "items": 24,
    "new": 0
   },
   {
@@ -89,7 +89,7 @@
    "source": "SENEPLUS",
    "ok": true,
    "items": 10,
-   "new": 1
+   "new": 0
   },
   {
    "source": "LE QUOTIDIEN",
