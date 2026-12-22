@@ -1,5 +1,5 @@
 {
- "run": "2026-12-22T02:01:09+00:00",
+ "run": "2026-12-22T02:10:47+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -51,9 +51,8 @@
   },
   {
    "source": "XALIMA",
-   "ok": true,
-   "items": 10,
-   "new": 0
+   "ok": false,
+   "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
    "source": "LE SOLEIL",
