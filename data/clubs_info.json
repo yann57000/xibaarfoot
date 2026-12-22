@@ -1,5 +1,5 @@
 {
-"t": "2026-12-15T21:31:09+00:00",
+"t": "2026-12-22T21:31:34+00:00",
 "wd": [
 {
 "label": "Association sportive et culturelle Jaraaf",
@@ -101,7 +101,8 @@
 {
 "label": "Association Sportive et Culturelle Yakaar",
 "stadLabel": "stade Ngalandou-Diouf",
-"art": "https://fr.wikipedia.org/wiki/Association_sportive_et_culturelle_Yakaar"
+"art": "https://fr.wikipedia.org/wiki/Association_sportive_et_culturelle_Yakaar",
+"site": "https://yakaarderufisque.com/"
 },
 {
 "label": "Association sportive artistique et culturelle Ndiambour",
@@ -167,6 +168,19 @@
 "inc": "2008-04-20T00:00:00Z",
 "stadLabel": "Dakar",
 "art": "https://fr.wikipedia.org/wiki/Teranga_Sporting_Club"
+},
+{
+"label": "ASC Dahra",
+"cityLabel": "Dahra"
+},
+{
+"label": "ASC Diambars"
+},
+{
+"label": "Be Sport Academy",
+"inc": "2018-01-01T00:00:00Z",
+"cityLabel": "Dakar",
+"site": "https://besportacademy.com/"
 },
 {
 "label": "ASC Yeggo",
@@ -401,22 +415,23 @@
 "stadLabel": "stade Demba Diop",
 "cityLabel": "Dakar",
 "art": "https://fr.wikipedia.org/wiki/Association_sportive_des_forces_arm%C3%A9es_(football)"
-},
-{
-"label": "ASC Dahra",
-"cityLabel": "Dahra"
-},
-{
-"label": "ASC Diambars"
-},
-{
-"label": "Be Sport Academy",
-"inc": "2018-01-01T00:00:00Z",
-"cityLabel": "Dakar",
-"site": "https://besportacademy.com/"
 }
 ],
 "info": {
+"Jaraaf": {
+"year": "1933",
+"stade": "Stade de Diaraf",
+"ville": "Dakar",
+"desc": "L'association sportive et culturelle Jaraaf possède une section football au Sénégal. Il est basé à Dakar.",
+"wiki": "https://fr.wikipedia.org/wiki/Association_sportive_et_culturelle_Jaraaf_(football)"
+},
+"Génération Foot": {
+"year": "2000",
+"ville": "Dakar",
+"site": "https://asgenerationfoot.com/",
+"desc": "L'Association sportive Génération Foot, abrégé en AS Génération Foot ou simplement Génération Foot est un club de football sénégalais fondé en 2000 par Mady Touré et situé à Déni Birame Ndao basé dans la ville de Rufisque.",
+"wiki": "https://fr.wikipedia.org/wiki/Association_sportive_G%C3%A9n%C3%A9ration_Foot"
+},
 "US Gorée": {
 "year": "1933",
 "stade": "stade Demba Diop",
@@ -432,23 +447,7 @@
 "desc": "Le Diambars Football Club, souvent appelé Diambars FC, est un club de football sénégalais basé à l'Institut Diambars, à Saly, sur la Petite-Côte. Le club est issu d'un projet de formation associant football, éducation scolaire et accompagnement social.",
 "wiki": "https://fr.wikipedia.org/wiki/Diambars_Football_Club"
 },
-"Jaraaf": {
-"year": "1933",
-"stade": "Stade de Diaraf",
-"ville": "Dakar",
-"desc": "L'association sportive et culturelle Jaraaf possède une section football au Sénégal. Il est basé à Dakar.",
-"wiki": "https://fr.wikipedia.org/wiki/Association_sportive_et_culturelle_Jaraaf_(football)"
-},
-"Génération Foot": {
-"year": "2000",
-"ville": "Dakar",
-"site": "https://asgenerationfoot.com/",
-"desc": "L'Association sportive Génération Foot, abrégé en AS Génération Foot ou simplement Génération Foot est un club de football sénégalais fondé en 2000 par Mady Touré et situé à Déni Birame Ndao basé dans la ville de Rufisque.",
-"wiki": "https://fr.wikipedia.org/wiki/Association_sportive_G%C3%A9n%C3%A9ration_Foot"
-},
-"HLM Dakar": {},
 "AJEL Rufisque": {},
-"Wallydaan": {},
 "AS Pikine": {
 "year": "1970",
 "stade": "stade Alassane Djigo",
@@ -456,6 +455,8 @@
 "desc": "L'Association Sportive de Pikine est un club sénégalais de football basé à Pikine.",
 "wiki": "https://fr.wikipedia.org/wiki/Association_sportive_de_Pikine"
 },
+"HLM Dakar": {},
+"Wallydaan": {},
 "Guédiawaye FC": {
 "year": "1993",
 "stade": "Stade Amadou-Barry",
@@ -486,6 +487,13 @@
 "desc": "Le Teungueth Football Club Rufisque, plus couramment abrégé en TFC Rufisque, est un club de football sénégalais fondé en 2010 et basé dans la ville de Rufisque.",
 "wiki": "https://fr.wikipedia.org/wiki/Teungueth_Football_Club"
 },
+"Stade de Mbour": {
+"year": "1960",
+"stade": "Stade Caroline Faye",
+"ville": "M'bour",
+"desc": "Le Stade de M'bour est un club de football sénégalais basé à M'bour, sur la Petite-Côte. Il évolue au Stade Caroline-Faye et fait partie des clubs historiques de la ville de M'bour.",
+"wiki": "https://fr.wikipedia.org/wiki/Stade_de_Mbour"
+},
 "Linguère": {
 "year": "1969",
 "stade": "stade Mawade Wade",
@@ -502,13 +510,6 @@
 "desc": "L’Union sportive de Ouakam, couramment abrégé USO, est un club omnisports sénégalais basé à Ouakam, une commune d'arrondissement de la ville de Dakar.",
 "wiki": "https://fr.wikipedia.org/wiki/Union_sportive_de_Ouakam"
 },
-"Stade de Mbour": {
-"year": "1960",
-"stade": "Stade Caroline Faye",
-"ville": "M'bour",
-"desc": "Le Stade de M'bour est un club de football sénégalais basé à M'bour, sur la Petite-Côte. Il évolue au Stade Caroline-Faye et fait partie des clubs historiques de la ville de M'bour.",
-"wiki": "https://fr.wikipedia.org/wiki/Stade_de_Mbour"
-},
 "Casa Sports": {
 "year": "1960",
 "stade": "Stade Aline-Sitoé-Diatta",
@@ -523,19 +524,26 @@
 "desc": "Le Jamono Fatick est un club de football sénégalais basé à Fatick.",
 "wiki": "https://fr.wikipedia.org/wiki/Jamono_Fatick"
 },
-"UCST Port": {},
-"AS Bambey": {
-"year": "1965",
-"ville": "Bambey",
-"desc": "Association sportive de Bambey est un club de football sénégalais basé à Bambey.",
-"wiki": "https://fr.wikipedia.org/wiki/Association_sportive_de_Bambey"
-},
 "Guelwaars FC": {
 "year": "2018",
 "stade": "Stade Massène Sène",
 "ville": "Fatick",
 "desc": "Le Guelwaars Football Club est un club de football sénégalais basé à Fatick.",
 "wiki": "https://fr.wikipedia.org/wiki/Guelwaars_Football_Club"
+},
+"AS Bambey": {
+"year": "1965",
+"ville": "Bambey",
+"desc": "Association sportive de Bambey est un club de football sénégalais basé à Bambey.",
+"wiki": "https://fr.wikipedia.org/wiki/Association_sportive_de_Bambey"
+},
+"UCST Port": {},
+"Sonacos": {
+"year": "1950",
+"stade": "stade Ely Manel Fall",
+"ville": "Diourbel",
+"desc": "Association sportive et culturelle Sonacos, anciennement Association sportive et culturelle Suneor est un club omnisports sénégalais basé à Diourbel.",
+"wiki": "https://fr.wikipedia.org/wiki/Association_sportive_et_culturelle_Sonacos"
 },
 "AS Douanes": {
 "year": "1980",
@@ -544,22 +552,6 @@
 "desc": "L'Association sportive des Douanes est un club omnisports sénégalais basé à Dakar dans la commune de Dakar-Plateau.",
 "wiki": "https://fr.wikipedia.org/wiki/Association_sportive_des_Douanes_(Dakar)"
 },
-"Sonacos": {
-"year": "1950",
-"stade": "stade Ely Manel Fall",
-"ville": "Diourbel",
-"desc": "Association sportive et culturelle Sonacos, anciennement Association sportive et culturelle Suneor est un club omnisports sénégalais basé à Diourbel.",
-"wiki": "https://fr.wikipedia.org/wiki/Association_sportive_et_culturelle_Sonacos"
-},
-"Asc Cambérène": {
-"year": "1965",
-"stade": "Stade Birane Ly",
-"ville": "Cambérène",
-"site": "https://ascamberene.sn",
-"desc": "L'Association sportive Cambérène est un club de football sénégalais de football basé à Cambérène.",
-"wiki": "https://fr.wikipedia.org/wiki/Association_sportive_Camb%C3%A9r%C3%A8ne"
-},
-"Dakar FC": {},
 "Amitié Fc": {
 "year": "1977",
 "stade": "stade Maniang-Soumaré",
@@ -573,7 +565,17 @@
 "desc": "L'Association sportive et culturelle Saloum est un club de football sénégalais fondé en 1996 et basé dans la ville de Kaolack.",
 "wiki": "https://fr.wikipedia.org/wiki/Association_sportive_et_culturelle_Saloum"
 },
+"Asc Cambérène": {
+"year": "1965",
+"stade": "Stade Birane Ly",
+"ville": "Cambérène",
+"site": "https://ascamberene.sn",
+"desc": "L'Association sportive Cambérène est un club de football sénégalais de football basé à Cambérène.",
+"wiki": "https://fr.wikipedia.org/wiki/Association_sportive_Camb%C3%A9r%C3%A8ne"
+},
+"Dakar FC": {},
 "ASFA": {},
+"Teranga SC": {},
 "DUC": {},
 "NGB": {
 "year": "1981",
@@ -582,7 +584,6 @@
 "desc": "L'ASC Niarry-Tally Grand-Dakar Biscuiterie est un club de football sénégalais basé à Dakar dans la commune de Grand Dakar.",
 "wiki": "https://fr.wikipedia.org/wiki/Association_Sportive_et_Culturelle_Niarry-Tally_Grand-Dakar_Biscuiterie"
 },
-"Teranga SC": {},
 "Oslo Fa": {},
 "AS Kaffrine": {
 "year": "2004",
