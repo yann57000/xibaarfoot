@@ -1,5 +1,5 @@
 {
- "run": "2026-12-22T11:50:45+00:00",
+ "run": "2026-12-22T12:01:31+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -83,12 +83,13 @@
    "source": "PRESSAFRIK",
    "ok": true,
    "items": 20,
-   "new": 1
+   "new": 0
   },
   {
    "source": "SENEPLUS",
-   "ok": false,
-   "error": "TimeoutError: The read operation timed out"
+   "ok": true,
+   "items": 10,
+   "new": 0
   },
   {
    "source": "LE QUOTIDIEN",
