@@ -1,11 +1,11 @@
 {
- "run": "2026-12-22T10:10:56+00:00",
+ "run": "2026-12-22T10:16:02+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
    "ok": true,
    "items": 20,
-   "new": 2
+   "new": 0
   },
   {
    "source": "DSPORTS",
