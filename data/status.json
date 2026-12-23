@@ -1,5 +1,5 @@
 {
- "run": "2026-12-23T20:35:26+00:00",
+ "run": "2026-12-23T20:41:01+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -47,13 +47,13 @@
    "source": "DAKARACTU",
    "ok": true,
    "items": 20,
-   "new": 1
+   "new": 0
   },
   {
    "source": "XALIMA",
    "ok": true,
    "items": 10,
-   "new": 1
+   "new": 0
   },
   {
    "source": "LE SOLEIL",
@@ -159,9 +159,8 @@
   },
   {
    "source": "FOOT MERCATO",
-   "ok": true,
-   "items": 49,
-   "new": 0
+   "ok": false,
+   "error": "HTTPError: HTTP Error 429: Too Many Requests"
   },
   {
    "source": "RFI",
