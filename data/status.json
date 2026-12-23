@@ -1,5 +1,5 @@
 {
- "run": "2026-12-23T13:10:59+00:00",
+ "run": "2026-12-23T13:21:03+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -63,8 +63,9 @@
   },
   {
    "source": "ENQUÊTE+",
-   "ok": false,
-   "error": "HTTPError: HTTP Error 500: Service unavailable (with message)"
+   "ok": true,
+   "items": 10,
+   "new": 0
   },
   {
    "source": "AFRICA TOP SPORTS",
@@ -157,9 +158,8 @@
   },
   {
    "source": "FOOT MERCATO",
-   "ok": true,
-   "items": 50,
-   "new": 0
+   "ok": false,
+   "error": "HTTPError: HTTP Error 429: Too Many Requests"
   },
   {
    "source": "RFI",
