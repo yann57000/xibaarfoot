@@ -1,11 +1,11 @@
 {
- "run": "2026-12-23T20:25:42+00:00",
+ "run": "2026-12-23T20:31:40+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
    "ok": true,
    "items": 20,
-   "new": 1
+   "new": 0
   },
   {
    "source": "DSPORTS",
@@ -58,7 +58,7 @@
   {
    "source": "LE SOLEIL",
    "ok": true,
-   "items": 23,
+   "items": 24,
    "new": 0
   },
   {
@@ -159,9 +159,8 @@
   },
   {
    "source": "FOOT MERCATO",
-   "ok": true,
-   "items": 49,
-   "new": 0
+   "ok": false,
+   "error": "HTTPError: HTTP Error 429: Too Many Requests"
   },
   {
    "source": "RFI",
