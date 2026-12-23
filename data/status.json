@@ -1,5 +1,5 @@
 {
- "run": "2026-12-23T10:19:09+00:00",
+ "run": "2026-12-23T10:22:17+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -70,7 +70,7 @@
   {
    "source": "AFRICA TOP SPORTS",
    "ok": false,
-   "error": "TimeoutError: The read operation timed out"
+   "error": "HTTPError: HTTP Error 522: <none>"
   },
   {
    "source": "13FOOTBALL",
@@ -158,9 +158,8 @@
   },
   {
    "source": "FOOT MERCATO",
-   "ok": true,
-   "items": 49,
-   "new": 0
+   "ok": false,
+   "error": "HTTPError: HTTP Error 429: Too Many Requests"
   },
   {
    "source": "RFI",
