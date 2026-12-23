@@ -1,11 +1,11 @@
 {
- "run": "2026-12-23T17:40:59+00:00",
+ "run": "2026-12-23T17:51:16+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
    "ok": true,
    "items": 20,
-   "new": 0
+   "new": 1
   },
   {
    "source": "DSPORTS",
@@ -69,9 +69,8 @@
   },
   {
    "source": "AFRICA TOP SPORTS",
-   "ok": true,
-   "items": 10,
-   "new": 0
+   "ok": false,
+   "error": "HTTPError: HTTP Error 522: <none>"
   },
   {
    "source": "13FOOTBALL",
@@ -159,8 +158,9 @@
   },
   {
    "source": "FOOT MERCATO",
-   "ok": false,
-   "error": "HTTPError: HTTP Error 429: Too Many Requests"
+   "ok": true,
+   "items": 49,
+   "new": 0
   },
   {
    "source": "RFI",
