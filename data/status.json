@@ -1,5 +1,5 @@
 {
- "run": "2026-12-23T15:10:51+00:00",
+ "run": "2026-12-23T15:18:19+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -69,9 +69,8 @@
   },
   {
    "source": "AFRICA TOP SPORTS",
-   "ok": true,
-   "items": 10,
-   "new": 0
+   "ok": false,
+   "error": "TimeoutError: The read operation timed out"
   },
   {
    "source": "13FOOTBALL",
@@ -105,9 +104,8 @@
   },
   {
    "source": "KEWOULO",
-   "ok": true,
-   "items": 10,
-   "new": 0
+   "ok": false,
+   "error": "TimeoutError: The read operation timed out"
   },
   {
    "source": "LERAL",
@@ -159,9 +157,8 @@
   },
   {
    "source": "FOOT MERCATO",
-   "ok": true,
-   "items": 50,
-   "new": 0
+   "ok": false,
+   "error": "HTTPError: HTTP Error 429: Too Many Requests"
   },
   {
    "source": "RFI",
