@@ -1,5 +1,5 @@
 {
- "run": "2026-12-23T12:50:55+00:00",
+ "run": "2026-12-23T13:01:18+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -11,13 +11,13 @@
    "source": "DSPORTS",
    "ok": true,
    "items": 20,
-   "new": 1
+   "new": 0
   },
   {
    "source": "SUNUSPORT",
    "ok": true,
    "items": 10,
-   "new": 1
+   "new": 0
   },
   {
    "source": "GALSENFOOT",
@@ -71,7 +71,7 @@
    "source": "AFRICA TOP SPORTS",
    "ok": true,
    "items": 10,
-   "new": 1
+   "new": 0
   },
   {
    "source": "13FOOTBALL",
@@ -149,7 +149,7 @@
    "source": "ALLAFRICA",
    "ok": true,
    "items": 30,
-   "new": 1
+   "new": 0
   },
   {
    "source": "AFRIK-FOOT",
