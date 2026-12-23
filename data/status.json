@@ -1,5 +1,5 @@
 {
- "run": "2026-12-23T19:01:28+00:00",
+ "run": "2026-12-23T19:11:19+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -17,7 +17,7 @@
    "source": "SUNUSPORT",
    "ok": true,
    "items": 10,
-   "new": 1
+   "new": 0
   },
   {
    "source": "GALSENFOOT",
@@ -35,7 +35,7 @@
    "source": "SENEGO",
    "ok": true,
    "items": 40,
-   "new": 0
+   "new": 1
   },
   {
    "source": "SENENEWS",
@@ -159,8 +159,9 @@
   },
   {
    "source": "FOOT MERCATO",
-   "ok": false,
-   "error": "HTTPError: HTTP Error 429: Too Many Requests"
+   "ok": true,
+   "items": 49,
+   "new": 0
   },
   {
    "source": "RFI",
