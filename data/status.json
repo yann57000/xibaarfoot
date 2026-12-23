@@ -1,5 +1,5 @@
 {
- "run": "2026-12-23T14:32:16+00:00",
+ "run": "2026-12-23T14:41:03+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -21,8 +21,9 @@
   },
   {
    "source": "GALSENFOOT",
-   "ok": false,
-   "error": "URLError: <urlopen error timed out>"
+   "ok": true,
+   "items": 10,
+   "new": 5
   },
   {
    "source": "SPORT221",
@@ -68,8 +69,9 @@
   },
   {
    "source": "AFRICA TOP SPORTS",
-   "ok": false,
-   "error": "HTTPError: HTTP Error 522: <none>"
+   "ok": true,
+   "items": 10,
+   "new": 0
   },
   {
    "source": "13FOOTBALL",
@@ -91,8 +93,9 @@
   },
   {
    "source": "LE QUOTIDIEN",
-   "ok": false,
-   "error": "HTTPError: HTTP Error 403: Forbidden"
+   "ok": true,
+   "items": 10,
+   "new": 0
   },
   {
    "source": "EMEDIA",
@@ -114,13 +117,15 @@
   },
   {
    "source": "REWMI",
-   "ok": false,
-   "error": "URLError: <urlopen error timed out>"
+   "ok": true,
+   "items": 10,
+   "new": 0
   },
   {
    "source": "DAKARMATIN",
-   "ok": false,
-   "error": "URLError: <urlopen error timed out>"
+   "ok": true,
+   "items": 10,
+   "new": 0
   },
   {
    "source": "NDARINFO",
@@ -142,8 +147,9 @@
   },
   {
    "source": "ALLAFRICA",
-   "ok": false,
-   "error": "URLError: <urlopen error [Errno 111] Connection refused>"
+   "ok": true,
+   "items": 30,
+   "new": 0
   },
   {
    "source": "AFRIK-FOOT",
@@ -208,7 +214,7 @@
   {
    "source": "BUT!",
    "ok": true,
-   "items": 0,
+   "items": 20,
    "new": 0
   },
   {
