@@ -1096,7 +1096,18 @@ def lion_pages():
 
 # ---------------------------------------------------------------- articles rédigés par XibaarFoot (robot/articles.json)
 def articles_load():
-    return [a for a in load(os.path.join(ROBOT, "articles.json"), {}).get("articles", []) if a.get("slug") and a.get("title")]
+    """Un article daté dans le futur reste caché jusqu'à son heure (publication programmée)."""
+    out = []
+    for a in load(os.path.join(ROBOT, "articles.json"), {}).get("articles", []):
+        if not (a.get("slug") and a.get("title")):
+            continue
+        try:
+            if dt.datetime.fromisoformat(a["date"]) > NOW:
+                continue
+        except Exception:
+            pass
+        out.append(a)
+    return out
 
 
 def _md(t):
@@ -1208,6 +1219,8 @@ def article_pages(players=()):
 
 def articles_into_store(store):
     """Les articles maison apparaissent dans le fil, comme les autres sources."""
+    pub = {f"{SITE}articles/{a['slug']}.html" for a in articles_load()}
+    store[:] = [n for n in store if n.get("src") != "XIBAARFOOT" or n["url"] in pub]
     have = {n["url"] for n in store}
     for a in articles_load():
         u = f"{SITE}articles/{a['slug']}.html"
