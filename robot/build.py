@@ -1190,10 +1190,10 @@ def portrait_block():
     img = a.get("img")
     lab = "Portrait de la semaine" if a.get("kicker", "").lower().startswith("portrait") else "À la une · XibaarFoot"
     pic = (f'<picture><source srcset="articles/{img}.webp" type="image/webp"><img src="articles/{img}.jpg" alt="{e(a.get("img_alt", a["title"]))}" loading="lazy"></picture>'
-           if img else "")
+           if img and not a.get("card_noimg") else "")
     st = " · ".join(f"{v} {k}" for v, k in a.get("stats", [])[:2])
     return (f'<a class="ptr" href="{u}">{pic}<div class="ptr-t"><span class="ptr-k">⭐ {lab}</span><b>{e(a["title"])}</b>'
-            f'<span class="ptr-c">{e(a.get("chapo", ""))}</span>{f"<span class=ptr-s>{e(st)}</span>" if st else ""}<span class="ptr-go">Lire le portrait →</span></div></a>')
+            f'<span class="ptr-c">{e(a.get("chapo", ""))}</span>{f"<span class=ptr-s>{e(st)}</span>" if st else ""}<span class="ptr-go">{"Lire le portrait" if lab.startswith("Portrait") else "Lire l’article"} →</span></div></a>')
 
 
 def article_pages(players=()):
