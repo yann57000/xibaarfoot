@@ -1,5 +1,5 @@
 {
- "run": "2026-12-24T07:47:02+00:00",
+ "run": "2026-12-24T07:51:14+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -51,9 +51,8 @@
   },
   {
    "source": "XALIMA",
-   "ok": true,
-   "items": 10,
-   "new": 0
+   "ok": false,
+   "error": "HTTPError: HTTP Error 522: <none>"
   },
   {
    "source": "LE SOLEIL",
@@ -93,8 +92,9 @@
   },
   {
    "source": "LE QUOTIDIEN",
-   "ok": false,
-   "error": "HTTPError: HTTP Error 403: Forbidden"
+   "ok": true,
+   "items": 10,
+   "new": 0
   },
   {
    "source": "EMEDIA",
@@ -144,8 +144,9 @@
   },
   {
    "source": "ALLAFRICA",
-   "ok": false,
-   "error": "URLError: <urlopen error [Errno 111] Connection refused>"
+   "ok": true,
+   "items": 30,
+   "new": 0
   },
   {
    "source": "AFRIK-FOOT",
