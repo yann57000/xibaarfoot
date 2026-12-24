@@ -2061,8 +2061,8 @@ tr:nth-child(-n+3) td:first-child{{color:#00853f;font-weight:800}}a.pl{{color:in
                                   "ligue1-actu.html", lloc_card + videos_block(sc) + news_list(cat_items(store, "Ligue 1 & foot local")))}
     pages[f"{pre}.html"] = shell(f"{pre}.html", f"Ligue {lg} sénégalaise : calendrier et résultats", "Calendrier & résultats",
                                  f"Programme de la prochaine journée et résultats de toutes les journées de la Ligue {lg} sénégalaise, avec les buteurs et les buts en vidéo.", f"{pre}.html", cal)
-    pages[f"{pre}-classement.html"] = shell(f"{pre}-classement.html", f"Classement de la Ligue {lg} sénégalaise", "Classement",
-                                            f"Classement de la Ligue {lg} sénégalaise, mis à jour automatiquement après chaque match.", f"{pre}-classement.html", cla)
+    pages[f"{pre}-classement.html"] = shell(f"{pre}-classement.html", f"Classement Ligue {lg} Sénégal 2026-2027 : le tableau à jour", "Classement",
+                                            f"Classement Ligue {lg} Sénégal 2026-2027 : points, victoires, buts marqués et encaissés, mis à jour automatiquement après chaque match.", f"{pre}-classement.html", cla)
     if scor:
         srows = "".join(f'<tr><td>{i + 1}</td><td class="tn">{f"""<a class="pl" href="joueurs/{pslug(r[0])}.html">{e(r[0])}</a>""" if l1 else e(r[0])}<small>{e(r[1])}</small></td><td><b>{r[2]}</b></td></tr>' for i, r in enumerate(scor))
         pages[f"{pre}-buteurs.html"] = shell(f"{pre}-buteurs.html", f"Meilleurs buteurs de la Ligue {lg} sénégalaise", "Buteurs",
