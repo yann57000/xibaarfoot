@@ -543,7 +543,73 @@ def fetch_clubs():
         json.dump({"fetched": now.isoformat(), "status": status, "items": items}, fh, ensure_ascii=False, indent=0)
 
 
+# ---------------------------------------------------------------- publications ponctuelles (robot/social_special.json)
+def _live(url):
+    try:
+        with urllib.request.urlopen(url + "?t=" + str(int(time.time())), timeout=30) as r:
+            return r.status == 200
+    except Exception:
+        return False
+
+
+def _ig_publish(ig, tok, **params):
+    c = api(f"{ig}/media", access_token=tok, **params)["id"]
+    for _ in range(20):
+        if api_get(c, fields="status_code", access_token=tok).get("status_code") == "FINISHED":
+            break
+        time.sleep(3)
+    return api(f"{ig}/media_publish", creation_id=c, access_token=tok).get("id")
+
+
+def publish_special():
+    tok, page, ig = (os.environ.get(k, "").strip() for k in ("FB_PAGE_TOKEN", "FB_PAGE_ID", "IG_USER_ID"))
+    if not tok or not page:
+        return
+    try:
+        posts = json.load(open(os.path.join(ROOT, "robot", "social_special.json"), encoding="utf-8")).get("posts", [])
+    except Exception:
+        return
+    st = load(STATE, {})
+    done = st.setdefault("special", {})
+    for p in posts:
+        d = done.setdefault(p["id"], {})
+        img, sto = SITE + p["image"], (SITE + p["story"] if p.get("story") else "")
+        if not _live(img) or (sto and not _live(sto)):
+            print("special : images pas encore en ligne", p["id"])
+            continue
+        if "fb" not in d:
+            try:
+                r = api(f"{page}/photos", url=img, caption=p.get("fb") or p["ig"], access_token=tok)
+                d["fb"] = r.get("post_id") or r.get("id")
+                print("special facebook :", d["fb"])
+            except Exception as ex:
+                print("::warning::special facebook :", getattr(ex, "read", lambda: b"")().decode()[:300] or ex)
+        if ig and "ig" not in d:
+            try:
+                try:
+                    d["ig"] = _ig_publish(ig, tok, image_url=img, caption=p["ig"], user_tags=json.dumps(p.get("user_tags", [])))
+                except Exception as ex:
+                    print("::warning::special tags refusés, publication sans tag :", getattr(ex, "read", lambda: b"")().decode()[:200] or ex)
+                    d["ig"] = _ig_publish(ig, tok, image_url=img, caption=p["ig"])
+                print("special instagram :", d["ig"])
+            except Exception as ex:
+                print("::warning::special instagram :", getattr(ex, "read", lambda: b"")().decode()[:300] or ex)
+        if ig and sto and "story" not in d:
+            try:
+                d["story"] = _ig_publish(ig, tok, image_url=sto, media_type="STORIES")
+                print("special story :", d["story"])
+            except Exception as ex:
+                print("::warning::special story :", getattr(ex, "read", lambda: b"")().decode()[:300] or ex)
+        os.makedirs(os.path.dirname(STATE), exist_ok=True)
+        with open(STATE, "w", encoding="utf-8") as f:
+            json.dump(st, f, indent=0, ensure_ascii=False)
+
+
 if __name__ == "__main__":
+    try:
+        publish_special()
+    except Exception as ex:
+        print("::warning::special :", ex)
     publish()
     try:
         fetch_clubs()
