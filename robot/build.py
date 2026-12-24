@@ -3142,7 +3142,7 @@ def consent_everywhere(out):
 
 # Compteur de visites GoatCounter (gratuit, sans cookies : compte tous les visiteurs, même ceux qui refusent
 # le bandeau). Mettre ici le nom du compte goatcounter.com (ex. "xibaarfoot") ; vide = désactivé.
-GOATCOUNTER = ""
+GOATCOUNTER = "xibaarfoot"
 
 
 def goat_everywhere(out):
