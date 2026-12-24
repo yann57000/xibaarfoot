@@ -1,5 +1,5 @@
 {
- "_aide": "Articles rédigés par XibaarFoot. Chaque article devient une page articles/<slug>.html, apparaît en tête du fil (rubrique cat) et entre dans le sitemap. Images dans static/articles/ (.jpg + .webp, même nom). Corps : liste de blocs [\"p\", texte], [\"h2\", titre], [\"ul\", [éléments]], [\"img\", nom, légende]. **gras** autorisé.",
+ "_aide": "Articles rédigés par XibaarFoot. Chaque article devient une page articles/<slug>.html, apparaît en tête du fil (rubrique cat) et entre dans le sitemap. Images dans static/articles/ (.jpg + .webp, même nom). Corps : liste de blocs [\"p\", texte], [\"h2\", titre], [\"ul\", [éléments]], [\"img\", nom, légende]. **gras** autorisé. seo_title : titre affiché dans Google (facultatif, sinon title).",
  "articles": [
   {
    "slug": "lamine-correa-le-retour-du-chef-d-orchestre",
@@ -14,24 +14,88 @@
    "credit": "AS Pikine",
    "person": "Lamine Corréa",
    "club": "AS Pikine",
-   "stats": [["3", "buts"], ["4", "passes décisives"], ["10", "journées"]],
+   "stats": [
+    [
+     "3",
+     "buts"
+    ],
+    [
+     "4",
+     "passes décisives"
+    ],
+    [
+     "10",
+     "journées"
+    ]
+   ],
    "body": [
-    ["p", "Il ne gagne pas ses matchs à la course ni au physique. Lamine Corréa les gagne avec sa tête. Quand le jeu s'emballe, lui garde son calme, lève les yeux et trouve la passe que personne n'avait vue. Depuis son retour à Pikine, le bilan parle pour lui : **3 buts et 4 passes décisives en 10 journées**. Pikine a gagné quatre matchs, et il a marqué dans trois d'entre eux. Ses trois buts sont venus sur penalty, une mission qu'on ne confie qu'aux joueurs les plus sûrs d'eux. Élu homme du match face à l'US Gorée, il est déjà l'homme clé de Pikine."],
-    ["h2", "De Pikine à la Lettonie"],
-    ["p", "Né en 2001 à Guédiawaye, Corréa se révèle à l'AS Pikine. En juin 2022, il part en Lettonie faire un essai au FS Metta, en première division. Son profil n'est pas celui qu'on attend d'habitude : pas un joueur de puissance ou d'explosivité, mais un footballeur d'intelligence. Metta voit en lui un talent à faire grandir."],
-    ["p", "Très vite, le club découvre bien plus qu'un joueur technique : un joueur qui rend toute l'équipe meilleure. Ce rôle ne se voit pas toujours depuis les tribunes, mais tout le vestiaire le ressent. Un vrai chef d'orchestre."],
-    ["h2", "Trois saisons de réussite"],
-    ["p", "Corréa s'impose immédiatement en Virslīga et progresse chaque année :"],
-    ["ul", ["**2022** : 17 matchs, 3 buts, 7 passes décisives, pour sa première demi-saison", "**2023** : 25 matchs, 8 buts, 5 passes", "**2024** : 27 matchs, 10 buts, 3 passes, plus un triplé en Coupe de Lettonie"]],
-    ["img", "lamine-correa-metta", "Lamine Corréa sous le maillot du FS Metta, en Lettonie · Photo : FS Metta"],
-    ["h2", "Un joueur courtisé"],
-    ["p", "Ses performances ne passent pas inaperçues. Dès la fin 2022, le Sheriff Tiraspol, habitué de la Ligue des champions, s'intéresse à lui. Des grands clubs de Lettonie, de Lituanie et d'Europe de l'Est suivent. Ambitieux, Corréa vise plus haut encore : un grand championnat européen."],
-    ["p", "Avec le recul, peut-être aurait-il pu accepter une étape intermédiaire, un club plus exposé qui lui aurait servi de tremplin vers ce grand championnat. Mais cette exigence dit aussi beaucoup de lui : Lamine Corréa croit en son talent, et il a de bonnes raisons pour ça."],
-    ["h2", "Le retour au club de cœur"],
-    ["p", "Corréa a finalement choisi de rentrer à l'AS Pikine, le club qui l'a révélé. Il ne revient pas en joueur qui n'a pas réussi, mais en joueur accompli, qui a fait ses preuves en Europe. Il en rapporte la rigueur, l'expérience et une force mentale qui font de lui, dès cette saison, la pièce maîtresse de Pikine."],
-    ["h2", "Profitons-en"],
-    ["p", "Voir un joueur de ce calibre en Ligue 1 sénégalaise est une chance pour le championnat. À 25 ans, Lamine Corréa est en pleine maturité, et un nouveau défi à l'étranger pourrait bien se présenter à nouveau. En attendant, les supporters pikinois ont une bonne raison de venir au stade : leur chef d'orchestre est de retour."]
-   ]
+    [
+     "p",
+     "Il ne gagne pas ses matchs à la course ni au physique. Lamine Corréa les gagne avec sa tête. Quand le jeu s'emballe, lui garde son calme, lève les yeux et trouve la passe que personne n'avait vue. Depuis son retour à Pikine, le bilan parle pour lui : **3 buts et 4 passes décisives en 10 journées**. Pikine a gagné quatre matchs, et il a marqué dans trois d'entre eux. Ses trois buts sont venus sur penalty, une mission qu'on ne confie qu'aux joueurs les plus sûrs d'eux. Élu homme du match face à l'US Gorée, il est déjà l'homme clé de Pikine."
+    ],
+    [
+     "h2",
+     "De Pikine à la Lettonie"
+    ],
+    [
+     "p",
+     "Né en 2001 à Guédiawaye, Corréa se révèle à l'AS Pikine. En juin 2022, il part en Lettonie faire un essai au FS Metta, en première division. Son profil n'est pas celui qu'on attend d'habitude : pas un joueur de puissance ou d'explosivité, mais un footballeur d'intelligence. Metta voit en lui un talent à faire grandir."
+    ],
+    [
+     "p",
+     "Très vite, le club découvre bien plus qu'un joueur technique : un joueur qui rend toute l'équipe meilleure. Ce rôle ne se voit pas toujours depuis les tribunes, mais tout le vestiaire le ressent. Un vrai chef d'orchestre."
+    ],
+    [
+     "h2",
+     "Trois saisons de réussite"
+    ],
+    [
+     "p",
+     "Corréa s'impose immédiatement en Virslīga et progresse chaque année :"
+    ],
+    [
+     "ul",
+     [
+      "**2022** : 17 matchs, 3 buts, 7 passes décisives, pour sa première demi-saison",
+      "**2023** : 25 matchs, 8 buts, 5 passes",
+      "**2024** : 27 matchs, 10 buts, 3 passes, plus un triplé en Coupe de Lettonie"
+     ]
+    ],
+    [
+     "img",
+     "lamine-correa-metta",
+     "Lamine Corréa sous le maillot du FS Metta, en Lettonie · Photo : FS Metta"
+    ],
+    [
+     "h2",
+     "Un joueur courtisé"
+    ],
+    [
+     "p",
+     "Ses performances ne passent pas inaperçues. Dès la fin 2022, le Sheriff Tiraspol, habitué de la Ligue des champions, s'intéresse à lui. Des grands clubs de Lettonie, de Lituanie et d'Europe de l'Est suivent. Ambitieux, Corréa vise plus haut encore : un grand championnat européen."
+    ],
+    [
+     "p",
+     "Avec le recul, peut-être aurait-il pu accepter une étape intermédiaire, un club plus exposé qui lui aurait servi de tremplin vers ce grand championnat. Mais cette exigence dit aussi beaucoup de lui : Lamine Corréa croit en son talent, et il a de bonnes raisons pour ça."
+    ],
+    [
+     "h2",
+     "Le retour au club de cœur"
+    ],
+    [
+     "p",
+     "Corréa a finalement choisi de rentrer à l'AS Pikine, le club qui l'a révélé. Il ne revient pas en joueur qui n'a pas réussi, mais en joueur accompli, qui a fait ses preuves en Europe. Il en rapporte la rigueur, l'expérience et une force mentale qui font de lui, dès cette saison, la pièce maîtresse de Pikine."
+    ],
+    [
+     "h2",
+     "Profitons-en"
+    ],
+    [
+     "p",
+     "Voir un joueur de ce calibre en Ligue 1 sénégalaise est une chance pour le championnat. À 25 ans, Lamine Corréa est en pleine maturité, et un nouveau défi à l'étranger pourrait bien se présenter à nouveau. En attendant, les supporters pikinois ont une bonne raison de venir au stade : leur chef d'orchestre est de retour."
+    ]
+   ],
+   "seo_title": "Lamine Corréa (AS Pikine) : le retour du chef d'orchestre"
   }
  ]
 }

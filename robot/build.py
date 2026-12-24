@@ -1143,8 +1143,8 @@ def article_page(a, players=()):
     if a.get("person"):
         ld["about"] = {"@type": "Person", "name": a["person"]}
     return f"""<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{e(a['title'])} | XibaarFoot</title><meta name="description" content="{e(a.get('chapo', '')[:158])}"><link rel="canonical" href="{url}">
-<meta property="og:type" content="article"><meta property="og:title" content="{e(a['title'])}"><meta property="og:description" content="{e(a.get('chapo', ''))}">
+<title>{e(a.get('seo_title') or a['title'])} | XibaarFoot</title><meta name="description" content="{e(a.get('chapo', '')[:158])}"><link rel="canonical" href="{url}">
+<meta property="og:type" content="article"><meta property="og:title" content="{e(a.get('seo_title') or a['title'])}"><meta property="og:description" content="{e(a.get('chapo', ''))}">
 <meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}{'articles/' + img + '.jpg' if img else 'og.png'}"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../mark.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Inter+Tight:wght@800&display=swap" rel="stylesheet">
 <style>body{{margin:0;background:#f4f5f1;color:#13201a;font:17px/1.7 Inter,system-ui,sans-serif}}a{{color:#00592a}}
