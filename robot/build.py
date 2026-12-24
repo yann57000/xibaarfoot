@@ -1174,7 +1174,7 @@ figure{{margin:22px 0}}figure img{{display:block;width:100%;border-radius:14px}}
 </head><body><header><a href="../">Xibaar<span>Foot</span></a></header><main>
 <div class="k">{e(a.get('kicker', 'Article'))}</div><h1>{e(a['title'])}</h1>
 <p class="ch">{e(a.get('chapo', ''))}</p><div class="meta">Par la rédaction XibaarFoot · {fr_date(d)}</div>
-{f'<figure class="hero" style="margin:0">{_pic(img, a.get("img_alt", a["title"]))}</figure>' if img else ''}
+{f'<figure class="hero" style="margin:0{"" if st else ";border-radius:18px"}">{_pic(img, a.get("img_alt", a["title"]))}</figure>' if img else ''}
 {f'<div class="st">{st}</div>' if st else ''}
 {f'<p class="cap">{e(a.get("img_cap", ""))}{" · Photo : " + e(a["credit"]) if a.get("credit") else ""}</p>' if img else ''}
 {f'<p><a class="pl" href="../joueurs/{psl}.html">Voir sa fiche joueur (stats, buts, parcours) →</a></p>' if psl and psl in players else ''}
