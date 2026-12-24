@@ -2473,6 +2473,9 @@ def player_pages(sc, store=(), mv=None):
         nb = next((r[2] for r in scor if r[0] == name), len(goals))
         lions = [a for a in arc if a["kind"] == "loc" and same_player(a["l"]["n"], name)]
         img = next((lion_img(a["l"]["n"]) for a in lions if lion_img(a["l"]["n"])), "") or lion_img(name)
+        xp = load(os.path.join(ROBOT, "joueurs_plus.json"), {}).get(name) or {}
+        if xp.get("photo") and os.path.exists(os.path.join(ROOT, "static", xp["photo"] + ".jpg")):
+            img = xp["photo"]
         # articles qui citent le joueur (nom complet, ou prénom + nom de famille)
         keys = {norm(name)}
         for a in lions:
@@ -2482,6 +2485,8 @@ def player_pages(sc, store=(), mv=None):
         stats = [(nb, "buts")]
         if name in rank:
             stats.append((f"{rank[name]}{'er' if rank[name] == 1 else 'e'}", "buteurs L1"))
+        if xp.get("passes"):
+            stats.append((xp["passes"], "passes déc."))
         if goals:
             stats.append((len({id(g[1]) for g in goals}), "matchs avec but"))
         grow, bym = "", {}
@@ -2501,9 +2506,20 @@ def player_pages(sc, store=(), mv=None):
                         f'<span>{e(n["src"])} · {e(day_label(dt.datetime.fromisoformat(n["date"])))}</span></li>' for n in arts)
         st = "".join(f"<div><b>{e(v)}</b><span>{e(k)}</span></div>" for v, k in stats)
         desc = f"{name} ({p['c']}) : {nb} but{'s' if nb > 1 else ''} en Ligue 1 sénégalaise 2026-2027. Ses buts, son classement et son actu."
-        hero = ((f'<picture class="ph"><source srcset="../{img}.webp" type="image/webp"><img src="../{img}.jpg" alt="Illustration de {e(name)}"></picture>'
-                 + ('<span class="il">Illustration</span>' if os.path.exists(os.path.join(ROOT, "static", img + ".webp")) else ''))
+        hero = ((f'<picture class="ph"><source srcset="../{img}.webp" type="image/webp"><img src="../{img}.jpg" alt="{"Photo" if img == xp.get("photo") else "Illustration"} de {e(name)}"></picture>'
+                 + (f'<span class="il">Photo : {e(xp.get("credit", "DR"))}</span>' if img == xp.get("photo")
+                    else '<span class="il">Illustration</span>' if os.path.exists(os.path.join(ROOT, "static", img + ".webp")) else ''))
                 if img else f'<span class="big" aria-hidden="true">{e(nb)}</span>')
+        prof = [(k, xp[f]) for k, f in (("Poste", "poste"), ("Né le", "ne"), ("À", "lieu")) if xp.get(f)]
+        prof_h = "".join(f"<li><b>{e(k)}</b><span>{e(v)}</span></li>" for k, v in prof)
+        if xp.get("ig"):
+            prof_h += f'<li><b>Instagram</b><span><a href="https://www.instagram.com/{e(xp["ig"])}/" target="_blank" rel="noopener">@{e(xp["ig"])}</a></span></li>'
+        bio_h = "".join(f"<p>{e(x)}</p>" for x in xp.get("bio", []))
+        car_h = "".join(f"<li><b>{e(c)}</b><span>{e(per)}{' · ' + e(d) if d else ''}</span></li>" for c, per, d in xp.get("parcours", []))
+        art = next((a for a in articles_load() if a["slug"] == xp.get("article")), None)
+        art_h = (f'<a class="por" href="../articles/{e(art["slug"])}.html"><span>⭐ Le portrait XibaarFoot</span><b>{e(art["title"])}</b><i>Lire le portrait →</i></a>' if art else "")
+        if xp.get("poste"):
+            desc = f"{name} ({p['c']}), {xp['poste'].lower()} : {nb} but{'s' if nb > 1 else ''}" + (f" et {xp['passes']} passes décisives" if xp.get("passes") else "") + " en Ligue 1 sénégalaise 2026-2027. Profil, parcours, stats et actu."
         pages[sl] = f"""<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(name)} ({e(p['c'])}) : fiche joueur Ligue 1 | XibaarFoot</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{SITE}joueurs/{sl}.html">
 <meta property="og:title" content="{e(name)} | XibaarFoot"><meta property="og:description" content="{e(desc)}"><meta property="og:image" content="{SITE}{img + '.jpg' if img else 'og.png'}">
@@ -2521,13 +2537,18 @@ h1{{position:relative;margin:40px 0 0;font:800 40px/1 'Inter Tight',Inter,sans-s
 .st div{{text-align:center;padding:12px 6px;border-right:1px solid #e6e9e3}}.st div:last-child{{border:0}}.st b{{display:block;font:800 24px/1.1 Inter,sans-serif}}.st span{{font-size:12px;color:#4b5a52}}
 h2{{font:800 22px/1.2 'Inter Tight',Inter,sans-serif;margin:30px 0 10px}}ul{{list-style:none;padding:0;margin:0}}
 li{{background:#fff;border-radius:12px;padding:12px 14px;margin-bottom:8px}}li span{{display:block;font-size:13px;color:#4b5a52}}li a{{font-weight:600;text-decoration:none}}li a:hover{{text-decoration:underline}}
-.note{{font-size:13px;color:#4b5a52;margin-top:30px}}.back{{display:inline-block;margin-top:14px;font-weight:700;margin-right:16px}}{VD_CSS}</style>
+.note{{font-size:13px;color:#4b5a52;margin-top:30px}}.back{{display:inline-block;margin-top:14px;font-weight:700;margin-right:16px}}{VD_CSS}
+.pf li{{display:flex;justify-content:space-between;gap:12px;align-items:baseline}}.pf li b{{flex:0 0 auto;max-width:48%}}.pf li span{{display:inline;text-align:right}}
+.por{{display:block;margin:16px 0 0;background:#13201a;color:#fff;text-decoration:none;border-radius:14px;padding:14px 16px;border:3px solid #fdef42}}.por span{{display:block;font:800 12px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#fdef42}}.por b{{display:block;font:800 20px/1.2 'Inter Tight',Inter,sans-serif;margin:4px 0}}.por i{{font-style:normal;text-decoration:underline;font-weight:700}}</style>
 <script type="application/ld+json">{js({"@context": "https://schema.org", "@type": "ProfilePage", "mainEntity": {"@type": "Person", "name": name, "memberOf": {"@type": "SportsTeam", "name": p["c"]}}})}</script>
 </head><body><header><a href="../">Xibaar<span>Foot</span></a></header><main>
 <div class="k">Fiche joueur · Ligue 1 sénégalaise</div>
 <div class="hero{' hasph' if img else ''}">{hero}
 <h1><small>{e(first)}</small>{e(last)}</h1><p class="cl">{e(p['c'])} · Ligue 1, Sénégal</p></div>
 <div class="st">{st}</div>
+{art_h}
+{f'<h2>Profil</h2>{bio_h}' if bio_h else ''}{f'<ul class="pf">{prof_h}</ul>' if prof_h else ''}
+{f'<h2>Parcours</h2><ul class="pf">{car_h}</ul>' if car_h else ''}
 {f'<h2>Distinctions XibaarFoot</h2><ul>{lion_l}</ul>' if lion_l else ''}
 {f'<h2>Ses buts cette saison</h2><ul>{grow}</ul>' if grow else ''}
 {f'<h2>Dans la presse</h2><ul>{art_l}</ul>' if art_l else ''}

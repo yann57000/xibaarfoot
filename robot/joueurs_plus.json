@@ -1,0 +1,22 @@
+{
+ "_aide": "Infos ajoutées à la main sur les fiches joueurs (joueurs/<nom>.html). Clé = nom exact tel qu'il apparaît sur le site. Champs facultatifs : photo (chemin dans static/, sans extension, .jpg + .webp), credit, poste, ne (date), lieu, ig (compte Instagram sans @), passes (passes décisives), bio (paragraphes), parcours [[club, période, détail]], article (slug d'un article de robot/articles.json).",
+ "Lamine Corréa": {
+  "photo": "articles/lamine-correa-pikine",
+  "credit": "AS Pikine",
+  "poste": "Meneur de jeu",
+  "ne": "30 août 2001",
+  "lieu": "Guédiawaye",
+  "ig": "lamine_correa_7",
+  "passes": 4,
+  "bio": [
+   "Révélé à l'AS Pikine, Lamine Corréa est un meneur de jeu cérébral : il ne gagne pas ses matchs au physique mais par sa lecture du jeu, sa technique et son sang-froid. Un joueur qui rend toute son équipe meilleure.",
+   "Parti en Lettonie en 2022, il s'impose trois saisons en première division au FS Metta, où il est suivi par plusieurs clubs d'Europe de l'Est, dont le Sheriff Tiraspol. Revenu dans son club de cœur, il est aujourd'hui l'un des joueurs clés de Pikine."
+  ],
+  "parcours": [
+   ["AS Pikine", "depuis 2026", "3 buts, 4 passes décisives en 10 journées"],
+   ["FS Metta (Lettonie, Virslīga)", "2022 – 2024", "69 matchs, 21 buts, 15 passes décisives"],
+   ["AS Pikine", "2020 – 2022", "Révélation en Ligue 1 sénégalaise"]
+  ],
+  "article": "lamine-correa-le-retour-du-chef-d-orchestre"
+ }
+}
