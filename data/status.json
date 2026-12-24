@@ -1,5 +1,5 @@
 {
- "run": "2026-12-24T07:11:31+00:00",
+ "run": "2026-12-24T07:21:32+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -92,8 +92,9 @@
   },
   {
    "source": "LE QUOTIDIEN",
-   "ok": false,
-   "error": "HTTPError: HTTP Error 403: Forbidden"
+   "ok": true,
+   "items": 10,
+   "new": 0
   },
   {
    "source": "EMEDIA",
@@ -142,8 +143,9 @@
   },
   {
    "source": "ALLAFRICA",
-   "ok": false,
-   "error": "URLError: <urlopen error [Errno 111] Connection refused>"
+   "ok": true,
+   "items": 30,
+   "new": 0
   },
   {
    "source": "AFRIK-FOOT",
