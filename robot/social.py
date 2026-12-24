@@ -573,6 +573,30 @@ def publish_special():
     done = st.setdefault("special", {})
     for p in posts:
         d = done.setdefault(p["id"], {})
+        if p.get("reel"):
+            vid = SITE + p["reel"]
+            if "reel" in d or not ig:
+                continue
+            if not _live(vid):
+                print("special : vidéo pas encore en ligne", p["id"])
+                continue
+            try:
+                c = api(f"{ig}/media", media_type="REELS", video_url=vid, caption=p["ig"], share_to_feed="true", access_token=tok)["id"]
+                for _ in range(60):
+                    sc_ = api_get(c, fields="status_code", access_token=tok).get("status_code")
+                    if sc_ == "FINISHED":
+                        break
+                    if sc_ == "ERROR":
+                        raise RuntimeError("reel refusé par Instagram")
+                    time.sleep(5)
+                d["reel"] = api(f"{ig}/media_publish", creation_id=c, access_token=tok).get("id")
+                print("special reel :", d["reel"])
+            except Exception as ex:
+                print("::warning::special reel :", getattr(ex, "read", lambda: b"")().decode()[:300] or ex)
+            os.makedirs(os.path.dirname(STATE), exist_ok=True)
+            with open(STATE, "w", encoding="utf-8") as f:
+                json.dump(st, f, indent=0, ensure_ascii=False)
+            continue
         img, sto = SITE + p["image"], (SITE + p["story"] if p.get("story") else "")
         if not _live(img) or (sto and not _live(sto)):
             print("special : images pas encore en ligne", p["id"])
