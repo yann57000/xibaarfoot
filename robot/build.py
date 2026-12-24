@@ -1108,7 +1108,7 @@ def _pic(name, alt, cls=""):
             f'<img src="{name}.jpg" alt="{e(alt)}" loading="lazy"></picture>')
 
 
-def article_page(a):
+def article_page(a, players=()):
     url = f"{SITE}articles/{a['slug']}.html"
     img = a.get("img")
     body = []
@@ -1127,6 +1127,9 @@ def article_page(a):
     club = a.get("club", "")
     cl = next((c for c in CLUBS_DIR if club and (norm(c["n"]) == norm(club) or same_club(c["n"], club))), None)
     more = []
+    psl = pslug(a["person"]) if a.get("person") else ""
+    if psl and psl in players:
+        more.append(f'<li><a href="../joueurs/{psl}.html">Fiche joueur : {e(a["person"])}</a><span>Stats, buts de la saison, parcours</span></li>')
     if cl:
         more.append(f'<li><a href="../{e(cl["u"])}">Fiche du club : {e(cl["n"])}</a><span>Résultats, classement, actu du club</span></li>')
     more.append('<li><a href="../ligue1.html">Ligue 1 sénégalaise</a><span>Scores, classement et buteurs mis à jour automatiquement</span></li>')
@@ -1155,7 +1158,7 @@ h2{{font:800 24px/1.2 'Inter Tight',Inter,sans-serif;margin:32px 0 8px}}p{{margi
 figure{{margin:22px 0}}figure img{{display:block;width:100%;border-radius:14px}}figcaption{{font-size:13px;color:#4b5a52;margin-top:6px}}
 .more{{list-style:none;padding:0;margin:0}}.more li{{background:#fff;border-radius:12px;padding:12px 14px;margin-bottom:8px}}.more li span{{display:block;font-size:13px;color:#4b5a52}}.more li a{{font-weight:600;text-decoration:none}}
 .sh{{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 0}}.sh a{{background:#13201a;color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:10px 14px;border-radius:10px}}.sh a.wa{{background:#1f9d55}}
-.back{{display:inline-block;margin-top:24px;font-weight:700}}</style>
+.back{{display:inline-block;margin-top:24px;font-weight:700}}.pl{{display:inline-block;margin:14px 0 4px;background:#fdef42;color:#00592a;font-weight:800;text-decoration:none;padding:11px 15px;border-radius:10px}}</style>
 <script type="application/ld+json">{js(ld)}</script>
 </head><body><header><a href="../">Xibaar<span>Foot</span></a></header><main>
 <div class="k">{e(a.get('kicker', 'Article'))}</div><h1>{e(a['title'])}</h1>
@@ -1163,6 +1166,7 @@ figure{{margin:22px 0}}figure img{{display:block;width:100%;border-radius:14px}}
 {f'<figure class="hero" style="margin:0">{_pic(img, a.get("img_alt", a["title"]))}</figure>' if img else ''}
 {f'<div class="st">{st}</div>' if st else ''}
 {f'<p class="cap">{e(a.get("img_cap", ""))}{" · Photo : " + e(a["credit"]) if a.get("credit") else ""}</p>' if img else ''}
+{f'<p><a class="pl" href="../joueurs/{psl}.html">Voir sa fiche joueur (stats, buts, parcours) →</a></p>' if psl and psl in players else ''}
 {''.join(body)}
 <div class="sh"><a class="wa" href="https://wa.me/?text={urllib.parse.quote(a['title'] + ' ' + url)}" target="_blank" rel="noopener">Partager sur WhatsApp</a><a href="https://www.facebook.com/sharer/sharer.php?u={urllib.parse.quote(url)}" target="_blank" rel="noopener">Partager sur Facebook</a></div>
 <h2>À lire aussi</h2><ul class="more">{''.join(more)}</ul>
@@ -1192,11 +1196,11 @@ def portrait_block():
             f'<span class="ptr-c">{e(a.get("chapo", ""))}</span>{f"<span class=ptr-s>{e(st)}</span>" if st else ""}<span class="ptr-go">Lire le portrait →</span></div></a>')
 
 
-def article_pages():
+def article_pages(players=()):
     out = {}
     for a in articles_load():
         try:
-            out[a["slug"]] = article_page(a)
+            out[a["slug"]] = article_page(a, players)
         except Exception as ex:
             print("   article", a.get("slug"), ex)
     return out
@@ -3172,7 +3176,7 @@ def write_site(page, n, store=(), pnews=None, wa="", sc=None, mv=None, clubs=Non
         for sl, html_ in lp.items():
             with open(os.path.join(OUT, "lions", sl + ".html"), "w", encoding="utf-8") as f:
                 f.write(html_)
-    ap = article_pages()
+    ap = article_pages(set(pp or {}))
     if ap:
         os.makedirs(os.path.join(OUT, "articles"), exist_ok=True)
         for sl, html_ in ap.items():
