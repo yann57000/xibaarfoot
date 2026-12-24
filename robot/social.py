@@ -571,8 +571,57 @@ def publish_special():
         return
     st = load(STATE, {})
     done = st.setdefault("special", {})
+    now = dt.datetime.now(dt.timezone.utc)
     for p in posts:
+        if p.get("not_before"):
+            try:
+                if now < dt.datetime.fromisoformat(p["not_before"]):
+                    continue
+            except Exception:
+                continue
+        if p.get("wait_url") and not _live(p["wait_url"]):
+            print("special : page pas encore en ligne", p["id"])
+            continue
         d = done.setdefault(p["id"], {})
+        if p.get("carousel"):
+            imgs = [SITE + c["image"] for c in p["carousel"]]
+            if not all(_live(u) for u in imgs):
+                print("special : carrousel pas encore en ligne", p["id"])
+                continue
+            if "fb" not in d:
+                try:
+                    r = api(f"{page}/photos", url=imgs[0], caption=p.get("fb") or p["ig"], access_token=tok)
+                    d["fb"] = r.get("post_id") or r.get("id")
+                    print("special facebook :", d["fb"])
+                except Exception as ex:
+                    print("::warning::special facebook :", getattr(ex, "read", lambda: b"")().decode()[:300] or ex)
+            if ig and "ig" not in d:
+                try:
+                    kids = []
+                    for c, u in zip(p["carousel"], imgs):
+                        prm = dict(image_url=u, is_carousel_item="true", access_token=tok)
+                        if c.get("tags"):
+                            try:
+                                kids.append(api(f"{ig}/media", user_tags=json.dumps(c["tags"]), **prm)["id"])
+                                continue
+                            except Exception as ex:
+                                print("::warning::special tag refusé :", c["tags"], getattr(ex, "read", lambda: b"")().decode()[:200] or ex)
+                        kids.append(api(f"{ig}/media", **prm)["id"])
+                    d["ig"] = _ig_publish(ig, tok, media_type="CAROUSEL", children=",".join(kids), caption=p["ig"])
+                    print("special carrousel :", d["ig"])
+                except Exception as ex:
+                    print("::warning::special carrousel :", getattr(ex, "read", lambda: b"")().decode()[:300] or ex)
+            sto = SITE + p["story"] if p.get("story") else ""
+            if ig and sto and "story" not in d and _live(sto):
+                try:
+                    d["story"] = _ig_publish(ig, tok, image_url=sto, media_type="STORIES")
+                    print("special story :", d["story"])
+                except Exception as ex:
+                    print("::warning::special story :", getattr(ex, "read", lambda: b"")().decode()[:300] or ex)
+            os.makedirs(os.path.dirname(STATE), exist_ok=True)
+            with open(STATE, "w", encoding="utf-8") as f:
+                json.dump(st, f, indent=0, ensure_ascii=False)
+            continue
         if p.get("reel"):
             vid = SITE + p["reel"]
             if "reel" in d or not ig:
