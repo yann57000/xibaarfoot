@@ -1,11 +1,11 @@
 {
- "run": "2026-12-24T09:51:19+00:00",
+ "run": "2026-12-24T10:01:54+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
    "ok": true,
    "items": 20,
-   "new": 0
+   "new": 1
   },
   {
    "source": "DSPORTS",
@@ -21,8 +21,9 @@
   },
   {
    "source": "GALSENFOOT",
-   "ok": false,
-   "error": "URLError: <urlopen error timed out>"
+   "ok": true,
+   "items": 10,
+   "new": 5
   },
   {
    "source": "SPORT221",
@@ -46,7 +47,7 @@
    "source": "DAKARACTU",
    "ok": true,
    "items": 20,
-   "new": 2
+   "new": 0
   },
   {
    "source": "XALIMA",
@@ -86,9 +87,8 @@
   },
   {
    "source": "SENEPLUS",
-   "ok": true,
-   "items": 10,
-   "new": 0
+   "ok": false,
+   "error": "TimeoutError: The read operation timed out"
   },
   {
    "source": "LE QUOTIDIEN",
@@ -213,7 +213,7 @@
   {
    "source": "BUT!",
    "ok": true,
-   "items": 0,
+   "items": 20,
    "new": 0
   },
   {
