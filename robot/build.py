@@ -1094,6 +1094,105 @@ def lion_pages():
     return pages
 
 
+# ---------------------------------------------------------------- articles rédigés par XibaarFoot (robot/articles.json)
+def articles_load():
+    return [a for a in load(os.path.join(ROBOT, "articles.json"), {}).get("articles", []) if a.get("slug") and a.get("title")]
+
+
+def _md(t):
+    return re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", e(t))
+
+
+def _pic(name, alt, cls=""):
+    return (f'<picture{f" class={chr(34)}{cls}{chr(34)}" if cls else ""}><source srcset="{name}.webp" type="image/webp">'
+            f'<img src="{name}.jpg" alt="{e(alt)}" loading="lazy"></picture>')
+
+
+def article_page(a):
+    url = f"{SITE}articles/{a['slug']}.html"
+    img = a.get("img")
+    body = []
+    for b in a.get("body", []):
+        k = b[0]
+        if k == "p":
+            body.append(f"<p>{_md(b[1])}</p>")
+        elif k == "h2":
+            body.append(f"<h2>{e(b[1])}</h2>")
+        elif k == "ul":
+            body.append("<ul class='li'>" + "".join(f"<li>{_md(x)}</li>" for x in b[1]) + "</ul>")
+        elif k == "img":
+            body.append(f"<figure>{_pic(b[1], b[2] if len(b) > 2 else a['title'])}"
+                        + (f"<figcaption>{e(b[2])}</figcaption>" if len(b) > 2 and b[2] else "") + "</figure>")
+    st = "".join(f"<div><b>{e(v)}</b><span>{e(k)}</span></div>" for v, k in a.get("stats", []))
+    club = a.get("club", "")
+    cl = next((c for c in CLUBS_DIR if club and (norm(c["n"]) == norm(club) or same_club(c["n"], club))), None)
+    more = []
+    if cl:
+        more.append(f'<li><a href="../{e(cl["u"])}">Fiche du club : {e(cl["n"])}</a><span>Résultats, classement, actu du club</span></li>')
+    more.append('<li><a href="../ligue1.html">Ligue 1 sénégalaise</a><span>Scores, classement et buteurs mis à jour automatiquement</span></li>')
+    d = a["date"][:10]
+    ld = {"@context": "https://schema.org", "@type": "NewsArticle", "headline": a["title"], "description": a.get("chapo", ""),
+          "datePublished": a["date"], "dateModified": a.get("updated", a["date"]), "inLanguage": "fr", "mainEntityOfPage": url,
+          "author": {"@type": "Organization", "name": "XibaarFoot", "url": SITE},
+          "publisher": {"@type": "Organization", "name": "XibaarFoot", "url": SITE, "logo": {"@type": "ImageObject", "url": SITE + "og.png"}}}
+    if img:
+        ld["image"] = [f"{SITE}articles/{img}.jpg"]
+    if a.get("person"):
+        ld["about"] = {"@type": "Person", "name": a["person"]}
+    return f"""<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{e(a['title'])} | XibaarFoot</title><meta name="description" content="{e(a.get('chapo', '')[:158])}"><link rel="canonical" href="{url}">
+<meta property="og:type" content="article"><meta property="og:title" content="{e(a['title'])}"><meta property="og:description" content="{e(a.get('chapo', ''))}">
+<meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}{'articles/' + img + '.jpg' if img else 'og.png'}"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../mark.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Inter+Tight:wght@800&display=swap" rel="stylesheet">
+<style>body{{margin:0;background:#f4f5f1;color:#13201a;font:17px/1.7 Inter,system-ui,sans-serif}}a{{color:#00592a}}
+header{{background:#00592a;padding:14px 18px}}header a{{color:#fff;text-decoration:none;font:800 24px 'Inter Tight',Inter,sans-serif;letter-spacing:-.02em}}header a span{{color:#fdef42}}
+main{{max-width:720px;margin:0 auto;padding:20px 18px 40px}}.k{{font:800 12px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#00853f}}
+h1{{font:800 38px/1.08 'Inter Tight',Inter,sans-serif;letter-spacing:-.02em;margin:8px 0 12px}}.ch{{font-size:19px;line-height:1.55;font-weight:600;color:#2c3b33;margin:0 0 14px}}
+.meta{{font-size:13px;color:#4b5a52;margin-bottom:16px}}.hero{{margin:0;border-radius:18px 18px 0 0;overflow:hidden;background:#13201a}}.hero img{{display:block;width:100%;max-height:620px;object-fit:cover;object-position:50% 15%}}
+.cap{{font-size:13px;color:#4b5a52;margin:6px 2px 0}}.st{{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:#13201a;color:#fff;border-radius:0 0 18px 18px}}
+.st div{{text-align:center;padding:12px 6px;border-right:1px solid #ffffff22}}.st div:last-child{{border:0}}.st b{{display:block;font:800 26px/1.1 Inter,sans-serif;color:#fdef42}}.st span{{font-size:12px;color:#d6ddd8}}
+h2{{font:800 24px/1.2 'Inter Tight',Inter,sans-serif;margin:32px 0 8px}}p{{margin:0 0 14px}}ul.li{{padding-left:20px;margin:0 0 14px}}ul.li li{{margin-bottom:6px}}
+figure{{margin:22px 0}}figure img{{display:block;width:100%;border-radius:14px}}figcaption{{font-size:13px;color:#4b5a52;margin-top:6px}}
+.more{{list-style:none;padding:0;margin:0}}.more li{{background:#fff;border-radius:12px;padding:12px 14px;margin-bottom:8px}}.more li span{{display:block;font-size:13px;color:#4b5a52}}.more li a{{font-weight:600;text-decoration:none}}
+.sh{{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 0}}.sh a{{background:#13201a;color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:10px 14px;border-radius:10px}}.sh a.wa{{background:#1f9d55}}
+.back{{display:inline-block;margin-top:24px;font-weight:700}}</style>
+<script type="application/ld+json">{js(ld)}</script>
+</head><body><header><a href="../">Xibaar<span>Foot</span></a></header><main>
+<div class="k">{e(a.get('kicker', 'Article'))}</div><h1>{e(a['title'])}</h1>
+<p class="ch">{e(a.get('chapo', ''))}</p><div class="meta">Par la rédaction XibaarFoot · {fr_date(d)}</div>
+{f'<figure class="hero" style="margin:0">{_pic(img, a.get("img_alt", a["title"]))}</figure>' if img else ''}
+{f'<div class="st">{st}</div>' if st else ''}
+{f'<p class="cap">{e(a.get("img_cap", ""))}{" · Photo : " + e(a["credit"]) if a.get("credit") else ""}</p>' if img else ''}
+{''.join(body)}
+<div class="sh"><a class="wa" href="https://wa.me/?text={urllib.parse.quote(a['title'] + ' ' + url)}" target="_blank" rel="noopener">Partager sur WhatsApp</a><a href="https://www.facebook.com/sharer/sharer.php?u={urllib.parse.quote(url)}" target="_blank" rel="noopener">Partager sur Facebook</a></div>
+<h2>À lire aussi</h2><ul class="more">{''.join(more)}</ul>
+<a class="back" href="../">← Toute l'actu du foot sénégalais</a></main>
+<script>{{let c=null;try{{c=localStorage.getItem("xf_consent")}}catch(e){{}}if(c==="yes"){{window.dataLayer=window.dataLayer||[];window.gtag=function(){{dataLayer.push(arguments)}};gtag("js",new Date());gtag("config","G-DK4P33PS21");const s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id=G-DK4P33PS21";document.head.appendChild(s)}}</script>
+</body></html>"""
+
+
+def article_pages():
+    out = {}
+    for a in articles_load():
+        try:
+            out[a["slug"]] = article_page(a)
+        except Exception as ex:
+            print("   article", a.get("slug"), ex)
+    return out
+
+
+def articles_into_store(store):
+    """Les articles maison apparaissent dans le fil, comme les autres sources."""
+    have = {n["url"] for n in store}
+    for a in articles_load():
+        u = f"{SITE}articles/{a['slug']}.html"
+        if u not in have:
+            store.append({"url": u, "title": a["title"], "src": "XIBAARFOOT", "cat": a.get("cat", "Ligue 1 & foot local"),
+                          "date": a["date"], "seen": a["date"], "sum": a.get("chapo", "")[:220]})
+    store.sort(key=lambda n: n["date"], reverse=True)
+    return store
+
+
 LION_GEN = os.path.join(DATA, "lioncards")   # cartes graphiques automatiques (quand pas d'illustration)
 
 
@@ -3031,6 +3130,12 @@ def write_site(page, n, store=(), pnews=None, wa="", sc=None, mv=None, clubs=Non
         for sl, html_ in lp.items():
             with open(os.path.join(OUT, "lions", sl + ".html"), "w", encoding="utf-8") as f:
                 f.write(html_)
+    ap = article_pages()
+    if ap:
+        os.makedirs(os.path.join(OUT, "articles"), exist_ok=True)
+        for sl, html_ in ap.items():
+            with open(os.path.join(OUT, "articles", sl + ".html"), "w", encoding="utf-8") as f:
+                f.write(html_)
     gp = {}
     try:                                # rubriques « croissance » : fiches Lions, mercato, histoire, appli
         import croissance
@@ -3053,6 +3158,7 @@ def write_site(page, n, store=(), pnews=None, wa="", sc=None, mv=None, clubs=Non
                 + "".join(f"  <url><loc>{SITE}joueurs/{sl}.html</loc><changefreq>weekly</changefreq><priority>0.5</priority></url>\n" for sl in pp)
                 + "".join(f"  <url><loc>{SITE}matchs/{sl}.html</loc><changefreq>daily</changefreq><priority>0.6</priority></url>\n" for sl in mp)
                 + "".join(f"  <url><loc>{SITE}lions/{sl}.html</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>\n" for sl in lp)
+                + "".join(f"  <url><loc>{SITE}articles/{sl}.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>\n" for sl in ap)
                 + "".join(f"  <url><loc>{SITE}{rel}</loc><lastmod>{NOW.date().isoformat()}</lastmod><changefreq>{'monthly' if rel.startswith('histoire/') else 'daily'}</changefreq><priority>{'0.8' if '/' not in rel else '0.6'}</priority></url>\n" for rel in gp)
                 + "</urlset>\n")
     for root, _, fs in os.walk(OUT):
@@ -3171,6 +3277,7 @@ def goat_everywhere(out):
 def main():
     offline = "--offline" in sys.argv
     store, status = collect(offline)
+    store = articles_into_store(store)
     os.makedirs(DATA, exist_ok=True)
     with open(os.path.join(DATA, "news.json"), "w", encoding="utf-8") as f:
         json.dump(store, f, ensure_ascii=False, indent=0)
