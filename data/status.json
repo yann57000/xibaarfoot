@@ -1,5 +1,5 @@
 {
- "run": "2026-12-24T00:40:46+00:00",
+ "run": "2026-12-24T00:50:43+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -11,7 +11,7 @@
    "source": "DSPORTS",
    "ok": true,
    "items": 20,
-   "new": 1
+   "new": 0
   },
   {
    "source": "SUNUSPORT",
@@ -237,9 +237,8 @@
   },
   {
    "source": "FRANCETVINFO",
-   "ok": true,
-   "items": 20,
-   "new": 0
+   "ok": false,
+   "error": "URLError: <urlopen error _ssl.c:994: The handshake operation timed out>"
   },
   {
    "source": "MIDI LIBRE",
