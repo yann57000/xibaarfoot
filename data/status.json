@@ -1,5 +1,5 @@
 {
- "run": "2026-12-24T21:31:15+00:00",
+ "run": "2026-12-24T21:36:37+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -69,8 +69,9 @@
   },
   {
    "source": "AFRICA TOP SPORTS",
-   "ok": false,
-   "error": "TimeoutError: The read operation timed out"
+   "ok": true,
+   "items": 10,
+   "new": 0
   },
   {
    "source": "13FOOTBALL",
@@ -116,15 +117,13 @@
   },
   {
    "source": "REWMI",
-   "ok": true,
-   "items": 10,
-   "new": 0
+   "ok": false,
+   "error": "URLError: <urlopen error timed out>"
   },
   {
    "source": "DAKARMATIN",
-   "ok": true,
-   "items": 10,
-   "new": 0
+   "ok": false,
+   "error": "URLError: <urlopen error timed out>"
   },
   {
    "source": "NDARINFO",
