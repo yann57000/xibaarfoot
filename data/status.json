@@ -1,5 +1,5 @@
 {
- "run": "2026-12-24T11:40:47+00:00",
+ "run": "2026-12-24T11:50:44+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -35,7 +35,7 @@
    "source": "SENEGO",
    "ok": true,
    "items": 40,
-   "new": 1
+   "new": 0
   },
   {
    "source": "SENENEWS",
@@ -76,7 +76,7 @@
   {
    "source": "13FOOTBALL",
    "ok": true,
-   "items": 10,
+   "items": 0,
    "new": 0
   },
   {
@@ -160,7 +160,7 @@
   {
    "source": "FOOT MERCATO",
    "ok": true,
-   "items": 48,
+   "items": 49,
    "new": 0
   },
   {
