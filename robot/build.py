@@ -1171,6 +1171,27 @@ figure{{margin:22px 0}}figure img{{display:block;width:100%;border-radius:14px}}
 </body></html>"""
 
 
+def portrait_block():
+    """Encadré « Portrait de la semaine » en haut de l'accueil : dernier article maison de moins de 14 jours."""
+    arts = sorted(articles_load(), key=lambda a: a["date"], reverse=True)
+    if not arts:
+        return ""
+    a = arts[0]
+    try:
+        if dt.datetime.fromisoformat(a["date"]) < NOW - dt.timedelta(days=14):
+            return ""
+    except Exception:
+        return ""
+    u = f"articles/{a['slug']}.html"
+    img = a.get("img")
+    lab = "Portrait de la semaine" if a.get("kicker", "").lower().startswith("portrait") else "À la une · XibaarFoot"
+    pic = (f'<picture><source srcset="articles/{img}.webp" type="image/webp"><img src="articles/{img}.jpg" alt="{e(a.get("img_alt", a["title"]))}" loading="lazy"></picture>'
+           if img else "")
+    st = " · ".join(f"{v} {k}" for v, k in a.get("stats", [])[:2])
+    return (f'<a class="ptr" href="{u}">{pic}<div class="ptr-t"><span class="ptr-k">⭐ {lab}</span><b>{e(a["title"])}</b>'
+            f'<span class="ptr-c">{e(a.get("chapo", ""))}</span>{f"<span class=ptr-s>{e(st)}</span>" if st else ""}<span class="ptr-go">Lire le portrait →</span></div></a>')
+
+
 def article_pages():
     out = {}
     for a in articles_load():
@@ -1444,7 +1465,7 @@ def render(store, sc=None, ldw=(None, None)):
     sdir = os.path.join(ROOT, "static")
     banners = sorted(f[:-5] for f in os.listdir(sdir) if re.fullmatch(r"banner(-\d+)?\.webp", f)
                      and os.path.exists(os.path.join(sdir, f[:-5] + "-m.webp")))
-    rep = {**unes, **lds, "BANNERS": json.dumps(banners or ["banner"]), "SITE": SITE, "JSONLD": js(ld), "CATS": cats, "SCORES": scores, "LIONS": lions, "FEED": feed,
+    rep = {**unes, **lds, "PORTRAIT": portrait_block(), "BANNERS": json.dumps(banners or ["banner"]), "SITE": SITE, "JSONLD": js(ld), "CATS": cats, "SCORES": scores, "LIONS": lions, "FEED": feed,
            "COUNT": e(f"{len(news)} articles · {upd}"), "AFFICHE": affiche, "CDAYS": cdays, "TABLE": table,
            "TABLE_TITLE": e(table_title), "SOURCES": e(", ".join(srcs)), "DATA": js(data),
            "HIDE_SCORES": "" if scores else "hidden", "HIDE_AFFICHE": "" if affiche else "hidden", "SPONSOR": sponsor_html()}
