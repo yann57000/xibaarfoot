@@ -253,6 +253,16 @@
 {
 "comp": "Ligue 1 SN · J11",
 "date": "2026-12-27T16:30",
+"home": "Stade de Mbour",
+"away": "Casa Sports",
+"status": "scheduled",
+"minute": "",
+"goals": [],
+"score": ""
+},
+{
+"comp": "Ligue 1 SN · J11",
+"date": "2026-12-27T16:30",
 "home": "AJEL Rufisque",
 "away": "AS Pikine",
 "status": "scheduled",
@@ -2002,5 +2012,5 @@
 3
 ]
 ],
-"fetched": "2026-12-25T12:10:58+00:00"
+"fetched": "2026-12-25T12:20:58+00:00"
 }
