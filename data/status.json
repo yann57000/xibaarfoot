@@ -1,5 +1,5 @@
 {
- "run": "2026-12-25T08:01:30+00:00",
+ "run": "2026-12-25T08:42:59+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -51,8 +51,9 @@
   },
   {
    "source": "XALIMA",
-   "ok": false,
-   "error": "HTTPError: HTTP Error 500: Internal Server Error"
+   "ok": true,
+   "items": 10,
+   "new": 0
   },
   {
    "source": "LE SOLEIL",
@@ -74,8 +75,9 @@
   },
   {
    "source": "13FOOTBALL",
-   "ok": false,
-   "error": "TimeoutError: The read operation timed out"
+   "ok": true,
+   "items": 0,
+   "new": 0
   },
   {
    "source": "PRESSAFRIK",
@@ -213,7 +215,7 @@
    "source": "BUT!",
    "ok": true,
    "items": 20,
-   "new": 0
+   "new": 1
   },
   {
    "source": "OUEST-FRANCE",
