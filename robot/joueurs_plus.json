@@ -13,10 +13,400 @@
    "Parti en Lettonie en 2022, il s'impose trois saisons en première division au FS Metta, où il est suivi par plusieurs clubs d'Europe de l'Est, dont le Sheriff Tiraspol. Revenu dans son club de cœur, il est aujourd'hui l'un des joueurs clés de Pikine."
   ],
   "parcours": [
-   ["AS Pikine", "depuis 2026", "3 buts, 4 passes décisives en 10 journées"],
-   ["FS Metta (Lettonie, Virslīga)", "2022 – 2024", "69 matchs, 21 buts, 15 passes décisives"],
-   ["AS Pikine", "2020 – 2022", "Révélation en Ligue 1 sénégalaise"]
+   [
+    "AS Pikine",
+    "depuis 2026",
+    "3 buts, 4 passes décisives en 10 journées"
+   ],
+   [
+    "FS Metta (Lettonie, Virslīga)",
+    "2022 – 2024",
+    "69 matchs, 21 buts, 15 passes décisives"
+   ],
+   [
+    "AS Pikine",
+    "2020 – 2022",
+    "Révélation en Ligue 1 sénégalaise"
+   ]
   ],
   "article": "lamine-correa-le-retour-du-chef-d-orchestre"
+ },
+ "Pape Seydou Ndiaye": {
+  "club": "Bahir Dar Kenema",
+  "ligue": "Premier League, Éthiopie",
+  "cosafa": true,
+  "article": "cosafa-2021-senegal-que-sont-ils-devenus",
+  "bio": [
+   "Gardien expérimenté, Pape Seydou Ndiaye a fait partie du groupe des Lions retenu par Aliou Cissé pour la CAN 2017.",
+   "Héros de la COSAFA 2021 avec trois tirs au but arrêtés en demi-finale contre l'Eswatini, il a ensuite tenté l'aventure au Danemark avant de devenir un pilier de Bahir Dar Kenema, en Éthiopie."
+  ],
+  "parcours": [
+   [
+    "Bahir Dar Kenema (Éthiopie)",
+    "depuis septembre 2023",
+    ""
+   ],
+   [
+    "Jammerbugt FC (Danemark)",
+    "2021 – 2023",
+    ""
+   ],
+   [
+    "ASC Jaraaf (Sénégal)",
+    "jusqu'en 2021",
+    "finaliste de la COSAFA 2021 avec les Lions locaux"
+   ]
+  ],
+  "poste": "Gardien de but",
+  "photo": "articles/cosafa-pape-seydou-ndiaye",
+  "credit": "DR",
+  "ig": "papeseydou_ndiaye",
+  "ne": "11 février 1993"
+ },
+ "Madické Kane": {
+  "club": "Al-Hilal Omdurman",
+  "ligue": "Premier League, Soudan",
+  "cosafa": true,
+  "article": "cosafa-2021-senegal-que-sont-ils-devenus",
+  "bio": [
+   "Égaliseur décisif à dix minutes de la fin en demi-finale de la COSAFA 2021, Madické Kane a le sens des grands rendez-vous.",
+   "Après le Portugal et le Maroc, il porte depuis 2024 le maillot d'Al-Hilal Omdurman, l'un des clubs les plus prestigieux du Soudan."
+  ],
+  "parcours": [
+   [
+    "Al-Hilal Omdurman (Soudan)",
+    "depuis juillet 2024",
+    ""
+   ],
+   [
+    "IR Tanger (Maroc)",
+    "2023 – 2024",
+    ""
+   ],
+   [
+    "Pombal (Portugal)",
+    "2022 – 2023",
+    ""
+   ],
+   [
+    "Os Marialvas (Portugal)",
+    "2022",
+    ""
+   ],
+   [
+    "ASC Jaraaf (Sénégal)",
+    "jusqu'en 2022",
+    "finaliste de la COSAFA 2021"
+   ]
+  ],
+  "photo": "articles/cosafa-madicke-kane",
+  "credit": "Al-Hilal SC",
+  "ig": "el_hadj_madicke_kane"
+ },
+ "Albert Diène": {
+  "club": "FC Ballkani",
+  "ligue": "Superliga, Kosovo",
+  "cosafa": true,
+  "article": "cosafa-2021-senegal-que-sont-ils-devenus",
+  "bio": [
+   "Milieu défensif intelligent et précieux dans l'équilibre, Albert Diène est l'une des belles réussites de la génération COSAFA 2021.",
+   "Passé par le Shkupi en Macédoine du Nord, il a rejoint en 2025 le FC Ballkani, club phare du Kosovo, habitué des coupes d'Europe."
+  ],
+  "parcours": [
+   [
+    "FC Ballkani (Kosovo)",
+    "depuis juin 2025",
+    ""
+   ],
+   [
+    "FK Shkupi (Macédoine du Nord)",
+    "2022 – 2025",
+    ""
+   ],
+   [
+    "ASC Jaraaf (Sénégal)",
+    "jusqu'en 2022",
+    "finaliste de la COSAFA 2021"
+   ]
+  ],
+  "poste": "Milieu défensif",
+  "photo": "articles/cosafa-albert-diene",
+  "credit": "FC Ballkani",
+  "ig": "albertdiene",
+  "ne": "12 février 1998"
+ },
+ "Pape Massar Djitté": {
+  "club": "Moulins Yzeure Foot",
+  "ligue": "Régional 1, France",
+  "cosafa": true,
+  "article": "cosafa-2021-senegal-que-sont-ils-devenus",
+  "bio": [
+   "Excentré gaucher percutant, Pape Massar Djitté a inscrit trois buts lors de la COSAFA 2021.",
+   "Ses performances lui ont ouvert les portes du Pau FC, en Ligue 2. Après un prêt à Mâcon et un passage par la réserve des Girondins de Bordeaux, freiné par une blessure au genou, il s'est relancé à Moulins Yzeure."
+  ],
+  "parcours": [
+   [
+    "Moulins Yzeure Foot (France)",
+    "aujourd'hui",
+    "Régional 1"
+   ],
+   [
+    "Girondins de Bordeaux (France)",
+    "réserve",
+    "National 3"
+   ],
+   [
+    "Mâcon (France)",
+    "prêt",
+    ""
+   ],
+   [
+    "Pau FC (France)",
+    "après la COSAFA 2021",
+    "Ligue 2"
+   ]
+  ],
+  "poste": "Ailier gauche",
+  "photo": "articles/cosafa-pape-massar-djitte",
+  "credit": "Moulins Yzeure Foot",
+  "ig": "pape_massar_djitte"
+ },
+ "Dominique Mendy": {
+  "club": "Al Dhafra",
+  "ligue": "UAE Pro League, Émirats",
+  "cosafa": true,
+  "article": "cosafa-2021-senegal-que-sont-ils-devenus",
+  "bio": [
+   "Milieu infatigable formé à Génération Foot, Dominique Mendy a construit sa carrière en Tunisie, en Irak puis dans le Golfe.",
+   "Dans son quartier de Thiès, une fresque à son effigie salue son parcours."
+  ],
+  "parcours": [
+   [
+    "Al Dhafra (Émirats arabes unis)",
+    "aujourd'hui",
+    ""
+   ],
+   [
+    "Al-Shorta (Irak)",
+    "2025",
+    ""
+   ],
+   [
+    "Al-Najaf (Irak)",
+    "2024 – 2025",
+    ""
+   ],
+   [
+    "Stade Tunisien (Tunisie)",
+    "2022 – 2024",
+    ""
+   ],
+   [
+    "ES Zarzis (Tunisie)",
+    "2022",
+    "prêt"
+   ],
+   [
+    "Génération Foot (Sénégal)",
+    "formation",
+    "finaliste de la COSAFA 2021"
+   ]
+  ],
+  "poste": "Milieu de terrain",
+  "ig": "d_mendy_08"
+ },
+ "Mohamed Rassoul Ba": {
+  "club": "Bangladesh Police FC",
+  "ligue": "Premier League, Bangladesh",
+  "cosafa": true,
+  "article": "cosafa-2021-senegal-que-sont-ils-devenus",
+  "bio": [
+   "Puissant, rapide et redoutable de la tête, Mohamed Rassoul Ba a été meilleur buteur de deuxième division avec La Linguère.",
+   "Son parcours est l'un des plus étonnants de sa génération : la France, la Lettonie, puis un titre de champion du Bhoutan avec 14 buts."
+  ],
+  "parcours": [
+   [
+    "Bangladesh Police FC (Bangladesh)",
+    "depuis janvier 2026",
+    ""
+   ],
+   [
+    "Paro FC (Bhoutan)",
+    "",
+    "champion, 14 buts"
+   ],
+   [
+    "Liepāja (Lettonie)",
+    "",
+    ""
+   ],
+   [
+    "FC Gueugnon (France)",
+    "",
+    ""
+   ],
+   [
+    "La Linguère (Sénégal)",
+    "",
+    "meilleur buteur de Ligue 2, finaliste de la COSAFA 2021"
+   ]
+  ],
+  "poste": "Attaquant",
+  "photo": "articles/cosafa-rassoul-ba",
+  "credit": "Bangladesh Police FC",
+  "ig": "mohammed_ba_7"
+ },
+ "Abdou Ndoye": {
+  "club": "Virtus Erchie",
+  "ligue": "Promozione, Italie",
+  "cosafa": true,
+  "article": "cosafa-2021-senegal-que-sont-ils-devenus",
+  "bio": [
+   "Partout où il passe, Abdou Ndoye marque. Ancien international local, il a été meilleur buteur du Moura AC au Portugal, puis de la Promozione italienne.",
+   "Avec la Virtus Erchie, il confirme cette saison son instinct de buteur."
+  ],
+  "parcours": [
+   [
+    "Virtus Erchie (Italie)",
+    "2026 – 2027",
+    "10 buts en 12 matchs"
+   ],
+   [
+    "Rinascita Refugees (Italie)",
+    "2024 – 2025",
+    "30 buts en 27 matchs, meilleur buteur de Promozione"
+   ],
+   [
+    "Moura AC (Portugal)",
+    "2023 – 2024",
+    "meilleur buteur du club"
+   ]
+  ],
+  "poste": "Attaquant",
+  "photo": "articles/cosafa-abdou-ndoye",
+  "credit": "Virtus Erchie",
+  "ig": "ndoye_abdou_9",
+  "stats": [
+   [
+    "10",
+    "buts 2026-27"
+   ],
+   [
+    "30",
+    "buts 2024-25"
+   ]
+  ]
+ },
+ "Souabou Gningue": {
+  "club": "La Linguère",
+  "ligue": "Ligue 1, Sénégal",
+  "cosafa": true,
+  "article": "cosafa-2021-senegal-que-sont-ils-devenus",
+  "bio": [
+   "Titulaire en défense centrale lors de la finale de la COSAFA 2021, Souabou Gningue est un défenseur fiable et expérimenté.",
+   "Invité à un essai au Paris FC après le tournoi, il évolue toujours à La Linguère de Saint-Louis."
+  ],
+  "parcours": [
+   [
+    "La Linguère (Sénégal)",
+    "aujourd'hui",
+    ""
+   ],
+   [
+    "Paris FC (France)",
+    "2021",
+    "essai après la COSAFA"
+   ],
+   [
+    "Sénégal (local)",
+    "2021",
+    "finaliste de la COSAFA 2021"
+   ]
+  ],
+  "poste": "Défenseur central",
+  "photo": "articles/cosafa-souabou-gningue",
+  "credit": "La Linguère",
+  "ig": "gningue_soy_"
+ },
+ "Alassane Kanté": {
+  "club": "JS El Biar",
+  "ligue": "Ligue 1, Algérie",
+  "cosafa": true,
+  "article": "cosafa-2021-senegal-que-sont-ils-devenus",
+  "bio": [
+   "Titulaire en finale de la COSAFA 2021, Alassane Kanté est un milieu élégant.",
+   "Après s'être imposé à Simba SC, l'un des clubs les plus suivis d'Afrique de l'Est, il a rejoint la JS El Biar en Algérie."
+  ],
+  "parcours": [
+   [
+    "JS El Biar (Algérie)",
+    "2026 – 2027",
+    ""
+   ],
+   [
+    "Simba SC (Tanzanie)",
+    "",
+    ""
+   ],
+   [
+    "Sénégal (local)",
+    "2021",
+    "finaliste de la COSAFA 2021"
+   ]
+  ],
+  "poste": "Milieu central",
+  "ig": "a_m_kante80",
+  "ne": "20 décembre 2000"
+ },
+ "Woula Maciré Sané": {
+  "club": "Hafia FC",
+  "ligue": "Ligue 1, Guinée",
+  "cosafa": true,
+  "article": "cosafa-2021-senegal-que-sont-ils-devenus",
+  "bio": [
+   "Finaliste de la COSAFA 2021 avec les Lions locaux, Woula Maciré Sané a franchi le pas à l'été 2026 en rejoignant le Hafia FC, club historique de Guinée."
+  ],
+  "parcours": [
+   [
+    "Hafia FC (Guinée)",
+    "depuis l'été 2026",
+    ""
+   ],
+   [
+    "Casa Sports (Sénégal)",
+    "",
+    ""
+   ],
+   [
+    "Sénégal (local)",
+    "2021",
+    "finaliste de la COSAFA 2021"
+   ]
+  ],
+  "poste": "Défenseur",
+  "ig": "oula_sane"
+ },
+ "Falilou Fall": {
+  "club": "ASC Jaraaf",
+  "ligue": "Ligue 1, Sénégal",
+  "cosafa": true,
+  "article": "cosafa-2021-senegal-que-sont-ils-devenus",
+  "bio": [
+   "Tireur au but lors de la finale de la COSAFA 2021, Falilou Fall est aujourd'hui le capitaine de l'ASC Jaraaf."
+  ],
+  "parcours": [
+   [
+    "ASC Jaraaf (Sénégal)",
+    "aujourd'hui",
+    "capitaine"
+   ],
+   [
+    "Sénégal (local)",
+    "2021",
+    "finaliste de la COSAFA 2021"
+   ]
+  ],
+  "poste": "Milieu de terrain",
+  "ig": "falilouwelljr20"
  }
 }

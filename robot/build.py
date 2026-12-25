@@ -1141,6 +1141,9 @@ def article_page(a, players=()):
     psl = pslug(a["person"]) if a.get("person") else ""
     if psl and psl in players:
         more.append(f'<li><a href="../joueurs/{psl}.html">Fiche joueur : {e(a["person"])}</a><span>Stats, buts de la saison, parcours</span></li>')
+    for pn in a.get("players", []):
+        if pslug(pn) in players:
+            more.append(f'<li><a href="../joueurs/{pslug(pn)}.html">Fiche joueur : {e(pn)}</a><span>Profil, club actuel, parcours</span></li>')
     if cl:
         more.append(f'<li><a href="../{e(cl["u"])}">Fiche du club : {e(cl["n"])}</a><span>Résultats, classement, actu du club</span></li>')
     more.append('<li><a href="../ligue1.html">Ligue 1 sénégalaise</a><span>Scores, classement et buteurs mis à jour automatiquement</span></li>')
@@ -2478,6 +2481,10 @@ def same_player(a, b):
 
 def player_pages(sc, store=(), mv=None):
     players = l1_players(sc)
+    jp = load(os.path.join(ROBOT, "joueurs_plus.json"), {})
+    for n, x in jp.items():
+        if isinstance(x, dict) and x.get("club") and n not in players:
+            players[n] = {"c": x["club"], "goals": [], "ext": True}
     if not players:
         return {}
     scor = sc.get("scorers") or []
@@ -2499,7 +2506,10 @@ def player_pages(sc, store=(), mv=None):
             keys.add(norm(a["l"]["n"]))
         arts = [n for n in store if any(k in norm(n["title"]) for k in keys)][:10]
         first, _, last = name.partition(" ")
-        stats = [(nb, "buts")]
+        ext = p.get("ext")
+        stats = [] if ext else [(nb, "buts")]
+        for v, k in (xp.get("stats") or []):
+            stats.append((v, k))
         if name in rank:
             stats.append((f"{rank[name]}{'er' if rank[name] == 1 else 'e'}", "buteurs L1"))
         if xp.get("passes"):
@@ -2534,11 +2544,16 @@ def player_pages(sc, store=(), mv=None):
         bio_h = "".join(f"<p>{e(x)}</p>" for x in xp.get("bio", []))
         car_h = "".join(f"<li><b>{e(c)}</b><span>{e(per)}{' · ' + e(d) if d else ''}</span></li>" for c, per, d in xp.get("parcours", []))
         art = next((a for a in articles_load() if a["slug"] == xp.get("article")), None)
-        art_h = (f'<a class="por" href="../articles/{e(art["slug"])}.html"><span>⭐ Le portrait XibaarFoot</span><b>{e(art["title"])}</b><i>Lire le portrait →</i></a>' if art else "")
-        if xp.get("poste"):
+        isp = bool(art) and art.get("kicker", "").lower().startswith("portrait")
+        art_h = (f'<a class="por" href="../articles/{e(art["slug"])}.html"><span>⭐ {"Le portrait" if isp else "À lire sur"} XibaarFoot</span><b>{e(art["title"])}</b><i>{"Lire le portrait" if isp else "Lire l’article"} →</i></a>' if art else "")
+        lg = xp.get("ligue") or "Ligue 1, Sénégal"
+        if ext:
+            desc = xp.get("desc") or f"{name}, {xp.get('poste', 'footballeur').lower()} sénégalais ({p['c']}, {lg}). Profil, parcours et actu."
+            hero = hero.replace('<span class="big" aria-hidden="true">0</span>', '<span class="big" aria-hidden="true">🇸🇳</span>')
+        if xp.get("poste") and not ext:
             desc = f"{name} ({p['c']}), {xp['poste'].lower()} : {nb} but{'s' if nb > 1 else ''}" + (f" et {xp['passes']} passes décisives" if xp.get("passes") else "") + " en Ligue 1 sénégalaise 2026-2027. Profil, parcours, stats et actu."
         pages[sl] = f"""<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{e(name)} ({e(p['c'])}) : fiche joueur Ligue 1 | XibaarFoot</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{SITE}joueurs/{sl}.html">
+<title>{e(name)} ({e(p['c'])}) : fiche joueur {'' if ext else 'Ligue 1 '}| XibaarFoot</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{SITE}joueurs/{sl}.html">
 <meta property="og:title" content="{e(name)} | XibaarFoot"><meta property="og:description" content="{e(desc)}"><meta property="og:image" content="{SITE}{img + '.jpg' if img else 'og.png'}">
 <link rel="icon" href="../mark.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Inter+Tight:wght@800&display=swap" rel="stylesheet">
 <style>body{{margin:0;background:#f4f5f1;color:#13201a;font:16px/1.6 Inter,system-ui,sans-serif}}a{{color:#00592a}}
@@ -2559,18 +2574,18 @@ li{{background:#fff;border-radius:12px;padding:12px 14px;margin-bottom:8px}}li s
 .por{{display:block;margin:16px 0 0;background:#13201a;color:#fff;text-decoration:none;border-radius:14px;padding:14px 16px;border:3px solid #fdef42}}.por span{{display:block;font:800 12px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#fdef42}}.por b{{display:block;font:800 20px/1.2 'Inter Tight',Inter,sans-serif;margin:4px 0}}.por i{{font-style:normal;text-decoration:underline;font-weight:700}}</style>
 <script type="application/ld+json">{js({"@context": "https://schema.org", "@type": "ProfilePage", "mainEntity": {"@type": "Person", "name": name, "memberOf": {"@type": "SportsTeam", "name": p["c"]}}})}</script>
 </head><body><header><a href="../">Xibaar<span>Foot</span></a></header><main>
-<div class="k">Fiche joueur · Ligue 1 sénégalaise</div>
+<div class="k">Fiche joueur · {"Lions locaux, COSAFA 2021" if ext and xp.get("cosafa") else "Sénégalais à l’étranger" if ext else "Ligue 1 sénégalaise"}</div>
 <div class="hero{' hasph' if img else ''}">{hero}
-<h1><small>{e(first)}</small>{e(last)}</h1><p class="cl">{e(p['c'])} · Ligue 1, Sénégal</p></div>
-<div class="st">{st}</div>
+<h1><small>{e(first)}</small>{e(last)}</h1><p class="cl">{e(p['c'])} · {e(lg)}</p></div>
+{f'<div class="st">{st}</div>' if st else ''}
 {art_h}
 {f'<h2>Profil</h2>{bio_h}' if bio_h else ''}{f'<ul class="pf">{prof_h}</ul>' if prof_h else ''}
 {f'<h2>Parcours</h2><ul class="pf">{car_h}</ul>' if car_h else ''}
 {f'<h2>Distinctions XibaarFoot</h2><ul>{lion_l}</ul>' if lion_l else ''}
 {f'<h2>Ses buts cette saison</h2><ul>{grow}</ul>' if grow else ''}
 {f'<h2>Dans la presse</h2><ul>{art_l}</ul>' if art_l else ''}
-<p class="note">Fiche mise à jour automatiquement · données : Score.sn et médias sportifs.</p>
-<a class="back" href="../ligue1-buteurs.html">← Classement des buteurs</a><a class="back" href="../">Toute l'actu</a></main>
+<p class="note">{"Fiche rédigée par XibaarFoot." if ext else "Fiche mise à jour automatiquement · données : Score.sn et médias sportifs."}</p>
+{'<a class="back" href="../senegalais-europe.html">← Les Sénégalais à l’étranger</a>' if ext else '<a class="back" href="../ligue1-buteurs.html">← Classement des buteurs</a>'}<a class="back" href="../">Toute l'actu</a></main>
 <script>{{let c=null;try{{c=localStorage.getItem("xf_consent")}}catch(e){{}}if(c==="yes"){{window.dataLayer=window.dataLayer||[];window.gtag=function(){{dataLayer.push(arguments)}};gtag("js",new Date());gtag("config","G-DK4P33PS21");const s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id=G-DK4P33PS21";document.head.appendChild(s)}}}}</script>
 </body></html>"""
     return pages
