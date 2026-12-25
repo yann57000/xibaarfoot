@@ -2138,7 +2138,7 @@ def ligue1_pages(sc, store=(), mv=None, lg=1, other=False):
         jv = JVIDS.get(j) if l1 else None
         return (f'<details{" open" if open_ else ""} id="j{j}"><summary>{e(title or ordj(j))}<span>{e(dlabel(l[0]))}</span></summary>'
                 + (f'<div class="jv">{yt_embed(jv, "Tous les buts de la " + ordj(j))}</div>' if jv else "")
-                + f'<ul>{"".join(row(m) for m in l)}</ul></details>')
+                + f'<ul>{"".join(row(m) for m in l)}</ul>' + (f'<a class="mf" style="padding:0 16px 14px" href="journees/ligue1-journee-{j}.html">Page de la {ordj(j)} ›</a>' if l1 and j else "") + '</details>')
 
     jmax = max((r[1] for r in sc.get("table") or []), default=0)
     scor = sc.get("scorers") or []
@@ -3036,7 +3036,7 @@ table{{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;ov
 <div class="hero"><h1>{e(h)} – {e(a)}</h1>{hero}</div>
 {txt}{gls}{vid}{bar}{cmp_}{frm}{duel}{h2h_h}{art_h}{oth_h}
 <p class="note">Page mise à jour automatiquement · données : Score.sn · estimation : modèle XibaarFoot.</p>
-<a class="back" href="../ligue1.html">← Calendrier & résultats</a><a class="back" href="../ligue1-classement.html">Classement</a></main>
+{f'<a class="back" href="../journees/ligue1-journee-{j}.html">Toute la {jtxt}</a>' if j else ""}<a class="back" href="../ligue1.html">← Calendrier & résultats</a><a class="back" href="../ligue1-classement.html">Classement</a></main>
 <script>{{let c=null;try{{c=localStorage.getItem("xf_consent")}}catch(e){{}}if(c==="yes"){{window.dataLayer=window.dataLayer||[];window.gtag=function(){{dataLayer.push(arguments)}};gtag("js",new Date());gtag("config","G-DK4P33PS21");const s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id=G-DK4P33PS21";document.head.appendChild(s)}}}}</script>
 </body></html>"""
     return pages
@@ -3095,7 +3095,7 @@ h2{{color:#fdef42;font:800 12px Inter,sans-serif;letter-spacing:.1em;text-transf
 
 
 # ---------------------------------------------------------------- SEO : finitions appliquées à toutes les pages
-BREAD = {"matchs": ("Ligue 1", "ligue1.html"), "clubs": ("Clubs", "clubs.html"), "joueurs": ("Buteurs Ligue 1", "ligue1-buteurs.html"), "lions": ("Lions de la semaine", None),
+BREAD = {"journees": ("Ligue 1", "ligue1.html"), "matchs": ("Ligue 1", "ligue1.html"), "clubs": ("Clubs", "clubs.html"), "joueurs": ("Buteurs Ligue 1", "ligue1-buteurs.html"), "lions": ("Lions de la semaine", None),
          "internationaux": ("Les Lions", "lions-teranga.html"), "histoire": ("Histoire", "histoire.html")}
 
 
@@ -3223,6 +3223,18 @@ def write_site(page, n, store=(), pnews=None, wa="", sc=None, mv=None, clubs=Non
     try:                                # rubriques « croissance » : fiches Lions, mercato, histoire, appli
         import croissance
         gp = croissance.pages(sys.modules[__name__], store, pnews)
+        try:                            # pages « journée » et « prochain match du Sénégal »
+            import journees
+            q = journees.get_quals(DATA, "--offline" in sys.argv)
+            gp.update(journees.journee_pages(sys.modules[__name__], croissance, sc or {}))
+            gp.update(journees.prochain_page(sys.modules[__name__], croissance, q, store))
+            hp = os.path.join(OUT, "index.html")
+            with open(hp, encoding="utf-8") as f:
+                h = journees.home_box(sys.modules[__name__], f.read(), q)
+            with open(hp, "w", encoding="utf-8") as f:
+                f.write(h)
+        except Exception as ex:
+            print("   journées :", ex)
         for rel, html_ in gp.items():
             fp = os.path.join(OUT, rel)
             os.makedirs(os.path.dirname(fp), exist_ok=True)
