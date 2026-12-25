@@ -1,5 +1,5 @@
 {
- "run": "2026-12-25T09:20:55+00:00",
+ "run": "2026-12-25T09:31:20+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -159,8 +159,9 @@
   },
   {
    "source": "FOOT MERCATO",
-   "ok": false,
-   "error": "HTTPError: HTTP Error 429: Too Many Requests"
+   "ok": true,
+   "items": 47,
+   "new": 0
   },
   {
    "source": "RFI",
