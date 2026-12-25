@@ -1,5 +1,5 @@
 {
- "run": "2026-12-25T13:41:25+00:00",
+ "run": "2026-12-25T13:50:57+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -9,8 +9,9 @@
   },
   {
    "source": "DSPORTS",
-   "ok": false,
-   "error": "HTTPError: HTTP Error 503: Service Temporarily Unavailable"
+   "ok": true,
+   "items": 20,
+   "new": 0
   },
   {
    "source": "SUNUSPORT",
@@ -20,8 +21,9 @@
   },
   {
    "source": "GALSENFOOT",
-   "ok": false,
-   "error": "URLError: <urlopen error timed out>"
+   "ok": true,
+   "items": 10,
+   "new": 5
   },
   {
    "source": "SPORT221",
@@ -115,13 +117,15 @@
   },
   {
    "source": "REWMI",
-   "ok": false,
-   "error": "URLError: <urlopen error timed out>"
+   "ok": true,
+   "items": 10,
+   "new": 0
   },
   {
    "source": "DAKARMATIN",
-   "ok": false,
-   "error": "URLError: <urlopen error timed out>"
+   "ok": true,
+   "items": 10,
+   "new": 0
   },
   {
    "source": "NDARINFO",
@@ -137,8 +141,9 @@
   },
   {
    "source": "ACTUSEN",
-   "ok": false,
-   "error": "HTTPError: HTTP Error 503: Service Temporarily Unavailable"
+   "ok": true,
+   "items": 10,
+   "new": 0
   },
   {
    "source": "ALLAFRICA",
@@ -190,9 +195,8 @@
   },
   {
    "source": "LE PARISIEN",
-   "ok": true,
-   "items": 100,
-   "new": 0
+   "ok": false,
+   "error": "HTTPError: HTTP Error 502: Bad Gateway"
   },
   {
    "source": "20 MINUTES",
@@ -209,8 +213,8 @@
   {
    "source": "BUT!",
    "ok": true,
-   "items": 0,
-   "new": 0
+   "items": 20,
+   "new": 1
   },
   {
    "source": "OUEST-FRANCE",
