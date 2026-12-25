@@ -1,5 +1,5 @@
 {
- "run": "2026-12-25T10:21:13+00:00",
+ "run": "2026-12-25T10:29:54+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -51,9 +51,8 @@
   },
   {
    "source": "XALIMA",
-   "ok": true,
-   "items": 10,
-   "new": 0
+   "ok": false,
+   "error": "HTTPError: HTTP Error 503: Service Unavailable"
   },
   {
    "source": "LE SOLEIL",
@@ -195,8 +194,9 @@
   },
   {
    "source": "LE PARISIEN",
-   "ok": false,
-   "error": "HTTPError: HTTP Error 502: Bad Gateway"
+   "ok": true,
+   "items": 100,
+   "new": 0
   },
   {
    "source": "20 MINUTES",
