@@ -1,5 +1,5 @@
 {
- "run": "2026-12-26T15:01:10+00:00",
+ "run": "2026-12-26T15:10:23+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -9,15 +9,14 @@
   },
   {
    "source": "DSPORTS",
-   "ok": true,
-   "items": 20,
-   "new": 0
+   "ok": false,
+   "error": "HTTPError: HTTP Error 503: Service Temporarily Unavailable"
   },
   {
    "source": "SUNUSPORT",
    "ok": true,
    "items": 10,
-   "new": 2
+   "new": 0
   },
   {
    "source": "GALSENFOOT",
@@ -87,8 +86,9 @@
   },
   {
    "source": "SENEPLUS",
-   "ok": false,
-   "error": "TimeoutError: The read operation timed out"
+   "ok": true,
+   "items": 10,
+   "new": 1
   },
   {
    "source": "LE QUOTIDIEN",
@@ -116,15 +116,13 @@
   },
   {
    "source": "REWMI",
-   "ok": true,
-   "items": 10,
-   "new": 0
+   "ok": false,
+   "error": "URLError: <urlopen error timed out>"
   },
   {
    "source": "DAKARMATIN",
-   "ok": true,
-   "items": 10,
-   "new": 0
+   "ok": false,
+   "error": "URLError: <urlopen error timed out>"
   },
   {
    "source": "NDARINFO",
@@ -140,9 +138,8 @@
   },
   {
    "source": "ACTUSEN",
-   "ok": true,
-   "items": 10,
-   "new": 0
+   "ok": false,
+   "error": "HTTPError: HTTP Error 503: Service Temporarily Unavailable"
   },
   {
    "source": "ALLAFRICA",
@@ -171,7 +168,7 @@
   {
    "source": "BBC AFRIQUE",
    "ok": true,
-   "items": 35,
+   "items": 36,
    "new": 0
   },
   {
@@ -213,7 +210,7 @@
   {
    "source": "BUT!",
    "ok": true,
-   "items": 20,
+   "items": 0,
    "new": 0
   },
   {
