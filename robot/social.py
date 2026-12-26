@@ -27,6 +27,7 @@ SLOTS = [  # (créneau, début, fin en heures UTC, préfixe du bloc WhatsApp)
     ("une", 12.5, 15.0, ("🔥",)),
     ("soir", 20.5, 23.5, ("🌙",)),
 ]
+FEED_SLOTS = {"une"}  # seul ce créneau va dans la grille Instagram ; les autres partent en story
 VEILLE = (17.5, 20.25)   # affiche « demain en Ligue 1 » : la veille des matchs, vers 18 h
 MOIS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."]
 JOURS = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"]
@@ -453,7 +454,13 @@ def publish():
     if ig:
         try:
             c = None
-            if p.get("video"):
+            if p["slot"] not in FEED_SLOTS:      # posts de routine : en story, pour ne pas encombrer la grille
+                c = api(f"{ig}/media", media_type="STORIES", image_url=img, access_token=tok)["id"]
+                for _ in range(10):
+                    if api_get(c, fields="status_code", access_token=tok).get("status_code") == "FINISHED":
+                        break
+                    time.sleep(3)
+            if not c and p.get("video"):
                 try:
                     c = api(f"{ig}/media", media_type="REELS", video_url=SITE + p["video"], caption=p["ig"], share_to_feed="true", access_token=tok)["id"]
                     for _ in range(40):          # la vidéo met 30 s à 2 min à être traitée
