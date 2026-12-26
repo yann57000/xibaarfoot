@@ -1,5 +1,5 @@
 {
- "run": "2026-12-26T10:41:12+00:00",
+ "run": "2026-12-26T10:47:02+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -35,7 +35,7 @@
    "source": "SENEGO",
    "ok": true,
    "items": 40,
-   "new": 0
+   "new": 1
   },
   {
    "source": "SENENEWS",
@@ -165,9 +165,8 @@
   },
   {
    "source": "RFI",
-   "ok": true,
-   "items": 15,
-   "new": 0
+   "ok": false,
+   "error": "HTTPError: HTTP Error 403: Forbidden"
   },
   {
    "source": "BBC AFRIQUE",
@@ -214,14 +213,13 @@
   {
    "source": "BUT!",
    "ok": true,
-   "items": 20,
+   "items": 0,
    "new": 0
   },
   {
    "source": "OUEST-FRANCE",
-   "ok": true,
-   "items": 10,
-   "new": 0
+   "ok": false,
+   "error": "HTTPError: HTTP Error 403: Forbidden"
   },
   {
    "source": "LIVEFOOT",
@@ -237,9 +235,8 @@
   },
   {
    "source": "FRANCETVINFO",
-   "ok": true,
-   "items": 20,
-   "new": 0
+   "ok": false,
+   "error": "HTTPError: HTTP Error 403: Forbidden"
   },
   {
    "source": "MIDI LIBRE",
