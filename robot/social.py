@@ -614,7 +614,15 @@ def publish_special():
                             except Exception as ex:
                                 print("::warning::special tag refusé :", c["tags"], getattr(ex, "read", lambda: b"")().decode()[:200] or ex)
                         kids.append(api(f"{ig}/media", **prm)["id"])
-                    d["ig"] = _ig_publish(ig, tok, media_type="CAROUSEL", children=",".join(kids), caption=p["ig"])
+                    try:
+                        if not p.get("collaborators"):
+                            raise RuntimeError("pas de collaborateurs")
+                        d["ig"] = _ig_publish(ig, tok, media_type="CAROUSEL", children=",".join(kids), caption=p["ig"],
+                                              collaborators=json.dumps(p["collaborators"][:3]))
+                    except Exception as ex:
+                        if p.get("collaborators"):
+                            print("::warning::special collaborateurs refusés, publication seule :", getattr(ex, "read", lambda: b"")().decode()[:200] or ex)
+                        d["ig"] = _ig_publish(ig, tok, media_type="CAROUSEL", children=",".join(kids), caption=p["ig"])
                     print("special carrousel :", d["ig"])
                 except Exception as ex:
                     print("::warning::special carrousel :", getattr(ex, "read", lambda: b"")().decode()[:300] or ex)
