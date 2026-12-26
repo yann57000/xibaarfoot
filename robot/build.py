@@ -1191,7 +1191,7 @@ figure{{margin:22px 0}}figure img{{display:block;width:100%;border-radius:14px}}
 
 def portrait_block():
     """Encadré « Portrait de la semaine » en haut de l'accueil : dernier article maison de moins de 14 jours."""
-    arts = sorted(articles_load(), key=lambda a: a["date"], reverse=True)
+    arts = sorted((a for a in articles_load() if not a.get("hors_une")), key=lambda a: a["date"], reverse=True)
     if not arts:
         return ""
     a = arts[0]
@@ -3291,6 +3291,14 @@ def write_site(page, n, store=(), pnews=None, wa="", sc=None, mv=None, clubs=Non
         croissance.pwa_files(OUT, os.path.join(ROBOT, "fonts"))
     except Exception as ex:
         print("   croissance :", ex)
+    try:                                # page cachée « à commenter » (idées de commentaires pour @xibaarfoot)
+        import commentaires
+        fp = os.path.join(OUT, commentaires.SLUG)
+        os.makedirs(os.path.dirname(fp), exist_ok=True)
+        with open(fp, "w", encoding="utf-8") as f:
+            f.write(commentaires.page(store, sc or {}, NOW))
+    except Exception as ex:
+        print("   à commenter :", ex)
     try:
         llms_txt(pp or {}, gp, l1)
     except Exception as ex:
