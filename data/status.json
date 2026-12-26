@@ -1,5 +1,5 @@
 {
- "run": "2026-12-26T18:20:56+00:00",
+ "run": "2026-12-26T18:27:37+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -15,9 +15,8 @@
   },
   {
    "source": "SUNUSPORT",
-   "ok": true,
-   "items": 10,
-   "new": 0
+   "ok": false,
+   "error": "URLError: <urlopen error [SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] ssl/tls alert handshake failure (_ssl.c:1011)>"
   },
   {
    "source": "GALSENFOOT",
@@ -159,8 +158,9 @@
   },
   {
    "source": "FOOT MERCATO",
-   "ok": false,
-   "error": "HTTPError: HTTP Error 429: Too Many Requests"
+   "ok": true,
+   "items": 47,
+   "new": 0
   },
   {
    "source": "RFI",
