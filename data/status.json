@@ -1,5 +1,5 @@
 {
- "run": "2026-12-26T14:04:35+00:00",
+ "run": "2026-12-26T14:10:56+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -9,19 +9,21 @@
   },
   {
    "source": "DSPORTS",
-   "ok": false,
-   "error": "HTTPError: HTTP Error 503: Service Temporarily Unavailable"
+   "ok": true,
+   "items": 20,
+   "new": 0
   },
   {
    "source": "SUNUSPORT",
    "ok": true,
    "items": 10,
-   "new": 1
+   "new": 0
   },
   {
    "source": "GALSENFOOT",
-   "ok": false,
-   "error": "URLError: <urlopen error timed out>"
+   "ok": true,
+   "items": 10,
+   "new": 4
   },
   {
    "source": "SPORT221",
@@ -75,7 +77,7 @@
    "source": "13FOOTBALL",
    "ok": true,
    "items": 10,
-   "new": 0
+   "new": 1
   },
   {
    "source": "PRESSAFRIK",
@@ -91,8 +93,9 @@
   },
   {
    "source": "LE QUOTIDIEN",
-   "ok": false,
-   "error": "HTTPError: HTTP Error 403: Forbidden"
+   "ok": true,
+   "items": 10,
+   "new": 0
   },
   {
    "source": "EMEDIA",
@@ -114,13 +117,15 @@
   },
   {
    "source": "REWMI",
-   "ok": false,
-   "error": "URLError: <urlopen error timed out>"
+   "ok": true,
+   "items": 10,
+   "new": 0
   },
   {
    "source": "DAKARMATIN",
-   "ok": false,
-   "error": "URLError: <urlopen error timed out>"
+   "ok": true,
+   "items": 10,
+   "new": 0
   },
   {
    "source": "NDARINFO",
@@ -136,8 +141,9 @@
   },
   {
    "source": "ACTUSEN",
-   "ok": false,
-   "error": "HTTPError: HTTP Error 503: Service Temporarily Unavailable"
+   "ok": true,
+   "items": 10,
+   "new": 0
   },
   {
    "source": "ALLAFRICA",
@@ -179,7 +185,7 @@
    "source": "RMC SPORT",
    "ok": true,
    "items": 30,
-   "new": 1
+   "new": 0
   },
   {
    "source": "SO FOOT",
@@ -208,7 +214,7 @@
   {
    "source": "BUT!",
    "ok": true,
-   "items": 0,
+   "items": 20,
    "new": 0
   },
   {
