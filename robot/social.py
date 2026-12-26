@@ -611,6 +611,14 @@ def publish_special():
                     print("special carrousel :", d["ig"])
                 except Exception as ex:
                     print("::warning::special carrousel :", getattr(ex, "read", lambda: b"")().decode()[:300] or ex)
+            for key, mid in (("comment", d.get("ig")), ("fb_comment", d.get("fb"))):
+                if p.get("first_comment") and mid and key not in d:
+                    try:
+                        d[key] = api(f"{mid}/comments", message=p["first_comment"], access_token=tok).get("id")
+                        print("special commentaire :", key, d[key])
+                    except Exception as ex:
+                        d[key] = "echec"
+                        print("::warning::special commentaire :", key, getattr(ex, "read", lambda: b"")().decode()[:300] or ex)
             sto = SITE + p["story"] if p.get("story") else ""
             if ig and sto and "story" not in d and _live(sto):
                 try:
