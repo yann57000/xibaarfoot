@@ -1,5 +1,5 @@
 {
- "run": "2026-12-26T22:51:16+00:00",
+ "run": "2026-12-26T22:58:33+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -8,9 +8,8 @@
   },
   {
    "source": "DSPORTS",
-   "ok": true,
-   "items": 20,
-   "new": 0
+   "ok": false,
+   "error": "HTTPError: HTTP Error 503: Service Temporarily Unavailable"
   },
   {
    "source": "SUNUSPORT",
@@ -20,8 +19,9 @@
   },
   {
    "source": "GALSENFOOT",
-   "ok": false,
-   "error": "URLError: <urlopen error timed out>"
+   "ok": true,
+   "items": 10,
+   "new": 3
   },
   {
    "source": "SPORT221",
@@ -33,7 +33,7 @@
    "source": "SENEGO",
    "ok": true,
    "items": 40,
-   "new": 0
+   "new": 1
   },
   {
    "source": "SENENEWS",
@@ -91,8 +91,9 @@
   },
   {
    "source": "LE QUOTIDIEN",
-   "ok": false,
-   "error": "HTTPError: HTTP Error 403: Forbidden"
+   "ok": true,
+   "items": 10,
+   "new": 0
   },
   {
    "source": "EMEDIA",
@@ -114,15 +115,13 @@
   },
   {
    "source": "REWMI",
-   "ok": true,
-   "items": 10,
-   "new": 0
+   "ok": false,
+   "error": "URLError: <urlopen error timed out>"
   },
   {
    "source": "DAKARMATIN",
-   "ok": true,
-   "items": 10,
-   "new": 0
+   "ok": false,
+   "error": "URLError: <urlopen error timed out>"
   },
   {
    "source": "NDARINFO",
@@ -138,14 +137,14 @@
   },
   {
    "source": "ACTUSEN",
-   "ok": true,
-   "items": 10,
-   "new": 0
+   "ok": false,
+   "error": "HTTPError: HTTP Error 503: Service Temporarily Unavailable"
   },
   {
    "source": "ALLAFRICA",
-   "ok": false,
-   "error": "URLError: <urlopen error [Errno 111] Connection refused>"
+   "ok": true,
+   "items": 30,
+   "new": 0
   },
   {
    "source": "AFRIK-FOOT",
@@ -161,9 +160,8 @@
   },
   {
    "source": "RFI",
-   "ok": true,
-   "items": 15,
-   "new": 0
+   "ok": false,
+   "error": "HTTPError: HTTP Error 403: Forbidden"
   },
   {
    "source": "BBC AFRIQUE",
@@ -215,9 +213,8 @@
   },
   {
    "source": "OUEST-FRANCE",
-   "ok": true,
-   "items": 10,
-   "new": 0
+   "ok": false,
+   "error": "HTTPError: HTTP Error 403: Forbidden"
   },
   {
    "source": "LIVEFOOT",
@@ -233,9 +230,8 @@
   },
   {
    "source": "FRANCETVINFO",
-   "ok": true,
-   "items": 20,
-   "new": 0
+   "ok": false,
+   "error": "HTTPError: HTTP Error 403: Forbidden"
   },
   {
    "source": "MIDI LIBRE",
