@@ -315,6 +315,27 @@ def prepare_veille(matches, jtxt, out, now=None):
     return p
 
 
+def make_story(png, dst):
+    """Story 1080×1920 : l'affiche 4:5 entière, sans recadrage, hors des zones couvertes par l'interface Instagram."""
+    try:
+        from PIL import Image, ImageDraw
+        W, H, top = 1080, 1920, 250       # 250 px libres en haut (profil), 320 px en bas (réponse)
+        im = Image.new("RGB", (W, H), G)
+        with Image.open(png) as src:
+            a = src.convert("RGB")
+        if a.size != (W, 1350):
+            a = a.resize((W, 1350), Image.LANCZOS)
+        im.paste(a.crop((0, 15, W, 1350)), (0, top + 15))     # sans le drapeau, redessiné tout en haut
+        d = ImageDraw.Draw(im)
+        for i, c in enumerate(((0, 133, 63), Y, R)):
+            d.rectangle((i * W // 3, 0, (i + 1) * W // 3, 14), fill=c)
+        im.save(dst, optimize=True)
+        return True
+    except Exception as ex:
+        print("   social : story impossible", ex)
+        return False
+
+
 def make_reel(png, mp4, secs=12):
     """Reel 1080×1920 : l'affiche avec un léger zoom, piste audio silencieuse (exigée par certains lecteurs)."""
     if not shutil.which("ffmpeg"):
@@ -339,6 +360,8 @@ def _with_reel(p, out):
     mp4 = png[:-4] + ".mp4"
     if make_reel(png, mp4):
         p["video"] = p["image"][:-4] + ".mp4"
+    if p["slot"] not in FEED_SLOTS and make_story(png, png[:-4] + "-story.png"):
+        p["story"] = p["image"][:-4] + "-story.png"
     return p
 
 
@@ -455,7 +478,7 @@ def publish():
         try:
             c = None
             if p["slot"] not in FEED_SLOTS:      # posts de routine : en story, pour ne pas encombrer la grille
-                c = api(f"{ig}/media", media_type="STORIES", image_url=img, access_token=tok)["id"]
+                c = api(f"{ig}/media", media_type="STORIES", image_url=SITE + p.get("story", p["image"]), access_token=tok)["id"]
                 for _ in range(10):
                     if api_get(c, fields="status_code", access_token=tok).get("status_code") == "FINISHED":
                         break
@@ -565,7 +588,19 @@ def _ig_publish(ig, tok, **params):
         if api_get(c, fields="status_code", access_token=tok).get("status_code") == "FINISHED":
             break
         time.sleep(3)
-    return api(f"{ig}/media_publish", creation_id=c, access_token=tok).get("id")
+    return _ig_send(ig, tok, c)
+
+
+class Incertain(Exception):
+    """L'envoi final a échoué côté réponse : Instagram a peut-être publié quand même. Ne JAMAIS réessayer."""
+
+
+def _ig_send(ig, tok, c):
+    """Envoi final. Instagram peut répondre par une erreur alors que le post est en ligne (26/12 : carrousel publié 6 fois)."""
+    try:
+        return api(f"{ig}/media_publish", creation_id=c, access_token=tok).get("id")
+    except Exception as ex:
+        raise Incertain(getattr(ex, "read", lambda: b"")().decode()[:300] or str(ex)) from ex
 
 
 def publish_special():
@@ -580,6 +615,8 @@ def publish_special():
     done = st.setdefault("special", {})
     now = dt.datetime.now(dt.timezone.utc)
     for p in posts:
+        if p.get("done"):       # arrêt manuel : ne plus rien publier pour cette entrée
+            continue
         if p.get("not_before"):
             try:
                 if now < dt.datetime.fromisoformat(p["not_before"]):
@@ -619,14 +656,19 @@ def publish_special():
                             raise RuntimeError("pas de collaborateurs")
                         d["ig"] = _ig_publish(ig, tok, media_type="CAROUSEL", children=",".join(kids), caption=p["ig"],
                                               collaborators=json.dumps(p["collaborators"][:3]))
+                    except Incertain:
+                        raise
                     except Exception as ex:
                         if p.get("collaborators"):
                             print("::warning::special collaborateurs refusés, publication seule :", getattr(ex, "read", lambda: b"")().decode()[:200] or ex)
                         d["ig"] = _ig_publish(ig, tok, media_type="CAROUSEL", children=",".join(kids), caption=p["ig"])
                     print("special carrousel :", d["ig"])
+                except Incertain as ex:
+                    d["ig"] = "incertain"
+                    print("::warning::special carrousel, envoi incertain, pas de nouvel essai :", ex)
                 except Exception as ex:
                     print("::warning::special carrousel :", getattr(ex, "read", lambda: b"")().decode()[:300] or ex)
-            for key, mid in (("comment", d.get("ig")), ("fb_comment", d.get("fb"))):
+            for key, mid in (("comment", d.get("ig") if d.get("ig") != "incertain" else None), ("fb_comment", d.get("fb"))):
                 if p.get("first_comment") and mid and key not in d:
                     try:
                         d[key] = api(f"{mid}/comments", message=p["first_comment"], access_token=tok).get("id")
@@ -639,6 +681,9 @@ def publish_special():
                 try:
                     d["story"] = _ig_publish(ig, tok, image_url=sto, media_type="STORIES")
                     print("special story :", d["story"])
+                except Incertain as ex:
+                    d["story"] = "incertain"
+                    print("::warning::special story, envoi incertain, pas de nouvel essai :", ex)
                 except Exception as ex:
                     print("::warning::special story :", getattr(ex, "read", lambda: b"")().decode()[:300] or ex)
             os.makedirs(os.path.dirname(STATE), exist_ok=True)
@@ -661,8 +706,11 @@ def publish_special():
                     if sc_ == "ERROR":
                         raise RuntimeError("reel refusé par Instagram")
                     time.sleep(5)
-                d["reel"] = api(f"{ig}/media_publish", creation_id=c, access_token=tok).get("id")
+                d["reel"] = _ig_send(ig, tok, c)
                 print("special reel :", d["reel"])
+            except Incertain as ex:
+                d["reel"] = "incertain"
+                print("::warning::special reel, envoi incertain, pas de nouvel essai :", ex)
             except Exception as ex:
                 print("::warning::special reel :", getattr(ex, "read", lambda: b"")().decode()[:300] or ex)
             os.makedirs(os.path.dirname(STATE), exist_ok=True)
@@ -684,16 +732,24 @@ def publish_special():
             try:
                 try:
                     d["ig"] = _ig_publish(ig, tok, image_url=img, caption=p["ig"], user_tags=json.dumps(p.get("user_tags", [])))
+                except Incertain:
+                    raise
                 except Exception as ex:
                     print("::warning::special tags refusés, publication sans tag :", getattr(ex, "read", lambda: b"")().decode()[:200] or ex)
                     d["ig"] = _ig_publish(ig, tok, image_url=img, caption=p["ig"])
                 print("special instagram :", d["ig"])
+            except Incertain as ex:
+                d["ig"] = "incertain"
+                print("::warning::special instagram, envoi incertain, pas de nouvel essai :", ex)
             except Exception as ex:
                 print("::warning::special instagram :", getattr(ex, "read", lambda: b"")().decode()[:300] or ex)
         if ig and sto and "story" not in d:
             try:
                 d["story"] = _ig_publish(ig, tok, image_url=sto, media_type="STORIES")
                 print("special story :", d["story"])
+            except Incertain as ex:
+                d["story"] = "incertain"
+                print("::warning::special story, envoi incertain, pas de nouvel essai :", ex)
             except Exception as ex:
                 print("::warning::special story :", getattr(ex, "read", lambda: b"")().decode()[:300] or ex)
         os.makedirs(os.path.dirname(STATE), exist_ok=True)
