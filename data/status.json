@@ -1,5 +1,5 @@
 {
- "run": "2026-12-26T16:10:48+00:00",
+ "run": "2026-12-26T16:16:31+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -63,8 +63,9 @@
   },
   {
    "source": "ENQUÊTE+",
-   "ok": false,
-   "error": "HTTPError: HTTP Error 500: Service unavailable (with message)"
+   "ok": true,
+   "items": 10,
+   "new": 0
   },
   {
    "source": "AFRICA TOP SPORTS",
@@ -82,7 +83,7 @@
    "source": "PRESSAFRIK",
    "ok": true,
    "items": 20,
-   "new": 1
+   "new": 0
   },
   {
    "source": "SENEPLUS",
