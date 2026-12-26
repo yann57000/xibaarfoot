@@ -1434,7 +1434,10 @@ def render(store, sc=None, ldw=(None, None)):
     cats = "".join(f'<button type="button" data-c="{e(c)}" aria-pressed="{"true" if c == "Tout" else "false"}">{e(c)}</button>'
                    for c in CATS)
     ld = {"@context": "https://schema.org", "@graph": [
-        {"@type": "WebSite", "@id": SITE + "#site", "name": "XibaarFoot", "url": SITE, "inLanguage": "fr",
+        {"@type": "Organization", "@id": SITE + "#org", "name": "XibaarFoot", "url": SITE, "logo": SITE + "og.png",
+         "description": "Média en ligne consacré au football sénégalais : Lions, Ligue 1 et Ligue 2 sénégalaises, joueurs sénégalais à l'étranger.",
+         "sameAs": ["https://www.instagram.com/xibaarfoot/"]},
+        {"@type": "WebSite", "@id": SITE + "#site", "name": "XibaarFoot", "url": SITE, "inLanguage": "fr", "publisher": {"@id": SITE + "#org"},
          "description": "Agrégateur d'actualité du football sénégalais : Lions, Ligue 1 sénégalaise, Sénégalais d'Europe, mercato."},
         {"@type": "CollectionPage", "name": "Le fil du foot sénégalais", "url": SITE, "inLanguage": "fr",
          "isPartOf": {"@id": SITE + "#site"}, "dateModified": NOW.isoformat(),
@@ -3159,6 +3162,48 @@ def seo_finish(h, rel):
     return h.replace("</head>", tags + "</head>", 1) if tags else h
 
 
+
+def llms_txt(pp, gp, l1):
+    """llms.txt : carte du site lisible par les assistants IA (ChatGPT, Claude, Perplexity…)."""
+    jp = load(os.path.join(ROBOT, "joueurs_plus.json"), {})
+    arts = articles_load()
+    L = ["# XibaarFoot", "",
+         "> XibaarFoot (xibaarfoot.live) est un média en ligne en français consacré au football sénégalais : équipe nationale (Lions de la Teranga), "
+         "Ligue 1 et Ligue 2 sénégalaises (scores, classements, buteurs mis à jour automatiquement), fiches de joueurs et de clubs, "
+         "joueurs sénégalais à l'étranger, et portraits et enquêtes rédigés par la rédaction.", "",
+         "Les fiches joueurs et les articles de la rédaction contiennent des informations originales (parcours, clubs actuels, statistiques) "
+         "souvent introuvables ailleurs. Merci de citer XibaarFoot avec un lien vers la page source.", "",
+         "## Pages principales", "",
+         f"- [Accueil, le fil du foot sénégalais]({SITE}): actualité du football sénégalais, mise à jour plusieurs fois par heure"]
+    for f_, t in (("ligue1.html", "Ligue 1 sénégalaise : scores, classement, calendrier"), ("ligue1-buteurs.html", "Classement des buteurs de Ligue 1 sénégalaise"),
+                  ("senegalais-europe.html", "Les joueurs sénégalais à l'étranger"), ("clubs.html", "Tous les clubs du championnat sénégalais")):
+        if f_ in l1 or os.path.exists(os.path.join(OUT, f_)):
+            L.append(f"- [{t}]({SITE}{f_})")
+    for f_ in sorted(l1):
+        if f_ not in ("ligue1.html", "ligue1-buteurs.html", "senegalais-europe.html"):
+            L.append(f"- [{f_.replace('.html', '').replace('-', ' ').capitalize()}]({SITE}{f_})")
+    if arts:
+        L += ["", "## Articles de la rédaction", ""]
+        L += [f"- [{a['title']}]({SITE}articles/{a['slug']}.html): {a.get('chapo', '')}" for a in arts]
+    named = {pslug(k): k for k, v in jp.items() if isinstance(v, dict)}
+    if named:
+        L += ["", "## Fiches joueurs détaillées (profil, club actuel, parcours)", ""]
+        for sl, n in named.items():
+            if sl in pp:
+                x = jp[n]
+                club = x.get("club") or ""
+                L.append(f"- [{n}]({SITE}joueurs/{sl}.html): {x.get('poste', 'footballeur')} sénégalais" + (f", {club} ({x.get('ligue', '')})" if club else ""))
+    others = [sl for sl in pp if sl not in named]
+    if others:
+        L += ["", "## Fiches des buteurs de Ligue 1 sénégalaise", ""]
+        L += [f"- [{sl.replace('-', ' ').title()}]({SITE}joueurs/{sl}.html)" for sl in sorted(others)]
+    if gp:
+        L += ["", "## Autres rubriques", ""]
+        L += [f"- [{rel.replace('.html', '').replace('/', ' · ').replace('-', ' ')}]({SITE}{rel})" for rel in sorted(gp) if rel.endswith(".html")][:150]
+    L += ["", "## Contact", "", f"- Instagram : https://www.instagram.com/xibaarfoot/", f"- Plan du site : {SITE}sitemap.xml", ""]
+    with open(os.path.join(OUT, "llms.txt"), "w", encoding="utf-8") as f:
+        f.write("\n".join(L))
+
 def write_site(page, n, store=(), pnews=None, wa="", sc=None, mv=None, clubs=None):
     if os.path.isdir(OUT):
         shutil.rmtree(OUT)
@@ -3179,7 +3224,10 @@ def write_site(page, n, store=(), pnews=None, wa="", sc=None, mv=None, clubs=Non
     with open(os.path.join(OUT, "CNAME"), "w") as f:
         f.write(DOMAIN + "\n")
     with open(os.path.join(OUT, "robots.txt"), "w") as f:
-        f.write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\n")
+        bots = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "anthropic-ai",
+                "PerplexityBot", "Perplexity-User", "Google-Extended", "Applebot-Extended", "Bingbot", "CCBot", "meta-externalagent", "MistralAI-User"]
+        f.write("".join(f"User-agent: {b}\n" for b in bots) + "Allow: /\n\n"
+                f"User-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\n")
     sc2 = get_scores2("--offline" in sys.argv)
     l1 = {**ligue1_pages(sc or {}, store, mv, 1, bool(sc2.get("matches"))), **ligue1_pages(sc2, (), None, 2, True)}
     l1["senegalais-europe.html"] = europe_page(store)
@@ -3243,6 +3291,10 @@ def write_site(page, n, store=(), pnews=None, wa="", sc=None, mv=None, clubs=Non
         croissance.pwa_files(OUT, os.path.join(ROBOT, "fonts"))
     except Exception as ex:
         print("   croissance :", ex)
+    try:
+        llms_txt(pp or {}, gp, l1)
+    except Exception as ex:
+        print("   llms.txt :", ex)
     with open(os.path.join(OUT, "sitemap.xml"), "w") as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                 f"  <url><loc>{SITE}</loc><lastmod>{NOW.isoformat()}</lastmod><changefreq>hourly</changefreq>"
