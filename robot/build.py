@@ -1206,8 +1206,19 @@ def portrait_block():
     pic = (f'<picture><source srcset="articles/{img}.webp" type="image/webp"><img src="articles/{img}.jpg" alt="{e(a.get("img_alt", a["title"]))}" loading="lazy"></picture>'
            if img and not a.get("card_noimg") else "")
     st = " · ".join(f"{v} {k}" for v, k in a.get("stats", [])[:2])
-    return (f'<a class="ptr" href="{u}">{pic}<div class="ptr-t"><span class="ptr-k">⭐ {lab}</span><b>{e(a["title"])}</b>'
+    wide = " ptr-w" if pic and img_wide(img) else ""       # visuel paysage (texte dans l'image) : affiché en entier, jamais recadré
+    return (f'<a class="ptr{wide}" href="{u}">{pic}<div class="ptr-t"><span class="ptr-k">⭐ {lab}</span><b>{e(a["title"])}</b>'
             f'<span class="ptr-c">{e(a.get("chapo", ""))}</span>{f"<span class=ptr-s>{e(st)}</span>" if st else ""}<span class="ptr-go">{"Lire le portrait" if lab.startswith("Portrait") else "Lire l’article"} →</span></div></a>')
+
+
+def img_wide(img):
+    """Vrai si l'image d'article est en paysage (16:9) : elle porte souvent un titre, il ne faut pas la recadrer."""
+    try:
+        from PIL import Image
+        with Image.open(os.path.join(ROOT, "static", "articles", img + ".jpg")) as im:
+            return im.width / im.height > 1.4
+    except Exception:
+        return False
 
 
 def article_pages(players=()):
@@ -3074,7 +3085,7 @@ def links_page(sc):
         a = arts[0]
         lab = "Portrait de la semaine" if a.get("kicker", "").lower().startswith("portrait") else "À la une"
         im = f'<img src="articles/{a["img"]}.jpg" alt="">' if a.get("img") else ""
-        pt = f'<h2>⭐ {lab}</h2><a class="pt" href="articles/{a["slug"]}.html">{im}<span><b>{e(a["title"])}</b><i>Lire l’article ›</i></span></a>'
+        pt = f'<h2>⭐ {lab}</h2><a class="pt{" ptw" if im and img_wide(a["img"]) else ""}" href="articles/{a["slug"]}.html">{im}<span><b>{e(a["title"])}</b><i>Lire l’article ›</i></span></a>'
     return f"""<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>XibaarFoot : liens utiles</title><meta name="robots" content="noindex"><link rel="icon" href="mark.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Inter+Tight:wght@800&display=swap" rel="stylesheet">
@@ -3085,7 +3096,7 @@ h2{{color:#fdef42;font:800 12px Inter,sans-serif;letter-spacing:.1em;text-transf
 .m .r{{text-align:right}}.m b{{border-radius:8px;padding:5px 8px;font:800 13px Inter,sans-serif;white-space:nowrap}}.m .hr{{background:#fdef42;color:#00592a}}.m .sc{{background:#13201a;color:#fff}}
 .m small{{grid-column:1/-1;text-align:center;font-weight:600;color:#4b5a52;font-size:12px}}
 .b{{display:flex;align-items:center;gap:12px;background:#fdef42;color:#00592a;border-radius:14px;padding:15px 16px;margin-bottom:10px;text-decoration:none;font-weight:800;font-size:16px}}
-.pt{{display:flex;gap:12px;align-items:center;background:#13201a;color:#fff;border:3px solid #fdef42;border-radius:16px;padding:10px;text-decoration:none}}.pt img{{width:92px;height:110px;object-fit:cover;object-position:50% 15%;border-radius:10px;flex:0 0 auto}}.pt b{{display:block;font:800 18px/1.2 'Inter Tight',Inter,sans-serif}}.pt i{{display:block;margin-top:6px;font-style:normal;font-weight:800;color:#fdef42}}
+.pt{{display:flex;gap:12px;align-items:center;background:#13201a;color:#fff;border:3px solid #fdef42;border-radius:16px;padding:10px;text-decoration:none}}.pt img{{width:92px;height:110px;object-fit:cover;object-position:50% 15%;border-radius:10px;flex:0 0 auto}}.pt b{{display:block;font:800 18px/1.2 'Inter Tight',Inter,sans-serif}}.ptw{{flex-direction:column;align-items:stretch}}.pt.ptw img{{width:100%;height:auto;object-fit:contain}}.pt i{{display:block;margin-top:6px;font-style:normal;font-weight:800;color:#fdef42}}
 .b i{{font-style:normal;font-size:20px}}.b em{{margin-left:auto;font-style:normal;font-size:22px}}
 .f{{display:flex;gap:10px}}.f a{{flex:1;text-align:center;border-radius:14px;padding:13px;color:#fff;font-weight:800;text-decoration:none}}.wa{{background:#25d366}}.fb{{background:#1877f2}}.ig{{background:linear-gradient(45deg,#f09433,#dc2743 50%,#bc1888)}}</style></head>
 <body><main><div class="top"><img src="mark.svg" alt=""><h1>Xibaar<span>Foot</span></h1><p>Toute l’actu du foot sénégalais, au même endroit</p></div>
