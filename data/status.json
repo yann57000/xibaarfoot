@@ -1,5 +1,5 @@
 {
- "run": "2026-12-26T14:01:18+00:00",
+ "run": "2026-12-26T14:04:35+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -9,9 +9,8 @@
   },
   {
    "source": "DSPORTS",
-   "ok": true,
-   "items": 20,
-   "new": 0
+   "ok": false,
+   "error": "HTTPError: HTTP Error 503: Service Temporarily Unavailable"
   },
   {
    "source": "SUNUSPORT",
@@ -21,9 +20,8 @@
   },
   {
    "source": "GALSENFOOT",
-   "ok": true,
-   "items": 10,
-   "new": 4
+   "ok": false,
+   "error": "URLError: <urlopen error timed out>"
   },
   {
    "source": "SPORT221",
@@ -93,9 +91,8 @@
   },
   {
    "source": "LE QUOTIDIEN",
-   "ok": true,
-   "items": 10,
-   "new": 0
+   "ok": false,
+   "error": "HTTPError: HTTP Error 403: Forbidden"
   },
   {
    "source": "EMEDIA",
@@ -117,15 +114,13 @@
   },
   {
    "source": "REWMI",
-   "ok": true,
-   "items": 10,
-   "new": 0
+   "ok": false,
+   "error": "URLError: <urlopen error timed out>"
   },
   {
    "source": "DAKARMATIN",
-   "ok": true,
-   "items": 10,
-   "new": 0
+   "ok": false,
+   "error": "URLError: <urlopen error timed out>"
   },
   {
    "source": "NDARINFO",
@@ -141,9 +136,8 @@
   },
   {
    "source": "ACTUSEN",
-   "ok": true,
-   "items": 10,
-   "new": 0
+   "ok": false,
+   "error": "HTTPError: HTTP Error 503: Service Temporarily Unavailable"
   },
   {
    "source": "ALLAFRICA",
@@ -214,7 +208,7 @@
   {
    "source": "BUT!",
    "ok": true,
-   "items": 20,
+   "items": 0,
    "new": 0
   },
   {
