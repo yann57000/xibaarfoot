@@ -285,30 +285,63 @@
 "date": "2026-12-26T16:30",
 "home": "Oslo FA",
 "away": "AS Kaffrine",
-"status": "scheduled",
+"status": "completed",
 "minute": "",
-"goals": [],
-"score": ""
+"goals": [
+[
+"36'",
+"Oslo FA",
+"Gora Seck"
+],
+[
+"40'",
+"AS Kaffrine",
+"Roberto Bassene"
+],
+[
+"47'",
+"AS Kaffrine",
+"Roberto Bassene"
+],
+[
+"81'",
+"AS Kaffrine",
+"Roberto Bassene"
+]
+],
+"score": "1 – 3"
 },
 {
 "comp": "Ligue 2 SN · J11",
 "date": "2026-12-26T16:30",
 "home": "DUC",
 "away": "NGB",
-"status": "scheduled",
+"status": "completed",
 "minute": "",
-"goals": [],
-"score": ""
+"goals": [
+[
+"66'",
+"DUC",
+"Keba D. Diemé"
+]
+],
+"score": "1 – 0"
 },
 {
 "comp": "Ligue 2 SN · J11",
 "date": "2026-12-26T16:30",
 "home": "UCST Port",
 "away": "ASFA",
-"status": "scheduled",
+"status": "completed",
 "minute": "",
-"goals": [],
-"score": ""
+"goals": [
+[
+"70'",
+"ASFA",
+"Moussa Sy Ndiaye"
+]
+],
+"score": "0 – 1"
 },
 {
 "comp": "Ligue 2 SN · J11",
@@ -1988,9 +2021,9 @@
 ],
 [
 "UCST Port",
-10,
+11,
 19,
-4
+3
 ],
 [
 "Sonacos",
@@ -2023,16 +2056,22 @@
 1
 ],
 [
+"ASFA",
+11,
+14,
+-1
+],
+[
 "Dakar FC",
 10,
 13,
 -1
 ],
 [
-"ASFA",
-10,
+"DUC",
 11,
--2
+12,
+-1
 ],
 [
 "Teranga SC",
@@ -2041,28 +2080,22 @@
 -4
 ],
 [
-"DUC",
-10,
-9,
--2
-],
-[
 "NGB",
-10,
-8,
--6
-],
-[
-"Oslo FA",
-10,
+11,
 8,
 -7
 ],
 [
+"Oslo FA",
+11,
+8,
+-9
+],
+[
 "AS Kaffrine",
-10,
-2,
--10
+11,
+5,
+-8
 ]
 ],
 "scorers": [
@@ -2107,15 +2140,15 @@
 4
 ],
 [
-"Bernard Modiane Thiaw",
-"Sonacos",
+"Gora Seck",
+"Oslo FA",
 3
 ],
 [
-"Aziz Sagna",
-"UCST Port",
+"Roberto Bassene",
+"AS Kaffrine",
 3
 ]
 ],
-"fetched": "2026-12-26T20:20:58+00:00"
+"fetched": "2026-12-26T20:31:18+00:00"
 }

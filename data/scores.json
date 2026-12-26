@@ -285,40 +285,73 @@
 "date": "2026-12-26T17:00",
 "home": "Wallydaan",
 "away": "Teungueth FC",
-"status": "scheduled",
+"status": "completed",
 "minute": "",
 "goals": [],
-"score": ""
+"score": "0 – 0"
 },
 {
 "comp": "Ligue 1 SN · J11",
 "date": "2026-12-26T16:30",
 "home": "Essamaye",
 "away": "HLM Dakar",
-"status": "scheduled",
+"status": "completed",
 "minute": "",
-"goals": [],
-"score": ""
+"goals": [
+[
+"43'",
+"HLM Dakar",
+"Ibrahima Diop"
+],
+[
+"92'",
+"Essamaye",
+"Emile Sadio"
+]
+],
+"score": "1 – 1"
 },
 {
 "comp": "Ligue 1 SN · J11",
 "date": "2026-12-26T16:30",
 "home": "US Gorée",
 "away": "Guédiawaye FC",
-"status": "scheduled",
+"status": "completed",
 "minute": "",
-"goals": [],
-"score": ""
+"goals": [
+[
+"54'",
+"Guédiawaye FC",
+"Saliou Gueye"
+],
+[
+"70'",
+"Guédiawaye FC",
+"Abdou Manga"
+]
+],
+"score": "0 – 2"
 },
 {
 "comp": "Ligue 1 SN · J11",
 "date": "2026-12-26T16:30",
 "home": "Diambars",
 "away": "Dakar Sacré-Cœur",
-"status": "scheduled",
+"status": "completed",
 "minute": "",
-"goals": [],
-"score": ""
+"goals": [
+[
+"11'",
+"Diambars",
+"Cheikh Cherif Gueye"
+],
+[
+"27'",
+"Dakar Sacré-Cœur",
+"Mor Talla Ka"
+]
+],
+"score": "1 – 1"
 },
 {
 "comp": "Ligue 1 SN · J10",
@@ -1876,16 +1909,16 @@
 6
 ],
 [
-"US Gorée",
-10,
+"Diambars",
+11,
 18,
 5
 ],
 [
-"Diambars",
-10,
-17,
-5
+"US Gorée",
+11,
+18,
+3
 ],
 [
 "AJEL Rufisque",
@@ -1894,45 +1927,45 @@
 3
 ],
 [
+"Guédiawaye FC",
+11,
+17,
+1
+],
+[
+"HLM Dakar",
+11,
+16,
+1
+],
+[
 "AS Pikine",
 10,
 16,
 0
 ],
 [
-"HLM Dakar",
-10,
-15,
-1
-],
-[
 "Wallydaan",
-10,
-14,
+11,
+15,
 3
 ],
 [
-"Guédiawaye FC",
-10,
-14,
--1
-],
-[
 "Essamaye",
-10,
-13,
+11,
+14,
 1
 ],
 [
 "Dakar Sacré-Cœur",
-10,
-12,
+11,
+13,
 1
 ],
 [
 "Teungueth FC",
+11,
 10,
-9,
 -2
 ],
 [
@@ -1962,9 +1995,19 @@
 ],
 "scorers": [
 [
+"Cheikh Cherif Gueye",
+"Diambars",
+5
+],
+[
 "Mouhamadou Goudiaby",
 "Wallydaan",
 5
+],
+[
+"Abdou Manga",
+"Guédiawaye FC",
+4
 ],
 [
 "Alioune Diop Dieng",
@@ -1982,9 +2025,14 @@
 4
 ],
 [
-"Cheikh Cherif Gueye",
-"Diambars",
-4
+"Ibrahima Diop",
+"HLM Dakar",
+3
+],
+[
+"Saliou Gueye",
+"Guédiawaye FC",
+3
 ],
 [
 "Lamine Corréa",
@@ -1995,22 +2043,7 @@
 "Mouhamed Tamba",
 "Wallydaan",
 3
-],
-[
-"Mouhamed Sall",
-"Dakar Sacré-Cœur",
-3
-],
-[
-"Sekou Diedhiou",
-"AJEL Rufisque",
-3
-],
-[
-"Amady Ba Niamadio",
-"Génération Foot",
-3
 ]
 ],
-"fetched": "2026-12-26T20:20:58+00:00"
+"fetched": "2026-12-26T20:31:18+00:00"
 }
