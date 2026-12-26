@@ -2,6 +2,158 @@
  "_aide": "Articles rédigés par XibaarFoot. Chaque article devient une page articles/<slug>.html, apparaît en tête du fil (rubrique cat) et entre dans le sitemap. Images dans static/articles/ (.jpg + .webp, même nom). Corps : liste de blocs [\"p\", texte], [\"h2\", titre], [\"ul\", [éléments]], [\"img\", nom, légende]. **gras** autorisé. seo_title : titre affiché dans Google (facultatif, sinon title).",
  "articles": [
   {
+   "slug": "mercato-lionceaux-u17-mondial-2026-destinations",
+   "date": "2026-12-26T18:00:00+00:00",
+   "cat": "Mercato",
+   "kicker": "Spécial mercato · Mondial U17",
+   "title": "Mercato : où vont jouer les Lionceaux de bronze du Mondial U17 ?",
+   "seo_title": "Mercato Sénégal U17 : les destinations de Sega Fall Mbodji, Ibrahima Dione et des Lionceaux",
+   "chapo": "Troisièmes du Mondial U17 au Qatar, les Lionceaux de Lamine Sané ont mis les recruteurs du monde entier en alerte. Barça, Chelsea, Manchester United, Liverpool, OM, Metz, Al Sadd… On fait le point sur toutes les destinations possibles, joueur par joueur.",
+   "img": "mercato-lionceaux-u17",
+   "img_alt": "Spécial mercato : les Lionceaux du Sénégal, médaillés de bronze du Mondial U17 2026",
+   "img_cap": "Les Lionceaux ont décroché la première médaille du Sénégal dans une Coupe du monde FIFA.",
+   "credit": "XibaarFoot",
+   "card_noimg": true,
+   "players": [
+    "Sega Fall Mbodji",
+    "Ibrahima Dione",
+    "Sidy Barhama Ndiaye",
+    "Cheikh Thior",
+    "El Hadji Ibrahima Sow",
+    "Assane Sarr"
+   ],
+   "body": [
+    [
+     "p",
+     "Le 13 décembre à Doha, Sega Fall Mbodji a offert au Sénégal la victoire face à la France (1-0) dans le match pour la troisième place. Battus aux tirs au but par l'Espagne en demi-finale, les Lionceaux de Lamine Sané rentrent avec une médaille historique : **c'est la première fois qu'une sélection sénégalaise monte sur le podium d'une Coupe du monde FIFA**. Six mois plus tôt, ils avaient déjà été sacrés champions d'Afrique au Maroc."
+    ],
+    [
+     "p",
+     "Depuis, les téléphones chauffent. Les grands clubs européens, mais aussi ceux du Golfe, se positionnent sur les révélations du tournoi. Voici, joueur par joueur, toutes les destinations évoquées par la presse, et notre avis sur la plus probable."
+    ],
+    [
+     "h2",
+     "La règle à connaître : pas de départ avant 18 ans"
+    ],
+    [
+     "p",
+     "Avant de rêver, un rappel : le règlement de la FIFA interdit, sauf rares exceptions, les transferts internationaux de joueurs mineurs. Un club étranger peut repérer, inviter, négocier ou s'entendre avec un joueur, mais l'arrivée effective se fait en général **à ses 18 ans**. La course qui commence aujourd'hui se joue donc sur la confiance, le projet proposé… et les relations avec les clubs formateurs."
+    ],
+    [
+     "h2",
+     "Sega Fall Mbodji, le Soulier d'or qui affole l'Europe"
+    ],
+    [
+     "p",
+     "Muet lors de la CAN U17, l'ailier de Génération Foot a pris sa revanche au Qatar : **8 buts en 8 matchs**, le titre de meilleur buteur du tournoi, un doublé en quart de finale face au Mali et le but de la médaille de bronze contre la France. Aucun Sénégalais n'avait jamais marqué autant dans une même Coupe du monde, toutes catégories confondues."
+    ],
+    [
+     "ul",
+     [
+      "**Angleterre** : Chelsea, Manchester United et Tottenham. United et les Spurs auraient déjà eu un contact direct avec son entourage, et Chelsea voudrait les doubler.",
+      "**Espagne** : FC Barcelone et Atlético de Madrid.",
+      "**Italie** : AC Milan et Como.",
+      "**Allemagne** : RB Leipzig et Borussia Dortmund.",
+      "**France** : l'Olympique de Marseille, destination préférée de sa mère selon une vidéo relayée par La Source Marseillaise. Et surtout le **FC Metz**, déjà annoncé sur ses traces en mars 2026."
+     ]
+    ],
+    [
+     "p",
+     "**Notre avis** : Metz a une longueur d'avance que les gros clubs n'ont pas. Son partenariat avec Génération Foot, prolongé jusqu'en 2033, lui donne une priorité sur les pépites de l'académie, comme pour Abdourahmane Mbodji, Ibou Sané ou Lamine Camara avant lui. Mais après un Soulier d'or mondial, la concurrence va faire monter les enchères. Né le 27 novembre 2009, il ne pourra pas rejoindre l'Europe avant novembre 2027 : le feuilleton ne fait que commencer."
+    ],
+    [
+     "h2",
+     "Ibrahima Dione « Vampire », entre le Barça et les millions du Golfe"
+    ],
+    [
+     "p",
+     "Révélation du tournoi avec **3 buts et 2 passes décisives**, homme du match face à l'Australie en huitième de finale, l'avant-centre de l'ASC HLM n'a manqué que la petite finale, après son expulsion contre l'Espagne. Il était déjà l'un des joueurs les mieux cotés de la CAN U17."
+    ],
+    [
+     "ul",
+     [
+      "**FC Barcelone** : le club catalan l'aurait invité à passer une semaine à Barcelone, avec un plan précis : six mois au Barça Atlètic, la réserve, avant une éventuelle intégration en équipe première. Aucun accord n'est signé.",
+      "**Angleterre** : Manchester City et Newcastle.",
+      "**France** : l'AJ Auxerre et le Stade de Reims.",
+      "**Golfe** : Al Sadd aurait fait une offre d'environ 3 millions de dollars (1,8 milliard de FCFA), accueillie favorablement par HLM selon Dsports.sn. Un montage avec un prêt à Reims serait évoqué. Al Rayyan et Al-Nassr sont aussi cités.",
+      "**Brésil** : Palmeiras, selon un proche du joueur."
+     ]
+    ],
+    [
+     "p",
+     "**Notre avis** : c'est le dossier le plus ouvert. L'offre d'Al Sadd est la plus concrète financièrement, mais un départ au Qatar à 17 ans ferait débat. Le projet du Barça, avec un passage par la réserve, est le plus séduisant sportivement. Un passage par la France, à Reims ou Auxerre, pourrait être le bon compromis pour progresser."
+    ],
+    [
+     "h2",
+     "Sidy Barhama Ndiaye, le « nouveau Sadio Mané » promis à Liverpool"
+    ],
+    [
+     "p",
+     "L'ailier de Diambars est souvent comparé à Sadio Mané, et il pourrait suivre ses traces jusqu'à Anfield. Il s'est déjà entraîné à plusieurs reprises avec Liverpool lors de tests, et la presse annonce qu'il doit signer chez les Reds à ses 18 ans. Diambars toucherait environ un million de livres."
+    ],
+    [
+     "p",
+     "**Notre avis** : c'est le dossier le plus avancé de la génération. Sauf retournement, sa destination est connue : **Liverpool**."
+    ],
+    [
+     "h2",
+     "Cheikh Thior, le défenseur gaucher que l'OM surveille"
+    ],
+    [
+     "p",
+     "Champion d'Afrique, le défenseur central gaucher d'Oslo FA a été cité dans l'équipe type du tournoi par la presse malienne. Les profils comme le sien sont rares, et les recruteurs le savent."
+    ],
+    [
+     "ul",
+     [
+      "**France** : l'Olympique de Marseille, qui se serait renseigné sur sa situation, et Le Havre.",
+      "**Belgique** : Club Bruges.",
+      "**République tchèque** : Slavia Prague."
+     ]
+    ],
+    [
+     "p",
+     "**Notre avis** : Bruges et le Slavia sont réputés pour lancer les jeunes Africains et les revendre ensuite. Une étape idéale avant un grand championnat."
+    ],
+    [
+     "h2",
+     "Les autres pépites à suivre"
+    ],
+    [
+     "ul",
+     [
+      "**El Hadji Ibrahima Sow** (Dakar Sacré-Cœur) : à seulement 16 ans, le milieu de terrain a été le métronome des Lionceaux, parfois capitaine. Il a touché la barre et obtenu un penalty contre la France, et Bafétimbi Gomis a salué son jeu. Aucun club n'est encore cité publiquement, mais ça ne devrait pas durer.",
+      "**Assane Sarr** (Ndangane FC) : élu meilleur gardien de la CAN U17, héros des séances de tirs au but."
+     ]
+    ],
+    [
+     "h2",
+     "Le tableau des destinations"
+    ],
+    [
+     "ul",
+     [
+      "**Sega Fall Mbodji** : Chelsea, Manchester United, Tottenham, Barça, Atlético, Milan, Como, Leipzig, Dortmund, OM, **Metz (favori)**",
+      "**Ibrahima Dione** : Barça, Man City, Newcastle, Auxerre, Reims, Al Sadd, Al Rayyan, Al-Nassr, Palmeiras",
+      "**Sidy Barhama Ndiaye** : **Liverpool (très avancé)**",
+      "**Cheikh Thior** : OM, Le Havre, Club Bruges, Slavia Prague"
+     ]
+    ],
+    [
+     "p",
+     "Toutes ces pistes reposent sur des informations de presse (Africafoot, TeamTalk, Sport, Dsports.sn, Top Mercato, Le Soleil…) et ne sont pas confirmées. Nous mettrons cet article à jour au fil des signatures."
+    ],
+    [
+     "h2",
+     "À vous de jouer"
+    ],
+    [
+     "p",
+     "**Où voyez-vous Sega Fall Mbodji la saison prochaine : Metz, Marseille ou un géant anglais ?** Et Ibrahima Dione : le Barça ou le Golfe ? Donnez votre avis sur nos pages Facebook et Instagram, ou partagez l'article sur WhatsApp pour lancer le débat."
+    ]
+   ]
+  },
+  {
    "slug": "cosafa-2021-senegal-que-sont-ils-devenus",
    "date": "2026-12-25T14:00:00+00:00",
    "cat": "Ligue 1 & foot local",
