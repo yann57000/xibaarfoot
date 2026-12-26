@@ -1,5 +1,5 @@
 {
- "run": "2026-12-26T01:10:47+00:00",
+ "run": "2026-12-26T01:20:45+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -141,8 +141,9 @@
   },
   {
    "source": "ACTUSEN",
-   "ok": false,
-   "error": "URLError: <urlopen error [Errno -5] No address associated with hostname>"
+   "ok": true,
+   "items": 10,
+   "new": 0
   },
   {
    "source": "ALLAFRICA",
