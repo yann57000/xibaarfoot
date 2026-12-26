@@ -349,10 +349,31 @@
 "date": "2026-12-26T16:30",
 "home": "Guelwaars FC",
 "away": "Teranga SC",
-"status": "scheduled",
+"status": "completed",
 "minute": "",
-"goals": [],
-"score": ""
+"goals": [
+[
+"47'",
+"Guelwaars FC",
+"Joueur 22 FC"
+],
+[
+"49'",
+"Teranga SC",
+"Joueur 19 LUSITANA"
+],
+[
+"93'",
+"Guelwaars FC",
+"Babacar Sarr Faye"
+],
+[
+"99'",
+"Guelwaars FC",
+"Naby Laye Soumah"
+]
+],
+"score": "3 – 1"
 },
 {
 "comp": "L2 SN · J10",
@@ -2003,16 +2024,16 @@
 ],
 "table": [
 [
+"Guelwaars FC",
+11,
+24,
+8
+],
+[
 "Jamono Fatick",
 10,
 23,
 11
-],
-[
-"Guelwaars FC",
-10,
-21,
-6
 ],
 [
 "AS Bambey",
@@ -2076,9 +2097,9 @@
 ],
 [
 "Teranga SC",
-10,
 11,
--4
+11,
+-6
 ],
 [
 "NGB",
@@ -2151,6 +2172,6 @@
 3
 ]
 ],
-"fetched": "2026-12-26T20:31:18+00:00"
+"fetched": "2026-12-26T20:40:56+00:00"
 }
 }
