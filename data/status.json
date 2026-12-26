@@ -1,5 +1,5 @@
 {
- "run": "2026-12-26T20:10:58+00:00",
+ "run": "2026-12-26T20:15:21+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -11,13 +11,12 @@
    "source": "DSPORTS",
    "ok": true,
    "items": 20,
-   "new": 1
+   "new": 0
   },
   {
    "source": "SUNUSPORT",
-   "ok": true,
-   "items": 10,
-   "new": 0
+   "ok": false,
+   "error": "HTTPError: HTTP Error 409: Conflict"
   },
   {
    "source": "GALSENFOOT",
