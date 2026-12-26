@@ -1,5 +1,5 @@
 {
- "run": "2026-12-26T18:27:37+00:00",
+ "run": "2026-12-26T18:32:54+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -16,7 +16,7 @@
   {
    "source": "SUNUSPORT",
    "ok": false,
-   "error": "URLError: <urlopen error [SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] ssl/tls alert handshake failure (_ssl.c:1011)>"
+   "error": "HTTPError: HTTP Error 409: Conflict"
   },
   {
    "source": "GALSENFOOT",
