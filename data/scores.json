@@ -245,40 +245,69 @@
 "date": "2026-12-27T17:00",
 "home": "Jaraaf",
 "away": "Génération Foot",
-"status": "scheduled",
+"status": "completed",
 "minute": "",
-"goals": [],
-"score": ""
+"goals": [
+[
+"56'",
+"Jaraaf",
+"Seydina Madione Mbaye"
+]
+],
+"score": "1 – 0"
 },
 {
 "comp": "Ligue 1 SN · J11",
 "date": "2026-12-27T16:30",
 "home": "Stade de Mbour",
 "away": "Casa Sports",
-"status": "scheduled",
+"status": "completed",
 "minute": "",
-"goals": [],
-"score": ""
+"goals": [
+[
+"15'",
+"Casa Sports",
+"Ibrahima Gueye"
+]
+],
+"score": "0 – 1"
 },
 {
 "comp": "Ligue 1 SN · J11",
 "date": "2026-12-27T16:30",
 "home": "AJEL Rufisque",
 "away": "AS Pikine",
-"status": "scheduled",
+"status": "completed",
 "minute": "",
-"goals": [],
-"score": ""
+"goals": [
+[
+"36'",
+"AS Pikine",
+"Lamine Corréa"
+],
+[
+"83'",
+"AS Pikine",
+"Moustapha Kane"
+]
+],
+"score": "0 – 2"
 },
 {
 "comp": "Ligue 1 SN · J11",
 "date": "2026-12-27T16:30",
 "home": "US Ouakam",
 "away": "Linguère",
-"status": "scheduled",
+"status": "completed",
 "minute": "",
-"goals": [],
-"score": ""
+"goals": [
+[
+"37'",
+"US Ouakam",
+"Ousseynou Ball"
+]
+],
+"score": "1 – 0"
 },
 {
 "comp": "Ligue 1 SN · J11",
@@ -1898,15 +1927,21 @@
 "table": [
 [
 "Jaraaf",
-10,
+11,
+22,
+7
+],
+[
+"AS Pikine",
+11,
 19,
-6
+2
 ],
 [
 "Génération Foot",
-10,
+11,
 18,
-6
+5
 ],
 [
 "Diambars",
@@ -1922,9 +1957,9 @@
 ],
 [
 "AJEL Rufisque",
-10,
+11,
 17,
-3
+1
 ],
 [
 "Guédiawaye FC",
@@ -1937,12 +1972,6 @@
 11,
 16,
 1
-],
-[
-"AS Pikine",
-10,
-16,
-0
 ],
 [
 "Wallydaan",
@@ -1969,28 +1998,28 @@
 -2
 ],
 [
-"Stade de Mbour",
-10,
-8,
--5
+"US Ouakam",
+11,
+9,
+-7
 ],
 [
-"Linguère",
-10,
+"Stade de Mbour",
+11,
 8,
 -6
 ],
 [
-"US Ouakam",
-10,
-6,
--8
+"Linguère",
+11,
+8,
+-7
 ],
 [
 "Casa Sports",
-10,
-4,
--9
+11,
+7,
+-8
 ]
 ],
 "scorers": [
@@ -2003,6 +2032,11 @@
 "Mouhamadou Goudiaby",
 "Wallydaan",
 5
+],
+[
+"Lamine Corréa",
+"AS Pikine",
+4
 ],
 [
 "Abdou Manga",
@@ -2025,25 +2059,20 @@
 4
 ],
 [
-"Ibrahima Diop",
-"HLM Dakar",
+"Seydina Madione Mbaye",
+"Jaraaf",
 3
 ],
 [
-"Saliou Gueye",
-"Guédiawaye FC",
-3
-],
-[
-"Lamine Corréa",
+"Moustapha Kane",
 "AS Pikine",
 3
 ],
 [
-"Mouhamed Tamba",
-"Wallydaan",
+"Ibrahima Diop",
+"HLM Dakar",
 3
 ]
 ],
-"fetched": "2026-12-27T19:20:56+00:00"
+"fetched": "2026-12-27T19:31:10+00:00"
 }

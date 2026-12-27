@@ -256,10 +256,16 @@
 "date": "2026-12-27T16:30",
 "home": "Amitié FC",
 "away": "ASC Saloum",
-"status": "scheduled",
+"status": "completed",
 "minute": "",
-"goals": [],
-"score": ""
+"goals": [
+[
+"46'",
+"Amitié FC",
+"Badara Aly Sagno"
+]
+],
+"score": "1 – 0"
 },
 {
 "comp": "L2 SN · J11",
@@ -276,10 +282,10 @@
 "date": "2026-12-27T16:30",
 "home": "Jamono Fatick",
 "away": "AS Bambey",
-"status": "scheduled",
+"status": "completed",
 "minute": "",
 "goals": [],
-"score": ""
+"score": "0 – 0"
 },
 {
 "comp": "L2 SN · J11",
@@ -2024,21 +2030,21 @@
 ],
 "table": [
 [
+"Jamono Fatick",
+11,
+24,
+11
+],
+[
 "Guelwaars FC",
 11,
 24,
 8
 ],
 [
-"Jamono Fatick",
-10,
-23,
-11
-],
-[
 "AS Bambey",
-10,
-19,
+11,
+20,
 5
 ],
 [
@@ -2054,28 +2060,28 @@
 1
 ],
 [
+"Amitié FC",
+11,
+18,
+0
+],
+[
 "AS Douanes",
 10,
 16,
 4
 ],
 [
-"Amitié FC",
-10,
-15,
--1
-],
-[
-"ASC Saloum",
-10,
-14,
-1
-],
-[
 "ASC Cambérène",
 10,
 14,
 1
+],
+[
+"ASC Saloum",
+11,
+14,
+0
 ],
 [
 "ASFA",
@@ -2172,6 +2178,6 @@
 3
 ]
 ],
-"fetched": "2026-12-27T19:20:56+00:00"
+"fetched": "2026-12-27T19:31:10+00:00"
 }
 }
