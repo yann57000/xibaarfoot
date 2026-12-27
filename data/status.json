@@ -1,5 +1,5 @@
 {
- "run": "2026-12-27T22:11:03+00:00",
+ "run": "2026-12-27T22:20:57+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -89,7 +89,7 @@
    "source": "SENEPLUS",
    "ok": true,
    "items": 10,
-   "new": 0
+   "new": 1
   },
   {
    "source": "LE QUOTIDIEN",
@@ -214,7 +214,7 @@
   {
    "source": "BUT!",
    "ok": true,
-   "items": 0,
+   "items": 20,
    "new": 0
   },
   {
