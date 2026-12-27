@@ -81,7 +81,17 @@ def page(store, sc, now):
     tab, scor = (sc or {}).get("table") or [], (sc or {}).get("scorers") or []
     since = now - dt.timedelta(hours=30)
     seen, rows = set(), []
-    for n in sorted(store, key=lambda x: x["date"], reverse=True):
+    buzz, tk, per = {}, {}, {}
+    try:
+        import trends
+        for t in trends.detect(list(store), now):
+            for it in t["items"]:
+                if it["url"] not in buzz:
+                    buzz[it["url"]] = t["sources"]
+                    tk[it["url"]] = t["key"]
+    except Exception:
+        pass
+    for n in sorted(store, key=lambda x: (buzz.get(x["url"], 0), x["date"]), reverse=True):
         try:
             if dt.datetime.fromisoformat(n["date"]) < since:
                 continue
@@ -92,6 +102,10 @@ def page(store, sc, now):
         k = _n(n["title"])[:40]
         if k in seen:
             continue
+        if n["url"] in tk:
+            per[tk[n["url"]]] = per.get(tk[n["url"]], 0) + 1
+            if per[tk[n["url"]]] > 2:
+                continue
         seen.add(k)
         txt, kind = idea(n, tab, scor)
         rows.append((n, txt, kind))
@@ -99,7 +113,7 @@ def page(store, sc, now):
             break
     e = html.escape
     items = "".join(
-        f'<li><div class="m"><b>{e(n["src"])}</b> · {e(kind)}</div><a href="{e(n["url"])}" target="_blank" rel="noopener">{e(n["title"])}</a>'
+        f'<li><div class="m">{"🔥 " + str(buzz[n["url"]]) + " médias · " if buzz.get(n["url"]) else ""}<b>{e(n["src"])}</b> · {e(kind)}</div><a href="{e(n["url"])}" target="_blank" rel="noopener">{e(n["title"])}</a>'
         f'<p class="c" id="c{i}">{e(txt)}</p><button onclick="navigator.clipboard.writeText(document.getElementById(\'c{i}\').innerText);this.textContent=\'Copié ✓\'">Copier le commentaire</button></li>'
         for i, (n, txt, kind) in enumerate(rows))
     return f"""<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
