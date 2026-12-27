@@ -1,5 +1,5 @@
 {
- "run": "2026-12-27T22:41:31+00:00",
+ "run": "2026-12-27T22:51:12+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -83,13 +83,13 @@
    "source": "PRESSAFRIK",
    "ok": true,
    "items": 20,
-   "new": 0
+   "new": 1
   },
   {
    "source": "SENEPLUS",
    "ok": true,
    "items": 10,
-   "new": 0
+   "new": 1
   },
   {
    "source": "LE QUOTIDIEN",
@@ -155,7 +155,7 @@
    "source": "AFRIK-FOOT",
    "ok": true,
    "items": 20,
-   "new": 1
+   "new": 0
   },
   {
    "source": "FOOT MERCATO",
@@ -214,7 +214,7 @@
   {
    "source": "BUT!",
    "ok": true,
-   "items": 0,
+   "items": 20,
    "new": 0
   },
   {
