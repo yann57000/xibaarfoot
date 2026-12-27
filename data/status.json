@@ -1,5 +1,5 @@
 {
- "run": "2026-12-27T19:14:35+00:00",
+ "run": "2026-12-27T19:20:56+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -256,8 +256,8 @@
   {
    "source": "PRESSE (scores du jour)",
    "ok": true,
-   "items": 1,
-   "new": 1
+   "items": 0,
+   "new": 0
   }
  ]
 }
