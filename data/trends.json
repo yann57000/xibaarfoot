@@ -1,0 +1,62 @@
+[
+{
+"key": "jaraaf",
+"label": "Jaraaf",
+"sources": 5,
+"count": 7,
+"recent": 5,
+"score": 19.3,
+"titles": [
+"Ligue 1 sénégalaise - Le Jaraaf consolide son leadership, le Casa Sports retrouve enfin le sourire",
+"Ligue 1 : le Jaraaf creuse l'écart, l'AS Pikine s'installe dauphin, Casa Sports décroche enfin sa première victoire",
+"Ligue 1 : le Jaraaf fait tomber Génération Foot et creuse l’écart en tête",
+"Ligue 1 (11e j.) : Jaraaf bat GF et creuse l’écart, Pikine dompte AJEL à Rufisque, Casa respire enfin",
+"Ligue 1 (J11) : le Jaraaf creuse l’écart, Pikine grimpe à la deuxième place"
+],
+"urls": [
+"https://www.seneplus.com/article/ligue-1-senegalaise-le-jaraaf-consolide-son-leadership-le-casa-sports-retrouve-enfin-le",
+"https://www.pressafrik.com/Ligue-1-le-Jaraaf-creuse-l-ecart-l-AS-Pikine-s-installe-dauphin-Casa-Sports-decroche-enfin-sa-premiere-victoire_a316771.html",
+"https://sunusport.com/jaraaf-generation-foot-1-0-ligue-1-leader/",
+"https://dsports.sn/ligue-1-11e-j-jaraaf-bat-gf-et-creuse-lecart-pikine-dompte-ajel-a-rufisque-casa-respire-enfin/",
+"https://galsenfoot.sn/ligue-1-j11-le-jaraaf-creuse-lecart-pikine-grimpe-a-la-deuxieme-place/"
+]
+},
+{
+"key": "mamadou niang mbaye",
+"label": "Mamadou Niang Mbaye",
+"sources": 3,
+"count": 4,
+"recent": 3,
+"score": 13.4,
+"titles": [
+"FSF - Ligue de Dakar, Mamadou Niang Mbaye dénonce son éviction du Comex et fustige son isolement",
+"(Vidéo) FSF – Mamadou Niang Mbaye révèle les dessous de son éviction du Comex : « On veut une Ligue de Dakar forte, mais on nous empêche de travailler » !",
+"(Vidéo) FSF – Mamadou Niang Mbaye révèle les dessous de son éviction du Comex et dénonce « On veut une Ligue de Dakar forte, mais on nous empêche de travailler » !",
+"« Moi je suis élu » : Mamadou Niang Mbaye s’en prend au secrétaire général de la FSF"
+],
+"urls": [
+"https://www.seneplus.com/article/fsf-ligue-de-dakar-mamadou-niang-mbaye-denonce-son-eviction-du-comex-et-fustige-son",
+"https://wiwsport.com/2026/12/27/video-fsf-mamadou-niang-mbaye-revele-les-dessous-de-son-eviction-du-comex-on-veut-une-ligue-de-dakar-forte-mais-on-nous-empeche-de-travailler/",
+"https://wiwsport.com/2026/12/27/video-fsf-mamadou-niang-mbaye-revele-les-dessous-de-son-eviction-du-comex-et-denonce-on-veut-une-ligue-de-dakar-forte-mais-on-nous-empeche-de-travailler/",
+"https://senego.com/moi-je-suis-elu-mamadou-niang-mbaye-sen-prend-au-secretaire-general-de-la-fsf_2039170.html"
+]
+},
+{
+"key": "generation foot",
+"label": "Génération Foot",
+"sources": 3,
+"count": 3,
+"recent": 1,
+"score": 10.1,
+"titles": [
+"Ligue 1 : le Jaraaf fait tomber Génération Foot et creuse l’écart en tête",
+"Ligue 1 : Jaraaf fait tomber Génération Foot et conforte son fauteuil de leader",
+"Ligue 1, GFC fait chuter Gorée, le Jaraaf sous pression avant le choc contre Génération Foot"
+],
+"urls": [
+"https://sunusport.com/jaraaf-generation-foot-1-0-ligue-1-leader/",
+"https://dsports.sn/ligue-1-jaraaf-fait-tomber-generation-foot-et-conforte-son-fauteuil-de-leader/",
+"https://www.seneplus.com/article/ligue-1-gfc-fait-chuter-goree-le-jaraaf-sous-pression-avant-le-choc-contre-generation-foot"
+]
+}
+]
