@@ -22,6 +22,28 @@
 ]
 },
 {
+"key": "formose mendy",
+"label": "Formose Mendy",
+"sources": 5,
+"count": 5,
+"recent": 3,
+"score": 17.1,
+"titles": [
+"Mercato : Angers s’offre les services de Formose Mendy jusqu’à la fin de la saison",
+"Mercato Ligue 1. Formose Mendy, défenseur du FC Lorient, débarque à Angers Sco en prêt jusqu’à la fin de la saison",
+"Mercato : Formose Mendy, zéro minute à Lorient, un prêt à Angers pour relancer sa saison ?",
+"Formose Mendy proche d’un prêt à Angers, selon Ouest-France",
+"Mercato : Formose Mendy pourrait de nouveau quitter Lorient pour un prêt à Angers SCO"
+],
+"urls": [
+"https://www.sofoot.com/breves/mercato-angers-soffre-les-services-de-formose-mendy-jusqua-la-fin-de-la-saison",
+"https://www.ouest-france.fr/sport/football/angers-sco/mercato-ligue-1-formose-mendy-defenseur-du-fc-lorient-debarque-a-angers-sco-en-pret-jusqua-la-fin-de-la-saison-7ac29a46-02f0-11f2-8655-5e6c9321deed?utm_source=fluxpublicactu&utm_medium=fluxrss&utm_campaign=banquedecontenu",
+"https://sunusport.com/formose-mendy-angers-pret-lorient-mercato/",
+"https://senego.com/formose-mendy-proche-dun-pret-a-angers-selon-ouest-france_2039618.html",
+"https://wiwsport.com/2026/12/28/mercato-formose-mendy-pourrait-de-nouveau-quitter-lorient-pour-un-pret-a-angers-sco/"
+]
+},
+{
 "key": "jaraaf",
 "label": "Jaraaf",
 "sources": 5,
@@ -41,26 +63,6 @@
 "https://wiwsport.com/2026/12/28/ligue-1-resultats-de-la-11e-journee-las-pikine-nouveau-dauphin-du-jaraaf-le-casa-sports-tient-sa-premiere-victoire/",
 "https://www.dakaractu.com/Ligue-1-le-Jaraaf-termine-l-annee-en-leader-l-AS-Pikine-bondit-de-six-places-et-le-Casa-Sports-gagne-enfin_a279751.html",
 "https://senego.com/jaraaf-bat-generation-foot-1-0-et-creuse-lecart-a-trois-points-en-tete_2039480.html"
-]
-},
-{
-"key": "formose mendy",
-"label": "Formose Mendy",
-"sources": 4,
-"count": 4,
-"recent": 2,
-"score": 13.6,
-"titles": [
-"Mercato Ligue 1. Formose Mendy, défenseur du FC Lorient, débarque à Angers Sco en prêt jusqu’à la fin de la saison",
-"Mercato : Formose Mendy, zéro minute à Lorient, un prêt à Angers pour relancer sa saison ?",
-"Formose Mendy proche d’un prêt à Angers, selon Ouest-France",
-"Mercato : Formose Mendy pourrait de nouveau quitter Lorient pour un prêt à Angers SCO"
-],
-"urls": [
-"https://www.ouest-france.fr/sport/football/angers-sco/mercato-ligue-1-formose-mendy-defenseur-du-fc-lorient-debarque-a-angers-sco-en-pret-jusqua-la-fin-de-la-saison-7ac29a46-02f0-11f2-8655-5e6c9321deed?utm_source=fluxpublicactu&utm_medium=fluxrss&utm_campaign=banquedecontenu",
-"https://sunusport.com/formose-mendy-angers-pret-lorient-mercato/",
-"https://senego.com/formose-mendy-proche-dun-pret-a-angers-selon-ouest-france_2039618.html",
-"https://wiwsport.com/2026/12/28/mercato-formose-mendy-pourrait-de-nouveau-quitter-lorient-pour-un-pret-a-angers-sco/"
 ]
 },
 {
