@@ -28,7 +28,7 @@ def _cands(title):
         for k in range(len(parts)):
             for L in (1, 2, 3):
                 g = " ".join(parts[k:k + L])
-                if len(g) >= 4 and len(g.split()) == L and not (L == 1 and _n(g).lower() in ("foot", "generation", "sport", "sports", "real", "united", "city")):
+                if len(g) >= 4 and len(g.split()) == L and not (L == 1 and _n(g).lower() in ("foot", "generation", "sport", "sports", "real", "united", "city", "stade", "racing", "union")):
                     out.add(g)
     return out
 
@@ -81,6 +81,9 @@ def full_label(t):
     for i in t["items"]:
         for c in {c for c in _cands(i["title"]) if len(c.split()) == 2 and t["key"] in _n(c).lower().split()}:
             seen[c] += 1
+        for c in set(re.findall(r"\b[A-ZÀ-Ý][\wÀ-ÿ'’-]+ d[eu] [A-ZÀ-Ý][\wÀ-ÿ'’-]+", i["title"])):      # « Stade de Mbour »
+            if t["key"] in _n(c).lower().split():
+                seen[c] += 1
     best = max(seen, key=seen.get, default=None)
     return best if best and seen[best] * 2 >= len(t["items"]) else t["label"]
 

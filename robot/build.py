@@ -1203,6 +1203,15 @@ def buzz_block(store, une=None):
         print("   buzz :", ex)
         return ""
 
+def accroche(t, n=95):
+    """Une seule phrase courte pour l'accueil : la question du chapô si elle existe, sinon le début."""
+    ph = [p.strip() for p in re.split(r"(?<=[.!?…])\s+", t or "") if p.strip()]
+    for p in [p for p in reversed(ph) if p.endswith("?")] + ph[:1]:
+        if len(p) <= n:
+            return p
+    return (t[:n].rsplit(" ", 1)[0].rstrip(" ,;:") + "…") if len(t or "") > n else (t or "")
+
+
 def portrait_block():
     """Encadré « Portrait de la semaine » en haut de l'accueil : dernier article maison de moins de 14 jours."""
     arts = sorted((a for a in articles_load() if not a.get("hors_une")), key=lambda a: a["date"], reverse=True)
@@ -1222,7 +1231,7 @@ def portrait_block():
     st = " · ".join(f"{v} {k}" for v, k in a.get("stats", [])[:2])
     wide = " ptr-w" if pic and img_wide(img) else ""       # visuel paysage (texte dans l'image) : affiché en entier, jamais recadré
     return (f'<a class="ptr{wide}" href="{u}">{pic}<div class="ptr-t"><span class="ptr-k">⭐ {lab}</span><b>{e(a["title"])}</b>'
-            f'<span class="ptr-c">{e(a.get("chapo", ""))}</span>{f"<span class=ptr-s>{e(st)}</span>" if st else ""}<span class="ptr-go">{"Lire le portrait" if lab.startswith("Portrait") else "Lire l’article"} →</span></div></a>')
+            f'<span class="ptr-c">{e(accroche(a.get("chapo", "")))}</span>{f"<span class=ptr-s>{e(st)}</span>" if st else ""}<span class="ptr-go">En savoir plus →</span></div></a>')
 
 
 def img_wide(img):
