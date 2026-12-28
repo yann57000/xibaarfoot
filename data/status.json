@@ -1,5 +1,5 @@
 {
- "run": "2026-12-28T21:51:01+00:00",
+ "run": "2026-12-28T22:01:28+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -197,7 +197,7 @@
    "source": "LE PARISIEN",
    "ok": true,
    "items": 100,
-   "new": 1
+   "new": 0
   },
   {
    "source": "20 MINUTES",
