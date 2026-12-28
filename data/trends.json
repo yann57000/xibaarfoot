@@ -1,5 +1,27 @@
 [
 {
+"key": "casa sports",
+"label": "Casa Sports",
+"sources": 5,
+"count": 6,
+"recent": 4,
+"score": 18.6,
+"titles": [
+"Casa Sports signe à Mbour sa première victoire de la saison à l’extérieur",
+"LIGUE 1, 11E JOURNEE : Le Casa Sports ouvre son compteur, le Jaraaf garde la main",
+"Ligue 1 - Le Jaraaf conforte son fauteuil, le Casa Sports signe sa première victoire de la saison",
+"Ligue 1 : après la défaite 0-1 face au Casa Sports, le Stade de Mbour se sépare de son staff technique",
+"Ligue 1 – Résultats de la 11e journée : l’AS Pikine nouveau dauphin du Jaraaf, le Casa Sports tient sa première victoire"
+],
+"urls": [
+"https://senego.com/casa-sports-signe-a-mbour-sa-premiere-victoire-de-la-saison-a-lexterieur_2039640.html",
+"https://www.enqueteplus.com/content/ligue-1-11e-journee-le-casa-sports-ouvre-son-compteur-le-jaraaf-garde-la-main",
+"https://fr.allafrica.com/stories/202612280253.html",
+"https://wiwsport.com/2026/12/28/ligue-1-apres-la-defaite-0-1-face-au-casa-sports-le-stade-de-mbour-se-separe-de-son-staff-technique/",
+"https://wiwsport.com/2026/12/28/ligue-1-resultats-de-la-11e-journee-las-pikine-nouveau-dauphin-du-jaraaf-le-casa-sports-tient-sa-premiere-victoire/"
+]
+},
+{
 "key": "jaraaf",
 "label": "Jaraaf",
 "sources": 5,
@@ -22,41 +44,21 @@
 ]
 },
 {
-"key": "casa sports",
-"label": "Casa Sports",
-"sources": 4,
-"count": 5,
-"recent": 3,
-"score": 15.1,
-"titles": [
-"LIGUE 1, 11E JOURNEE : Le Casa Sports ouvre son compteur, le Jaraaf garde la main",
-"Ligue 1 - Le Jaraaf conforte son fauteuil, le Casa Sports signe sa première victoire de la saison",
-"Ligue 1 : après la défaite 0-1 face au Casa Sports, le Stade de Mbour se sépare de son staff technique",
-"Ligue 1 – Résultats de la 11e journée : l’AS Pikine nouveau dauphin du Jaraaf, le Casa Sports tient sa première victoire",
-"Ligue 1 : le Jaraaf termine l’année en leader, l’AS Pikine bondit de six places et le Casa Sports gagne enfin"
-],
-"urls": [
-"https://www.enqueteplus.com/content/ligue-1-11e-journee-le-casa-sports-ouvre-son-compteur-le-jaraaf-garde-la-main",
-"https://fr.allafrica.com/stories/202612280253.html",
-"https://wiwsport.com/2026/12/28/ligue-1-apres-la-defaite-0-1-face-au-casa-sports-le-stade-de-mbour-se-separe-de-son-staff-technique/",
-"https://wiwsport.com/2026/12/28/ligue-1-resultats-de-la-11e-journee-las-pikine-nouveau-dauphin-du-jaraaf-le-casa-sports-tient-sa-premiere-victoire/",
-"https://www.dakaractu.com/Ligue-1-le-Jaraaf-termine-l-annee-en-leader-l-AS-Pikine-bondit-de-six-places-et-le-Casa-Sports-gagne-enfin_a279751.html"
-]
-},
-{
 "key": "mbour",
 "label": "Mbour",
 "sources": 4,
-"count": 4,
-"recent": 3,
-"score": 13.8,
+"count": 5,
+"recent": 4,
+"score": 15.3,
 "titles": [
+"Casa Sports signe à Mbour sa première victoire de la saison à l’extérieur",
 "Stade de Mbour : le coach Ansoumana Diadhiou limogé",
 "Stade de Mbour : Ansou Diadhiou et son staff se séparent d’un commun accord",
 "Ligue 1 : après la défaite 0-1 face au Casa Sports, le Stade de Mbour se sépare de son staff technique",
 "Ligue 1 : le Stade de Mbour se sépare de son entraîneur Ansou Diadhiou"
 ],
 "urls": [
+"https://senego.com/casa-sports-signe-a-mbour-sa-premiere-victoire-de-la-saison-a-lexterieur_2039640.html",
 "https://www.sport221.com/Stade-de-Mbour-le-coach-Ansoumana-Diadhiou-limoge_a19561.html",
 "https://senego.com/stade-de-mbour-ansou-diadhiou-et-son-staff-se-separent-dun-commun-accord_2039575.html",
 "https://wiwsport.com/2026/12/28/ligue-1-apres-la-defaite-0-1-face-au-casa-sports-le-stade-de-mbour-se-separe-de-son-staff-technique/",
