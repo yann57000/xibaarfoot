@@ -358,7 +358,7 @@ function render(){
   const wb=(x,w)=>new RegExp("(^|[^a-z0-9])"+w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"($|[^a-z0-9])").test(x);
   const hit=t=>{const x=norm(t);return (toks.length>1||!COMMON.has(toks[0]))&&toks.every(w=>wb(x,w))&&(!best.length||toks.length>1||terms.some(w=>wb(x,w)))||terms.some(w=>wb(x,w))};
   const src=k&&FULL?FULL:NEWS;
-  let list=src.filter(n=>(k||cat==="Tout"||n[4]===cat||(cat==="CAN 2027"&&isCAN(n[2])))&&(!k||hit(n[2])));
+  let list=src.filter(n=>(k||(cat==="Tout"&&!(D.HORS||[]).includes(n[5]))||n[4]===cat||(cat==="CAN 2027"&&isCAN(n[2])))&&(!k||hit(n[2])));
   if(k&&PN&&best.length){const seen=new Set(list.map(n=>n[5])),tl=new Set(list.map(n=>norm(n[2]).slice(0,60)));
     const extra=best.flatMap(p=>PN[p.n]||[]).filter(n=>!seen.has(n[5])&&!tl.has(norm(n[2]).slice(0,60))&&(seen.add(n[5]),tl.add(norm(n[2]).slice(0,60)),true));
     if(extra.length)list=list.concat(extra).sort((a,b)=>(b[6]||"").localeCompare(a[6]||""))}

@@ -3,6 +3,8 @@
  "articles": [
   {
    "slug": "mercato-lionceaux-u17-mondial-2026-destinations",
+   "hors_une": true,
+   "hors_accueil": true,
    "date": "2026-12-26T18:00:00+00:00",
    "cat": "Mercato",
    "kicker": "Spécial mercato · Mondial U17",

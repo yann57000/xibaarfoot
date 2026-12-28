@@ -1249,6 +1249,10 @@ def articles_into_store(store):
     """Les articles maison apparaissent dans le fil, comme les autres sources."""
     pub = {f"{SITE}articles/{a['slug']}.html" for a in articles_load()}
     store[:] = [n for n in store if n.get("src") != "XIBAARFOOT" or n["url"] in pub]
+    cats = {f"{SITE}articles/{a['slug']}.html": a.get("cat") for a in articles_load()}
+    for n in store:                                        # la rubrique choisie dans articles.json prime sur le tri automatique
+        if cats.get(n["url"]):
+            n["cat"] = cats[n["url"]]
     have = {n["url"] for n in store}
     for a in articles_load():
         u = f"{SITE}articles/{a['slug']}.html"
@@ -1444,8 +1448,10 @@ def render(store, sc=None, ldw=(None, None)):
         f'<div class="meta"><span class="src">{e(n["src"])}</span><span>{e(day_label(dt.datetime.fromisoformat(n["date"])))}</span></div></a>'
         for n in euro) or '<p class="note">Pas de nouvelles cette semaine.</p>'
 
+    # "hors_accueil" dans articles.json : absent de l'accueil, visible seulement dans sa rubrique
+    hors = [f"{SITE}articles/{a['slug']}.html" for a in articles_load() if a.get("hors_accueil")]
     feed, day = "", ""
-    for i, (d, t, h, s, c, u, *rest) in enumerate(news[:30]):
+    for i, (d, t, h, s, c, u, *rest) in enumerate([n for n in news if n[5] not in hors][:30]):
         sm = rest[1] if len(rest) > 1 else ""
         if d != day:
             day = d
@@ -1468,7 +1474,7 @@ def render(store, sc=None, ldw=(None, None)):
          "isPartOf": {"@id": SITE + "#site"}, "dateModified": NOW.isoformat(),
          "mainEntity": {"@type": "ItemList", "itemListElement": [
              {"@type": "ListItem", "position": i + 1, "url": n[5], "name": n[2]} for i, n in enumerate(news[:20])]}}]}
-    data = {"CATS": CATS, "NEWS": news, "PLAYERS": [{**p, "c": p["c"] or ("" if p["n"] in CLUB_DISTRUST else CLUBS.get(p["n"], ""))} for p in PLAYERS_DIR], "LIONS": [], "CLUBS": CLUBS_DIR, "L1LEAD": (sc.get("table") or [[""]])[0][0], "LLOC": lion_card(ldw[1], "loc") if ldw and ldw[1] else "", "DAYS": days, "COUNT": upd, "UPD": NOW.isoformat()}
+    data = {"CATS": CATS, "HORS": hors, "NEWS": news, "PLAYERS": [{**p, "c": p["c"] or ("" if p["n"] in CLUB_DISTRUST else CLUBS.get(p["n"], ""))} for p in PLAYERS_DIR], "LIONS": [], "CLUBS": CLUBS_DIR, "L1LEAD": (sc.get("table") or [[""]])[0][0], "LLOC": lion_card(ldw[1], "loc") if ldw and ldw[1] else "", "DAYS": days, "COUNT": upd, "UPD": NOW.isoformat()}
     cdays = max(0, (dt.date(2027, 6, 19) - NOW.date()).days)
 
     page = open(os.path.join(ROBOT, "template.html"), encoding="utf-8").read()
