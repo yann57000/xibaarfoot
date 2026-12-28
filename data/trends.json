@@ -2,22 +2,60 @@
 {
 "key": "jaraaf",
 "label": "Jaraaf",
-"sources": 5,
-"count": 5,
-"recent": 1,
-"score": 14.3,
+"sources": 6,
+"count": 6,
+"recent": 2,
+"score": 17.8,
 "titles": [
+"Jaraaf bat Génération Foot 1-0 et creuse l’écart à trois points en tête",
 "Ligue Pro : Jaraaf termine l’année en tête après sa victoire face à Génération Foot",
 "Ligue 1 sénégalaise - Le Jaraaf consolide son leadership, le Casa Sports retrouve enfin le sourire",
 "Ligue 1 : le Jaraaf creuse l'écart, l'AS Pikine s'installe dauphin, Casa Sports décroche enfin sa première victoire",
-"Ligue 1 : le Jaraaf fait tomber Génération Foot et creuse l’écart en tête",
-"Ligue 1 (11e j.) : Jaraaf bat GF et creuse l’écart, Pikine dompte AJEL à Rufisque, Casa respire enfin"
+"Ligue 1 : le Jaraaf fait tomber Génération Foot et creuse l’écart en tête"
 ],
 "urls": [
+"https://senego.com/jaraaf-bat-generation-foot-1-0-et-creuse-lecart-a-trois-points-en-tete_2039480.html",
 "https://wiwsport.com/2026/12/28/ligue-pro-jaraaf-termine-lannee-en-tete-apres-sa-victoire-face-a-generation-foot/",
 "https://www.seneplus.com/article/ligue-1-senegalaise-le-jaraaf-consolide-son-leadership-le-casa-sports-retrouve-enfin-le",
 "https://www.pressafrik.com/Ligue-1-le-Jaraaf-creuse-l-ecart-l-AS-Pikine-s-installe-dauphin-Casa-Sports-decroche-enfin-sa-premiere-victoire_a316771.html",
-"https://sunusport.com/jaraaf-generation-foot-1-0-ligue-1-leader/",
+"https://sunusport.com/jaraaf-generation-foot-1-0-ligue-1-leader/"
+]
+},
+{
+"key": "nicolas",
+"label": "Nicolas",
+"sources": 3,
+"count": 4,
+"recent": 2,
+"score": 10.8,
+"titles": [
+"Chez les Lions, Nicolas Jackson attendu parmi les relais offensifs avant la CAN 2027",
+"Nicolas Jackson-Haaland : le Lion peut-il détrôner le roi des buteurs ?",
+"Nicolas Jackson, deuxième buteur africain d’Europe : le Lion talonne Gouiri",
+"Premier League : Nicolas Jackson atteint les 10 buts, mais Unai Emery en veut encore plus"
+],
+"urls": [
+"https://senego.com/chez-les-lions-nicolas-jackson-attendu-parmi-les-relais-offensifs-avant-la-can-2027_2039474.html",
+"https://lesoleil.sn/actualites/sports/nicolas-jackson-haaland-le-lion-peut-il-detroner-le-roi-des-buteurs/",
+"https://sunusport.com/nicolas-jackson-buteur-africain-europe-13-buts/",
+"https://sunusport.com/premier-league-nicolas-jackson-atteint-la-barre-des-10-buts-unai-emery-en-demande-davantage/"
+]
+},
+{
+"key": "casa",
+"label": "Casa",
+"sources": 3,
+"count": 3,
+"recent": 0,
+"score": 8.3,
+"titles": [
+"Ligue 1 sénégalaise - Le Jaraaf consolide son leadership, le Casa Sports retrouve enfin le sourire",
+"Ligue 1 : le Jaraaf creuse l'écart, l'AS Pikine s'installe dauphin, Casa Sports décroche enfin sa première victoire",
+"Ligue 1 (11e j.) : Jaraaf bat GF et creuse l’écart, Pikine dompte AJEL à Rufisque, Casa respire enfin"
+],
+"urls": [
+"https://www.seneplus.com/article/ligue-1-senegalaise-le-jaraaf-consolide-son-leadership-le-casa-sports-retrouve-enfin-le",
+"https://www.pressafrik.com/Ligue-1-le-Jaraaf-creuse-l-ecart-l-AS-Pikine-s-installe-dauphin-Casa-Sports-decroche-enfin-sa-premiere-victoire_a316771.html",
 "https://dsports.sn/ligue-1-11e-j-jaraaf-bat-gf-et-creuse-lecart-pikine-dompte-ajel-a-rufisque-casa-respire-enfin/"
 ]
 }
