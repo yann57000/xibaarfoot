@@ -1,0 +1,3077 @@
+{
+"d2": {
+"ts": "2026-12-28T15:44:07+00:00",
+"table": [
+{
+"t": "Suwo Kono",
+"p": 2,
+"w": 2,
+"d": 0,
+"l": 0,
+"gf": 2,
+"ga": 0,
+"gd": 2,
+"pts": 6
+},
+{
+"t": "Laka 99",
+"p": 2,
+"w": 1,
+"d": 1,
+"l": 0,
+"gf": 2,
+"ga": 0,
+"gd": 2,
+"pts": 4
+},
+{
+"t": "Essau United",
+"p": 2,
+"w": 1,
+"d": 1,
+"l": 0,
+"gf": 3,
+"ga": 2,
+"gd": 1,
+"pts": 4
+},
+{
+"t": "Elite United",
+"p": 2,
+"w": 1,
+"d": 1,
+"l": 0,
+"gf": 2,
+"ga": 1,
+"gd": 1,
+"pts": 4
+},
+{
+"t": "Serekunda United",
+"p": 2,
+"w": 1,
+"d": 1,
+"l": 0,
+"gf": 2,
+"ga": 1,
+"gd": 1,
+"pts": 4
+},
+{
+"t": "North Star",
+"p": 2,
+"w": 1,
+"d": 0,
+"l": 1,
+"gf": 3,
+"ga": 1,
+"gd": 2,
+"pts": 3
+},
+{
+"t": "Gambia Armed Forces",
+"p": 2,
+"w": 1,
+"d": 0,
+"l": 1,
+"gf": 2,
+"ga": 2,
+"gd": 0,
+"pts": 3
+},
+{
+"t": "Sibanor United",
+"p": 2,
+"w": 1,
+"d": 0,
+"l": 1,
+"gf": 2,
+"ga": 2,
+"gd": 0,
+"pts": 3
+},
+{
+"t": "Baalor Sarr",
+"p": 2,
+"w": 1,
+"d": 0,
+"l": 1,
+"gf": 1,
+"ga": 1,
+"gd": 0,
+"pts": 3
+},
+{
+"t": "Steve Biko",
+"p": 2,
+"w": 0,
+"d": 2,
+"l": 0,
+"gf": 1,
+"ga": 1,
+"gd": 0,
+"pts": 2
+},
+{
+"t": "Unique Global",
+"p": 2,
+"w": 0,
+"d": 2,
+"l": 0,
+"gf": 1,
+"ga": 1,
+"gd": 0,
+"pts": 2
+},
+{
+"t": "ASM Athletic",
+"p": 2,
+"w": 0,
+"d": 2,
+"l": 0,
+"gf": 0,
+"ga": 0,
+"gd": 0,
+"pts": 2
+},
+{
+"t": "Wagadu",
+"p": 2,
+"w": 0,
+"d": 2,
+"l": 0,
+"gf": 0,
+"ga": 0,
+"gd": 0,
+"pts": 2
+},
+{
+"t": "Sabi",
+"p": 2,
+"w": 0,
+"d": 1,
+"l": 1,
+"gf": 1,
+"ga": 2,
+"gd": -1,
+"pts": 1
+},
+{
+"t": "Wallidan",
+"p": 2,
+"w": 0,
+"d": 1,
+"l": 1,
+"gf": 1,
+"ga": 2,
+"gd": -1,
+"pts": 1
+},
+{
+"t": "RS Tallinding",
+"p": 2,
+"w": 0,
+"d": 1,
+"l": 1,
+"gf": 0,
+"ga": 1,
+"gd": -1,
+"pts": 1
+},
+{
+"t": "Samger",
+"p": 2,
+"w": 0,
+"d": 1,
+"l": 1,
+"gf": 0,
+"ga": 1,
+"gd": -1,
+"pts": 1
+},
+{
+"t": "Menmar-Banjul United",
+"p": 2,
+"w": 0,
+"d": 0,
+"l": 2,
+"gf": 0,
+"ga": 5,
+"gd": -5,
+"pts": 0
+}
+],
+"results": [
+{
+"j": 2,
+"d": "2026-12-24",
+"h": "Essau United",
+"a": "Steve Biko",
+"hs": 1,
+"as": 1,
+"v": "SK East"
+},
+{
+"j": 2,
+"d": "2026-12-23",
+"h": "Suwo Kono",
+"a": "Baalor Sarr",
+"hs": 1,
+"as": 0,
+"v": "Soma"
+},
+{
+"j": 2,
+"d": "2026-12-23",
+"h": "North Star",
+"a": "Menmar-Banjul United",
+"hs": 3,
+"as": 0,
+"v": "Kerr Jatta"
+},
+{
+"j": 2,
+"d": "2026-12-23",
+"h": "Laka 99",
+"a": "RS Tallinding",
+"hs": 0,
+"as": 0,
+"v": "Basori"
+},
+{
+"j": 2,
+"d": "2026-12-23",
+"h": "Gambia Armed Forces",
+"a": "Elite United",
+"hs": 1,
+"as": 2,
+"v": "Bakau"
+},
+{
+"j": 2,
+"d": "2026-12-23",
+"h": "ASM Athletic",
+"a": "Unique Global",
+"hs": 0,
+"as": 0,
+"v": "SK East"
+},
+{
+"j": 2,
+"d": "2026-12-22",
+"h": "Wagadu",
+"a": "Samger",
+"hs": 0,
+"as": 0,
+"v": "Basori"
+},
+{
+"j": 2,
+"d": "2026-12-22",
+"h": "Serekunda United",
+"a": "Wallidan",
+"hs": 1,
+"as": 1,
+"v": "SK East"
+},
+{
+"j": 2,
+"d": "2026-12-21",
+"h": "Sabi",
+"a": "Sibanor United",
+"hs": 0,
+"as": 1,
+"v": "SK East"
+},
+{
+"j": 1,
+"d": "2026-12-17",
+"h": "Wallidan",
+"a": "Suwo Kono",
+"hs": 0,
+"as": 1,
+"v": "SK East"
+},
+{
+"j": 1,
+"d": "2026-12-17",
+"h": "Steve Biko",
+"a": "Wagadu",
+"hs": 0,
+"as": 0,
+"v": "Banjul"
+},
+{
+"j": 1,
+"d": "2026-12-17",
+"h": "Baalor Sarr",
+"a": "North Star",
+"hs": 1,
+"as": 0,
+"v": "Dimphy's MFC"
+},
+{
+"j": 1,
+"d": "2026-12-16",
+"h": "Samger",
+"a": "Serekunda United",
+"hs": 0,
+"as": 1,
+"v": "Brikama"
+},
+{
+"j": 1,
+"d": "2026-12-16",
+"h": "RS Tallinding",
+"a": "Gambia Armed Forces",
+"hs": 0,
+"as": 1,
+"v": "SK East"
+},
+{
+"j": 1,
+"d": "2026-12-16",
+"h": "Menmar-Banjul United",
+"a": "Laka 99",
+"hs": 0,
+"as": 2,
+"v": "Basori"
+},
+{
+"j": 1,
+"d": "2026-12-15",
+"h": "Unique Global",
+"a": "Sabi",
+"hs": 1,
+"as": 1,
+"v": "SK East"
+},
+{
+"j": 1,
+"d": "2026-12-15",
+"h": "Sibanor United",
+"a": "Essau United",
+"hs": 1,
+"as": 2,
+"v": "Brikama"
+},
+{
+"j": 1,
+"d": "2026-12-15",
+"h": "Elite United",
+"a": "ASM Athletic",
+"hs": 0,
+"as": 0,
+"v": "Basori"
+}
+],
+"fixtures": [
+{
+"j": 3,
+"d": "2026-12-29",
+"t": "16:30",
+"h": "Baalor Sarr",
+"a": "Serekunda United",
+"v": "Dimphy's MFC"
+},
+{
+"j": 3,
+"d": "2026-12-29",
+"t": "16:30",
+"h": "Elite United",
+"a": "Laka 99",
+"v": "Basori"
+},
+{
+"j": 3,
+"d": "2026-12-29",
+"t": "16:30",
+"h": "Sabi",
+"a": "Essau United",
+"v": "SK East"
+},
+{
+"j": 3,
+"d": "2026-12-29",
+"t": "16:30",
+"h": "Wallidan",
+"a": "Wagadu",
+"v": "Banjul"
+},
+{
+"j": 3,
+"d": "2026-12-30",
+"t": "16:30",
+"h": "Menmar-Banjul United",
+"a": "Suwo Kono",
+"v": "Banjul"
+},
+{
+"j": 3,
+"d": "2026-12-30",
+"t": "16:30",
+"h": "RS Tallinding",
+"a": "North Star",
+"v": "SK East"
+},
+{
+"j": 3,
+"d": "2026-12-30",
+"t": "16:30",
+"h": "Samger",
+"a": "Steve Biko",
+"v": "Brikama"
+},
+{
+"j": 3,
+"d": "2026-12-30",
+"t": "16:30",
+"h": "Sibanor United",
+"a": "ASM Athletic",
+"v": "Dimphy's MFC"
+},
+{
+"j": 3,
+"d": "2026-12-30",
+"t": "16:30",
+"h": "Unique Global",
+"a": "Gambia Armed Forces",
+"v": "Basori"
+},
+{
+"j": 4,
+"d": "2027-01-04",
+"t": "16:30",
+"h": "ASM Athletic",
+"a": "Sabi",
+"v": "SK East"
+},
+{
+"j": 4,
+"d": "2027-01-04",
+"t": "16:30",
+"h": "Essau United",
+"a": "Samger",
+"v": "Banjul"
+},
+{
+"j": 4,
+"d": "2027-01-04",
+"t": "16:30",
+"h": "Steve Biko",
+"a": "Wallidan",
+"v": "Bakau"
+},
+{
+"j": 4,
+"d": "2027-01-04",
+"t": "16:30",
+"h": "Suwo Kono",
+"a": "RS Tallinding",
+"v": "Soma"
+},
+{
+"j": 4,
+"d": "2027-01-04",
+"t": "16:30",
+"h": "Wagadu",
+"a": "Baalor Sarr",
+"v": "OSFF"
+},
+{
+"j": 4,
+"d": "2027-01-05",
+"t": "16:30",
+"h": "Gambia Armed Forces",
+"a": "Sibanor United",
+"v": "Brikama"
+},
+{
+"j": 4,
+"d": "2027-01-05",
+"t": "16:30",
+"h": "Laka 99",
+"a": "Unique Global",
+"v": "OSFF"
+},
+{
+"j": 4,
+"d": "2027-01-05",
+"t": "16:30",
+"h": "North Star",
+"a": "Elite United",
+"v": "Kerr Jatta"
+},
+{
+"j": 4,
+"d": "2027-01-05",
+"t": "16:30",
+"h": "Serekunda United",
+"a": "Menmar-Banjul United",
+"v": "SK East"
+},
+{
+"j": 5,
+"d": "2027-01-09",
+"t": "16:30",
+"h": "Elite United",
+"a": "Suwo Kono",
+"v": "Basori"
+},
+{
+"j": 5,
+"d": "2027-01-09",
+"t": "16:30",
+"h": "Menmar-Banjul United",
+"a": "Wagadu",
+"v": "Banjul"
+},
+{
+"j": 5,
+"d": "2027-01-09",
+"t": "16:30",
+"h": "RS Tallinding",
+"a": "Serekunda United",
+"v": "SK East"
+},
+{
+"j": 5,
+"d": "2027-01-09",
+"t": "16:30",
+"h": "Sibanor United",
+"a": "Laka 99",
+"v": "Brikama"
+},
+{
+"j": 5,
+"d": "2027-01-09",
+"t": "16:30",
+"h": "Unique Global",
+"a": "North Star",
+"v": "OSFF"
+},
+{
+"j": 5,
+"d": "2027-01-10",
+"t": "16:30",
+"h": "ASM Athletic",
+"a": "Essau United",
+"v": "Bakau"
+},
+{
+"j": 5,
+"d": "2027-01-10",
+"t": "16:30",
+"h": "Baalor Sarr",
+"a": "Steve Biko",
+"v": "Dimphy's MFC"
+},
+{
+"j": 5,
+"d": "2027-01-10",
+"t": "16:30",
+"h": "Sabi",
+"a": "Gambia Armed Forces",
+"v": "OSFF"
+},
+{
+"j": 5,
+"d": "2027-01-10",
+"t": "16:30",
+"h": "Wallidan",
+"a": "Samger",
+"v": "Banjul"
+},
+{
+"j": 6,
+"d": "2027-01-14",
+"t": "16:30",
+"h": "Essau United",
+"a": "Wallidan",
+"v": "Soma"
+},
+{
+"j": 6,
+"d": "2027-01-14",
+"t": "16:30",
+"h": "Laka 99",
+"a": "Sabi",
+"v": "Banjul"
+},
+{
+"j": 6,
+"d": "2027-01-14",
+"t": "16:30",
+"h": "Serekunda United",
+"a": "Elite United",
+"v": "SK East"
+},
+{
+"j": 6,
+"d": "2027-01-14",
+"t": "16:30",
+"h": "Steve Biko",
+"a": "Menmar-Banjul United",
+"v": "Bakau"
+},
+{
+"j": 6,
+"d": "2027-01-14",
+"t": "16:30",
+"h": "Wagadu",
+"a": "RS Tallinding",
+"v": "OSFF"
+},
+{
+"j": 6,
+"d": "2027-01-15",
+"t": "16:30",
+"h": "Gambia Armed Forces",
+"a": "ASM Athletic",
+"v": "Brikama"
+},
+{
+"j": 6,
+"d": "2027-01-15",
+"t": "16:30",
+"h": "North Star",
+"a": "Sibanor United",
+"v": "Kerr Jatta"
+},
+{
+"j": 6,
+"d": "2027-01-15",
+"t": "16:30",
+"h": "Samger",
+"a": "Baalor Sarr",
+"v": "OSFF"
+},
+{
+"j": 6,
+"d": "2027-01-15",
+"t": "16:30",
+"h": "Suwo Kono",
+"a": "Unique Global",
+"v": "Soma"
+},
+{
+"j": 7,
+"d": "2027-01-19",
+"t": "16:30",
+"h": "ASM Athletic",
+"a": "Laka 99",
+"v": "Bakau"
+},
+{
+"j": 7,
+"d": "2027-01-19",
+"t": "16:30",
+"h": "Menmar-Banjul United",
+"a": "Samger",
+"v": "Banjul"
+},
+{
+"j": 7,
+"d": "2027-01-19",
+"t": "16:30",
+"h": "Sabi",
+"a": "North Star",
+"v": "OSFF"
+},
+{
+"j": 7,
+"d": "2027-01-19",
+"t": "16:30",
+"h": "Sibanor United",
+"a": "Suwo Kono",
+"v": "Brikama"
+},
+{
+"j": 7,
+"d": "2027-01-20",
+"t": "16:30",
+"h": "Baalor Sarr",
+"a": "Wallidan",
+"v": "Dimphy's MFC"
+},
+{
+"j": 7,
+"d": "2027-01-20",
+"t": "16:30",
+"h": "Elite United",
+"a": "Wagadu",
+"v": "Basori"
+},
+{
+"j": 7,
+"d": "2027-01-20",
+"t": "16:30",
+"h": "Gambia Armed Forces",
+"a": "Essau United",
+"v": "Bakau"
+},
+{
+"j": 7,
+"d": "2027-01-20",
+"t": "16:30",
+"h": "RS Tallinding",
+"a": "Steve Biko",
+"v": "SK East"
+},
+{
+"j": 7,
+"d": "2027-01-20",
+"t": "16:30",
+"h": "Unique Global",
+"a": "Serekunda United",
+"v": "OSFF"
+},
+{
+"j": 8,
+"d": "2027-01-23",
+"t": "16:30",
+"h": "North Star",
+"a": "ASM Athletic",
+"v": "Kerr Jatta"
+},
+{
+"j": 8,
+"d": "2027-01-23",
+"t": "16:30",
+"h": "Serekunda United",
+"a": "Sibanor United",
+"v": "SK East"
+},
+{
+"j": 8,
+"d": "2027-01-23",
+"t": "16:30",
+"h": "Steve Biko",
+"a": "Elite United",
+"v": "Bakau"
+},
+{
+"j": 8,
+"d": "2027-01-23",
+"t": "16:30",
+"h": "Wagadu",
+"a": "Unique Global",
+"v": "OSFF"
+},
+{
+"j": 8,
+"d": "2027-01-23",
+"t": "16:30",
+"h": "Wallidan",
+"a": "Menmar-Banjul United",
+"v": "Banjul"
+},
+{
+"j": 8,
+"d": "2027-01-24",
+"t": "16:30",
+"h": "Essau United",
+"a": "Baalor Sarr",
+"v": "Banjul"
+},
+{
+"j": 8,
+"d": "2027-01-24",
+"t": "16:30",
+"h": "Laka 99",
+"a": "Gambia Armed Forces",
+"v": "Bakau"
+},
+{
+"j": 8,
+"d": "2027-01-24",
+"t": "16:30",
+"h": "Samger",
+"a": "RS Tallinding",
+"v": "OSFF"
+},
+{
+"j": 8,
+"d": "2027-01-24",
+"t": "16:30",
+"h": "Suwo Kono",
+"a": "Sabi",
+"v": "Soma"
+},
+{
+"j": 9,
+"d": "2027-01-27",
+"t": "16:30",
+"h": "ASM Athletic",
+"a": "Suwo Kono",
+"v": "SK East"
+},
+{
+"j": 9,
+"d": "2027-01-27",
+"t": "16:30",
+"h": "Gambia Armed Forces",
+"a": "North Star",
+"v": "Bakau"
+},
+{
+"j": 9,
+"d": "2027-01-27",
+"t": "16:30",
+"h": "Laka 99",
+"a": "Essau United",
+"v": "OSFF"
+},
+{
+"j": 9,
+"d": "2027-01-27",
+"t": "16:30",
+"h": "Menmar-Banjul United",
+"a": "Baalor Sarr",
+"v": "Banjul"
+},
+{
+"j": 9,
+"d": "2027-01-28",
+"t": "16:30",
+"h": "Elite United",
+"a": "Samger",
+"v": "Basori"
+},
+{
+"j": 9,
+"d": "2027-01-28",
+"t": "16:30",
+"h": "RS Tallinding",
+"a": "Wallidan",
+"v": "SK East"
+},
+{
+"j": 9,
+"d": "2027-01-28",
+"t": "16:30",
+"h": "Sabi",
+"a": "Serekunda United",
+"v": "Bakau"
+},
+{
+"j": 9,
+"d": "2027-01-28",
+"t": "16:30",
+"h": "Sibanor United",
+"a": "Wagadu",
+"v": "Brikama"
+},
+{
+"j": 9,
+"d": "2027-01-28",
+"t": "16:30",
+"h": "Unique Global",
+"a": "Steve Biko",
+"v": "OSFF"
+},
+{
+"j": 10,
+"d": "2027-02-02",
+"t": "16:30",
+"h": "Baalor Sarr",
+"a": "RS Tallinding",
+"v": "Dimphy's MFC"
+},
+{
+"j": 10,
+"d": "2027-02-02",
+"t": "16:30",
+"h": "North Star",
+"a": "Laka 99",
+"v": "Kerr Jatta"
+},
+{
+"j": 10,
+"d": "2027-02-02",
+"t": "16:30",
+"h": "Samger",
+"a": "Unique Global",
+"v": "OSFF"
+},
+{
+"j": 10,
+"d": "2027-02-02",
+"t": "16:30",
+"h": "Serekunda United",
+"a": "ASM Athletic",
+"v": "SK East"
+},
+{
+"j": 10,
+"d": "2027-02-02",
+"t": "16:30",
+"h": "Wallidan",
+"a": "Elite United",
+"v": "Banjul"
+},
+{
+"j": 10,
+"d": "2027-02-03",
+"t": "16:30",
+"h": "Essau United",
+"a": "Menmar-Banjul United",
+"v": "Kerr Jatta"
+},
+{
+"j": 10,
+"d": "2027-02-03",
+"t": "16:30",
+"h": "Steve Biko",
+"a": "Sibanor United",
+"v": "Bakau"
+},
+{
+"j": 10,
+"d": "2027-02-03",
+"t": "16:30",
+"h": "Suwo Kono",
+"a": "Gambia Armed Forces",
+"v": "Soma"
+},
+{
+"j": 10,
+"d": "2027-02-03",
+"t": "16:30",
+"h": "Wagadu",
+"a": "Sabi",
+"v": "OSFF"
+},
+{
+"j": 11,
+"d": "2027-02-07",
+"t": "16:30",
+"h": "ASM Athletic",
+"a": "Wagadu",
+"v": "SK East"
+},
+{
+"j": 11,
+"d": "2027-02-07",
+"t": "16:30",
+"h": "Gambia Armed Forces",
+"a": "Serekunda United",
+"v": "Brikama"
+},
+{
+"j": 11,
+"d": "2027-02-07",
+"t": "16:30",
+"h": "Sabi",
+"a": "Steve Biko",
+"v": "Bakau"
+},
+{
+"j": 11,
+"d": "2027-02-07",
+"t": "16:30",
+"h": "Unique Global",
+"a": "Wallidan",
+"v": "OSFF"
+},
+{
+"j": 11,
+"d": "2027-02-08",
+"t": "16:30",
+"h": "Elite United",
+"a": "Baalor Sarr",
+"v": "Basori"
+},
+{
+"j": 11,
+"d": "2027-02-08",
+"t": "16:30",
+"h": "Laka 99",
+"a": "Suwo Kono",
+"v": "OSFF"
+},
+{
+"j": 11,
+"d": "2027-02-08",
+"t": "16:30",
+"h": "North Star",
+"a": "Essau United",
+"v": "Kerr Jatta"
+},
+{
+"j": 11,
+"d": "2027-02-08",
+"t": "16:30",
+"h": "RS Tallinding",
+"a": "Menmar-Banjul United",
+"v": "SK East"
+},
+{
+"j": 11,
+"d": "2027-02-08",
+"t": "16:30",
+"h": "Sibanor United",
+"a": "Samger",
+"v": "Brikama"
+},
+{
+"j": 12,
+"d": "2027-02-13",
+"t": "16:30",
+"h": "Baalor Sarr",
+"a": "Unique Global",
+"v": "Dimphy's MFC"
+},
+{
+"j": 12,
+"d": "2027-02-13",
+"t": "16:30",
+"h": "Essau United",
+"a": "RS Tallinding",
+"v": "Kerr Jatta"
+},
+{
+"j": 12,
+"d": "2027-02-13",
+"t": "16:30",
+"h": "Samger",
+"a": "Sabi",
+"v": "OSFF"
+},
+{
+"j": 12,
+"d": "2027-02-13",
+"t": "16:30",
+"h": "Suwo Kono",
+"a": "North Star",
+"v": "Soma"
+},
+{
+"j": 12,
+"d": "2027-02-13",
+"t": "16:30",
+"h": "Wallidan",
+"a": "Sibanor United",
+"v": "Banjul"
+},
+{
+"j": 12,
+"d": "2027-02-14",
+"t": "16:30",
+"h": "Menmar-Banjul United",
+"a": "Elite United",
+"v": "Banjul"
+},
+{
+"j": 12,
+"d": "2027-02-14",
+"t": "16:30",
+"h": "Serekunda United",
+"a": "Laka 99",
+"v": "SK East"
+},
+{
+"j": 12,
+"d": "2027-02-14",
+"t": "16:30",
+"h": "Steve Biko",
+"a": "ASM Athletic",
+"v": "Bakau"
+},
+{
+"j": 12,
+"d": "2027-02-14",
+"t": "16:30",
+"h": "Wagadu",
+"a": "Gambia Armed Forces",
+"v": "OSFF"
+},
+{
+"j": 13,
+"d": "2027-02-20",
+"t": "16:30",
+"h": "Elite United",
+"a": "RS Tallinding",
+"v": "Basori"
+},
+{
+"j": 13,
+"d": "2027-02-20",
+"t": "16:30",
+"h": "Gambia Armed Forces",
+"a": "Steve Biko",
+"v": "Bakau"
+},
+{
+"j": 13,
+"d": "2027-02-20",
+"t": "16:30",
+"h": "Sabi",
+"a": "Wallidan",
+"v": "SK East"
+},
+{
+"j": 13,
+"d": "2027-02-20",
+"t": "16:30",
+"h": "Unique Global",
+"a": "Menmar-Banjul United",
+"v": "OSFF"
+},
+{
+"j": 13,
+"d": "2027-02-21",
+"t": "16:30",
+"h": "ASM Athletic",
+"a": "Samger",
+"v": "SK East"
+},
+{
+"j": 13,
+"d": "2027-02-21",
+"t": "16:30",
+"h": "Laka 99",
+"a": "Wagadu",
+"v": "OSFF"
+},
+{
+"j": 13,
+"d": "2027-02-21",
+"t": "16:30",
+"h": "North Star",
+"a": "Serekunda United",
+"v": "Kerr Jatta"
+},
+{
+"j": 13,
+"d": "2027-02-21",
+"t": "16:30",
+"h": "Sibanor United",
+"a": "Baalor Sarr",
+"v": "Brikama"
+},
+{
+"j": 13,
+"d": "2027-02-21",
+"t": "16:30",
+"h": "Suwo Kono",
+"a": "Essau United",
+"v": "Soma"
+},
+{
+"j": 14,
+"d": "2027-02-25",
+"t": "16:30",
+"h": "Baalor Sarr",
+"a": "Sabi",
+"v": "Dimphy's MFC"
+},
+{
+"j": 14,
+"d": "2027-02-25",
+"t": "16:30",
+"h": "Essau United",
+"a": "Elite United",
+"v": "Kerr Jatta"
+},
+{
+"j": 14,
+"d": "2027-02-25",
+"t": "16:30",
+"h": "Menmar-Banjul United",
+"a": "Sibanor United",
+"v": "Banjul"
+},
+{
+"j": 14,
+"d": "2027-02-25",
+"t": "16:30",
+"h": "RS Tallinding",
+"a": "Unique Global",
+"v": "SK East"
+},
+{
+"j": 14,
+"d": "2027-02-25",
+"t": "16:30",
+"h": "Samger",
+"a": "Gambia Armed Forces",
+"v": "OSFF"
+},
+{
+"j": 14,
+"d": "2027-02-26",
+"t": "16:30",
+"h": "Serekunda United",
+"a": "Suwo Kono",
+"v": "SK East"
+},
+{
+"j": 14,
+"d": "2027-02-26",
+"t": "16:30",
+"h": "Steve Biko",
+"a": "Laka 99",
+"v": "Bakau"
+},
+{
+"j": 14,
+"d": "2027-02-26",
+"t": "16:30",
+"h": "Wagadu",
+"a": "North Star",
+"v": "OSFF"
+},
+{
+"j": 14,
+"d": "2027-02-26",
+"t": "16:30",
+"h": "Wallidan",
+"a": "ASM Athletic",
+"v": "Banjul"
+},
+{
+"j": 15,
+"d": "2027-03-02",
+"t": "16:30",
+"h": "Gambia Armed Forces",
+"a": "Wallidan",
+"v": "Brikama"
+},
+{
+"j": 15,
+"d": "2027-03-02",
+"t": "16:30",
+"h": "Laka 99",
+"a": "Samger",
+"v": "Bakau"
+},
+{
+"j": 15,
+"d": "2027-03-02",
+"t": "16:30",
+"h": "North Star",
+"a": "Steve Biko",
+"v": "Kerr Jatta"
+},
+{
+"j": 15,
+"d": "2027-03-02",
+"t": "16:30",
+"h": "Serekunda United",
+"a": "Essau United",
+"v": "SK East"
+},
+{
+"j": 15,
+"d": "2027-03-02",
+"t": "16:30",
+"h": "Suwo Kono",
+"a": "Wagadu",
+"v": "Soma"
+},
+{
+"j": 15,
+"d": "2027-03-03",
+"t": "16:30",
+"h": "ASM Athletic",
+"a": "Baalor Sarr",
+"v": "SK East"
+},
+{
+"j": 15,
+"d": "2027-03-03",
+"t": "16:30",
+"h": "Sabi",
+"a": "Menmar-Banjul United",
+"v": "Bakau"
+},
+{
+"j": 15,
+"d": "2027-03-03",
+"t": "16:30",
+"h": "Sibanor United",
+"a": "RS Tallinding",
+"v": "Brikama"
+},
+{
+"j": 15,
+"d": "2027-03-03",
+"t": "16:30",
+"h": "Unique Global",
+"a": "Elite United",
+"v": "OSFF"
+},
+{
+"j": 16,
+"d": "2027-03-11",
+"t": "16:30",
+"h": "Baalor Sarr",
+"a": "Gambia Armed Forces",
+"v": "Dimphy's MFC"
+},
+{
+"j": 16,
+"d": "2027-03-11",
+"t": "16:30",
+"h": "Elite United",
+"a": "Sibanor United",
+"v": "Basori"
+},
+{
+"j": 16,
+"d": "2027-03-11",
+"t": "16:30",
+"h": "Essau United",
+"a": "Unique Global",
+"v": "Kerr Jatta"
+},
+{
+"j": 16,
+"d": "2027-03-11",
+"t": "16:30",
+"h": "Menmar-Banjul United",
+"a": "ASM Athletic",
+"v": "Banjul"
+},
+{
+"j": 16,
+"d": "2027-03-11",
+"t": "16:30",
+"h": "RS Tallinding",
+"a": "Sabi",
+"v": "SK East"
+},
+{
+"j": 16,
+"d": "2027-03-11",
+"t": "16:30",
+"h": "Wagadu",
+"a": "Serekunda United",
+"v": "OSFF"
+},
+{
+"j": 16,
+"d": "2027-03-12",
+"t": "16:30",
+"h": "Samger",
+"a": "North Star",
+"v": "OSFF"
+},
+{
+"j": 16,
+"d": "2027-03-12",
+"t": "16:30",
+"h": "Steve Biko",
+"a": "Suwo Kono",
+"v": "Bakau"
+},
+{
+"j": 16,
+"d": "2027-03-12",
+"t": "16:30",
+"h": "Wallidan",
+"a": "Laka 99",
+"v": "Banjul"
+},
+{
+"j": 17,
+"d": "2027-03-16",
+"t": "16:30",
+"h": "North Star",
+"a": "Wallidan",
+"v": "Kerr Jatta"
+},
+{
+"j": 17,
+"d": "2027-03-16",
+"t": "16:30",
+"h": "Serekunda United",
+"a": "Steve Biko",
+"v": "SK East"
+},
+{
+"j": 17,
+"d": "2027-03-16",
+"t": "16:30",
+"h": "Suwo Kono",
+"a": "Samger",
+"v": "Soma"
+},
+{
+"j": 17,
+"d": "2027-03-16",
+"t": "16:30",
+"h": "Wagadu",
+"a": "Essau United",
+"v": "OSFF"
+},
+{
+"j": 17,
+"d": "2027-03-17",
+"t": "16:30",
+"h": "ASM Athletic",
+"a": "RS Tallinding",
+"v": "SK East"
+},
+{
+"j": 17,
+"d": "2027-03-17",
+"t": "16:30",
+"h": "Gambia Armed Forces",
+"a": "Menmar-Banjul United",
+"v": "Brikama"
+},
+{
+"j": 17,
+"d": "2027-03-17",
+"t": "16:30",
+"h": "Laka 99",
+"a": "Baalor Sarr",
+"v": "OSFF"
+},
+{
+"j": 17,
+"d": "2027-03-17",
+"t": "16:30",
+"h": "Sabi",
+"a": "Elite United",
+"v": "Bakau"
+},
+{
+"j": 17,
+"d": "2027-03-17",
+"t": "16:30",
+"h": "Sibanor United",
+"a": "Unique Global",
+"v": "Brikama"
+}
+]
+},
+"w1": {
+"ts": "2026-12-28T15:44:07+00:00",
+"table": [
+{
+"t": "Berewuleng",
+"p": 16,
+"w": 14,
+"d": 1,
+"l": 1,
+"gf": 59,
+"ga": 11,
+"gd": 48,
+"pts": 43
+},
+{
+"t": "TMT",
+"p": 16,
+"w": 13,
+"d": 1,
+"l": 2,
+"gf": 22,
+"ga": 2,
+"gd": 20,
+"pts": 40
+},
+{
+"t": "Red Scorpions",
+"p": 16,
+"w": 10,
+"d": 3,
+"l": 3,
+"gf": 31,
+"ga": 9,
+"gd": 22,
+"pts": 33
+},
+{
+"t": "Gambia Police",
+"p": 16,
+"w": 6,
+"d": 5,
+"l": 5,
+"gf": 37,
+"ga": 13,
+"gd": 24,
+"pts": 23
+},
+{
+"t": "Koita",
+"p": 16,
+"w": 5,
+"d": 4,
+"l": 7,
+"gf": 14,
+"ga": 20,
+"gd": -6,
+"pts": 19
+},
+{
+"t": "Fortune",
+"p": 16,
+"w": 4,
+"d": 3,
+"l": 9,
+"gf": 14,
+"ga": 34,
+"gd": -20,
+"pts": 15
+},
+{
+"t": "Yakarr",
+"p": 16,
+"w": 3,
+"d": 4,
+"l": 9,
+"gf": 13,
+"ga": 40,
+"gd": -27,
+"pts": 13
+},
+{
+"t": "Immigration",
+"p": 16,
+"w": 1,
+"d": 6,
+"l": 9,
+"gf": 9,
+"ga": 22,
+"gd": -13,
+"pts": 9
+},
+{
+"t": "Brikama United",
+"p": 16,
+"w": 2,
+"d": 1,
+"l": 13,
+"gf": 11,
+"ga": 59,
+"gd": -48,
+"pts": 7
+},
+{
+"t": "Greater Tomorrow",
+"p": 0,
+"w": 0,
+"d": 0,
+"l": 0,
+"gf": 0,
+"ga": 0,
+"gd": 0,
+"pts": 0
+}
+],
+"results": [
+{
+"j": 18,
+"d": "2026-06-28",
+"h": "Red Scorpions",
+"a": "Immigration",
+"hs": 0,
+"as": 0,
+"v": ""
+},
+{
+"j": 18,
+"d": "2026-06-28",
+"h": "Gambia Police",
+"a": "TMT",
+"hs": 0,
+"as": 2,
+"v": ""
+},
+{
+"j": 18,
+"d": "2026-06-28",
+"h": "Fortune",
+"a": "Brikama United",
+"hs": 2,
+"as": 1,
+"v": ""
+},
+{
+"j": 18,
+"d": "2026-06-28",
+"h": "Berewuleng",
+"a": "Yakarr",
+"hs": 5,
+"as": 0,
+"v": ""
+},
+{
+"j": 17,
+"d": "2026-06-21",
+"h": "Yakarr",
+"a": "Fortune",
+"hs": 4,
+"as": 3,
+"v": ""
+},
+{
+"j": 17,
+"d": "2026-06-21",
+"h": "TMT",
+"a": "Red Scorpions",
+"hs": 1,
+"as": 0,
+"v": ""
+},
+{
+"j": 17,
+"d": "2026-06-21",
+"h": "Immigration",
+"a": "Berewuleng",
+"hs": 1,
+"as": 4,
+"v": ""
+},
+{
+"j": 17,
+"d": "2026-06-21",
+"h": "Gambia Police",
+"a": "Koita",
+"hs": 0,
+"as": 0,
+"v": ""
+},
+{
+"j": 17,
+"d": "2026-06-07",
+"h": "Koita",
+"a": "Brikama United",
+"hs": 1,
+"as": 0,
+"v": ""
+},
+{
+"j": 16,
+"d": "2026-06-06",
+"h": "Red Scorpions",
+"a": "Gambia Police",
+"hs": 1,
+"as": 0,
+"v": ""
+},
+{
+"j": 16,
+"d": "2026-06-06",
+"h": "Fortune",
+"a": "Immigration",
+"hs": 1,
+"as": 0,
+"v": ""
+},
+{
+"j": 16,
+"d": "2026-06-06",
+"h": "Berewuleng",
+"a": "TMT",
+"hs": 0,
+"as": 2,
+"v": ""
+},
+{
+"j": 15,
+"d": "2026-06-01",
+"h": "Yakarr",
+"a": "Brikama United",
+"hs": 0,
+"as": 0,
+"v": ""
+},
+{
+"j": 15,
+"d": "2026-06-01",
+"h": "TMT",
+"a": "Fortune",
+"hs": 2,
+"as": 0,
+"v": ""
+},
+{
+"j": 15,
+"d": "2026-06-01",
+"h": "Red Scorpions",
+"a": "Koita",
+"hs": 0,
+"as": 0,
+"v": ""
+},
+{
+"j": 15,
+"d": "2026-06-01",
+"h": "Gambia Police",
+"a": "Berewuleng",
+"hs": 1,
+"as": 2,
+"v": ""
+},
+{
+"j": 14,
+"d": "2026-04-25",
+"h": "Koita",
+"a": "Yakarr",
+"hs": 3,
+"as": 1,
+"v": ""
+},
+{
+"j": 14,
+"d": "2026-04-25",
+"h": "Fortune",
+"a": "Gambia Police",
+"hs": 1,
+"as": 1,
+"v": ""
+},
+{
+"j": 14,
+"d": "2026-04-25",
+"h": "Berewuleng",
+"a": "Red Scorpions",
+"hs": 1,
+"as": 0,
+"v": ""
+},
+{
+"j": 14,
+"d": "2026-04-24",
+"h": "Brikama United",
+"a": "Immigration",
+"hs": 3,
+"as": 0,
+"v": ""
+},
+{
+"j": 13,
+"d": "2026-04-17",
+"h": "TMT",
+"a": "Brikama United",
+"hs": 1,
+"as": 0,
+"v": ""
+},
+{
+"j": 13,
+"d": "2026-04-17",
+"h": "Red Scorpions",
+"a": "Fortune",
+"hs": 5,
+"as": 0,
+"v": ""
+},
+{
+"j": 13,
+"d": "2026-04-16",
+"h": "Immigration",
+"a": "Yakarr",
+"hs": 0,
+"as": 2,
+"v": ""
+},
+{
+"j": 13,
+"d": "2026-04-16",
+"h": "Berewuleng",
+"a": "Koita",
+"hs": 4,
+"as": 0,
+"v": ""
+},
+{
+"j": 12,
+"d": "2026-04-11",
+"h": "Yakarr",
+"a": "TMT",
+"hs": 0,
+"as": 1,
+"v": ""
+},
+{
+"j": 12,
+"d": "2026-04-11",
+"h": "Koita",
+"a": "Immigration",
+"hs": 1,
+"as": 1,
+"v": ""
+},
+{
+"j": 12,
+"d": "2026-04-11",
+"h": "Fortune",
+"a": "Berewuleng",
+"hs": 1,
+"as": 4,
+"v": ""
+},
+{
+"j": 12,
+"d": "2026-04-11",
+"h": "Brikama United",
+"a": "Gambia Police",
+"hs": 0,
+"as": 5,
+"v": ""
+},
+{
+"j": 11,
+"d": "2026-04-04",
+"h": "Red Scorpions",
+"a": "Brikama United",
+"hs": 3,
+"as": 0,
+"v": ""
+},
+{
+"j": 11,
+"d": "2026-04-04",
+"h": "Gambia Police",
+"a": "Yakarr",
+"hs": 6,
+"as": 0,
+"v": ""
+},
+{
+"j": 11,
+"d": "2026-04-02",
+"h": "TMT",
+"a": "Immigration",
+"hs": 2,
+"as": 0,
+"v": ""
+},
+{
+"j": 11,
+"d": "2026-04-02",
+"h": "Fortune",
+"a": "Koita",
+"hs": 3,
+"as": 1,
+"v": ""
+},
+{
+"j": 10,
+"d": "2026-03-26",
+"h": "Yakarr",
+"a": "Red Scorpions",
+"hs": 0,
+"as": 1,
+"v": ""
+},
+{
+"j": 10,
+"d": "2026-03-26",
+"h": "Koita",
+"a": "TMT",
+"hs": 0,
+"as": 1,
+"v": ""
+},
+{
+"j": 10,
+"d": "2026-03-26",
+"h": "Immigration",
+"a": "Gambia Police",
+"hs": 2,
+"as": 0,
+"v": ""
+},
+{
+"j": 10,
+"d": "2026-03-26",
+"h": "Brikama United",
+"a": "Berewuleng",
+"hs": 0,
+"as": 8,
+"v": ""
+},
+{
+"j": 3,
+"d": "2026-02-13",
+"h": "Brikama United",
+"a": "TMT",
+"hs": 0,
+"as": 3,
+"v": ""
+},
+{
+"j": 9,
+"d": "2026-02-09",
+"h": "TMT",
+"a": "Koita",
+"hs": 1,
+"as": 0,
+"v": ""
+},
+{
+"j": 9,
+"d": "2026-02-08",
+"h": "Gambia Police",
+"a": "Immigration",
+"hs": 1,
+"as": 1,
+"v": ""
+},
+{
+"j": 9,
+"d": "2026-02-07",
+"h": "Red Scorpions",
+"a": "Yakarr",
+"hs": 3,
+"as": 0,
+"v": ""
+},
+{
+"j": 9,
+"d": "2026-02-07",
+"h": "Berewuleng",
+"a": "Brikama United",
+"hs": 10,
+"as": 0,
+"v": ""
+},
+{
+"j": 6,
+"d": "2026-02-02",
+"h": "Yakarr",
+"a": "Berewuleng",
+"hs": 0,
+"as": 4,
+"v": ""
+},
+{
+"j": 6,
+"d": "2026-02-02",
+"h": "TMT",
+"a": "Gambia Police",
+"hs": 0,
+"as": 0,
+"v": ""
+},
+{
+"j": 6,
+"d": "2026-02-02",
+"h": "Immigration",
+"a": "Red Scorpions",
+"hs": 0,
+"as": 1,
+"v": ""
+},
+{
+"j": 6,
+"d": "2026-02-02",
+"h": "Brikama United",
+"a": "Fortune",
+"hs": 1,
+"as": 2,
+"v": ""
+},
+{
+"j": 3,
+"d": "2026-01-25",
+"h": "Red Scorpions",
+"a": "TMT",
+"hs": 1,
+"as": 0,
+"v": ""
+},
+{
+"j": 3,
+"d": "2026-01-25",
+"h": "Koita",
+"a": "Gambia Police",
+"hs": 0,
+"as": 2,
+"v": ""
+},
+{
+"j": 3,
+"d": "2026-01-25",
+"h": "Fortune",
+"a": "Yakarr",
+"hs": 0,
+"as": 0,
+"v": ""
+},
+{
+"j": 3,
+"d": "2026-01-25",
+"h": "Berewuleng",
+"a": "Immigration",
+"hs": 1,
+"as": 1,
+"v": ""
+},
+{
+"j": 6,
+"d": "2026-01-18",
+"h": "TMT",
+"a": "Berewuleng",
+"hs": 0,
+"as": 1,
+"v": ""
+},
+{
+"j": 6,
+"d": "2026-01-18",
+"h": "Immigration",
+"a": "Fortune",
+"hs": 1,
+"as": 1,
+"v": ""
+},
+{
+"j": 6,
+"d": "2026-01-18",
+"h": "Gambia Police",
+"a": "Red Scorpions",
+"hs": 1,
+"as": 1,
+"v": ""
+},
+{
+"j": 6,
+"d": "2026-01-18",
+"h": "Brikama United",
+"a": "Koita",
+"hs": 0,
+"as": 1,
+"v": ""
+},
+{
+"j": 5,
+"d": "2026-01-15",
+"h": "Koita",
+"a": "Red Scorpions",
+"hs": 2,
+"as": 3,
+"v": ""
+},
+{
+"j": 5,
+"d": "2026-01-15",
+"h": "Fortune",
+"a": "TMT",
+"hs": 0,
+"as": 1,
+"v": ""
+},
+{
+"j": 5,
+"d": "2026-01-15",
+"h": "Brikama United",
+"a": "Yakarr",
+"hs": 3,
+"as": 5,
+"v": ""
+},
+{
+"j": 5,
+"d": "2026-01-15",
+"h": "Berewuleng",
+"a": "Gambia Police",
+"hs": 3,
+"as": 2,
+"v": ""
+},
+{
+"j": 4,
+"d": "2026-01-12",
+"h": "Yakarr",
+"a": "Koita",
+"hs": 1,
+"as": 1,
+"v": ""
+},
+{
+"j": 4,
+"d": "2026-01-12",
+"h": "Red Scorpions",
+"a": "Berewuleng",
+"hs": 2,
+"as": 3,
+"v": ""
+},
+{
+"j": 4,
+"d": "2026-01-12",
+"h": "Immigration",
+"a": "Brikama United",
+"hs": 1,
+"as": 2,
+"v": ""
+},
+{
+"j": 4,
+"d": "2026-01-12",
+"h": "Gambia Police",
+"a": "Fortune",
+"hs": 2,
+"as": 0,
+"v": ""
+},
+{
+"j": 3,
+"d": "2026-01-06",
+"h": "Koita",
+"a": "Berewuleng",
+"hs": 1,
+"as": 2,
+"v": ""
+},
+{
+"j": 3,
+"d": "2026-01-03",
+"h": "Yakarr",
+"a": "Immigration",
+"hs": 0,
+"as": 0,
+"v": ""
+},
+{
+"j": 3,
+"d": "2026-01-03",
+"h": "Fortune",
+"a": "Red Scorpions",
+"hs": 0,
+"as": 3,
+"v": ""
+},
+{
+"j": 1,
+"d": "2025-12-28",
+"h": "Gambia Police",
+"a": "Brikama United",
+"hs": 10,
+"as": 0,
+"v": ""
+},
+{
+"j": 1,
+"d": "2025-12-28",
+"h": "Berewuleng",
+"a": "Fortune",
+"hs": 7,
+"as": 0,
+"v": ""
+},
+{
+"j": 2,
+"d": "2025-12-27",
+"h": "TMT",
+"a": "Yakarr",
+"hs": 4,
+"as": 0,
+"v": ""
+},
+{
+"j": 2,
+"d": "2025-12-27",
+"h": "Immigration",
+"a": "Koita",
+"hs": 1,
+"as": 2,
+"v": ""
+},
+{
+"j": 1,
+"d": "2025-12-20",
+"h": "Koita",
+"a": "Fortune",
+"hs": 1,
+"as": 0,
+"v": ""
+},
+{
+"j": 1,
+"d": "2025-12-20",
+"h": "Brikama United",
+"a": "Red Scorpions",
+"hs": 1,
+"as": 7,
+"v": ""
+},
+{
+"j": 1,
+"d": "2025-12-19",
+"h": "Yakarr",
+"a": "Gambia Police",
+"hs": 0,
+"as": 6,
+"v": ""
+},
+{
+"j": 1,
+"d": "2025-12-19",
+"h": "Immigration",
+"a": "TMT",
+"hs": 0,
+"as": 1,
+"v": ""
+}
+],
+"fixtures": []
+},
+"w2": {
+"ts": "2026-12-28T15:44:07+00:00",
+"table": [
+{
+"t": "Future BI",
+"p": 22,
+"w": 14,
+"d": 6,
+"l": 2,
+"gf": 49,
+"ga": 15,
+"gd": 34,
+"pts": 48
+},
+{
+"t": "Kintehs",
+"p": 22,
+"w": 14,
+"d": 6,
+"l": 2,
+"gf": 43,
+"ga": 17,
+"gd": 26,
+"pts": 48
+},
+{
+"t": "Gambia Prisons",
+"p": 22,
+"w": 12,
+"d": 6,
+"l": 4,
+"gf": 23,
+"ga": 9,
+"gd": 14,
+"pts": 42
+},
+{
+"t": "Gambia Armed Forces",
+"p": 22,
+"w": 11,
+"d": 6,
+"l": 5,
+"gf": 27,
+"ga": 16,
+"gd": 11,
+"pts": 39
+},
+{
+"t": "Jung Mama",
+"p": 22,
+"w": 8,
+"d": 7,
+"l": 7,
+"gf": 24,
+"ga": 19,
+"gd": 5,
+"pts": 31
+},
+{
+"t": "City Girls",
+"p": 22,
+"w": 7,
+"d": 7,
+"l": 8,
+"gf": 21,
+"ga": 27,
+"gd": -6,
+"pts": 28
+},
+{
+"t": "Jeshwang United",
+"p": 22,
+"w": 5,
+"d": 12,
+"l": 5,
+"gf": 23,
+"ga": 22,
+"gd": 1,
+"pts": 27
+},
+{
+"t": "Sallah's",
+"p": 22,
+"w": 6,
+"d": 6,
+"l": 10,
+"gf": 27,
+"ga": 43,
+"gd": -16,
+"pts": 24
+},
+{
+"t": "Darboe's",
+"p": 22,
+"w": 6,
+"d": 5,
+"l": 11,
+"gf": 18,
+"ga": 26,
+"gd": -8,
+"pts": 23
+},
+{
+"t": "Lower Niumi",
+"p": 22,
+"w": 5,
+"d": 6,
+"l": 11,
+"gf": 21,
+"ga": 30,
+"gd": -9,
+"pts": 21
+},
+{
+"t": "Rakie",
+"p": 22,
+"w": 3,
+"d": 9,
+"l": 10,
+"gf": 21,
+"ga": 30,
+"gd": -9,
+"pts": 18
+},
+{
+"t": "Mansawally",
+"p": 22,
+"w": 1,
+"d": 4,
+"l": 17,
+"gf": 6,
+"ga": 49,
+"gd": -43,
+"pts": 7
+}
+],
+"results": [
+{
+"j": 17,
+"d": "2026-06-27",
+"h": "Jung Mama",
+"a": "City Girls",
+"hs": 1,
+"as": 1,
+"v": ""
+},
+{
+"j": 17,
+"d": "2026-06-26",
+"h": "Sallah's",
+"a": "Rakie",
+"hs": 1,
+"as": 1,
+"v": ""
+},
+{
+"j": 17,
+"d": "2026-06-26",
+"h": "Kintehs",
+"a": "Darboe's",
+"hs": 4,
+"as": 0,
+"v": ""
+},
+{
+"j": 17,
+"d": "2026-06-26",
+"h": "Jeshwang United",
+"a": "Lower Niumi",
+"hs": 1,
+"as": 3,
+"v": ""
+},
+{
+"j": 17,
+"d": "2026-06-26",
+"h": "Gambia Armed Forces",
+"a": "Gambia Prisons",
+"hs": 0,
+"as": 1,
+"v": ""
+},
+{
+"j": 17,
+"d": "2026-06-26",
+"h": "Future BI",
+"a": "Mansawally",
+"hs": 10,
+"as": 0,
+"v": ""
+},
+{
+"j": 21,
+"d": "2026-06-21",
+"h": "Darboe's",
+"a": "Gambia Armed Forces",
+"hs": 1,
+"as": 1,
+"v": ""
+},
+{
+"j": 21,
+"d": "2026-06-20",
+"h": "Sallah's",
+"a": "Gambia Prisons",
+"hs": 1,
+"as": 0,
+"v": ""
+},
+{
+"j": 21,
+"d": "2026-06-20",
+"h": "Rakie",
+"a": "Future BI",
+"hs": 1,
+"as": 2,
+"v": ""
+},
+{
+"j": 21,
+"d": "2026-06-20",
+"h": "Mansawally",
+"a": "City Girls",
+"hs": 1,
+"as": 2,
+"v": ""
+},
+{
+"j": 21,
+"d": "2026-06-20",
+"h": "Lower Niumi",
+"a": "Kintehs",
+"hs": 1,
+"as": 3,
+"v": ""
+},
+{
+"j": 21,
+"d": "2026-06-20",
+"h": "Jeshwang United",
+"a": "Jung Mama",
+"hs": 1,
+"as": 1,
+"v": ""
+},
+{
+"j": 18,
+"d": "2026-06-08",
+"h": "Kintehs",
+"a": "Jeshwang United",
+"hs": 1,
+"as": 1,
+"v": ""
+},
+{
+"j": 18,
+"d": "2026-06-07",
+"h": "Sallah's",
+"a": "Darboe's",
+"hs": 0,
+"as": 4,
+"v": ""
+},
+{
+"j": 18,
+"d": "2026-06-07",
+"h": "Jung Mama",
+"a": "Mansawally",
+"hs": 2,
+"as": 0,
+"v": ""
+},
+{
+"j": 18,
+"d": "2026-06-07",
+"h": "Gambia Armed Forces",
+"a": "Lower Niumi",
+"hs": 2,
+"as": 0,
+"v": ""
+},
+{
+"j": 18,
+"d": "2026-06-07",
+"h": "Future BI",
+"a": "Gambia Prisons",
+"hs": 2,
+"as": 1,
+"v": ""
+},
+{
+"j": 18,
+"d": "2026-06-07",
+"h": "City Girls",
+"a": "Rakie",
+"hs": 3,
+"as": 1,
+"v": ""
+},
+{
+"j": 19,
+"d": "2026-05-31",
+"h": "Rakie",
+"a": "Mansawally",
+"hs": 1,
+"as": 1,
+"v": ""
+},
+{
+"j": 19,
+"d": "2026-05-31",
+"h": "Lower Niumi",
+"a": "Sallah's",
+"hs": 1,
+"as": 1,
+"v": ""
+},
+{
+"j": 19,
+"d": "2026-05-31",
+"h": "Kintehs",
+"a": "Jung Mama",
+"hs": 2,
+"as": 1,
+"v": ""
+},
+{
+"j": 19,
+"d": "2026-05-31",
+"h": "Jeshwang United",
+"a": "Gambia Armed Forces",
+"hs": 1,
+"as": 0,
+"v": ""
+},
+{
+"j": 19,
+"d": "2026-05-31",
+"h": "Gambia Prisons",
+"a": "City Girls",
+"hs": 1,
+"as": 0,
+"v": ""
+},
+{
+"j": 19,
+"d": "2026-05-31",
+"h": "Darboe's",
+"a": "Future BI",
+"hs": 1,
+"as": 2,
+"v": ""
+},
+{
+"j": 17,
+"d": "2026-05-17",
+"h": "Sallah's",
+"a": "Jeshwang United",
+"hs": 2,
+"as": 2,
+"v": ""
+},
+{
+"j": 18,
+"d": "2026-05-16",
+"h": "Jung Mama",
+"a": "Rakie",
+"hs": 0,
+"as": 0,
+"v": ""
+},
+{
+"j": 18,
+"d": "2026-05-16",
+"h": "Gambia Prisons",
+"a": "Mansawally",
+"hs": 3,
+"as": 0,
+"v": ""
+},
+{
+"j": 18,
+"d": "2026-05-16",
+"h": "Gambia Armed Forces",
+"a": "Kintehs",
+"hs": 1,
+"as": 2,
+"v": ""
+},
+{
+"j": 18,
+"d": "2026-05-16",
+"h": "Future BI",
+"a": "Lower Niumi",
+"hs": 1,
+"as": 2,
+"v": ""
+},
+{
+"j": 18,
+"d": "2026-05-16",
+"h": "City Girls",
+"a": "Darboe's",
+"hs": 1,
+"as": 0,
+"v": ""
+},
+{
+"j": 17,
+"d": "2026-05-10",
+"h": "Lower Niumi",
+"a": "City Girls",
+"hs": 0,
+"as": 0,
+"v": ""
+},
+{
+"j": 17,
+"d": "2026-05-09",
+"h": "Gambia Prisons",
+"a": "Rakie",
+"hs": 2,
+"as": 0,
+"v": ""
+},
+{
+"j": 17,
+"d": "2026-05-08",
+"h": "Kintehs",
+"a": "Sallah's",
+"hs": 2,
+"as": 1,
+"v": ""
+},
+{
+"j": 17,
+"d": "2026-05-08",
+"h": "Jeshwang United",
+"a": "Future BI",
+"hs": 0,
+"as": 0,
+"v": ""
+},
+{
+"j": 17,
+"d": "2026-05-08",
+"h": "Gambia Armed Forces",
+"a": "Jung Mama",
+"hs": 2,
+"as": 0,
+"v": ""
+},
+{
+"j": 17,
+"d": "2026-05-08",
+"h": "Darboe's",
+"a": "Mansawally",
+"hs": 1,
+"as": 0,
+"v": ""
+},
+{
+"j": 16,
+"d": "2026-05-04",
+"h": "Rakie",
+"a": "Darboe's",
+"hs": 0,
+"as": 1,
+"v": ""
+},
+{
+"j": 17,
+"d": "2026-05-04",
+"h": "City Girls",
+"a": "Jeshwang United",
+"hs": 1,
+"as": 4,
+"v": ""
+},
+{
+"j": 16,
+"d": "2026-05-03",
+"h": "Sallah's",
+"a": "Gambia Armed Forces",
+"hs": 1,
+"as": 4,
+"v": ""
+},
+{
+"j": 17,
+"d": "2026-05-03",
+"h": "Jung Mama",
+"a": "Gambia Prisons",
+"hs": 0,
+"as": 1,
+"v": ""
+},
+{
+"j": 16,
+"d": "2026-05-02",
+"h": "Mansawally",
+"a": "Lower Niumi",
+"hs": 0,
+"as": 2,
+"v": ""
+},
+{
+"j": 16,
+"d": "2026-05-02",
+"h": "Future BI",
+"a": "Kintehs",
+"hs": 0,
+"as": 0,
+"v": ""
+},
+{
+"j": 15,
+"d": "2026-04-26",
+"h": "Sallah's",
+"a": "Jung Mama",
+"hs": 0,
+"as": 1,
+"v": ""
+},
+{
+"j": 15,
+"d": "2026-04-25",
+"h": "Kintehs",
+"a": "City Girls",
+"hs": 2,
+"as": 0,
+"v": ""
+},
+{
+"j": 15,
+"d": "2026-04-24",
+"h": "Lower Niumi",
+"a": "Rakie",
+"hs": 1,
+"as": 2,
+"v": ""
+},
+{
+"j": 15,
+"d": "2026-04-24",
+"h": "Jeshwang United",
+"a": "Mansawally",
+"hs": 1,
+"as": 0,
+"v": ""
+},
+{
+"j": 15,
+"d": "2026-04-24",
+"h": "Gambia Armed Forces",
+"a": "Future BI",
+"hs": 0,
+"as": 3,
+"v": ""
+},
+{
+"j": 15,
+"d": "2026-04-23",
+"h": "Darboe's",
+"a": "Gambia Prisons",
+"hs": 0,
+"as": 0,
+"v": ""
+},
+{
+"j": 14,
+"d": "2026-04-18",
+"h": "Rakie",
+"a": "Jeshwang United",
+"hs": 2,
+"as": 1,
+"v": ""
+},
+{
+"j": 14,
+"d": "2026-04-17",
+"h": "Mansawally",
+"a": "Kintehs",
+"hs": 0,
+"as": 2,
+"v": ""
+},
+{
+"j": 14,
+"d": "2026-04-17",
+"h": "Jung Mama",
+"a": "Darboe's",
+"hs": 1,
+"as": 0,
+"v": ""
+},
+{
+"j": 14,
+"d": "2026-04-17",
+"h": "City Girls",
+"a": "Gambia Armed Forces",
+"hs": 0,
+"as": 2,
+"v": ""
+},
+{
+"j": 14,
+"d": "2026-04-16",
+"h": "Sallah's",
+"a": "Future BI",
+"hs": 1,
+"as": 4,
+"v": ""
+},
+{
+"j": 14,
+"d": "2026-04-16",
+"h": "Gambia Prisons",
+"a": "Lower Niumi",
+"hs": 3,
+"as": 1,
+"v": ""
+},
+{
+"j": 13,
+"d": "2026-04-11",
+"h": "Sallah's",
+"a": "City Girls",
+"hs": 3,
+"as": 4,
+"v": ""
+},
+{
+"j": 13,
+"d": "2026-04-10",
+"h": "Lower Niumi",
+"a": "Darboe's",
+"hs": 1,
+"as": 2,
+"v": ""
+},
+{
+"j": 13,
+"d": "2026-04-10",
+"h": "Jeshwang United",
+"a": "Gambia Prisons",
+"hs": 1,
+"as": 1,
+"v": ""
+},
+{
+"j": 13,
+"d": "2026-04-10",
+"h": "Future BI",
+"a": "Jung Mama",
+"hs": 1,
+"as": 0,
+"v": ""
+},
+{
+"j": 13,
+"d": "2026-04-09",
+"h": "Kintehs",
+"a": "Rakie",
+"hs": 3,
+"as": 1,
+"v": ""
+},
+{
+"j": 13,
+"d": "2026-04-09",
+"h": "Gambia Armed Forces",
+"a": "Mansawally",
+"hs": 0,
+"as": 0,
+"v": ""
+},
+{
+"j": 12,
+"d": "2026-03-30",
+"h": "Rakie",
+"a": "Gambia Armed Forces",
+"hs": 1,
+"as": 1,
+"v": ""
+},
+{
+"j": 12,
+"d": "2026-03-29",
+"h": "Mansawally",
+"a": "Sallah's",
+"hs": 1,
+"as": 1,
+"v": ""
+},
+{
+"j": 12,
+"d": "2026-03-29",
+"h": "Jung Mama",
+"a": "Lower Niumi",
+"hs": 2,
+"as": 2,
+"v": ""
+},
+{
+"j": 12,
+"d": "2026-03-29",
+"h": "Gambia Prisons",
+"a": "Kintehs",
+"hs": 0,
+"as": 0,
+"v": ""
+},
+{
+"j": 12,
+"d": "2026-03-29",
+"h": "Darboe's",
+"a": "Jeshwang United",
+"hs": 0,
+"as": 1,
+"v": ""
+},
+{
+"j": 12,
+"d": "2026-03-28",
+"h": "City Girls",
+"a": "Future BI",
+"hs": 0,
+"as": 5,
+"v": ""
+},
+{
+"j": 3,
+"d": "2026-02-16",
+"h": "Darboe's",
+"a": "Jung Mama",
+"hs": 0,
+"as": 0,
+"v": ""
+},
+{
+"j": 11,
+"d": "2026-02-14",
+"h": "Rakie",
+"a": "Sallah's",
+"hs": 1,
+"as": 2,
+"v": ""
+},
+{
+"j": 11,
+"d": "2026-02-14",
+"h": "Mansawally",
+"a": "Future BI",
+"hs": 0,
+"as": 5,
+"v": ""
+},
+{
+"j": 11,
+"d": "2026-02-14",
+"h": "Lower Niumi",
+"a": "Jeshwang United",
+"hs": 0,
+"as": 0,
+"v": ""
+},
+{
+"j": 11,
+"d": "2026-02-14",
+"h": "Gambia Prisons",
+"a": "Gambia Armed Forces",
+"hs": 0,
+"as": 0,
+"v": ""
+},
+{
+"j": 11,
+"d": "2026-02-13",
+"h": "Darboe's",
+"a": "Kintehs",
+"hs": 0,
+"as": 1,
+"v": ""
+},
+{
+"j": 11,
+"d": "2026-02-13",
+"h": "City Girls",
+"a": "Jung Mama",
+"hs": 1,
+"as": 1,
+"v": ""
+},
+{
+"j": 10,
+"d": "2026-02-07",
+"h": "City Girls",
+"a": "Mansawally",
+"hs": 0,
+"as": 0,
+"v": ""
+},
+{
+"j": 10,
+"d": "2026-02-06",
+"h": "Kintehs",
+"a": "Lower Niumi",
+"hs": 1,
+"as": 0,
+"v": ""
+},
+{
+"j": 10,
+"d": "2026-02-06",
+"h": "Jung Mama",
+"a": "Jeshwang United",
+"hs": 1,
+"as": 0,
+"v": ""
+},
+{
+"j": 10,
+"d": "2026-02-06",
+"h": "Gambia Prisons",
+"a": "Sallah's",
+"hs": 1,
+"as": 0,
+"v": ""
+},
+{
+"j": 10,
+"d": "2026-02-06",
+"h": "Gambia Armed Forces",
+"a": "Darboe's",
+"hs": 1,
+"as": 0,
+"v": ""
+},
+{
+"j": 10,
+"d": "2026-02-06",
+"h": "Future BI",
+"a": "Rakie",
+"hs": 2,
+"as": 1,
+"v": ""
+},
+{
+"j": 9,
+"d": "2026-02-02",
+"h": "Mansawally",
+"a": "Jung Mama",
+"hs": 0,
+"as": 4,
+"v": ""
+}
+],
+"fixtures": []
+}
+}
