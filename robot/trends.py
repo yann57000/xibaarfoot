@@ -73,10 +73,31 @@ def detect(store, now, hours=12, min_src=3, top=6):
     return out
 
 
+def full_label(t):
+    """« Nicolas » -> « Nicolas Jackson » quand au moins la moitié des titres donnent le nom complet."""
+    if " " in t["label"]:
+        return t["label"]
+    seen = defaultdict(int)
+    for i in t["items"]:
+        for c in {c for c in _cands(i["title"]) if len(c.split()) == 2 and t["key"] in _n(c).lower().split()}:
+            seen[c] += 1
+    best = max(seen, key=seen.get, default=None)
+    return best if best and seen[best] * 2 >= len(t["items"]) else t["label"]
+
+
+def without_headline(trends, une):
+    """Retire du bloc Buzz le sujet déjà affiché « À la une » juste en dessous."""
+    if not une:
+        return trends
+    title = " " + re.sub(r"[^a-z0-9]+", " ", _n(une["title"]).lower()) + " "
+    return [t for t in trends if " " + re.sub(r"[^a-z0-9]+", " ", t["key"]).strip() + " " not in title
+            and une["url"] not in [i["url"] for i in t["items"]]]
+
+
 def block(trends, e):
     if not trends:
         return ""
     li = "".join(
-        f'<li><a href="{e(t["items"][0]["url"])}" target="_blank" rel="noopener"><b>{e(t["label"])}</b>'
+        f'<li><a href="{e(t["items"][0]["url"])}" target="_blank" rel="noopener"><b>{e(full_label(t))}</b>'
         f'<span>{e(t["items"][0]["title"])}</span><i>🔥 {t["sources"]} médias en parlent</i></a></li>' for t in trends[:5])
     return f'<section class="buzz"><h2>🔥 Ça buzz en ce moment</h2><ol>{li}</ol></section>'

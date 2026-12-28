@@ -1190,7 +1190,7 @@ figure{{margin:22px 0}}figure img{{display:block;width:100%;border-radius:14px}}
 
 
 
-def buzz_block(store):
+def buzz_block(store, une=None):
     """Encadré « Ça buzz » : sujets repris par plusieurs médias dans les 12 dernières heures."""
     try:
         import trends
@@ -1198,7 +1198,7 @@ def buzz_block(store):
         with open(os.path.join(DATA, "trends.json"), "w", encoding="utf-8") as f:
             json.dump([{k: v for k, v in t.items() if k != "items"} | {"titles": [i["title"] for i in t["items"]], "urls": [i["url"] for i in t["items"]]}
                        for t in tr], f, ensure_ascii=False, indent=0)
-        return trends.block(tr, e)
+        return trends.block(trends.without_headline(tr, une), e)
     except Exception as ex:
         print("   buzz :", ex)
         return ""
@@ -1519,7 +1519,7 @@ def render(store, sc=None, ldw=(None, None)):
     sdir = os.path.join(ROOT, "static")
     banners = sorted(f[:-5] for f in os.listdir(sdir) if re.fullmatch(r"banner(-\d+)?\.webp", f)
                      and os.path.exists(os.path.join(sdir, f[:-5] + "-m.webp")))
-    rep = {**unes, **lds, "PORTRAIT": portrait_block(), "BUZZ": buzz_block(store), "BANNERS": json.dumps(banners or ["banner"]), "SITE": SITE, "JSONLD": js(ld), "CATS": cats, "SCORES": scores, "LIONS": lions, "FEED": feed,
+    rep = {**unes, **lds, "PORTRAIT": portrait_block(), "BUZZ": buzz_block(store, une), "BANNERS": json.dumps(banners or ["banner"]), "SITE": SITE, "JSONLD": js(ld), "CATS": cats, "SCORES": scores, "LIONS": lions, "FEED": feed,
            "COUNT": e(f"{len(news)} articles · {upd}"), "AFFICHE": affiche, "CDAYS": cdays, "TABLE": table,
            "TABLE_TITLE": e(table_title), "SOURCES": e(", ".join(srcs)), "DATA": js(data),
            "HIDE_SCORES": "" if scores else "hidden", "HIDE_AFFICHE": "" if affiche else "hidden", "SPONSOR": sponsor_html()}
