@@ -1,173 +1,173 @@
 {
- "week": "2026-12-21",
+ "week": "2026-12-28",
  "europe": {
-  "n": "Nicolas Jackson",
-  "c": "Aston Villa",
+  "n": "Sadio Mané",
+  "c": "Al-Nassr",
   "goals": 3,
-  "arts": 17,
-  "srcs": 8,
-  "title": "Triplé de Nicolas Jackson : les précédents de la saison",
-  "url": "https://sportnewsafrica.com/actualites/triple-de-nicolas-jackson-les-precedents-de-la-saison/",
-  "src": "SPORT NEWS AFRICA",
+  "arts": 32,
+  "srcs": 12,
+  "title": "Les Lions en club : Sadio Mané décisif, Boulaye Dia et Issa Soumaré buteurs, Idrissa Gueye signe son retour",
+  "url": "https://xalimasn.com/2026/12/22/les-lions-en-club-sadio-mane-decisif-boulaye-dia-et-issa-soumare-buteurs-idrissa-gueye-signe-son-retour/",
+  "src": "XALIMA",
   "heads": [
    {
-    "t": "Nicolas Jackson : son triplé contre Coventry lui vaut le titre de la 15e journée",
-    "s": "SENEGO",
-    "u": "https://senego.com/nicolas-jackson-son-triple-contre-coventry-lui-vaut-le-titre-de-la-15e-journee_2035614.html",
-    "d": "2026-12-16"
+    "t": "Les Lions en club : Sadio Mané décisif, Boulaye Dia et Issa Soumaré buteurs, Idrissa Gueye signe son retour",
+    "s": "XALIMA",
+    "u": "https://xalimasn.com/2026/12/22/les-lions-en-club-sadio-mane-decisif-boulaye-dia-et-issa-soumare-buteurs-idrissa-gueye-signe-son-retour/",
+    "d": "2026-12-22"
    },
    {
-    "t": "Triplé de Nicolas Jackson : les précédents de la saison",
-    "s": "SPORT NEWS AFRICA",
-    "u": "https://sportnewsafrica.com/actualites/triple-de-nicolas-jackson-les-precedents-de-la-saison/",
-    "d": "2026-12-14"
-   },
-   {
-    "t": "Premier League : Nicolas Jackson élu joueur de la semaine après son triplé face à Coventry",
-    "s": "SENENEWS",
-    "u": "https://www.senenews.com/actualites/premier-league-nicolas-jackson-elu-joueur-de-la-semaine-apres-son-triple-face-a-coventry_609747.html",
-    "d": "2026-12-16"
-   },
-   {
-    "t": "Performances des Lions à l'étranger - Jackson s'offre un triplé, Guèye et Iliman Ndiaye buteurs",
-    "s": "ALLAFRICA",
-    "u": "https://fr.allafrica.com/stories/202612140521.html",
-    "d": "2026-12-14"
-   },
-   {
-    "t": "Aston Villa : Nicolas Jackson élu meilleur joueur de la 15e journée de Premier League",
+    "t": "Sadio Mané porté en triomphe après avoir été élu meilleur joueur de la Supercoupe d’Arabie saoudite (Vidéo)",
     "s": "WIWSPORT",
-    "u": "https://wiwsport.com/2026/12/16/aston-villa-nicolas-jackson-elu-meilleur-joueur-de-la-15e-journee-de-premier-league/",
-    "d": "2026-12-16"
+    "u": "https://wiwsport.com/2026/12/23/sadio-mane-porte-en-triomphe-apres-avoir-ete-elu-meilleur-joueur-de-la-supercoupe-darabie-saoudite-video/",
+    "d": "2026-12-23"
    },
    {
-    "t": "Football : les Lions brillent en Europe, Nicolas Jackson signe un triplé !",
+    "t": "Saudi Pro League : Sadio Mané buteur et passeur, Al-Nassr s’impose face à Al-Kholood",
     "s": "SUNUSPORT",
-    "u": "https://sunusport.com/football-les-lions-brillent-en-europe-nicolas-jackson-signe-un-triple/",
-    "d": "2026-12-14"
+    "u": "https://sunusport.com/saudi-pro-league-sadio-mane-buteur-et-passeur-al-nassr-simpose-face-a-al-kholood/",
+    "d": "2026-12-21"
+   },
+   {
+    "t": "Supercoupe d’Arabie saoudite 2026 : Sadio Mané buteur en finale et élu meilleur joueur",
+    "s": "DAKARACTU",
+    "u": "https://www.dakaractu.com/Supercoupe-d-Arabie-saoudite-2026-Sadio-Mane-buteur-en-finale-et-elu-meilleur-joueur_a279607.html",
+    "d": "2026-12-23"
+   },
+   {
+    "t": "Supercoupe d’Arabie saoudite : Vainqueur, buteur et meilleur joueur… la soirée XXL de Sadio Mané",
+    "s": "SENEGO",
+    "u": "https://senego.com/supercoupe-darabie-saoudite-vainqueur-buteur-et-meilleur-joueur-la-soiree-xxl-de-sadio-mane_2038140.html",
+    "d": "2026-12-24"
    }
   ],
-  "birth": "2001-06-20",
-  "year": "2001",
-  "place": "Sénégal",
-  "height": "1,87 m",
-  "tm": "776890",
+  "birth": "1992-04-10",
+  "year": "1992",
+  "place": "Bambali",
+  "height": "1,74 m",
+  "tm": "200512",
+  "pos": "Ailier",
   "leagues": {
-   "Chelsea FC": [
-    "championnat d'Angleterre de football",
-    "Royaume-Uni"
-   ],
-   "Club Deportivo Mirandés": [
-    "championnat d'Espagne de football de deuxième division",
-    "Espagne"
-   ],
-   "Villarreal Club de Fútbol": [
-    "championnat d'Espagne de football",
-    "Espagne"
-   ],
    "Bayern Munich": [
     "championnat d'Allemagne de football",
     "Allemagne"
    ],
-   "Aston Villa FC": [
-    "championnat d'Angleterre de football",
+   "Southampton FC": [
+    "championnat d'Angleterre de football de deuxième division",
     "Royaume-Uni"
    ],
-   "Villarreal Club de Fútbol B": [
-    "Championnat d'Espagne de football de troisième division",
-    "Espagne"
+   "FC Metz": [
+    "championnat de France de football de deuxième division",
+    "France"
    ],
-   "Casa Sports": [
-    "championnat du Sénégal de football",
-    "Sénégal"
+   "Al Nasr Riyad": [
+    "Championnat d'Arabie saoudite de football",
+    "Arabie saoudite"
+   ],
+   "Red Bull Salzbourg": [
+    "championnat d'Autriche de football",
+    "Autriche"
+   ],
+   "Liverpool FC": [
+    "championnat d'Angleterre de football",
+    "Royaume-Uni"
    ]
   },
   "career": [
    [
-    "Casa Sports",
-    "2018",
-    "2019"
+    "FC Metz",
+    "2010",
+    "2012"
    ],
    [
-    "Villarreal Club de Fútbol B",
-    "2019",
+    "Red Bull Salzbourg",
+    "2012",
+    "2014"
+   ],
+   [
+    "Southampton FC",
+    "2014",
+    "2016"
+   ],
+   [
+    "Liverpool FC",
+    "2016",
     "2022"
    ],
    [
-    "Club Deportivo Mirandés",
-    "2020",
-    "2021"
-   ],
-   [
-    "Villarreal Club de Fútbol",
-    "2021",
+    "Bayern Munich",
+    "2022",
     "2023"
    ],
    [
-    "Chelsea FC",
+    "Al Nasr Riyad",
     "2023",
-    "2026"
-   ],
-   [
-    "Bayern Munich",
-    "2025",
-    "2026"
-   ],
-   [
-    "Aston Villa FC",
-    "2026",
     ""
    ]
   ]
  },
  "local": {
-  "week": "2026-12-21",
-  "n": "Sekou Diedhiou",
-  "c": "AJEL Rufisque",
+  "week": "2026-12-28",
+  "n": "Cheikh Cherif Gueye",
+  "c": "Diambars",
   "pos": "",
   "stats": [
    [
-    "3",
-    "buts cette semaine"
+    "1",
+    "but cette semaine"
    ],
    [
-    "8e ex aequo",
+    "1er ex aequo",
     "au classement des buteurs"
    ],
    [
-    "3",
+    "5",
     "buts en Ligue 1"
    ]
   ],
-  "txt": "Il a marqué un triplé sur la pelouse de Linguère (Linguère 1–3 AJEL Rufisque, victoire) lors de la 10e journée. Personne n'a marqué autant que lui cette semaine en Ligue 1 sénégalaise. Il compte 3 buts en championnat (8e ex aequo au classement des buteurs). Son club, AJEL Rufisque, est 6e du championnat avec 17 points en 11 matchs.",
-  "goals": 3,
+  "txt": "Il a marqué un but à domicile contre Dakar Sacré-Cœur (Diambars 1–1 Dakar Sacré-Cœur, match nul) lors de la 11e journée. 11 joueurs ont marqué un but cette semaine : c'est lui qui compte le plus de buts sur la saison. Avec 5 buts en championnat, il est en tête du classement des buteurs, à égalité avec Mouhamadou Goudiaby. Son club, Diambars, est 4e du championnat avec 18 points en 11 matchs.",
+  "goals": 1,
   "lg": "Ligue 1, Sénégal",
   "auto": true,
-  "url": "matchs/2026-12-19-linguere-ajel-rufisque.html",
-  "url_t": "Fiche du match : Linguère 1–3 AJEL Rufisque (10e journée)",
+  "url": "matchs/2026-12-26-diambars-dakar-sacre-coeur.html",
+  "url_t": "Fiche du match : Diambars 1–1 Dakar Sacré-Cœur (11e journée)",
   "season": [
    {
-    "j": 10,
-    "t": "Linguère 1–3 AJEL Rufisque",
-    "min": "47'",
-    "d": "2026-12-19",
-    "url": "matchs/2026-12-19-linguere-ajel-rufisque.html"
+    "j": 4,
+    "t": "Casa Sports 1–1 Diambars",
+    "min": "52'",
+    "d": "2026-11-08",
+    "url": "matchs/2026-11-08-casa-sports-diambars.html"
    },
    {
-    "j": 10,
-    "t": "Linguère 1–3 AJEL Rufisque",
-    "min": "70'",
-    "d": "2026-12-19",
-    "url": "matchs/2026-12-19-linguere-ajel-rufisque.html"
+    "j": 5,
+    "t": "Diambars 4–1 Stade de Mbour",
+    "min": "48'",
+    "d": "2026-11-14",
+    "url": "matchs/2026-11-14-diambars-stade-de-mbour.html"
    },
    {
-    "j": 10,
-    "t": "Linguère 1–3 AJEL Rufisque",
-    "min": "85'",
-    "d": "2026-12-19",
-    "url": "matchs/2026-12-19-linguere-ajel-rufisque.html"
+    "j": 5,
+    "t": "Diambars 4–1 Stade de Mbour",
+    "min": "51'",
+    "d": "2026-11-14",
+    "url": "matchs/2026-11-14-diambars-stade-de-mbour.html"
+   },
+   {
+    "j": 5,
+    "t": "Diambars 4–1 Stade de Mbour",
+    "min": "60'",
+    "d": "2026-11-14",
+    "url": "matchs/2026-11-14-diambars-stade-de-mbour.html"
+   },
+   {
+    "j": 11,
+    "t": "Diambars 1–1 Dakar Sacré-Cœur",
+    "min": "11'",
+    "d": "2026-12-26",
+    "url": "matchs/2026-12-26-diambars-dakar-sacre-coeur.html"
    }
   ],
-  "plink": "joueurs/sekou-diedhiou.html"
+  "plink": "joueurs/cheikh-cherif-gueye.html"
  }
 }

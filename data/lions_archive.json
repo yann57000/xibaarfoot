@@ -1,5 +1,183 @@
 [
  {
+  "week": "2026-12-28",
+  "kind": "loc",
+  "l": {
+   "week": "2026-12-28",
+   "n": "Cheikh Cherif Gueye",
+   "c": "Diambars",
+   "pos": "",
+   "stats": [
+    [
+     "1",
+     "but cette semaine"
+    ],
+    [
+     "1er ex aequo",
+     "au classement des buteurs"
+    ],
+    [
+     "5",
+     "buts en Ligue 1"
+    ]
+   ],
+   "txt": "Il a marqué un but à domicile contre Dakar Sacré-Cœur (Diambars 1–1 Dakar Sacré-Cœur, match nul) lors de la 11e journée. 11 joueurs ont marqué un but cette semaine : c'est lui qui compte le plus de buts sur la saison. Avec 5 buts en championnat, il est en tête du classement des buteurs, à égalité avec Mouhamadou Goudiaby. Son club, Diambars, est 4e du championnat avec 18 points en 11 matchs.",
+   "goals": 1,
+   "lg": "Ligue 1, Sénégal",
+   "auto": true,
+   "url": "matchs/2026-12-26-diambars-dakar-sacre-coeur.html",
+   "url_t": "Fiche du match : Diambars 1–1 Dakar Sacré-Cœur (11e journée)",
+   "season": [
+    {
+     "j": 4,
+     "t": "Casa Sports 1–1 Diambars",
+     "min": "52'",
+     "d": "2026-11-08",
+     "url": "matchs/2026-11-08-casa-sports-diambars.html"
+    },
+    {
+     "j": 5,
+     "t": "Diambars 4–1 Stade de Mbour",
+     "min": "48'",
+     "d": "2026-11-14",
+     "url": "matchs/2026-11-14-diambars-stade-de-mbour.html"
+    },
+    {
+     "j": 5,
+     "t": "Diambars 4–1 Stade de Mbour",
+     "min": "51'",
+     "d": "2026-11-14",
+     "url": "matchs/2026-11-14-diambars-stade-de-mbour.html"
+    },
+    {
+     "j": 5,
+     "t": "Diambars 4–1 Stade de Mbour",
+     "min": "60'",
+     "d": "2026-11-14",
+     "url": "matchs/2026-11-14-diambars-stade-de-mbour.html"
+    },
+    {
+     "j": 11,
+     "t": "Diambars 1–1 Dakar Sacré-Cœur",
+     "min": "11'",
+     "d": "2026-12-26",
+     "url": "matchs/2026-12-26-diambars-dakar-sacre-coeur.html"
+    }
+   ],
+   "plink": "joueurs/cheikh-cherif-gueye.html"
+  }
+ },
+ {
+  "week": "2026-12-28",
+  "kind": "eu",
+  "l": {
+   "n": "Sadio Mané",
+   "c": "Al-Nassr",
+   "goals": 3,
+   "arts": 32,
+   "srcs": 12,
+   "title": "Les Lions en club : Sadio Mané décisif, Boulaye Dia et Issa Soumaré buteurs, Idrissa Gueye signe son retour",
+   "url": "https://xalimasn.com/2026/12/22/les-lions-en-club-sadio-mane-decisif-boulaye-dia-et-issa-soumare-buteurs-idrissa-gueye-signe-son-retour/",
+   "src": "XALIMA",
+   "heads": [
+    {
+     "t": "Les Lions en club : Sadio Mané décisif, Boulaye Dia et Issa Soumaré buteurs, Idrissa Gueye signe son retour",
+     "s": "XALIMA",
+     "u": "https://xalimasn.com/2026/12/22/les-lions-en-club-sadio-mane-decisif-boulaye-dia-et-issa-soumare-buteurs-idrissa-gueye-signe-son-retour/",
+     "d": "2026-12-22"
+    },
+    {
+     "t": "Sadio Mané porté en triomphe après avoir été élu meilleur joueur de la Supercoupe d’Arabie saoudite (Vidéo)",
+     "s": "WIWSPORT",
+     "u": "https://wiwsport.com/2026/12/23/sadio-mane-porte-en-triomphe-apres-avoir-ete-elu-meilleur-joueur-de-la-supercoupe-darabie-saoudite-video/",
+     "d": "2026-12-23"
+    },
+    {
+     "t": "Saudi Pro League : Sadio Mané buteur et passeur, Al-Nassr s’impose face à Al-Kholood",
+     "s": "SUNUSPORT",
+     "u": "https://sunusport.com/saudi-pro-league-sadio-mane-buteur-et-passeur-al-nassr-simpose-face-a-al-kholood/",
+     "d": "2026-12-21"
+    },
+    {
+     "t": "Supercoupe d’Arabie saoudite 2026 : Sadio Mané buteur en finale et élu meilleur joueur",
+     "s": "DAKARACTU",
+     "u": "https://www.dakaractu.com/Supercoupe-d-Arabie-saoudite-2026-Sadio-Mane-buteur-en-finale-et-elu-meilleur-joueur_a279607.html",
+     "d": "2026-12-23"
+    },
+    {
+     "t": "Supercoupe d’Arabie saoudite : Vainqueur, buteur et meilleur joueur… la soirée XXL de Sadio Mané",
+     "s": "SENEGO",
+     "u": "https://senego.com/supercoupe-darabie-saoudite-vainqueur-buteur-et-meilleur-joueur-la-soiree-xxl-de-sadio-mane_2038140.html",
+     "d": "2026-12-24"
+    }
+   ],
+   "birth": "1992-04-10",
+   "year": "1992",
+   "place": "Bambali",
+   "height": "1,74 m",
+   "tm": "200512",
+   "pos": "Ailier",
+   "leagues": {
+    "Bayern Munich": [
+     "championnat d'Allemagne de football",
+     "Allemagne"
+    ],
+    "Southampton FC": [
+     "championnat d'Angleterre de football de deuxième division",
+     "Royaume-Uni"
+    ],
+    "FC Metz": [
+     "championnat de France de football de deuxième division",
+     "France"
+    ],
+    "Al Nasr Riyad": [
+     "Championnat d'Arabie saoudite de football",
+     "Arabie saoudite"
+    ],
+    "Red Bull Salzbourg": [
+     "championnat d'Autriche de football",
+     "Autriche"
+    ],
+    "Liverpool FC": [
+     "championnat d'Angleterre de football",
+     "Royaume-Uni"
+    ]
+   },
+   "career": [
+    [
+     "FC Metz",
+     "2010",
+     "2012"
+    ],
+    [
+     "Red Bull Salzbourg",
+     "2012",
+     "2014"
+    ],
+    [
+     "Southampton FC",
+     "2014",
+     "2016"
+    ],
+    [
+     "Liverpool FC",
+     "2016",
+     "2022"
+    ],
+    [
+     "Bayern Munich",
+     "2022",
+     "2023"
+    ],
+    [
+     "Al Nasr Riyad",
+     "2023",
+     ""
+    ]
+   ]
+  }
+ },
+ {
   "week": "2026-12-21",
   "kind": "loc",
   "l": {
