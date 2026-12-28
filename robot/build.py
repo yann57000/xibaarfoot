@@ -1225,7 +1225,7 @@ def visuel(a, up=""):
         pic = "scenes/" + (sc or ("but" if re.search(r"\bbuts?\b|buteur", t) else "match"))
     m = re.search(r"(\d+)\s+(buts?|passes|matchs|titres|victoires|points)\b", a["title"] + " " + a.get("chapo", ""), re.I) or re.search(r"(\d+(?:[.,]\d+)?)\s*(M€|M\s?€|millions?|milliards?)", a["title"])
     big = f'<span class="vz-n"><b>{e(m.group(1))}</b><i>{e(m.group(2))}</i></span>' if m else ""
-    return (f'<div class="vz{" vz-p" if pic.startswith("lion-") else ""}"><picture><source srcset="{up}{pic}.webp" type="image/webp"><img src="{up}{pic}.jpg" alt="{e(a["title"])} (illustration)" width="1200" height="675"></picture>'
+    return (f'<div class="vz{" vz-p" if pic.startswith("lion-") else ""}"><picture><source srcset="{up}{pic}.webp?v=2" type="image/webp"><img src="{up}{pic}.jpg?v=2" alt="{e(a["title"])} (illustration)" width="1200" height="675"></picture>'
             f'<span class="vz-k">🔥 Ça buzz</span>{big}</div>')
 
 
