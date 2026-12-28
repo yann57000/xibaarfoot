@@ -1,0 +1,1061 @@
+{
+"ts": "2026-12-28T14:59:46+00:00",
+"table": [
+{
+"t": "TMT",
+"p": 2,
+"w": 1,
+"d": 1,
+"l": 0,
+"gf": 2,
+"ga": 1,
+"gd": 1,
+"pts": 4
+},
+{
+"t": "Gambian Dutch Lions",
+"p": 1,
+"w": 1,
+"d": 0,
+"l": 0,
+"gf": 3,
+"ga": 0,
+"gd": 3,
+"pts": 3
+},
+{
+"t": "Brikama United",
+"p": 1,
+"w": 1,
+"d": 0,
+"l": 0,
+"gf": 3,
+"ga": 1,
+"gd": 2,
+"pts": 3
+},
+{
+"t": "Real de Banjul",
+"p": 1,
+"w": 1,
+"d": 0,
+"l": 0,
+"gf": 3,
+"ga": 1,
+"gd": 2,
+"pts": 3
+},
+{
+"t": "BST Galaxy",
+"p": 1,
+"w": 1,
+"d": 0,
+"l": 0,
+"gf": 2,
+"ga": 0,
+"gd": 2,
+"pts": 3
+},
+{
+"t": "Fortune",
+"p": 1,
+"w": 1,
+"d": 0,
+"l": 0,
+"gf": 1,
+"ga": 0,
+"gd": 1,
+"pts": 3
+},
+{
+"t": "Greater Tomorrow",
+"p": 1,
+"w": 0,
+"d": 1,
+"l": 0,
+"gf": 2,
+"ga": 2,
+"gd": 0,
+"pts": 1
+},
+{
+"t": "Medina United",
+"p": 1,
+"w": 0,
+"d": 1,
+"l": 0,
+"gf": 2,
+"ga": 2,
+"gd": 0,
+"pts": 1
+},
+{
+"t": "Colley Stars",
+"p": 1,
+"w": 0,
+"d": 1,
+"l": 0,
+"gf": 0,
+"ga": 0,
+"gd": 0,
+"pts": 1
+},
+{
+"t": "Hart",
+"p": 1,
+"w": 0,
+"d": 1,
+"l": 0,
+"gf": 0,
+"ga": 0,
+"gd": 0,
+"pts": 1
+},
+{
+"t": "Hawks",
+"p": 1,
+"w": 0,
+"d": 1,
+"l": 0,
+"gf": 0,
+"ga": 0,
+"gd": 0,
+"pts": 1
+},
+{
+"t": "Falcons",
+"p": 1,
+"w": 0,
+"d": 0,
+"l": 1,
+"gf": 1,
+"ga": 3,
+"gd": -2,
+"pts": 0
+},
+{
+"t": "Gambia Ports Authority",
+"p": 2,
+"w": 0,
+"d": 0,
+"l": 2,
+"gf": 1,
+"ga": 3,
+"gd": -2,
+"pts": 0
+},
+{
+"t": "Team Rhino",
+"p": 1,
+"w": 0,
+"d": 0,
+"l": 1,
+"gf": 1,
+"ga": 3,
+"gd": -2,
+"pts": 0
+},
+{
+"t": "Bombada",
+"p": 1,
+"w": 0,
+"d": 0,
+"l": 1,
+"gf": 0,
+"ga": 2,
+"gd": -2,
+"pts": 0
+},
+{
+"t": "Kanifing East",
+"p": 1,
+"w": 0,
+"d": 0,
+"l": 1,
+"gf": 0,
+"ga": 3,
+"gd": -3,
+"pts": 0
+}
+],
+"results": [
+{
+"j": 2,
+"d": "2026-12-27",
+"h": "Gambia Ports Authority",
+"a": "TMT",
+"hs": 1,
+"as": 2,
+"hg": "",
+"ag": "",
+"v": "Brikama"
+},
+{
+"j": 1,
+"d": "2026-12-21",
+"h": "Colley Stars",
+"a": "TMT",
+"hs": 0,
+"as": 0,
+"hg": "",
+"ag": "",
+"v": "Bakau"
+},
+{
+"j": 1,
+"d": "2026-12-20",
+"h": "Medina United",
+"a": "Greater Tomorrow",
+"hs": 2,
+"as": 2,
+"hg": "B. Sanyang 69', M. Jangum 77'",
+"ag": "A. Jassey 68', A. Ceesay 75'",
+"v": "Faraba"
+},
+{
+"j": 1,
+"d": "2026-12-20",
+"h": "Hawks",
+"a": "Hart",
+"hs": 0,
+"as": 0,
+"hg": "",
+"ag": "",
+"v": "Kabekel"
+},
+{
+"j": 1,
+"d": "2026-12-20",
+"h": "Brikama United",
+"a": "Falcons",
+"hs": 3,
+"as": 1,
+"hg": "A. Kwesi Junior 8', 45+' and one more",
+"ag": "M. Camara 2'",
+"v": "Brikama"
+},
+{
+"j": 1,
+"d": "2026-12-20",
+"h": "BST Galaxy",
+"a": "Bombada",
+"hs": 2,
+"as": 0,
+"hg": "S. Bah 1', M. Mbye 66' (pen.)",
+"ag": "",
+"v": "Serrekunda East"
+},
+{
+"j": 1,
+"d": "2026-12-19",
+"h": "Real de Banjul",
+"a": "Team Rhino",
+"hs": 3,
+"as": 1,
+"hg": "M. Jarju 2' (o.g.), D. Touray 45+', A. Badjie 67'",
+"ag": "M. Ndoye 90'",
+"v": "Basori"
+},
+{
+"j": 1,
+"d": "2026-12-19",
+"h": "Gambian Dutch Lions",
+"a": "Kanifing East",
+"hs": 3,
+"as": 0,
+"hg": "G. Sima (hat-trick)",
+"ag": "",
+"v": "Faraba"
+},
+{
+"j": 1,
+"d": "2026-12-19",
+"h": "Fortune",
+"a": "Gambia Ports Authority",
+"hs": 1,
+"as": 0,
+"hg": "S. Keita 47'",
+"ag": "",
+"v": "Brikama"
+}
+],
+"fixtures": [
+{
+"j": 2,
+"d": "2026-12-28",
+"t": "16:00",
+"h": "Bombada",
+"a": "Hawks"
+},
+{
+"j": 2,
+"d": "2026-12-28",
+"t": "16:00",
+"h": "Colley Stars",
+"a": "BST Galaxy"
+},
+{
+"j": 2,
+"d": "2026-12-28",
+"t": "16:00",
+"h": "Hart",
+"a": "Gambian Dutch Lions"
+},
+{
+"j": 2,
+"d": "2026-12-28",
+"t": "16:00",
+"h": "Kanifing East",
+"a": "Brikama United"
+},
+{
+"j": 2,
+"d": "2026-12-29",
+"t": "16:00",
+"h": "Greater Tomorrow",
+"a": "Fortune"
+},
+{
+"j": 2,
+"d": "2026-12-29",
+"t": "16:00",
+"h": "Team Rhino",
+"a": "Medina United"
+},
+{
+"j": 2,
+"d": "2026-12-30",
+"t": "16:00",
+"h": "Falcons",
+"a": "Real de Banjul"
+},
+{
+"j": 3,
+"d": "2027-01-06",
+"t": "16:30",
+"h": "BST Galaxy",
+"a": "TMT"
+},
+{
+"j": 3,
+"d": "2027-01-06",
+"t": "16:30",
+"h": "Greater Tomorrow",
+"a": "Gambia Ports Authority"
+},
+{
+"j": 3,
+"d": "2027-01-06",
+"t": "16:30",
+"h": "Hawks",
+"a": "Colley Stars"
+},
+{
+"j": 3,
+"d": "2027-01-07",
+"t": "16:30",
+"h": "Fortune",
+"a": "Team Rhino"
+},
+{
+"j": 3,
+"d": "2027-01-07",
+"t": "16:30",
+"h": "Gambian Dutch Lions",
+"a": "Bombada"
+},
+{
+"j": 3,
+"d": "2027-01-07",
+"t": "16:30",
+"h": "Medina United",
+"a": "Falcons"
+},
+{
+"j": 3,
+"d": "2027-01-07",
+"t": "16:30",
+"h": "Real de Banjul",
+"a": "Kanifing East"
+},
+{
+"j": 3,
+"d": "2027-01-08",
+"t": "16:30",
+"h": "Brikama United",
+"a": "Hart"
+},
+{
+"j": 4,
+"d": "2027-01-12",
+"t": "16:30",
+"h": "Colley Stars",
+"a": "Gambian Dutch Lions"
+},
+{
+"j": 4,
+"d": "2027-01-12",
+"t": "16:30",
+"h": "Kanifing East",
+"a": "Medina United"
+},
+{
+"j": 4,
+"d": "2027-01-12",
+"t": "16:30",
+"h": "TMT",
+"a": "Hawks"
+},
+{
+"j": 4,
+"d": "2027-01-12",
+"t": "16:30",
+"h": "Team Rhino",
+"a": "Greater Tomorrow"
+},
+{
+"j": 4,
+"d": "2027-01-13",
+"t": "16:30",
+"h": "Bombada",
+"a": "Brikama United"
+},
+{
+"j": 4,
+"d": "2027-01-13",
+"t": "16:30",
+"h": "Falcons",
+"a": "Fortune"
+},
+{
+"j": 4,
+"d": "2027-01-13",
+"t": "16:30",
+"h": "Gambia Ports Authority",
+"a": "BST Galaxy"
+},
+{
+"j": 4,
+"d": "2027-01-13",
+"t": "16:30",
+"h": "Hart",
+"a": "Real de Banjul"
+},
+{
+"j": 5,
+"d": "2027-01-16",
+"t": "16:30",
+"h": "Brikama United",
+"a": "Colley Stars"
+},
+{
+"j": 5,
+"d": "2027-01-16",
+"t": "16:30",
+"h": "Hawks",
+"a": "BST Galaxy"
+},
+{
+"j": 5,
+"d": "2027-01-16",
+"t": "16:30",
+"h": "Medina United",
+"a": "Hart"
+},
+{
+"j": 5,
+"d": "2027-01-16",
+"t": "16:30",
+"h": "Real de Banjul",
+"a": "Bombada"
+},
+{
+"j": 5,
+"d": "2027-01-17",
+"t": "16:30",
+"h": "Fortune",
+"a": "Kanifing East"
+},
+{
+"j": 5,
+"d": "2027-01-17",
+"t": "16:30",
+"h": "Gambian Dutch Lions",
+"a": "TMT"
+},
+{
+"j": 5,
+"d": "2027-01-17",
+"t": "16:30",
+"h": "Greater Tomorrow",
+"a": "Falcons"
+},
+{
+"j": 5,
+"d": "2027-01-17",
+"t": "16:30",
+"h": "Team Rhino",
+"a": "Gambia Ports Authority"
+},
+{
+"j": 6,
+"d": "2027-01-21",
+"t": "16:30",
+"h": "Colley Stars",
+"a": "Real de Banjul"
+},
+{
+"j": 6,
+"d": "2027-01-21",
+"t": "16:30",
+"h": "Falcons",
+"a": "Team Rhino"
+},
+{
+"j": 6,
+"d": "2027-01-21",
+"t": "16:30",
+"h": "Kanifing East",
+"a": "Greater Tomorrow"
+},
+{
+"j": 6,
+"d": "2027-01-21",
+"t": "16:30",
+"h": "TMT",
+"a": "Brikama United"
+},
+{
+"j": 6,
+"d": "2027-01-22",
+"t": "16:30",
+"h": "BST Galaxy",
+"a": "Gambian Dutch Lions"
+},
+{
+"j": 6,
+"d": "2027-01-22",
+"t": "16:30",
+"h": "Bombada",
+"a": "Medina United"
+},
+{
+"j": 6,
+"d": "2027-01-22",
+"t": "16:30",
+"h": "Gambia Ports Authority",
+"a": "Hawks"
+},
+{
+"j": 6,
+"d": "2027-01-22",
+"t": "16:30",
+"h": "Hart",
+"a": "Fortune"
+},
+{
+"j": 7,
+"d": "2027-01-25",
+"t": "16:30",
+"h": "Brikama United",
+"a": "BST Galaxy"
+},
+{
+"j": 7,
+"d": "2027-01-25",
+"t": "16:30",
+"h": "Falcons",
+"a": "Gambia Ports Authority"
+},
+{
+"j": 7,
+"d": "2027-01-25",
+"t": "16:30",
+"h": "Gambian Dutch Lions",
+"a": "Hawks"
+},
+{
+"j": 7,
+"d": "2027-01-25",
+"t": "16:30",
+"h": "Greater Tomorrow",
+"a": "Hart"
+},
+{
+"j": 7,
+"d": "2027-01-25",
+"t": "16:30",
+"h": "Medina United",
+"a": "Colley Stars"
+},
+{
+"j": 7,
+"d": "2027-01-25",
+"t": "16:30",
+"h": "Real de Banjul",
+"a": "TMT"
+},
+{
+"j": 7,
+"d": "2027-01-26",
+"t": "16:30",
+"h": "Fortune",
+"a": "Bombada"
+},
+{
+"j": 7,
+"d": "2027-01-26",
+"t": "16:30",
+"h": "Team Rhino",
+"a": "Kanifing East"
+},
+{
+"j": 8,
+"d": "2027-01-30",
+"t": "16:30",
+"h": "BST Galaxy",
+"a": "Real de Banjul"
+},
+{
+"j": 8,
+"d": "2027-01-30",
+"t": "16:30",
+"h": "Bombada",
+"a": "Greater Tomorrow"
+},
+{
+"j": 8,
+"d": "2027-01-30",
+"t": "16:30",
+"h": "Gambia Ports Authority",
+"a": "Gambian Dutch Lions"
+},
+{
+"j": 8,
+"d": "2027-01-30",
+"t": "16:30",
+"h": "Hawks",
+"a": "Brikama United"
+},
+{
+"j": 8,
+"d": "2027-01-31",
+"t": "16:30",
+"h": "Colley Stars",
+"a": "Fortune"
+},
+{
+"j": 8,
+"d": "2027-01-31",
+"t": "16:30",
+"h": "Hart",
+"a": "Team Rhino"
+},
+{
+"j": 8,
+"d": "2027-01-31",
+"t": "16:30",
+"h": "Kanifing East",
+"a": "Falcons"
+},
+{
+"j": 8,
+"d": "2027-01-31",
+"t": "16:30",
+"h": "TMT",
+"a": "Medina United"
+},
+{
+"j": 9,
+"d": "2027-02-04",
+"t": "16:30",
+"h": "Greater Tomorrow",
+"a": "Colley Stars"
+},
+{
+"j": 9,
+"d": "2027-02-04",
+"t": "16:30",
+"h": "Medina United",
+"a": "BST Galaxy"
+},
+{
+"j": 9,
+"d": "2027-02-04",
+"t": "16:30",
+"h": "Real de Banjul",
+"a": "Hawks"
+},
+{
+"j": 9,
+"d": "2027-02-04",
+"t": "16:30",
+"h": "Team Rhino",
+"a": "Bombada"
+},
+{
+"j": 9,
+"d": "2027-02-05",
+"t": "16:30",
+"h": "Brikama United",
+"a": "Gambian Dutch Lions"
+},
+{
+"j": 9,
+"d": "2027-02-05",
+"t": "16:30",
+"h": "Falcons",
+"a": "Hart"
+},
+{
+"j": 9,
+"d": "2027-02-05",
+"t": "16:30",
+"h": "Fortune",
+"a": "TMT"
+},
+{
+"j": 9,
+"d": "2027-02-05",
+"t": "16:30",
+"h": "Kanifing East",
+"a": "Gambia Ports Authority"
+},
+{
+"j": 10,
+"d": "2027-02-09",
+"t": "16:30",
+"h": "BST Galaxy",
+"a": "Fortune"
+},
+{
+"j": 10,
+"d": "2027-02-09",
+"t": "16:30",
+"h": "Gambia Ports Authority",
+"a": "Brikama United"
+},
+{
+"j": 10,
+"d": "2027-02-09",
+"t": "16:30",
+"h": "Gambian Dutch Lions",
+"a": "Real de Banjul"
+},
+{
+"j": 10,
+"d": "2027-02-09",
+"t": "16:30",
+"h": "Hart",
+"a": "Kanifing East"
+},
+{
+"j": 10,
+"d": "2027-02-09",
+"t": "16:30",
+"h": "Hawks",
+"a": "Medina United"
+},
+{
+"j": 10,
+"d": "2027-02-10",
+"t": "16:30",
+"h": "Bombada",
+"a": "Falcons"
+},
+{
+"j": 10,
+"d": "2027-02-10",
+"t": "16:30",
+"h": "Colley Stars",
+"a": "Team Rhino"
+},
+{
+"j": 10,
+"d": "2027-02-10",
+"t": "16:30",
+"h": "TMT",
+"a": "Greater Tomorrow"
+},
+{
+"j": 11,
+"d": "2027-02-16",
+"t": "16:30",
+"h": "Greater Tomorrow",
+"a": "BST Galaxy"
+},
+{
+"j": 11,
+"d": "2027-02-16",
+"t": "16:30",
+"h": "Medina United",
+"a": "Gambian Dutch Lions"
+},
+{
+"j": 11,
+"d": "2027-02-16",
+"t": "16:30",
+"h": "Real de Banjul",
+"a": "Brikama United"
+},
+{
+"j": 11,
+"d": "2027-02-16",
+"t": "16:30",
+"h": "Team Rhino",
+"a": "TMT"
+},
+{
+"j": 11,
+"d": "2027-02-17",
+"t": "16:30",
+"h": "Falcons",
+"a": "Colley Stars"
+},
+{
+"j": 11,
+"d": "2027-02-17",
+"t": "16:30",
+"h": "Fortune",
+"a": "Hawks"
+},
+{
+"j": 11,
+"d": "2027-02-17",
+"t": "16:30",
+"h": "Hart",
+"a": "Gambia Ports Authority"
+},
+{
+"j": 11,
+"d": "2027-02-17",
+"t": "16:30",
+"h": "Kanifing East",
+"a": "Bombada"
+},
+{
+"j": 12,
+"d": "2027-02-22",
+"t": "16:30",
+"h": "BST Galaxy",
+"a": "Team Rhino"
+},
+{
+"j": 12,
+"d": "2027-02-22",
+"t": "16:30",
+"h": "Bombada",
+"a": "Hart"
+},
+{
+"j": 12,
+"d": "2027-02-22",
+"t": "16:30",
+"h": "Gambian Dutch Lions",
+"a": "Fortune"
+},
+{
+"j": 12,
+"d": "2027-02-22",
+"t": "16:30",
+"h": "Hawks",
+"a": "Greater Tomorrow"
+},
+{
+"j": 12,
+"d": "2027-02-22",
+"t": "16:30",
+"h": "TMT",
+"a": "Falcons"
+},
+{
+"j": 12,
+"d": "2027-02-23",
+"t": "16:30",
+"h": "Brikama United",
+"a": "Medina United"
+},
+{
+"j": 12,
+"d": "2027-02-23",
+"t": "16:30",
+"h": "Colley Stars",
+"a": "Kanifing East"
+},
+{
+"j": 12,
+"d": "2027-02-23",
+"t": "16:30",
+"h": "Gambia Ports Authority",
+"a": "Real de Banjul"
+},
+{
+"j": 13,
+"d": "2027-02-27",
+"t": "16:30",
+"h": "Bombada",
+"a": "Gambia Ports Authority"
+},
+{
+"j": 13,
+"d": "2027-02-27",
+"t": "16:30",
+"h": "Falcons",
+"a": "BST Galaxy"
+},
+{
+"j": 13,
+"d": "2027-02-27",
+"t": "16:30",
+"h": "Hart",
+"a": "Colley Stars"
+},
+{
+"j": 13,
+"d": "2027-02-27",
+"t": "16:30",
+"h": "Kanifing East",
+"a": "TMT"
+},
+{
+"j": 13,
+"d": "2027-02-28",
+"t": "16:30",
+"h": "Fortune",
+"a": "Brikama United"
+},
+{
+"j": 13,
+"d": "2027-02-28",
+"t": "16:30",
+"h": "Greater Tomorrow",
+"a": "Gambian Dutch Lions"
+},
+{
+"j": 13,
+"d": "2027-02-28",
+"t": "16:30",
+"h": "Medina United",
+"a": "Real de Banjul"
+},
+{
+"j": 13,
+"d": "2027-02-28",
+"t": "16:30",
+"h": "Team Rhino",
+"a": "Hawks"
+},
+{
+"j": 14,
+"d": "2027-03-04",
+"t": "16:30",
+"h": "Brikama United",
+"a": "Greater Tomorrow"
+},
+{
+"j": 14,
+"d": "2027-03-04",
+"t": "16:30",
+"h": "Colley Stars",
+"a": "Bombada"
+},
+{
+"j": 14,
+"d": "2027-03-04",
+"t": "16:30",
+"h": "Gambian Dutch Lions",
+"a": "Team Rhino"
+},
+{
+"j": 14,
+"d": "2027-03-04",
+"t": "16:30",
+"h": "Hawks",
+"a": "Falcons"
+},
+{
+"j": 14,
+"d": "2027-03-04",
+"t": "16:30",
+"h": "TMT",
+"a": "Hart"
+},
+{
+"j": 14,
+"d": "2027-03-05",
+"t": "16:30",
+"h": "BST Galaxy",
+"a": "Kanifing East"
+},
+{
+"j": 14,
+"d": "2027-03-05",
+"t": "16:30",
+"h": "Gambia Ports Authority",
+"a": "Medina United"
+},
+{
+"j": 14,
+"d": "2027-03-05",
+"t": "16:30",
+"h": "Real de Banjul",
+"a": "Fortune"
+},
+{
+"j": 15,
+"d": "2027-03-13",
+"t": "16:30",
+"h": "Falcons",
+"a": "Gambian Dutch Lions"
+},
+{
+"j": 15,
+"d": "2027-03-13",
+"t": "16:30",
+"h": "Fortune",
+"a": "Medina United"
+},
+{
+"j": 15,
+"d": "2027-03-13",
+"t": "16:30",
+"h": "Hart",
+"a": "BST Galaxy"
+},
+{
+"j": 15,
+"d": "2027-03-13",
+"t": "16:30",
+"h": "Kanifing East",
+"a": "Hawks"
+},
+{
+"j": 15,
+"d": "2027-03-14",
+"t": "16:30",
+"h": "Greater Tomorrow",
+"a": "Real de Banjul"
+},
+{
+"j": 15,
+"d": "2027-03-14",
+"t": "16:30",
+"h": "Team Rhino",
+"a": "Brikama United"
+},
+{
+"j": 15,
+"d": "2027-03-15",
+"t": "16:30",
+"h": "Bombada",
+"a": "TMT"
+},
+{
+"j": 15,
+"d": "2027-03-15",
+"t": "16:30",
+"h": "Colley Stars",
+"a": "Gambia Ports Authority"
+}
+]
+}
