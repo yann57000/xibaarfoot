@@ -48,8 +48,8 @@
 "label": "Mbour",
 "sources": 4,
 "count": 5,
-"recent": 3,
-"score": 14.3,
+"recent": 2,
+"score": 13.3,
 "titles": [
 "Casa Sports signe à Mbour sa première victoire de la saison à l’extérieur",
 "Stade de Mbour : le coach Ansoumana Diadhiou limogé",
@@ -63,6 +63,24 @@
 "https://senego.com/stade-de-mbour-ansou-diadhiou-et-son-staff-se-separent-dun-commun-accord_2039575.html",
 "https://wiwsport.com/2026/12/28/ligue-1-apres-la-defaite-0-1-face-au-casa-sports-le-stade-de-mbour-se-separe-de-son-staff-technique/",
 "https://www.rewmi.com/ligue-1-le-stade-de-mbour-se-separe-de-son-entraineur-ansou-diadhiou/"
+]
+},
+{
+"key": "formose mendy",
+"label": "Formose Mendy",
+"sources": 3,
+"count": 3,
+"recent": 3,
+"score": 12.1,
+"titles": [
+"Mercato : Formose Mendy, zéro minute à Lorient, un prêt à Angers pour relancer sa saison ?",
+"Formose Mendy proche d’un prêt à Angers, selon Ouest-France",
+"Mercato : Formose Mendy pourrait de nouveau quitter Lorient pour un prêt à Angers SCO"
+],
+"urls": [
+"https://sunusport.com/formose-mendy-angers-pret-lorient-mercato/",
+"https://senego.com/formose-mendy-proche-dun-pret-a-angers-selon-ouest-france_2039618.html",
+"https://wiwsport.com/2026/12/28/mercato-formose-mendy-pourrait-de-nouveau-quitter-lorient-pour-un-pret-a-angers-sco/"
 ]
 },
 {
@@ -88,21 +106,19 @@
 {
 "key": "nicolas",
 "label": "Nicolas",
-"sources": 4,
-"count": 4,
+"sources": 3,
+"count": 3,
 "recent": 0,
-"score": 10.8,
+"score": 8.3,
 "titles": [
 "Nicolas Jackson à dix buts, jusqu’où peut-il aller avec Aston Villa ?",
 "Chez les Lions, Nicolas Jackson attendu parmi les relais offensifs avant la CAN 2027",
-"Nicolas Jackson-Haaland : le Lion peut-il détrôner le roi des buteurs ?",
-"Nicolas Jackson, deuxième buteur africain d’Europe : le Lion talonne Gouiri"
+"Nicolas Jackson-Haaland : le Lion peut-il détrôner le roi des buteurs ?"
 ],
 "urls": [
 "https://www.afrik-foot.com/nicolas-jackson-a-dix-buts-jusquou-peut-il-aller-avec-aston-villa",
 "https://senego.com/chez-les-lions-nicolas-jackson-attendu-parmi-les-relais-offensifs-avant-la-can-2027_2039474.html",
-"https://lesoleil.sn/actualites/sports/nicolas-jackson-haaland-le-lion-peut-il-detroner-le-roi-des-buteurs/",
-"https://sunusport.com/nicolas-jackson-buteur-africain-europe-13-buts/"
+"https://lesoleil.sn/actualites/sports/nicolas-jackson-haaland-le-lion-peut-il-detroner-le-roi-des-buteurs/"
 ]
 }
 ]
