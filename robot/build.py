@@ -3492,6 +3492,11 @@ def main():
             mv.setdefault((m["home"], m["away"], m["date"]), JVIDS[int(jm.group(1))])
     clubs = club_pages(scores, other, reg, club_wikidata(reg, offline), store, mv)
     write_site(page, n, store, player_news(offline), wa_page(store, scores), scores, mv, clubs)
+    try:                                # rubrique Gambie, en anglais
+        import gambia
+        print("   gambie :", gambia.build(sys.modules[__name__], OUT, DATA, offline), "pages")
+    except Exception as ex:
+        print("   gambie :", ex)
     try:
         consent_everywhere(OUT)
     except Exception as ex:

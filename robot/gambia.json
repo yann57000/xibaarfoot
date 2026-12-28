@@ -1,0 +1,813 @@
+{
+ "teams": [
+  [
+   "Real de Banjul",
+   "RDB"
+  ],
+  [
+   "Gambian Dutch Lions",
+   "DUT"
+  ],
+  [
+   "Fortune",
+   "FOR"
+  ],
+  [
+   "Brikama United",
+   "BRI"
+  ],
+  [
+   "BST Galaxy",
+   "BST"
+  ],
+  [
+   "Medina United",
+   "MED"
+  ],
+  [
+   "Greater Tomorrow",
+   "GRE"
+  ],
+  [
+   "Hawks",
+   "HAW"
+  ],
+  [
+   "Hart",
+   "HAR"
+  ],
+  [
+   "Colley Stars",
+   "COL"
+  ],
+  [
+   "TMT",
+   "TMT"
+  ],
+  [
+   "Gambia Ports Authority",
+   "GPA"
+  ],
+  [
+   "Falcons",
+   "FAL"
+  ],
+  [
+   "Team Rhino",
+   "RHI"
+  ],
+  [
+   "Bombada",
+   "BOM"
+  ],
+  [
+   "Kanifing East",
+   "KAN"
+  ]
+ ],
+ "results": [
+  {
+   "j": 1,
+   "d": "2026-12-19",
+   "h": "Real de Banjul",
+   "a": "Team Rhino",
+   "hs": 3,
+   "as": 1,
+   "hg": "M. Jarju 2' (o.g.), D. Touray 45+', A. Badjie 67'",
+   "ag": "M. Ndoye 90'",
+   "v": "Basori"
+  },
+  {
+   "j": 1,
+   "d": "2026-12-19",
+   "h": "Gambian Dutch Lions",
+   "a": "Kanifing East",
+   "hs": 3,
+   "as": 0,
+   "hg": "G. Sima (hat-trick)",
+   "ag": "",
+   "v": "Faraba"
+  },
+  {
+   "j": 1,
+   "d": "2026-12-19",
+   "h": "Fortune",
+   "a": "Gambia Ports Authority",
+   "hs": 1,
+   "as": 0,
+   "hg": "S. Keita 47'",
+   "ag": "",
+   "v": "Brikama"
+  },
+  {
+   "j": 1,
+   "d": "2026-12-20",
+   "h": "Brikama United",
+   "a": "Falcons",
+   "hs": 3,
+   "as": 1,
+   "hg": "A. Kwesi Junior 8', 45+' and one more",
+   "ag": "M. Camara 2'",
+   "v": "Brikama"
+  },
+  {
+   "j": 1,
+   "d": "2026-12-20",
+   "h": "BST Galaxy",
+   "a": "Bombada",
+   "hs": 2,
+   "as": 0,
+   "hg": "S. Bah 1', M. Mbye 66' (pen.)",
+   "ag": "",
+   "v": "Serrekunda East"
+  },
+  {
+   "j": 1,
+   "d": "2026-12-20",
+   "h": "Medina United",
+   "a": "Greater Tomorrow",
+   "hs": 2,
+   "as": 2,
+   "hg": "B. Sanyang 69', M. Jangum 77'",
+   "ag": "A. Jassey 68', A. Ceesay 75'",
+   "v": "Faraba"
+  },
+  {
+   "j": 1,
+   "d": "2026-12-20",
+   "h": "Hawks",
+   "a": "Hart",
+   "hs": 0,
+   "as": 0,
+   "hg": "",
+   "ag": "",
+   "v": "Kabekel"
+  },
+  {
+   "j": 1,
+   "d": "2026-12-21",
+   "h": "Colley Stars",
+   "a": "TMT",
+   "hs": 0,
+   "as": 0,
+   "hg": "",
+   "ag": "",
+   "v": "Bakau"
+  },
+  {
+   "j": 2,
+   "d": "2026-12-27",
+   "h": "Gambia Ports Authority",
+   "a": "TMT",
+   "hs": 1,
+   "as": 2,
+   "hg": "",
+   "ag": "",
+   "v": "Brikama"
+  }
+ ],
+ "fixtures": [
+  {
+   "j": 2,
+   "d": "2026-12-28",
+   "t": "16:00",
+   "h": "Hart",
+   "a": "Gambian Dutch Lions"
+  },
+  {
+   "j": 2,
+   "d": "2026-12-28",
+   "t": "16:00",
+   "h": "Bombada",
+   "a": "Hawks"
+  },
+  {
+   "j": 2,
+   "d": "2026-12-28",
+   "t": "16:00",
+   "h": "Colley Stars",
+   "a": "BST Galaxy"
+  },
+  {
+   "j": 2,
+   "d": "2026-12-28",
+   "t": "16:00",
+   "h": "Kanifing East",
+   "a": "Brikama United"
+  },
+  {
+   "j": 2,
+   "d": "2026-12-29",
+   "t": "16:00",
+   "h": "Falcons",
+   "a": "Real de Banjul"
+  },
+  {
+   "j": 2,
+   "d": "2026-12-29",
+   "t": "16:00",
+   "h": "Greater Tomorrow",
+   "a": "Fortune"
+  }
+ ],
+ "champions": [
+  [
+   "2025–26",
+   "Medina United"
+  ],
+  [
+   "2024–25",
+   "Real de Banjul"
+  ],
+  [
+   "2023–24",
+   "Real de Banjul"
+  ],
+  [
+   "2022–23",
+   "Real de Banjul"
+  ],
+  [
+   "2021–22",
+   "Hawks"
+  ],
+  [
+   "2020–21",
+   "Fortune"
+  ],
+  [
+   "2019–20",
+   "Cancelled (Covid-19)"
+  ],
+  [
+   "2018–19",
+   "Brikama United"
+  ],
+  [
+   "2017–18",
+   "Gamtel"
+  ],
+  [
+   "2016–17",
+   "Armed Forces"
+  ],
+  [
+   "2015–16",
+   "Gambia Ports Authority"
+  ],
+  [
+   "2014–15",
+   "Gamtel"
+  ],
+  [
+   "2014",
+   "Real de Banjul"
+  ],
+  [
+   "2013",
+   "Steve Biko"
+  ],
+  [
+   "2012",
+   "Real de Banjul"
+  ],
+  [
+   "2011",
+   "Brikama United"
+  ],
+  [
+   "2010",
+   "Gambia Ports Authority"
+  ]
+ ],
+ "titles": [
+  [
+   "Wallidan",
+   16
+  ],
+  [
+   "Real de Banjul",
+   15
+  ],
+  [
+   "Gambia Ports Authority",
+   6
+  ],
+  [
+   "Augustinians",
+   3
+  ],
+  [
+   "Armed Forces",
+   3
+  ],
+  [
+   "Hawks",
+   3
+  ],
+  [
+   "Adonis",
+   2
+  ],
+  [
+   "Brikama United",
+   2
+  ],
+  [
+   "Gamtel",
+   2
+  ],
+  [
+   "White Phantoms, Starlight Banjul, Steve Biko, Fortune, Medina United",
+   1
+  ]
+ ],
+ "players": [
+  {
+   "n": "Yankuba Minteh",
+   "pos": "Winger",
+   "club": "Brighton & Hove Albion",
+   "country": "England",
+   "born": "2004-07-22",
+   "top": true,
+   "note": "Scored the equaliser against Ivory Coast in Bakau on 17 November 2026, on his return from injury."
+  },
+  {
+   "n": "Musa Barrow",
+   "pos": "Forward",
+   "club": "Al Khaleej",
+   "country": "Saudi Arabia",
+   "born": "",
+   "top": true,
+   "note": "The Gambia's all-time top scorer. Scored in both November 2026 qualifiers against Ivory Coast."
+  },
+  {
+   "n": "Ebrima Colley",
+   "pos": "Forward",
+   "club": "Konyaspor",
+   "country": "Turkey",
+   "born": "2000-02-01",
+   "top": true,
+   "note": "Three goals in AFCON 2027 qualifying, including two in the 4-2 win away to Ghana."
+  },
+  {
+   "n": "Omar Colley",
+   "pos": "Defender, captain",
+   "club": "Al-Diriyah",
+   "country": "Saudi Arabia",
+   "born": "1992-10-24",
+   "top": true,
+   "note": "Captain and record appearance maker. Scored in the 4-2 win away to Ghana."
+  },
+  {
+   "n": "Abdoulie Ceesay",
+   "pos": "Forward",
+   "club": "FC St. Pauli",
+   "country": "Germany",
+   "born": "2004-01-05",
+   "top": true
+  },
+  {
+   "n": "Alieu Fadera",
+   "pos": "Winger",
+   "club": "Cagliari",
+   "country": "Italy",
+   "born": "2001-11-03",
+   "top": true
+  },
+  {
+   "n": "Muhammed Badamosi",
+   "pos": "Forward",
+   "club": "Riga FC",
+   "country": "Latvia",
+   "born": "",
+   "top": true,
+   "note": "Scored the late winner against Somalia and a penalty in Ghana. Sent off against Ivory Coast in November."
+  },
+  {
+   "n": "Abubakr Barry",
+   "pos": "Midfielder",
+   "club": "RB Salzburg",
+   "country": "Austria",
+   "born": "2000-07-02",
+   "top": true
+  },
+  {
+   "n": "Mahmudu Bajo",
+   "pos": "Midfielder",
+   "club": "Red Star Belgrade",
+   "country": "Serbia",
+   "born": "2004-08-15",
+   "top": true
+  },
+  {
+   "n": "Ebou Adams",
+   "pos": "Midfielder",
+   "club": "Portsmouth",
+   "country": "England",
+   "born": "1996-01-15",
+   "top": true
+  },
+  {
+   "n": "Baboucarr Gaye",
+   "pos": "Goalkeeper",
+   "club": "Shkëndija",
+   "country": "North Macedonia",
+   "born": "1998-02-24",
+   "top": false
+  },
+  {
+   "n": "Sheikh Sibi",
+   "pos": "Goalkeeper",
+   "club": "Virtus Verona",
+   "country": "Italy",
+   "born": "1998-02-21",
+   "top": false
+  },
+  {
+   "n": "Ebrima Jarju",
+   "pos": "Goalkeeper",
+   "club": "Paide",
+   "country": "Estonia",
+   "born": "1998-03-16",
+   "top": false
+  },
+  {
+   "n": "Sheriff Sinyan",
+   "pos": "Defender",
+   "club": "Rapid Bucharest",
+   "country": "Romania",
+   "born": "",
+   "top": false
+  },
+  {
+   "n": "Yaya Bojang",
+   "pos": "Defender",
+   "club": "Alverca",
+   "country": "Portugal",
+   "born": "2004-09-10",
+   "top": false
+  },
+  {
+   "n": "James Gomez",
+   "pos": "Defender",
+   "club": "Odense BK",
+   "country": "Denmark",
+   "born": "",
+   "top": false
+  },
+  {
+   "n": "Mamadou Jobe",
+   "pos": "Defender",
+   "club": "Stockport County",
+   "country": "England",
+   "born": "",
+   "top": false
+  },
+  {
+   "n": "Alagie Saine",
+   "pos": "Defender",
+   "club": "AC Horsens",
+   "country": "Denmark",
+   "born": "2003-01-20",
+   "top": false
+  },
+  {
+   "n": "Joseph Colley",
+   "pos": "Defender",
+   "club": "KF Tirana",
+   "country": "Albania",
+   "born": "",
+   "top": false
+  },
+  {
+   "n": "Tijan Sonha",
+   "pos": "Defender",
+   "club": "Radnik Surdulica",
+   "country": "Serbia",
+   "born": "2001-07-31",
+   "top": false
+  },
+  {
+   "n": "Ibou Touray",
+   "pos": "Defender",
+   "club": "Bradford City",
+   "country": "England",
+   "born": "",
+   "top": false
+  },
+  {
+   "n": "Sainey Sanyang",
+   "pos": "Defender",
+   "club": "Botev Vratsa",
+   "country": "Bulgaria",
+   "born": "2003-04-18",
+   "top": false
+  },
+  {
+   "n": "Joseph Ceesay",
+   "pos": "Defender",
+   "club": "Empoli",
+   "country": "Italy",
+   "born": "",
+   "top": false
+  },
+  {
+   "n": "Mouhamadou Drammeh",
+   "pos": "Midfielder",
+   "club": "Universitatea Cluj",
+   "country": "Romania",
+   "born": "1999-05-15",
+   "top": false
+  },
+  {
+   "n": "Karamba Gassama",
+   "pos": "Midfielder",
+   "club": "Gaziantep",
+   "country": "Turkey",
+   "born": "2005-01-02",
+   "top": false
+  },
+  {
+   "n": "Saidou Khan",
+   "pos": "Midfielder",
+   "club": "Club Africain",
+   "country": "Tunisia",
+   "born": "",
+   "top": false
+  },
+  {
+   "n": "Alasana Manneh",
+   "pos": "Midfielder",
+   "club": "Kolding IF",
+   "country": "Denmark",
+   "born": "",
+   "top": false
+  },
+  {
+   "n": "Jesper Ceesay",
+   "pos": "Midfielder",
+   "club": "Antalyaspor",
+   "country": "Turkey",
+   "born": "2003-03-04",
+   "top": false
+  },
+  {
+   "n": "Suleiman Camara",
+   "pos": "Winger",
+   "club": "Slovan Bratislava",
+   "country": "Slovakia",
+   "born": "2001-12-07",
+   "top": false
+  },
+  {
+   "n": "Abdoulie Manneh",
+   "pos": "Winger",
+   "club": "Cercle Brugge",
+   "country": "Belgium",
+   "born": "2004-09-29",
+   "top": false
+  },
+  {
+   "n": "Abdoulie Sanyang",
+   "pos": "Forward",
+   "club": "Hajduk Split",
+   "country": "Croatia",
+   "born": "1999-05-08",
+   "top": false
+  },
+  {
+   "n": "Salieu Drammeh",
+   "pos": "Forward",
+   "club": "Standard Liège",
+   "country": "Belgium",
+   "born": "2003-03-28",
+   "top": false
+  },
+  {
+   "n": "Musa Juwara",
+   "pos": "Forward",
+   "club": "Pogoń Szczecin",
+   "country": "Poland",
+   "born": "",
+   "top": false
+  },
+  {
+   "n": "Alasana Yirajang",
+   "pos": "Forward",
+   "club": "Slovan Bratislava",
+   "country": "Slovakia",
+   "born": "",
+   "top": false
+  },
+  {
+   "n": "Nfansu Njie",
+   "pos": "Forward",
+   "club": "ETO FC",
+   "country": "Hungary",
+   "born": "",
+   "top": false
+  },
+  {
+   "n": "Adama Sidibeh",
+   "pos": "Forward",
+   "club": "Stockport County",
+   "country": "England",
+   "born": "1998-06-25",
+   "top": false
+  },
+  {
+   "n": "Adama Bojang",
+   "pos": "Forward",
+   "club": "Charleroi",
+   "country": "Belgium",
+   "born": "2004-05-28",
+   "top": false
+  },
+  {
+   "n": "Alassana Jatta",
+   "pos": "Forward",
+   "club": "Casa Pia",
+   "country": "Portugal",
+   "born": "",
+   "top": false
+  }
+ ],
+ "h2h": [
+  [
+   "1980-02-18",
+   "G",
+   "0",
+   "1",
+   "Amilcar Cabral Cup"
+  ],
+  [
+   "1983-07-23",
+   "S",
+   "2",
+   "1",
+   "Amilcar Cabral Cup"
+  ],
+  [
+   "1984-01-02",
+   "G",
+   "2",
+   "2",
+   "Friendly"
+  ],
+  [
+   "1984-02-15",
+   "S",
+   "1",
+   "0",
+   "Amilcar Cabral Cup"
+  ],
+  [
+   "1985-02-22",
+   "G",
+   "0",
+   "1",
+   "Amilcar Cabral Cup"
+  ],
+  [
+   "1986-02-08",
+   "S",
+   "1",
+   "0",
+   "Amilcar Cabral Cup"
+  ],
+  [
+   "1988-04-28",
+   "S",
+   "4",
+   "0",
+   "Amilcar Cabral Cup"
+  ],
+  [
+   "1989-08-04",
+   "G",
+   "0",
+   "0",
+   "CEDEAO Cup"
+  ],
+  [
+   "1990-02-04",
+   "S",
+   "0",
+   "0",
+   "Amilcar Cabral Cup"
+  ],
+  [
+   "1991-11-30",
+   "S",
+   "2",
+   "0",
+   "Amilcar Cabral Cup"
+  ],
+  [
+   "1993-12-03",
+   "S",
+   "2",
+   "0",
+   "Amilcar Cabral Cup"
+  ],
+  [
+   "1994-02-07",
+   "G",
+   "0",
+   "0",
+   "Friendly"
+  ],
+  [
+   "1996-04-21",
+   "G",
+   "1",
+   "2",
+   "Friendly"
+  ],
+  [
+   "1997-12-02",
+   "G",
+   "0",
+   "0",
+   "Amilcar Cabral Cup"
+  ],
+  [
+   "1999-12-12",
+   "S",
+   "3",
+   "0",
+   "Friendly"
+  ],
+  [
+   "2000-05-06",
+   "G",
+   "1",
+   "1",
+   "Amilcar Cabral Cup"
+  ],
+  [
+   "2001-06-03",
+   "S",
+   "0",
+   "0",
+   "AFCON qualifier"
+  ],
+  [
+   "2003-03-30",
+   "G",
+   "0",
+   "0",
+   "AFCON qualifier"
+  ],
+  [
+   "2003-06-07",
+   "S",
+   "3",
+   "1",
+   "AFCON qualifier"
+  ],
+  [
+   "2008-06-08",
+   "G",
+   "0",
+   "0",
+   "World Cup qualifier"
+  ],
+  [
+   "2008-10-11",
+   "S",
+   "1",
+   "1",
+   "World Cup qualifier"
+  ],
+  [
+   "2015-06-20",
+   "S",
+   "3",
+   "1",
+   "CHAN qualifier"
+  ],
+  [
+   "2015-07-04",
+   "G",
+   "0",
+   "1",
+   "CHAN qualifier"
+  ],
+  [
+   "2024-01-15",
+   "S",
+   "3",
+   "0",
+   "AFCON 2023, group stage"
+  ],
+  [
+   "2026-03-31",
+   "S",
+   "3",
+   "1",
+   "Friendly"
+  ]
+ ]
+}
