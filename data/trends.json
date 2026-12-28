@@ -4,8 +4,8 @@
 "label": "Mendy",
 "sources": 9,
 "count": 11,
-"recent": 6,
-"score": 30.3,
+"recent": 1,
+"score": 25.3,
 "titles": [
 "Formose Mendy, défenseur du FC Lorient, est prêté à Angers jusqu'à la fin de saison",
 "Angers confirme le prêt de Formose Mendy, défenseur sénégalais de 1,91 m",
@@ -26,8 +26,8 @@
 "label": "Lorient",
 "sources": 5,
 "count": 6,
-"recent": 3,
-"score": 16.8,
+"recent": 1,
+"score": 14.8,
 "titles": [
 "Formose Mendy, défenseur du FC Lorient, est prêté à Angers jusqu'à la fin de saison",
 "Mercato : Formose Mendy quitte Lorient et rejoint Angers en prêt",
@@ -66,6 +66,24 @@
 ]
 },
 {
+"key": "brahim diaz",
+"label": "Brahim Diaz",
+"sources": 3,
+"count": 3,
+"recent": 1,
+"score": 10.1,
+"titles": [
+"\"Dans ma tête ils se sont mis d'accord\": l'étonnante théorie d'un joueur sénégalais après la panenka ratée de Brahim Diaz en finale de la CAN 2025",
+"Finale CAN 2025 : “Dans ma tête ils se sont mis d’accord”, Mamadou Sarr revient sur le penalty de Brahim Diaz face à Mendy",
+"Mamadou Sarr revient sur le penalty manqué de Brahim Diaz en finale de la CAN 2025 : « J’étais choqué, je me suis dit ce n’est pas possible qu’il (Brahim) fasse ça … »"
+],
+"urls": [
+"https://rmcsport.bfmtv.com/football/coupe-d-afrique-des-nations/dans-ma-tete-ils-se-sont-mis-d-accord-l-etonnante-theorie-d-un-joueur-senegalais-apres-la-panenka-ratee-de-brahim-diaz-en-finale-de-la-can-2025_AV-202612280518.html",
+"https://www.afrik-foot.com/finale-can-2025-dans-ma-tete-ils-se-sont-mis-daccord-mamadou-sarr-revient-sur-le-penalty-de-brahim-diaz-face-a-mendy",
+"https://wiwsport.com/2026/12/28/mamadou-sarr-revient-sur-le-penalty-manque-de-brahim-diaz-en-finale-de-la-can-2025-jetais-choque-je-me-suis-dit-ce-nest-pas-possible-quil-brahim-fasse-ca/"
+]
+},
+{
 "key": "mbour",
 "label": "Mbour",
 "sources": 3,
@@ -101,24 +119,6 @@
 "https://13football.com/casa-sports-ansou-diadhiou-un-retour-aux-sources-qui-se-precise/?utm_source=rss&utm_medium=rss&utm_campaign=casa-sports-ansou-diadhiou-un-retour-aux-sources-qui-se-precise",
 "https://www.sport221.com/Stade-de-Mbour-le-coach-Ansoumana-Diadhiou-limoge_a19561.html",
 "https://senego.com/stade-de-mbour-ansou-diadhiou-et-son-staff-se-separent-dun-commun-accord_2039575.html"
-]
-},
-{
-"key": "jaraaf",
-"label": "Jaraaf",
-"sources": 3,
-"count": 3,
-"recent": 0,
-"score": 8.3,
-"titles": [
-"LIGUE 1, 11E JOURNEE : Le Casa Sports ouvre son compteur, le Jaraaf garde la main",
-"Ligue 1 - Le Jaraaf conforte son fauteuil, le Casa Sports signe sa première victoire de la saison",
-"Ligue 1 – Résultats de la 11e journée : l’AS Pikine nouveau dauphin du Jaraaf, le Casa Sports tient sa première victoire"
-],
-"urls": [
-"https://www.enqueteplus.com/content/ligue-1-11e-journee-le-casa-sports-ouvre-son-compteur-le-jaraaf-garde-la-main",
-"https://fr.allafrica.com/stories/202612280253.html",
-"https://wiwsport.com/2026/12/28/ligue-1-resultats-de-la-11e-journee-las-pikine-nouveau-dauphin-du-jaraaf-le-casa-sports-tient-sa-premiere-victoire/"
 ]
 }
 ]
