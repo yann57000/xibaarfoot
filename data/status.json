@@ -1,5 +1,5 @@
 {
- "run": "2026-12-28T08:20:55+00:00",
+ "run": "2026-12-28T08:31:11+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -119,7 +119,7 @@
    "source": "REWMI",
    "ok": true,
    "items": 10,
-   "new": 0
+   "new": 1
   },
   {
    "source": "DAKARMATIN",
@@ -160,7 +160,7 @@
   {
    "source": "FOOT MERCATO",
    "ok": true,
-   "items": 46,
+   "items": 47,
    "new": 0
   },
   {
