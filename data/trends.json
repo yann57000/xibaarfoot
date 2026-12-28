@@ -1,5 +1,49 @@
 [
 {
+"key": "mendy",
+"label": "Mendy",
+"sources": 8,
+"count": 10,
+"recent": 7,
+"score": 28.8,
+"titles": [
+"Angers confirme le prêt de Formose Mendy, défenseur sénégalais de 1,91 m",
+"Angers annonce l’arrivée de Formose Mendy",
+"Mercato : Formose Mendy quitte Lorient et rejoint Angers en prêt",
+"Mercato : Angers confirme l’arrivée en prêt de Formose Mendy en provenance de Lorient",
+"Finale CAN 2025 : “Dans ma tête ils se sont mis d’accord”, Mamadou Sarr revient sur le penalty de Brahim Diaz face à Mendy"
+],
+"urls": [
+"https://senego.com/angers-confirme-le-pret-de-formose-mendy-defenseur-senegalais-de-191-m_2039736.html",
+"https://www.footmercato.net/a605656462642811423-angers-annonce-larrivee-de-formose-mendy",
+"https://africatopsports.com/football-europe/mercato-formose-mendy-quitte-lorient-et-rejoint-angers-en-pret/",
+"https://wiwsport.com/2026/12/28/mercato-angers-confirme-larrivee-en-pret-de-formose-mendy-en-provenance-de-lorient/",
+"https://www.afrik-foot.com/finale-can-2025-dans-ma-tete-ils-se-sont-mis-daccord-mamadou-sarr-revient-sur-le-penalty-de-brahim-diaz-face-a-mendy"
+]
+},
+{
+"key": "formose",
+"label": "Formose",
+"sources": 7,
+"count": 9,
+"recent": 6,
+"score": 25.3,
+"titles": [
+"Angers confirme le prêt de Formose Mendy, défenseur sénégalais de 1,91 m",
+"Angers annonce l’arrivée de Formose Mendy",
+"Mercato : Formose Mendy quitte Lorient et rejoint Angers en prêt",
+"Mercato : Angers confirme l’arrivée en prêt de Formose Mendy en provenance de Lorient",
+"Mercato : Angers s’offre les services de Formose Mendy jusqu’à la fin de la saison"
+],
+"urls": [
+"https://senego.com/angers-confirme-le-pret-de-formose-mendy-defenseur-senegalais-de-191-m_2039736.html",
+"https://www.footmercato.net/a605656462642811423-angers-annonce-larrivee-de-formose-mendy",
+"https://africatopsports.com/football-europe/mercato-formose-mendy-quitte-lorient-et-rejoint-angers-en-pret/",
+"https://wiwsport.com/2026/12/28/mercato-angers-confirme-larrivee-en-pret-de-formose-mendy-en-provenance-de-lorient/",
+"https://www.sofoot.com/breves/mercato-angers-soffre-les-services-de-formose-mendy-jusqua-la-fin-de-la-saison"
+]
+},
+{
 "key": "casa sports",
 "label": "Casa Sports",
 "sources": 6,
@@ -22,24 +66,24 @@
 ]
 },
 {
-"key": "formose mendy",
-"label": "Formose Mendy",
-"sources": 5,
+"key": "lorient",
+"label": "Lorient",
+"sources": 4,
 "count": 5,
-"recent": 2,
-"score": 16.1,
+"recent": 3,
+"score": 14.3,
 "titles": [
-"Mercato : Angers s’offre les services de Formose Mendy jusqu’à la fin de la saison",
+"Mercato : Formose Mendy quitte Lorient et rejoint Angers en prêt",
+"Mercato : Angers confirme l’arrivée en prêt de Formose Mendy en provenance de Lorient",
 "Mercato Ligue 1. Formose Mendy, défenseur du FC Lorient, débarque à Angers Sco en prêt jusqu’à la fin de la saison",
 "Mercato : Formose Mendy, zéro minute à Lorient, un prêt à Angers pour relancer sa saison ?",
-"Formose Mendy proche d’un prêt à Angers, selon Ouest-France",
 "Mercato : Formose Mendy pourrait de nouveau quitter Lorient pour un prêt à Angers SCO"
 ],
 "urls": [
-"https://www.sofoot.com/breves/mercato-angers-soffre-les-services-de-formose-mendy-jusqua-la-fin-de-la-saison",
+"https://africatopsports.com/football-europe/mercato-formose-mendy-quitte-lorient-et-rejoint-angers-en-pret/",
+"https://wiwsport.com/2026/12/28/mercato-angers-confirme-larrivee-en-pret-de-formose-mendy-en-provenance-de-lorient/",
 "https://www.ouest-france.fr/sport/football/angers-sco/mercato-ligue-1-formose-mendy-defenseur-du-fc-lorient-debarque-a-angers-sco-en-pret-jusqua-la-fin-de-la-saison-7ac29a46-02f0-11f2-8655-5e6c9321deed?utm_source=fluxpublicactu&utm_medium=fluxrss&utm_campaign=banquedecontenu",
 "https://sunusport.com/formose-mendy-angers-pret-lorient-mercato/",
-"https://senego.com/formose-mendy-proche-dun-pret-a-angers-selon-ouest-france_2039618.html",
 "https://wiwsport.com/2026/12/28/mercato-formose-mendy-pourrait-de-nouveau-quitter-lorient-pour-un-pret-a-angers-sco/"
 ]
 },
@@ -66,26 +110,6 @@
 ]
 },
 {
-"key": "diadhiou",
-"label": "Diadhiou",
-"sources": 4,
-"count": 4,
-"recent": 1,
-"score": 11.8,
-"titles": [
-"Casa Sports : Ansou Diadhiou, un retour aux sources qui se précise",
-"Stade de Mbour : le coach Ansoumana Diadhiou limogé",
-"Stade de Mbour : Ansou Diadhiou et son staff se séparent d’un commun accord",
-"Ligue 1 : le Stade de Mbour se sépare de son entraîneur Ansou Diadhiou"
-],
-"urls": [
-"https://13football.com/casa-sports-ansou-diadhiou-un-retour-aux-sources-qui-se-precise/?utm_source=rss&utm_medium=rss&utm_campaign=casa-sports-ansou-diadhiou-un-retour-aux-sources-qui-se-precise",
-"https://www.sport221.com/Stade-de-Mbour-le-coach-Ansoumana-Diadhiou-limoge_a19561.html",
-"https://senego.com/stade-de-mbour-ansou-diadhiou-et-son-staff-se-separent-dun-commun-accord_2039575.html",
-"https://www.rewmi.com/ligue-1-le-stade-de-mbour-se-separe-de-son-entraineur-ansou-diadhiou/"
-]
-},
-{
 "key": "augustin senghor",
 "label": "Augustin Senghor",
 "sources": 4,
@@ -103,28 +127,6 @@
 "https://sunusport.com/augustin-senghor-caf-2029-presidence/",
 "https://senego.com/augustin-senghor-nexclut-pas-la-presidence-de-la-caf-en-2029-sous-conditions_2039504.html",
 "https://www.pressafrik.com/Augustin-Senghor-vise-la-presidence-de-la-CAF-en-2029-sous-reserve-de-l-aval-des-autorites-senegalaises_a316783.html"
-]
-},
-{
-"key": "mbour",
-"label": "Mbour",
-"sources": 4,
-"count": 5,
-"recent": 0,
-"score": 11.3,
-"titles": [
-"Casa Sports signe à Mbour sa première victoire de la saison à l’extérieur",
-"Stade de Mbour : le coach Ansoumana Diadhiou limogé",
-"Stade de Mbour : Ansou Diadhiou et son staff se séparent d’un commun accord",
-"Ligue 1 : après la défaite 0-1 face au Casa Sports, le Stade de Mbour se sépare de son staff technique",
-"Ligue 1 : le Stade de Mbour se sépare de son entraîneur Ansou Diadhiou"
-],
-"urls": [
-"https://senego.com/casa-sports-signe-a-mbour-sa-premiere-victoire-de-la-saison-a-lexterieur_2039640.html",
-"https://www.sport221.com/Stade-de-Mbour-le-coach-Ansoumana-Diadhiou-limoge_a19561.html",
-"https://senego.com/stade-de-mbour-ansou-diadhiou-et-son-staff-se-separent-dun-commun-accord_2039575.html",
-"https://wiwsport.com/2026/12/28/ligue-1-apres-la-defaite-0-1-face-au-casa-sports-le-stade-de-mbour-se-separe-de-son-staff-technique/",
-"https://www.rewmi.com/ligue-1-le-stade-de-mbour-se-separe-de-son-entraineur-ansou-diadhiou/"
 ]
 }
 ]
