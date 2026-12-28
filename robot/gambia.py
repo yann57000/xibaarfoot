@@ -4,6 +4,7 @@ import html
 import json
 import os
 import re
+import time
 import unicodedata
 import urllib.parse
 
@@ -17,15 +18,16 @@ QUERIES = ["Gambia football when:14d", "Gambia Scorpions football when:21d", "GF
            "\"Gambia Ports Authority\" football when:30d", "Gambia 2nd Division league football when:21d", "Gambia nawettan football when:30d",
            "site:thepoint.gm football when:21d", "site:voicegambia.com football when:21d", "site:standard.gm football when:21d", "site:foroyaa.net football when:21d",
            "site:gambiaff.org when:30d", "site:kerrfatou.com football when:21d", "site:askanwi.com football when:21d", "site:gambiana.com football when:21d"]
-FEEDS = [("The Voice Gambia", "https://www.voicegambia.com/feed/"), ("The Standard Gambia", "https://standard.gm/feed/"), ("GFF", "https://gambiaff.org/feed/")]
+FEEDS = [("GFF", "https://gambiaff.org/feed/")]
 LOCAL = re.compile(r"the point|thepoint|voice ?gambia|the voice|standard\b.*gambia|standard\.gm|foroyaa|gambiaff|^gff$|kerr fatou|askanwi|fatu network|gambiana|alkamba|gambiaj", re.I)
 FOOT = re.compile(r"\b(football|footballers?|soccer|league|division|goals?|scor\w+|striker|midfielder|defender|goalkeeper|winger|coach|fc|cup|fifa|caf|afcon|gff|qualif\w+|transfer|squad|"
                   r"scorpions?|friendly|u-?1[57]|u-?20|nawettan|matchday|fixtures?|derby|hat-?trick|champions?|loan|signs?|debut|utd|united|premier|stadium|tournament|tourney|players?|academy|minifootball)\b", re.I)
 NOT = re.compile(r"\b(prediction|odds|betting|tips|live ?score|livestream|basketball|volleyball|wrestling|cricket|athletics|beach soccer betting|election|parliament|minister of (justice|finance)|court|rock band|"
                  r"covid|police|drugs?|murder|budget|h2h stats)\b", re.I)
-WOMEN = re.compile(r"\b(women\w*|girls?|ladies|queen scorpions?|female|u-?1[57]|u-?20|u-?23|youth|young scorpions|schools?|academy)\b", re.I)
+WOMEN = re.compile(r"\b(women\w*|girls?|ladies|queen scorpions?|female|u-?1[57]|u-?20|u-?23|youth|young scorpions|schools?)\b", re.I)
 NAT = re.compile(r"\b(scorpions?|mckinstry|national team|afcon|world cup|gambia (v|vs|beat|draw|lose|face|squad|name)|qualifiers?)\b", re.I)
 LEAGUE = re.compile(r"\b(division|1st div\w*|2nd div\w*|super cup|ff cup|baluwo|nawettan|league title|gff (league|1st))\b", re.I)
+BAD = re.compile(r"forza|footboom|dazn|scorebat|besoccer|jadwal|footballreport|bet club|elbotola|beritajejaring|懂球|flashscore|sofascore|fotmob|soccerway|aiscore|livescore|betexplorer|futbol24|\bbets?\b|betting|oddspedia|tribuna\.com", re.I)
 CATS = [("s", "Scorpions"), ("l", "Local league"), ("p", "Players abroad"), ("w", "Women & youth"), ("o", "Other")]
 TEAMS = [t[0] for t in D["teams"]]
 MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
@@ -65,9 +67,10 @@ def players_in(t):
 
 def keep(n):
     t, s = n["t"], n["s"]
-    if len(re.findall(r"\w{2,}", t)) < 3 or NOT.search(t):
+    if len(re.findall(r"\w{2,}", t)) < 3 or NOT.search(t) or BAD.search(s) or re.search(r"archives? -|page \d+ of|standings (in|&)|live stream|h2h|gina \w* ?bass", t, re.I):
         return False
-    if players_in(t):
+    pl = players_in(t)
+    if pl and ("Yankuba Minteh" in pl or FOOT.search(t) or LOCAL.search(s) or re.search(r"gambia", t, re.I)):
         return True
     local = bool(LOCAL.search(s))
     gam = bool(re.search(r"\bgambia", t, re.I))
@@ -83,7 +86,7 @@ def cat(n):
         return "l"
     if NAT.search(t):
         return "s"
-    if players_in(t) or re.search(r"\b(joins?|signs?|transfer|loan|debut|abroad|sweden|italy|norway|denmark|germany|championship)\b", t, re.I):
+    if players_in(t) or re.search(r"\b(joins?|signs?|transfer|loan|debut|abroad|promotion at|goalkeeper|portsmouth|gillingham|sweden|italy|norway|denmark|germany|championship)\b", t, re.I):
         return "p"
     return "o"
 
@@ -92,14 +95,17 @@ def news(B, path, offline):
     st = B.load(path, [])
     if not offline:
         jobs = [(None, GN.format(urllib.parse.quote(q))) for q in QUERIES]
-        hr = B.NOW.hour * 6 + B.NOW.minute // 10          # quelques joueurs à chaque passage, à tour de rôle
-        for i in range(4):
-            p = D["players"][(hr * 4 + i) % len(D["players"])]
+        hr = B.NOW.hour * 6 + B.NOW.minute // 10
+        jobs = [jobs[(hr * 7 + i) % len(jobs)] for i in range(7)]   # à tour de rôle : Google refuse les rafales
+        # quelques joueurs à chaque passage, à tour de rôle
+        for i in range(2):
+            p = D["players"][(hr * 2 + i) % len(D["players"])]
             jobs.append((None, GN.format(urllib.parse.quote(f'"{p["n"]}" when:21d'))))
         jobs += FEEDS
         seen = {n["u"] for n in st} | {re.sub(r"\W+", "", n["t"].lower())[:70] for n in st}
         ok = add = 0
         for src, url in jobs:
+            time.sleep(1.5)
             try:
                 items = B.parse_feed(B.fetch(url))
                 ok += 1
@@ -170,14 +176,15 @@ def scrape(raw):
             j = next((j for j in range(i + 1, min(i + 8, len(tk))) if team(tk[j])), None)
             if j:
                 mid = " ".join(tk[i + 1:j])
-                s = re.fullmatch(r"(?:FT )?(\d{1,2}) ?[-–:] ?(\d{1,2})(?: FT)?", mid)
+                s = re.fullmatch(r"(\d{1,2}) ?[-–] ?(\d{1,2})", tk[i + 1])
+                pl = next((B_.title().replace("'S", "'s").replace("Mfc", "MFC").replace("Sk ", "SK ").replace("Osff", "OSFF") for B_ in tk[i + 2:j] if re.search(r"[A-Z]{3}", B_)), "")
                 t = re.search(r"\b([01]?\d|2[0-3]):([0-5]\d)\b", mid)
                 b = team(tk[j])
-                if s and not (t and ":" in mid):
-                    res.append(dict(j=mw, d=date, h=a, a=b, hs=int(s.group(1)), **{"as": int(s.group(2))}))
+                if s:
+                    res.append(dict(j=mw, d=date, h=a, a=b, hs=int(s.group(1)), **{"as": int(s.group(2))}, v=pl))
                     i = j
                 elif re.search(r"\bvs?\b", mid, re.I) or t:
-                    fix.append(dict(j=mw, d=date, t=t.group(0) if t else "", h=a, a=b))
+                    fix.append(dict(j=mw, d=date, t=t.group(0) if t else "", h=a, a=b, v=pl))
                     i = j
         i += 1
     return {"table": table, "results": res, "fixtures": fix, "tokens": tk}
@@ -213,6 +220,8 @@ def league(B, path, offline):
             for m in s["results"]:
                 if m["d"] >= "2026-12-01":
                     res[(m["h"], m["a"])] = {**res.get((m["h"], m["a"]), {}), **m}
+            if len(s["fixtures"]) >= 20:         # calendrier officiel complet : il remplace l'ancien (matchs reportés)
+                fix = {}
             for m in s["fixtures"]:
                 fix[(m["h"], m["a"])] = {**fix.get((m["h"], m["a"]), {}), **{k: v for k, v in m.items() if v}}
         except Exception as ex:
@@ -290,7 +299,7 @@ def rmatch(m):
 
 
 def fmatch(m):
-    return f'<div class="m"><span>{e(m["h"])}</span><span class="s n">{e(m.get("t") or "–")}</span><span>{e(m["a"])}</span><small>{day(m["d"])}{" · Matchweek " + str(m["j"]) if m.get("j") else ""}</small></div>'
+    return f'<div class="m"><span>{e(m["h"])}</span><span class="s n">{e(m.get("t") or "–")}</span><span>{e(m["a"])}</span><small>{day(m["d"])}{" · " + e(m["v"]) if m.get("v") else ""}{" · Matchweek " + str(m["j"]) if m.get("j") else ""}</small></div>'
 
 
 def group(B, path, offline):
