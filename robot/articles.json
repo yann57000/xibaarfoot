@@ -2,6 +2,101 @@
  "_aide": "Articles rédigés par XibaarFoot. Chaque article devient une page articles/<slug>.html, apparaît en tête du fil (rubrique cat) et entre dans le sitemap. Images dans static/articles/ (.jpg + .webp, même nom). Corps : liste de blocs [\"p\", texte], [\"h2\", titre], [\"ul\", [éléments]], [\"img\", nom, légende]. **gras** autorisé. seo_title : titre affiché dans Google (facultatif, sinon title).",
  "articles": [
   {
+   "slug": "nicolas-jackson-dix-buts-aston-villa-haaland",
+   "date": "2026-12-28T12:26:58+00:00",
+   "cat": "Sénégalais d'Europe",
+   "kicker": "Ça buzz · Sénégalais d'Europe",
+   "title": "10 buts, 2e derrière Haaland : Nicolas Jackson est-il en train de devenir le meilleur 9 de Premier League ?",
+   "seo_title": "Nicolas Jackson : 10 buts avec Aston Villa, 2e buteur de Premier League derrière Haaland",
+   "chapo": "Buteur lors du Boxing Day face à Leeds, Nicolas Jackson a atteint la barre des 10 buts en Premier League avec Aston Villa et pointe au 2e rang des buteurs, derrière Erling Haaland. Le Lion moqué à Chelsea peut-il aller encore plus haut ?",
+   "img": "nicolas-jackson-dix-buts-aston-villa-haaland",
+   "img_alt": "Visuel XibaarFoot : Nicolas Jackson, 10 buts en Premier League avec Aston Villa",
+   "img_cap": "Nicolas Jackson compte 13 buts toutes compétitions avec Aston Villa cette saison.",
+   "credit": "XibaarFoot",
+   "players": [
+    "Nicolas Jackson"
+   ],
+   "body": [
+    [
+     "p",
+     "Il y a un an, on se demandait encore s'il savait vraiment finir ses actions. Aujourd'hui, **Nicolas Jackson est le deuxième meilleur buteur de Premier League**, seulement devancé par Erling Haaland. Avec son but lors du Boxing Day face à Leeds (2-0), l'attaquant sénégalais d'Aston Villa a franchi la barre des **10 buts en championnat en 16 matchs**. Et toute la presse se pose la même question : jusqu'où ira-t-il ?"
+    ],
+    [
+     "h2",
+     "Les chiffres d'un attaquant en feu"
+    ],
+    [
+     "p",
+     "Le 26 décembre, à Villa Park, Jackson n'a pas traîné : servi par Johan Manzambi, il a ouvert le score dès le premier quart d'heure, avant qu'un but contre son camp d'Ilia Gruev ne scelle le succès des Villans. Un but de plus dans une saison qui ressemble à une revanche."
+    ],
+    [
+     "ul",
+     [
+      "**10 buts en Premier League** en 16 matchs, aucun sur penalty selon Onze d'Afrik.",
+      "**3 buts en Ligue des champions**, soit **13 buts en 23 matchs** toutes compétitions, d'après le décompte d'Afrik-Foot.",
+      "Un **triplé à Coventry** (0-6) le 13 décembre, son premier sous le maillot de Villa, et un **doublé contre Manchester City**.",
+      "**4 passes décisives de Manzambi** pour lui en championnat : le duo le plus prolifique de Premier League cette saison, selon Afrik-Foot.",
+      "Ex æquo avec Dominic Calvert-Lewin derrière Haaland, crédité de 16 buts par Afrik-Foot."
+     ]
+    ],
+    [
+     "p",
+     "Côté collectif, Aston Villa surfe sur la vague : **13 matchs de championnat sans défaite**, une 5e place évoquée par PressAfrik, et la réception de Liverpool ce mercredi 30 décembre en ligne de mire."
+    ],
+    [
+     "h2",
+     "De Chelsea à Villa : la revanche du « vendangeur »"
+    ],
+    [
+     "p",
+     "On se souvient des moqueries à Chelsea. Sur ses deux saisons à Londres, Jackson avait inscrit 24 buts en Premier League en 65 apparitions, mais Opta Analyst rappelait qu'il avait marqué environ sept buts de moins que ce que ses occasions laissaient espérer. Après un prêt au Bayern Munich en 2025-26, Aston Villa a pourtant misé gros l'été dernier : **65 millions de livres, un record pour le club**, selon Opta Analyst, pour remplacer Ollie Watkins, parti à Al Hilal."
+    ],
+    [
+     "p",
+     "Le pari d'Unai Emery, qui l'avait déjà dirigé à Villarreal, est en train de payer. Le coach espagnol ne s'emballe pas pour autant : il lui reproche encore de trop frapper et de chercher les coins plutôt que de cadrer simplement. Autrement dit, il reste de la marge. Et ça, c'est une excellente nouvelle."
+    ],
+    [
+     "h2",
+     "Haaland à portée ? Faisons les comptes"
+    ],
+    [
+     "p",
+     "À son rythme actuel (10 buts en 16 matchs), une projection sur 38 journées donnerait **environ 24 buts**. De quoi pulvériser ses 14 buts de sa première saison à Chelsea, son meilleur total en Premier League : il ne lui en manque plus que cinq pour le dépasser. Pour mémoire, le record africain sur une saison de Premier League appartient à Mohamed Salah, avec 32 buts en 2017-18."
+    ],
+    [
+     "p",
+     "Détrôner Haaland ? Soyons honnêtes : le Norvégien reste une machine, et six buts d'écart à mi-saison, c'est un gouffre. Mais il y a deux mois, personne n'imaginait Jackson à cette hauteur du classement."
+    ],
+    [
+     "p",
+     "**Notre avis** : la course au Soulier d'or anglais est probablement perdue d'avance, mais là n'est pas l'essentiel. La vraie bascule, c'est que Jackson ne gâche plus ses occasions : il marque dans le jeu, en grand match comme contre les petits, et il fait gagner son équipe. Si Villa garde ce rythme, **20 buts en Premier League est un objectif réaliste**, de quoi le rapprocher des grandes saisons de Sadio Mané à Liverpool. Pour les Lions, à l'approche de la CAN 2027, c'est un signal énorme : le Jackson de Villa doit être le point de départ de l'attaque, pas une option parmi d'autres."
+    ],
+    [
+     "h2",
+     "À vous de juger"
+    ],
+    [
+     "p",
+     "Alors, Nicolas Jackson peut-il finir la saison à 20 buts en Premier League ? Mérite-t-il d'être le titulaire indiscutable en pointe chez les Lions ? Et franchement, Haaland a-t-il du souci à se faire ? Dites-nous tout en commentaire !"
+    ],
+    [
+     "h2",
+     "Sources"
+    ],
+    [
+     "ul",
+     [
+      "Afrik-Foot : Nicolas Jackson à dix buts, jusqu'où peut-il aller avec Aston Villa ?",
+      "Xalima : Boxing Day, Nicolas Jackson atteint la barre des dix buts avec Aston Villa",
+      "PressAfrik : Premier League, Nicolas Jackson trouve encore le chemin des filets et porte son compteur à 10 buts",
+      "Onze d'Afrik : Nicolas Jackson, ascension dans le classement des buteurs de Premier League",
+      "Benin Web TV : Premier League, Nicolas Jackson inscrit un triplé et Aston Villa écrase Coventry",
+      "Opta Analyst : Nicolas Jackson's Redemption, Aston Villa Looked Beyond Chelsea Misses"
+     ]
+    ]
+   ]
+  },
+  {
    "slug": "mercato-lionceaux-u17-mondial-2026-destinations",
    "hors_une": true,
    "hors_accueil": true,
