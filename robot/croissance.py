@@ -119,6 +119,19 @@ def player_keys(B, p):
     return keys
 
 
+HOMO = re.compile(r"guide religieux|gamou|magal\b|marabout|khalife|influenceu|depute|assemblee nationale|\bboeufs?\b|imam\b|avocat|rappeu|chanteu|lutteu")
+JUGE = re.compile(r"condamne|coupable|prison|tribunal|escroquerie|arrete par|garde a vue|meurtre|viol\b|drogue")
+FOOT = re.compile(r"foot|match|\bbuts?\b|buteur|ligue|\bcan\b|lions?\b|coupe|mondial|club|transfert|mercato|joueur|attaquant|defenseur|milieu|gardien|coach|entraineur|international|selection|premier league|liga|serie a|bundesliga|goal|league")
+
+
+def homonyme(B, title, club=""):
+    """Article sur une autre personne du même nom (guide religieux, influenceur, justice…) : jamais sur la fiche d'un joueur."""
+    t = B.norm(title)
+    if HOMO.search(t):
+        return True
+    return bool(JUGE.search(t)) and not FOOT.search(t) and not (club and B.norm(club) in t)
+
+
 def lion_pages(B, store, pnews):
     pages, cards = {}, []
     dirx = B.PLAYERS_DIR
@@ -127,7 +140,7 @@ def lion_pages(B, store, pnews):
         club = B.CLUBS.get(name) or p["c"]
         keys = player_keys(B, p)
         arts = [n for n in store if any(k in B.norm(n["title"]) for k in keys)]
-        arts = merge(arts + to_items(B, (pnews or {}).get(name, [])))[:40]
+        arts = [n for n in merge(arts + to_items(B, (pnews or {}).get(name, []))) if not homonyme(B, n["title"], club)][:40]
         if not arts:
             continue
         mer = [n for n in arts if B.has(B.norm(n["title"]), MERCATO_WORDS)][:6]
@@ -146,7 +159,8 @@ def lion_pages(B, store, pnews):
         others = [x for x in order if x != sl][:10]
         nm = {c[1]: c for c in cards}
         mates = "".join(f'<li><a href="{x}.html"><b>{e(nm[x][0])}</b><span>{e(nm[x][2] or "—")}</span></a></li>' for x in others)
-        body = (f'<p class="meta">{len(arts)} articles · {recent} cette semaine · mis à jour {e(B.day_label(B.NOW))} à {B.NOW.astimezone(B.PARIS):%H:%M}</p>'
+        lead = f"{name} est un footballeur professionnel sénégalais" + (f", qui joue à {club}." if club else ".")
+        body = (f'<p class="lead">{e(lead)}</p><p class="meta">{len(arts)} articles · {recent} cette semaine · mis à jour {e(B.day_label(B.NOW))} à {B.NOW.astimezone(B.PARIS):%H:%M}</p>'
                 + (f'<h2>Son mercato</h2><ul class="nl">' + "".join(
                     f'<li><time>{dt.datetime.fromisoformat(n["date"]).day} {B.MOIS[dt.datetime.fromisoformat(n["date"]).month - 1]}</time>'
                     f'<div><a href="{e(n["url"])}" target="_blank" rel="noopener">{e(n["title"])}</a><small>{e(n["src"])}</small></div></li>' for n in mer) + "</ul>" if mer else "")

@@ -3267,7 +3267,7 @@ def write_site(page, n, store=(), pnews=None, wa="", sc=None, mv=None, clubs=Non
         bots = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "anthropic-ai",
                 "PerplexityBot", "Perplexity-User", "Google-Extended", "Applebot-Extended", "Bingbot", "CCBot", "meta-externalagent", "MistralAI-User"]
         f.write("".join(f"User-agent: {b}\n" for b in bots) + "Allow: /\n\n"
-                f"User-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\n")
+                f"User-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\nSitemap: {SITE}news-sitemap.xml\n")
     sc2 = get_scores2("--offline" in sys.argv)
     l1 = {**ligue1_pages(sc or {}, store, mv, 1, bool(sc2.get("matches"))), **ligue1_pages(sc2, (), None, 2, True)}
     l1["senegalais-europe.html"] = europe_page(store)
@@ -3501,11 +3501,21 @@ def main():
             mv.setdefault((m["home"], m["away"], m["date"]), JVIDS[int(jm.group(1))])
     clubs = club_pages(scores, other, reg, club_wikidata(reg, offline), store, mv)
     write_site(page, n, store, player_news(offline), wa_page(store, scores), scores, mv, clubs)
+    try:                                # phrases-réponses, flux RSS et plan de site « actualités » (articles de la rédaction)
+        import answers
+        answers.build(sys.modules[__name__], OUT, scores)
+    except Exception as ex:
+        print("   réponses :", ex)
     try:                                # rubrique Gambie, en anglais
         import gambia
         print("   gambie :", gambia.build(sys.modules[__name__], OUT, DATA, offline), "pages")
     except Exception as ex:
         print("   gambie :", ex)
+    try:
+        import seo
+        seo.finish(OUT, SITE, "XibaarFoot", DATA, NOW)
+    except Exception as ex:
+        print("   seo :", ex)
     try:
         consent_everywhere(OUT)
     except Exception as ex:
