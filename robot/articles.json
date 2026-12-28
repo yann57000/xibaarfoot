@@ -2,6 +2,114 @@
  "_aide": "Articles rédigés par XibaarFoot. Chaque article devient une page articles/<slug>.html, apparaît en tête du fil (rubrique cat) et entre dans le sitemap. Images dans static/articles/ (.jpg + .webp, même nom). Corps : liste de blocs [\"p\", texte], [\"h2\", titre], [\"ul\", [éléments]], [\"img\", nom, légende]. **gras** autorisé. seo_title : titre affiché dans Google (facultatif, sinon title).",
  "articles": [
   {
+   "slug": "ansou-diadhiou-mbour-casa-sports-retour-ziguinchor",
+   "date": "2026-12-28T19:27:10+00:00",
+   "cat": "Ligue 1 & foot local",
+   "kicker": "Ça buzz · Ligue 1",
+   "title": "Battu par le club qui le voulait, Ansou Diadhiou quitte Mbour : son retour au Casa Sports est-il écrit ?",
+   "seo_title": "Ansou Diadhiou quitte le Stade de Mbour après la défaite contre le Casa Sports : vers un retour à Ziguinchor ?",
+   "chapo": "Le Casa Sports a signé à Mbour (1-0) sa première victoire de la saison, et le Stade de Mbour s'est séparé dans la foulée de son entraîneur Ansou Diadhiou. Celui-là même que le club de Ziguinchor voulait faire revenir il y a une semaine.",
+   "img": "ansou-diadhiou-mbour-casa-sports-retour-ziguinchor",
+   "img_alt": "Visuel XibaarFoot : Ansou Diadhiou quitte le Stade de Mbour, le Casa Sports sans entraîneur",
+   "img_cap": "Le Casa Sports a battu le Stade de Mbour 1-0 lors de la 11e journée de Ligue 1.",
+   "credit": "XibaarFoot",
+   "players": [
+    "Ibrahima Guèye",
+    "Seydina Madione Mbaye",
+    "Lamine Corréa",
+    "Moustapha Kane"
+   ],
+   "body": [
+    [
+     "p",
+     "Il y a des scénarios que même les meilleurs scénaristes n'oseraient pas écrire. Dimanche 27 décembre, à Nguékhokh, le **Casa Sports**, lanterne rouge et toujours sans victoire après dix journées, est allé battre le **Stade de Mbour 1-0**. Dans la foulée, Mbour annonçait la fin de sa collaboration avec son entraîneur **Ansou Diadhiou**. Le détail qui pique ? Quelques jours plus tôt, c'est précisément le Casa Sports qui voulait le récupérer. Et Mbour avait dit non."
+    ],
+    [
+     "h2",
+     "Un but, trois points et un énorme soulagement à Ziguinchor"
+    ],
+    [
+     "p",
+     "Le match s'est joué très tôt : selon PressAfrik, un but contre son camp d'Ibrahima Guèye à la 15e minute a donné l'avantage aux Ziguinchorois. Ensuite, il a fallu tenir. Senego décrit une équipe du Casa qui a encaissé les temps forts mbourois sans rompre, pour décrocher sa **première victoire de la saison**, qui est aussi son premier succès à l'extérieur."
+    ],
+    [
+     "p",
+     "Le plus fou, c'est que le Casa a gagné **sans entraîneur principal officiellement nommé**. Le club avait annoncé le 21 décembre la fin de sa collaboration avec Balla Djiba, d'un commun accord, sans désigner de successeur. Un vestiaire orphelin qui va gagner chez un concurrent direct : on appelle ça un électrochoc."
+    ],
+    [
+     "ul",
+     [
+      "**Casa Sports** : 7 points, toujours 16e et dernier, mais enfin une victoire au compteur.",
+      "**Stade de Mbour** : 8 points, 14e, une seule victoire en onze journées.",
+      "**Linguère** : 8 points, 15e, elle aussi dans la zone rouge après sa défaite à Ouakam (1-0)."
+     ]
+    ],
+    [
+     "h2",
+     "Mbour tourne la page Diadhiou"
+    ],
+    [
+     "p",
+     "Dans son communiqué relayé par Wiwsport, le Stade de Mbour explique se séparer de son staff (Ansou Diadhiou, son adjoint Pape Maguette Gningue et l'entraîneur des gardiens Matar Dème) en raison de résultats « jugés en deçà des objectifs fixés ». La rupture est présentée comme décidée **d'un commun accord**, et la direction promet de dévoiler plus tard la nouvelle organisation du banc."
+    ],
+    [
+     "p",
+     "Le timing interroge. Une semaine plus tôt, Diadhiou venait d'offrir à Mbour sa première victoire de la saison, 1-0 à Ouakam. Et selon Senego, qui cite Record et Rewmi, le club avait **refusé sa démission** quand le Casa Sports s'était manifesté pour le faire revenir, estimant qu'il était toujours sous contrat. Garder un coach qu'on retient de force, puis s'en séparer juste après une défaite contre le club qui le convoitait : avouez que c'est un sacré retournement."
+    ],
+    [
+     "h2",
+     "Le retour à la maison ?"
+    ],
+    [
+     "p",
+     "À Ziguinchor, le nom de Diadhiou n'a rien d'anodin. C'est avec lui que le Casa a soulevé la **Coupe du Sénégal en 2021 et 2022** et remporté le **championnat en 2022**, l'âge d'or récent du club. C'est aussi lui qui avait été remercié en décembre 2023, quand l'équipe pointait à la dernière place avec deux points après six journées. L'histoire a un goût de déjà-vu, mais à l'envers."
+    ],
+    [
+     "p",
+     "Attention : à l'heure où nous écrivons, **aucune source n'annonce d'accord** entre Diadhiou et le Casa Sports. Mais l'obstacle principal, ce contrat qui le liait à Mbour, n'existe plus. Le banc ziguinchorois est vacant. Le technicien est libre. Faites le calcul."
+    ],
+    [
+     "h2",
+     "Pendant ce temps, le Jaraaf file seul en tête"
+    ],
+    [
+     "p",
+     "Pendant que le bas de tableau s'agite, le **Jaraaf** termine l'année en patron : victoire 1-0 contre Génération Foot grâce à **Seydina Madione Mbaye** (56e), 22 points et trois longueurs d'avance. Derrière, l'**AS Pikine** de **Lamine Corréa** s'est imposée 2-0 à Rufisque (Corréa et **Moustapha Kane** buteurs) et devient dauphin avec 19 points. Génération Foot, Diambars et l'US Gorée suivent à 18 points."
+    ],
+    [
+     "h2",
+     "Notre avis"
+    ],
+    [
+     "p",
+     "**Notre avis : ce retour doit se faire, et vite.** Le Casa Sports n'a plus le temps de tâtonner : avec 7 points après 11 journées, chaque match compte déjà double. Diadhiou connaît la maison, le public et la pression de Ziguinchor mieux que quiconque. Oui, son dernier passage s'est mal terminé. Mais un club en détresse a besoin d'un homme qui sait ce que gagner au Casa veut dire, et le palmarès récent du club porte sa signature. Côté Mbour, on comprend moins : refuser son départ pour finalement s'en séparer quelques jours plus tard, c'est le pire des deux mondes."
+    ],
+    [
+     "h2",
+     "À vous de juger"
+    ],
+    [
+     "p",
+     "Le Casa Sports doit-il rappeler Ansou Diadhiou pour sauver sa saison, ou faut-il tourner la page et miser sur un nouveau visage ? Et le Stade de Mbour a-t-il eu raison de changer de cap maintenant ? Dites-nous tout en commentaire !"
+    ],
+    [
+     "h2",
+     "Sources"
+    ],
+    [
+     "ul",
+     [
+      "Senego : Casa Sports signe à Mbour sa première victoire de la saison à l'extérieur",
+      "Senego : Stade de Mbour, Ansou Diadhiou et son staff se séparent d'un commun accord",
+      "Senego : Casa Sports veut rapatrier Ansou Diadhiou, le Stade de Mbour bloque son départ",
+      "Senego : Casa Sports, Balla Djiba quitte le banc après une séparation à l'amiable",
+      "Wiwsport : Ligue 1, après la défaite 0-1 face au Casa Sports, le Stade de Mbour se sépare de son staff technique",
+      "PressAfrik : Ligue 1, le Jaraaf creuse l'écart, l'AS Pikine s'installe dauphin, Casa Sports décroche enfin sa première victoire"
+     ]
+    ]
+   ]
+  },
+  {
    "slug": "nicolas-jackson-dix-buts-aston-villa-haaland",
    "date": "2026-12-28T12:26:58+00:00",
    "cat": "Sénégalais d'Europe",
