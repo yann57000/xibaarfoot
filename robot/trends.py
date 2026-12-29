@@ -88,19 +88,39 @@ def full_label(t):
     return best if best and seen[best] * 2 >= len(t["items"]) else t["label"]
 
 
-def without_headline(trends, une):
-    """Retire du bloc Buzz le sujet déjà affiché « À la une » juste en dessous."""
-    if not une:
-        return trends
-    title = " " + re.sub(r"[^a-z0-9]+", " ", _n(une["title"]).lower()) + " "
-    return [t for t in trends if " " + re.sub(r"[^a-z0-9]+", " ", t["key"]).strip() + " " not in title
-            and une["url"] not in [i["url"] for i in t["items"]]]
+def _flat(s):
+    return " " + re.sub(r"[^a-z0-9]+", " ", _n(s or "").lower()).strip() + " "
 
 
-def block(trends, e):
-    if not trends:
+def distinct(trends, lead=None, une=None, une_src=0, top=4):
+    """Un sujet = une seule ligne : on écarte ce que raconte déjà l'article maison ou une ligne du dessus."""
+    used, urls, out = [], set(), []
+    if lead:
+        t = _flat(lead["title"])
+        used = [_flat(p) for p in lead.get("players", [])[:1]] + [_flat(x["key"]) for x in trends if _flat(x["key"]) in t]
+    free = lambda title: not any(u in _flat(title) for u in used)
+    for t in trends:
+        k = _flat(t["key"])
+        if any(k in u or u in k for u in used):
+            continue
+        it = next((i for i in t["items"] if i["url"] not in urls and free(i["title"])), None)
+        if not it:
+            continue
+        out.append({"label": full_label(t), "url": it["url"], "title": it["title"], "sources": t["sources"]})
+        used.append(k)
+        urls.add(it["url"])
+        if len(out) >= top:
+            break
+    if une and len(out) < top and une["url"] not in urls and free(une["title"]):      # gros titre du jour, s'il apporte autre chose
+        out.append({"label": "À la une", "url": une["url"], "title": une["title"], "sources": une_src})
+    return out
+
+
+def block(rows, e, lead=""):
+    """Bloc unique « Ça buzz » : l'article maison en tête, puis les autres sujets du moment."""
+    if not rows and not lead:
         return ""
     li = "".join(
-        f'<li><a href="{e(t["items"][0]["url"])}" target="_blank" rel="noopener"><b>{e(full_label(t))}</b>'
-        f'<span>{e(t["items"][0]["title"])}</span><i>🔥 {t["sources"]} médias en parlent</i></a></li>' for t in trends[:5])
-    return f'<section class="buzz"><h2>🔥 Ça buzz en ce moment</h2><ol>{li}</ol></section>'
+        f'<li><a href="{e(r["url"])}" target="_blank" rel="noopener"><b>{e(r["label"])}</b>'
+        f'<span>{e(r["title"])}</span><i>{r["sources"]} médias en parlent</i></a></li>' for r in rows)
+    return f'<section class="buzz"><h2>🔥 Ça buzz</h2>{lead}{f"<ol>{li}</ol>" if li else ""}</section>'

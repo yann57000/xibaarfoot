@@ -1190,18 +1190,28 @@ figure{{margin:22px 0}}figure img{{display:block;width:100%;border-radius:14px}}
 
 
 
-def buzz_block(store, une=None):
-    """Encadré « Ça buzz » : sujets repris par plusieurs médias dans les 12 dernières heures."""
+def buzz_block(store, une=None, une_src=0):
+    """Bloc unique « Ça buzz » : article maison + sujets repris par plusieurs médias (12 dernières heures) + gros titre, sans doublon."""
+    a = une_maison()
+    a = a if a and est_buzz(a) else None
+    lead = buzz_lead(a) if a else ""
     try:
         import trends
         tr = trends.detect(list(store), NOW)
         with open(os.path.join(DATA, "trends.json"), "w", encoding="utf-8") as f:
             json.dump([{k: v for k, v in t.items() if k != "items"} | {"titles": [i["title"] for i in t["items"]], "urls": [i["url"] for i in t["items"]]}
                        for t in tr], f, ensure_ascii=False, indent=0)
-        return trends.block(trends.without_headline(tr, une), e)
+        return trends.block(trends.distinct(tr, a, une, une_src), e, lead)
     except Exception as ex:
         print("   buzz :", ex)
-        return ""
+        return f'<section class="buzz"><h2>🔥 Ça buzz</h2>{lead}</section>' if lead else ""
+
+
+def buzz_lead(a):
+    vz = visuel(a).replace('<span class="vz-k">🔥 Ça buzz</span>', "")
+    return (f'<style>{VZ_CSS}</style>' if vz else "") + (f'<a class="bz-l" href="articles/{a["slug"]}.html">{vz}<strong>{e(a["title"])}</strong>'
+                                                         f'<em>Lire l\'article →</em></a>')
+
 
 def accroche(t, n=95):
     """Une seule phrase courte pour l'accueil : la question du chapô si elle existe, sinon le début."""
@@ -1241,30 +1251,26 @@ VZ_CSS = (".vz{position:relative;overflow:hidden;aspect-ratio:16/10;background:#
           ".vz-n i{font:800 clamp(26px,7vw,40px)/1 'Barlow Condensed','Inter Tight',Inter,sans-serif;text-transform:uppercase;letter-spacing:.02em;margin-top:8px}")
 
 
-def portrait_block():
-    """Encadré « Portrait de la semaine » en haut de l'accueil : dernier article maison de moins de 14 jours."""
+def une_maison():
+    """Dernier article maison de moins de 14 jours, à mettre en avant sur l'accueil."""
     arts = sorted((a for a in articles_load() if not a.get("hors_une")), key=lambda a: a["date"], reverse=True)
-    if not arts:
-        return ""
-    a = arts[0]
     try:
-        if dt.datetime.fromisoformat(a["date"]) < NOW - dt.timedelta(days=14):
-            return ""
+        return arts[0] if arts and dt.datetime.fromisoformat(arts[0]["date"]) >= NOW - dt.timedelta(days=14) else None
     except Exception:
+        return None
+
+
+def portrait_block():
+    """Encadré « Portrait de la semaine » en haut de l'accueil. Les articles « Ça buzz » vont dans le bloc du même nom."""
+    a = une_maison()
+    if not a or est_buzz(a):
         return ""
     u = f"articles/{a['slug']}.html"
     img = a.get("img")
     lab = "Portrait de la semaine" if a.get("kicker", "").lower().startswith("portrait") else "À la une · XibaarFoot"
     pic = (f'<picture><source srcset="articles/{img}.webp" type="image/webp"><img src="articles/{img}.jpg" alt="{e(a.get("img_alt", a["title"]))}" loading="lazy"></picture>'
-           if img and not a.get("card_noimg") and not est_buzz(a) else "")
+           if img and not a.get("card_noimg") else "")
     st = " · ".join(f"{v} {k}" for v, k in a.get("stats", [])[:2])
-    vz = visuel(a)
-    if vz:
-        return (f'<style>{VZ_CSS}.ptr-v{{grid-template-columns:1.25fr 1fr}}.ptr-v .ptr-t{{justify-content:center}}@media(max-width:640px){{.ptr-v{{grid-template-columns:1fr}}}}</style>'
-                f'<a class="ptr ptr-v" href="{u}">{vz}<div class="ptr-t"><b>{e(a["title"])}</b><span class="ptr-go">En savoir plus →</span></div></a>')
-    if est_buzz(a):                                       # pas d'illustration : titre seul, pleine largeur
-        return (f'<a class="ptr" style="grid-template-columns:1fr" href="{u}"><div class="ptr-t"><span class="ptr-k">🔥 Ça buzz</span><b>{e(a["title"])}</b>'
-                f'<span class="ptr-go">En savoir plus →</span></div></a>')
     wide = " ptr-w" if pic and img_wide(img) else ""       # visuel paysage (texte dans l'image) : affiché en entier, jamais recadré
     return (f'<a class="ptr{wide}" href="{u}">{pic}<div class="ptr-t"><span class="ptr-k">⭐ {lab}</span><b>{e(a["title"])}</b>'
             f'<span class="ptr-c">{e(accroche(a.get("chapo", "")))}</span>{f"<span class=ptr-s>{e(st)}</span>" if st else ""}<span class="ptr-go">En savoir plus →</span></div></a>')
@@ -1524,13 +1530,6 @@ def render(store, sc=None, ldw=(None, None)):
 
     page = open(os.path.join(ROBOT, "template.html"), encoding="utf-8").read()
     une, nsrc = headline(store)
-    unes = {"UNE_M": "", "UNE_D": ""}
-    if une:
-        card = (f'<a href="{e(une["url"])}" target="_blank" rel="noopener">'
-                f'<span class="top"><span class="kick"><i></i>À la une</span><span class="n">{nsrc} médias en parlent</span></span>'
-                f'<span class="t">{e(une["title"])}</span>'
-                f'<span class="by">{e(une["src"])} · {e(dt.datetime.fromisoformat(une["date"]).strftime("%H:%M"))}</span></a>')
-        unes = {"UNE_M": f'<div class="une une-m">{card}</div>', "UNE_D": f'<div class="box une une-d">{card}</div>'}
     eu, loc = ldw
     cards = (lion_card(eu, "eu") if eu else "") + (lion_card(loc, "loc") if loc else "")
     lds = {"LDS_M": "", "LDS_D": ""}
@@ -1564,7 +1563,7 @@ def render(store, sc=None, ldw=(None, None)):
     sdir = os.path.join(ROOT, "static")
     banners = sorted(f[:-5] for f in os.listdir(sdir) if re.fullmatch(r"banner(-\d+)?\.webp", f)
                      and os.path.exists(os.path.join(sdir, f[:-5] + "-m.webp")))
-    rep = {**unes, **lds, "PORTRAIT": portrait_block(), "BUZZ": buzz_block(store, une), "BANNERS": json.dumps(banners or ["banner"]), "SITE": SITE, "JSONLD": js(ld), "CATS": cats, "SCORES": scores, "LIONS": lions, "FEED": feed,
+    rep = {**lds, "PORTRAIT": portrait_block(), "BUZZ": buzz_block(store, une, nsrc), "BANNERS": json.dumps(banners or ["banner"]), "SITE": SITE, "JSONLD": js(ld), "CATS": cats, "SCORES": scores, "LIONS": lions, "FEED": feed,
            "COUNT": e(f"{len(news)} articles · {upd}"), "AFFICHE": affiche, "CDAYS": cdays, "TABLE": table,
            "TABLE_TITLE": e(table_title), "SOURCES": e(", ".join(srcs)), "DATA": js(data),
            "HIDE_SCORES": "" if scores else "hidden", "HIDE_AFFICHE": "" if affiche else "hidden", "SPONSOR": sponsor_html()}
