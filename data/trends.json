@@ -4,8 +4,8 @@
 "label": "Mendy",
 "sources": 9,
 "count": 11,
-"recent": 1,
-"score": 25.3,
+"recent": 0,
+"score": 24.3,
 "titles": [
 "Formose Mendy, défenseur du FC Lorient, est prêté à Angers jusqu'à la fin de saison",
 "Angers confirme le prêt de Formose Mendy, défenseur sénégalais de 1,91 m",
@@ -19,28 +19,6 @@
 "https://www.footmercato.net/a605656462642811423-angers-annonce-larrivee-de-formose-mendy",
 "https://africatopsports.com/football-europe/mercato-formose-mendy-quitte-lorient-et-rejoint-angers-en-pret/",
 "https://wiwsport.com/2026/12/28/mercato-angers-confirme-larrivee-en-pret-de-formose-mendy-en-provenance-de-lorient/"
-]
-},
-{
-"key": "lorient",
-"label": "Lorient",
-"sources": 5,
-"count": 6,
-"recent": 1,
-"score": 14.8,
-"titles": [
-"Formose Mendy, défenseur du FC Lorient, est prêté à Angers jusqu'à la fin de saison",
-"Mercato : Formose Mendy quitte Lorient et rejoint Angers en prêt",
-"Mercato : Angers confirme l’arrivée en prêt de Formose Mendy en provenance de Lorient",
-"Mercato Ligue 1. Formose Mendy, défenseur du FC Lorient, débarque à Angers Sco en prêt jusqu’à la fin de la saison",
-"Mercato : Formose Mendy, zéro minute à Lorient, un prêt à Angers pour relancer sa saison ?"
-],
-"urls": [
-"https://www.lequipe.fr/Football/Actualites/Formose-mendy-defenseur-du-fc-lorient-est-prete-a-angers-jusqu-a-la-fin-de-saison/1753613#at_medium=RSS_feeds",
-"https://africatopsports.com/football-europe/mercato-formose-mendy-quitte-lorient-et-rejoint-angers-en-pret/",
-"https://wiwsport.com/2026/12/28/mercato-angers-confirme-larrivee-en-pret-de-formose-mendy-en-provenance-de-lorient/",
-"https://www.ouest-france.fr/sport/football/angers-sco/mercato-ligue-1-formose-mendy-defenseur-du-fc-lorient-debarque-a-angers-sco-en-pret-jusqua-la-fin-de-la-saison-7ac29a46-02f0-11f2-8655-5e6c9321deed?utm_source=fluxpublicactu&utm_medium=fluxrss&utm_campaign=banquedecontenu",
-"https://sunusport.com/formose-mendy-angers-pret-lorient-mercato/"
 ]
 },
 {
@@ -66,18 +44,42 @@
 ]
 },
 {
+"key": "lorient",
+"label": "Lorient",
+"sources": 5,
+"count": 6,
+"recent": 0,
+"score": 13.8,
+"titles": [
+"Formose Mendy, défenseur du FC Lorient, est prêté à Angers jusqu'à la fin de saison",
+"Mercato : Formose Mendy quitte Lorient et rejoint Angers en prêt",
+"Mercato : Angers confirme l’arrivée en prêt de Formose Mendy en provenance de Lorient",
+"Mercato Ligue 1. Formose Mendy, défenseur du FC Lorient, débarque à Angers Sco en prêt jusqu’à la fin de la saison",
+"Mercato : Formose Mendy, zéro minute à Lorient, un prêt à Angers pour relancer sa saison ?"
+],
+"urls": [
+"https://www.lequipe.fr/Football/Actualites/Formose-mendy-defenseur-du-fc-lorient-est-prete-a-angers-jusqu-a-la-fin-de-saison/1753613#at_medium=RSS_feeds",
+"https://africatopsports.com/football-europe/mercato-formose-mendy-quitte-lorient-et-rejoint-angers-en-pret/",
+"https://wiwsport.com/2026/12/28/mercato-angers-confirme-larrivee-en-pret-de-formose-mendy-en-provenance-de-lorient/",
+"https://www.ouest-france.fr/sport/football/angers-sco/mercato-ligue-1-formose-mendy-defenseur-du-fc-lorient-debarque-a-angers-sco-en-pret-jusqua-la-fin-de-la-saison-7ac29a46-02f0-11f2-8655-5e6c9321deed?utm_source=fluxpublicactu&utm_medium=fluxrss&utm_campaign=banquedecontenu",
+"https://sunusport.com/formose-mendy-angers-pret-lorient-mercato/"
+]
+},
+{
 "key": "brahim diaz",
 "label": "Brahim Diaz",
-"sources": 3,
-"count": 3,
-"recent": 1,
-"score": 10.1,
+"sources": 4,
+"count": 4,
+"recent": 2,
+"score": 13.6,
 "titles": [
+"Mamadou Sarr revient sur le penalty manqué de Brahim Diaz en finale de la CAN : « Il lui a fait une passe »",
 "\"Dans ma tête ils se sont mis d'accord\": l'étonnante théorie d'un joueur sénégalais après la panenka ratée de Brahim Diaz en finale de la CAN 2025",
 "Finale CAN 2025 : “Dans ma tête ils se sont mis d’accord”, Mamadou Sarr revient sur le penalty de Brahim Diaz face à Mendy",
 "Mamadou Sarr revient sur le penalty manqué de Brahim Diaz en finale de la CAN 2025 : « J’étais choqué, je me suis dit ce n’est pas possible qu’il (Brahim) fasse ça … »"
 ],
 "urls": [
+"https://www.lequipe.fr/Football/Actualites/Mamadou-sarr-revient-sur-le-penalty-manque-de-brahim-diaz-en-finale-de-la-can-il-lui-a-fait-une-passe/1753637#at_medium=RSS_feeds",
 "https://rmcsport.bfmtv.com/football/coupe-d-afrique-des-nations/dans-ma-tete-ils-se-sont-mis-d-accord-l-etonnante-theorie-d-un-joueur-senegalais-apres-la-panenka-ratee-de-brahim-diaz-en-finale-de-la-can-2025_AV-202612280518.html",
 "https://www.afrik-foot.com/finale-can-2025-dans-ma-tete-ils-se-sont-mis-daccord-mamadou-sarr-revient-sur-le-penalty-de-brahim-diaz-face-a-mendy",
 "https://wiwsport.com/2026/12/28/mamadou-sarr-revient-sur-le-penalty-manque-de-brahim-diaz-en-finale-de-la-can-2025-jetais-choque-je-me-suis-dit-ce-nest-pas-possible-quil-brahim-fasse-ca/"
