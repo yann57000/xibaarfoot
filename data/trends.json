@@ -2,10 +2,10 @@
 {
 "key": "mendy",
 "label": "Mendy",
-"sources": 9,
-"count": 10,
+"sources": 8,
+"count": 9,
 "recent": 0,
-"score": 23.8,
+"score": 21.3,
 "titles": [
 "Mamadou Sarr dit avoir cru à un accord entre Brahim Diaz et Édouard Mendy",
 "Formose Mendy, défenseur du FC Lorient, est prêté à Angers jusqu'à la fin de saison",
@@ -22,12 +22,12 @@
 ]
 },
 {
-"key": "formose",
-"label": "Formose",
-"sources": 8,
-"count": 8,
+"key": "angers",
+"label": "Angers",
+"sources": 7,
+"count": 7,
 "recent": 0,
-"score": 20.8,
+"score": 18.3,
 "titles": [
 "Formose Mendy, défenseur du FC Lorient, est prêté à Angers jusqu'à la fin de saison",
 "Angers confirme le prêt de Formose Mendy, défenseur sénégalais de 1,91 m",
@@ -68,23 +68,21 @@
 {
 "key": "lorient",
 "label": "Lorient",
-"sources": 5,
-"count": 5,
+"sources": 4,
+"count": 4,
 "recent": 0,
-"score": 13.3,
+"score": 10.8,
 "titles": [
 "Formose Mendy, défenseur du FC Lorient, est prêté à Angers jusqu'à la fin de saison",
 "Mercato : Formose Mendy quitte Lorient et rejoint Angers en prêt",
 "Mercato : Angers confirme l’arrivée en prêt de Formose Mendy en provenance de Lorient",
-"Mercato Ligue 1. Formose Mendy, défenseur du FC Lorient, débarque à Angers Sco en prêt jusqu’à la fin de la saison",
-"Mercato : Formose Mendy, zéro minute à Lorient, un prêt à Angers pour relancer sa saison ?"
+"Mercato Ligue 1. Formose Mendy, défenseur du FC Lorient, débarque à Angers Sco en prêt jusqu’à la fin de la saison"
 ],
 "urls": [
 "https://www.lequipe.fr/Football/Actualites/Formose-mendy-defenseur-du-fc-lorient-est-prete-a-angers-jusqu-a-la-fin-de-saison/1753613#at_medium=RSS_feeds",
 "https://africatopsports.com/football-europe/mercato-formose-mendy-quitte-lorient-et-rejoint-angers-en-pret/",
 "https://wiwsport.com/2026/12/28/mercato-angers-confirme-larrivee-en-pret-de-formose-mendy-en-provenance-de-lorient/",
-"https://www.ouest-france.fr/sport/football/angers-sco/mercato-ligue-1-formose-mendy-defenseur-du-fc-lorient-debarque-a-angers-sco-en-pret-jusqua-la-fin-de-la-saison-7ac29a46-02f0-11f2-8655-5e6c9321deed?utm_source=fluxpublicactu&utm_medium=fluxrss&utm_campaign=banquedecontenu",
-"https://sunusport.com/formose-mendy-angers-pret-lorient-mercato/"
+"https://www.ouest-france.fr/sport/football/angers-sco/mercato-ligue-1-formose-mendy-defenseur-du-fc-lorient-debarque-a-angers-sco-en-pret-jusqua-la-fin-de-la-saison-7ac29a46-02f0-11f2-8655-5e6c9321deed?utm_source=fluxpublicactu&utm_medium=fluxrss&utm_campaign=banquedecontenu"
 ]
 }
 ]
