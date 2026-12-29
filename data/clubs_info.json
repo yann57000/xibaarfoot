@@ -1,5 +1,5 @@
 {
-"t": "2026-12-22T21:31:34+00:00",
+"t": "2026-12-29T21:40:58+00:00",
 "wd": [
 {
 "label": "Association sportive et culturelle Jaraaf",
@@ -143,7 +143,8 @@
 "inc": "1993-01-01T00:00:00Z",
 "stadLabel": "Stade Amadou-Barry",
 "cityLabel": "Guédiawaye",
-"art": "https://fr.wikipedia.org/wiki/Gu%C3%A9diawaye_Football_Club"
+"art": "https://fr.wikipedia.org/wiki/Gu%C3%A9diawaye_Football_Club",
+"site": "https://guediawayefc.sn/"
 },
 {
 "label": "Stade de Mbour",
@@ -425,12 +426,26 @@
 "desc": "L'association sportive et culturelle Jaraaf possède une section football au Sénégal. Il est basé à Dakar.",
 "wiki": "https://fr.wikipedia.org/wiki/Association_sportive_et_culturelle_Jaraaf_(football)"
 },
+"AS Pikine": {
+"year": "1970",
+"stade": "stade Alassane Djigo",
+"ville": "Pikine",
+"desc": "L'Association Sportive de Pikine est un club sénégalais de football basé à Pikine.",
+"wiki": "https://fr.wikipedia.org/wiki/Association_sportive_de_Pikine"
+},
 "Génération Foot": {
 "year": "2000",
 "ville": "Dakar",
 "site": "https://asgenerationfoot.com/",
 "desc": "L'Association sportive Génération Foot, abrégé en AS Génération Foot ou simplement Génération Foot est un club de football sénégalais fondé en 2000 par Mady Touré et situé à Déni Birame Ndao basé dans la ville de Rufisque.",
 "wiki": "https://fr.wikipedia.org/wiki/Association_sportive_G%C3%A9n%C3%A9ration_Foot"
+},
+"Diambars": {
+"year": "2003",
+"ville": "Saly Portudal",
+"site": "http://www.diambars.org/bienvenue",
+"desc": "Le Diambars Football Club, souvent appelé Diambars FC, est un club de football sénégalais basé à l'Institut Diambars, à Saly, sur la Petite-Côte. Le club est issu d'un projet de formation associant football, éducation scolaire et accompagnement social.",
+"wiki": "https://fr.wikipedia.org/wiki/Diambars_Football_Club"
 },
 "US Gorée": {
 "year": "1933",
@@ -440,30 +455,17 @@
 "desc": "L’Union sportive de Gorée, plus couramment appelée US Gorée, est un club de football sénégalais basé à Gorée, dans la région de Dakar. Il constitue la section football de l’Union sportive de Gorée, club omnisports représentant l'île de Gorée.",
 "wiki": "https://fr.wikipedia.org/wiki/Union_sportive_de_Gor%C3%A9e_(football)"
 },
-"Diambars": {
-"year": "2003",
-"ville": "Saly Portudal",
-"site": "http://www.diambars.org/bienvenue",
-"desc": "Le Diambars Football Club, souvent appelé Diambars FC, est un club de football sénégalais basé à l'Institut Diambars, à Saly, sur la Petite-Côte. Le club est issu d'un projet de formation associant football, éducation scolaire et accompagnement social.",
-"wiki": "https://fr.wikipedia.org/wiki/Diambars_Football_Club"
-},
 "AJEL Rufisque": {},
-"AS Pikine": {
-"year": "1970",
-"stade": "stade Alassane Djigo",
-"ville": "Pikine",
-"desc": "L'Association Sportive de Pikine est un club sénégalais de football basé à Pikine.",
-"wiki": "https://fr.wikipedia.org/wiki/Association_sportive_de_Pikine"
-},
-"HLM Dakar": {},
-"Wallydaan": {},
 "Guédiawaye FC": {
 "year": "1993",
 "stade": "Stade Amadou-Barry",
 "ville": "Guédiawaye",
+"site": "https://guediawayefc.sn/",
 "desc": "Le Guédiawaye Football Club ou GFC est un club sénégalais de football basé à Guédiawaye, une des villes de la banlieue dakaroise. Il évolue en Ligue 1.",
 "wiki": "https://fr.wikipedia.org/wiki/Gu%C3%A9diawaye_Football_Club"
 },
+"HLM Dakar": {},
+"Wallydaan": {},
 "Essamaye": {
 "year": "2016",
 "stade": "Stade Aline-Sitoé-Diatta",
@@ -487,6 +489,14 @@
 "desc": "Le Teungueth Football Club Rufisque, plus couramment abrégé en TFC Rufisque, est un club de football sénégalais fondé en 2010 et basé dans la ville de Rufisque.",
 "wiki": "https://fr.wikipedia.org/wiki/Teungueth_Football_Club"
 },
+"US Ouakam": {
+"year": "1951",
+"stade": "stade Demba Diop",
+"ville": "Dakar",
+"site": "http://www.usouakam.com",
+"desc": "L’Union sportive de Ouakam, couramment abrégé USO, est un club omnisports sénégalais basé à Ouakam, une commune d'arrondissement de la ville de Dakar.",
+"wiki": "https://fr.wikipedia.org/wiki/Union_sportive_de_Ouakam"
+},
 "Stade de Mbour": {
 "year": "1960",
 "stade": "Stade Caroline Faye",
@@ -501,14 +511,6 @@
 "site": "http://www.asclalinguere.com",
 "desc": "L’Association sportive et culturelle La Linguère, plus couramment appelée ASCE La Linguère ou La Linguère de Saint-Louis, est un club sénégalais de football basé à Saint-Louis. Il évolue en Ligue 1 sénégalaise.",
 "wiki": "https://fr.wikipedia.org/wiki/Association_sportive_et_culturelle_La_Lingu%C3%A8re_de_Saint-Louis"
-},
-"US Ouakam": {
-"year": "1951",
-"stade": "stade Demba Diop",
-"ville": "Dakar",
-"site": "http://www.usouakam.com",
-"desc": "L’Union sportive de Ouakam, couramment abrégé USO, est un club omnisports sénégalais basé à Ouakam, une commune d'arrondissement de la ville de Dakar.",
-"wiki": "https://fr.wikipedia.org/wiki/Union_sportive_de_Ouakam"
 },
 "Casa Sports": {
 "year": "1960",
@@ -545,13 +547,6 @@
 "desc": "Association sportive et culturelle Sonacos, anciennement Association sportive et culturelle Suneor est un club omnisports sénégalais basé à Diourbel.",
 "wiki": "https://fr.wikipedia.org/wiki/Association_sportive_et_culturelle_Sonacos"
 },
-"AS Douanes": {
-"year": "1980",
-"stade": "stade Demba Diop",
-"ville": "Dakar",
-"desc": "L'Association sportive des Douanes est un club omnisports sénégalais basé à Dakar dans la commune de Dakar-Plateau.",
-"wiki": "https://fr.wikipedia.org/wiki/Association_sportive_des_Douanes_(Dakar)"
-},
 "Amitié Fc": {
 "year": "1977",
 "stade": "stade Maniang-Soumaré",
@@ -559,6 +554,14 @@
 "desc": "Amitié Football Club est un club de football sénégalais basé à Thiès qui évolue en Ligue 2. Il a été créé en 1977.",
 "wiki": "https://fr.wikipedia.org/wiki/Amiti%C3%A9_Football_Club"
 },
+"AS Douanes": {
+"year": "1980",
+"stade": "stade Demba Diop",
+"ville": "Dakar",
+"desc": "L'Association sportive des Douanes est un club omnisports sénégalais basé à Dakar dans la commune de Dakar-Plateau.",
+"wiki": "https://fr.wikipedia.org/wiki/Association_sportive_des_Douanes_(Dakar)"
+},
+"Dakar FC": {},
 "ASC Saloum": {
 "year": "1996",
 "stade": "stade Lamine-Guèye",
@@ -573,10 +576,9 @@
 "desc": "L'Association sportive Cambérène est un club de football sénégalais de football basé à Cambérène.",
 "wiki": "https://fr.wikipedia.org/wiki/Association_sportive_Camb%C3%A9r%C3%A8ne"
 },
-"Dakar FC": {},
 "ASFA": {},
-"Teranga SC": {},
 "DUC": {},
+"Teranga SC": {},
 "NGB": {
 "year": "1981",
 "stade": "stade Demba Diop",
