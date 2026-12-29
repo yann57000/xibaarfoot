@@ -1,11 +1,10 @@
 {
- "run": "2026-12-29T14:51:13+00:00",
+ "run": "2026-12-29T15:01:20+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
-   "ok": true,
-   "items": 20,
-   "new": 0
+   "ok": false,
+   "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
    "source": "DSPORTS",
