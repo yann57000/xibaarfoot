@@ -2,6 +2,115 @@
  "_aide": "Articles rédigés par XibaarFoot. Chaque article devient une page articles/<slug>.html, apparaît en tête du fil (rubrique cat) et entre dans le sitemap. Images dans static/articles/ (.jpg + .webp, même nom). Corps : liste de blocs [\"p\", texte], [\"h2\", titre], [\"ul\", [éléments]], [\"img\", nom, légende]. **gras** autorisé. seo_title : titre affiché dans Google (facultatif, sinon title).",
  "articles": [
   {
+   "slug": "sadio-mane-77e-guardian-top-100-2026",
+   "date": "2026-12-29T12:26:58+00:00",
+   "cat": "Lions",
+   "kicker": "Ça buzz · Lions",
+   "title": "Champion d'Afrique, sauveur de la finale… et seulement 77e : le Guardian a-t-il snobé Sadio Mané ?",
+   "seo_title": "Sadio Mané 77e du classement des 100 meilleurs joueurs 2026 du Guardian : seul Sénégalais, Hakimi 15e",
+   "chapo": "Le Guardian a dévoilé ses 100 meilleurs joueurs de l'année 2026 et Sadio Mané y figure à la 77e place, seul Sénégalais du classement. Une reconnaissance pour les uns, un affront pour ceux qui ont vu le capitaine des Lions porter le Sénégal jusqu'au sommet de l'Afrique.",
+   "img": "sadio-mane-77e-guardian-top-100-2026",
+   "img_alt": "Visuel XibaarFoot : Sadio Mané 77e du top 100 du Guardian 2026",
+   "img_cap": "Sadio Mané, capitaine des Lions et joueur d'Al-Nassr, est le seul Sénégalais du top 100 2026 du Guardian.",
+   "credit": "XibaarFoot",
+   "players": [
+    "Sadio Mané",
+    "Pape Gueye",
+    "Édouard Mendy",
+    "Achraf Hakimi"
+   ],
+   "body": [
+    [
+     "p",
+     "Faut-il sabrer le champagne ou s'étrangler devant son écran ? Le quotidien britannique **The Guardian** a publié son traditionnel classement des 100 meilleurs footballeurs de l'année, et le Sénégal n'y place qu'un seul nom : **Sadio Mané, 77e**. Un retour dans cette liste, qu'il n'avait plus fréquentée depuis 2022 selon Africa Soccer. Mais à la lecture du classement, beaucoup de supporters des Lions se frottent les yeux. Car 2026 n'a pas été une année comme les autres pour le natif de Bambali."
+    ],
+    [
+     "h2",
+     "Le classement en bref"
+    ],
+    [
+     "p",
+     "En tête, pas de surprise majeure : **Harry Kane** (Bayern Munich) devance **Lamine Yamal**, **Kylian Mbappé**, **Erling Haaland** et **Michael Olise**. Côté africain, neuf joueurs sont retenus, d'après le décompte d'Africa Soccer :"
+    ],
+    [
+     "ul",
+     [
+      "**Achraf Hakimi** (Maroc, PSG) : 15e, meilleur Africain",
+      "**Yan Diomande** (Côte d'Ivoire) : 44e",
+      "**Ayyoub Bouaddi** (Maroc) : 59e",
+      "**Mohamed Salah** (Égypte) : 64e",
+      "**Victor Osimhen** (Nigeria, Galatasaray) : 67e",
+      "**Ismael Saibari** (Maroc, PSV) : 75e",
+      "**Sadio Mané** (Sénégal, Al-Nassr) : 77e",
+      "**Antoine Semenyo** (Ghana, Manchester City) : 78e",
+      "**Vozinha** (Cap-Vert) : 82e"
+     ]
+    ],
+    [
+     "p",
+     "Trois Marocains dans le lot, un seul Sénégalais. Et le capitaine qui a battu le Maroc en finale de la CAN se retrouve **62 places derrière Hakimi**. Vous avez dit bizarre ?"
+    ],
+    [
+     "h2",
+     "Une année 2026 de patron"
+    ],
+    [
+     "p",
+     "Rembobinons. Le **18 janvier 2026**, à Rabat, le Sénégal remporte la CAN face au pays hôte au terme d'une finale complètement folle. Un penalty marocain repoussé par **Édouard Mendy**, un but de **Pape Gueye** en prolongation… et surtout un match interrompu de longues minutes, après lequel une partie des Lions avaient quitté la pelouse. D'après les récits rapportés par Ahram Online, c'est Mané, conseillé par Claude Le Roy, qui a convaincu ses coéquipiers de revenir finir la rencontre. Il est ensuite élu **meilleur joueur de la compétition**, pour la deuxième fois après 2021."
+    ],
+    [
+     "p",
+     "La suite de l'année n'a pas été un long fleuve tranquille pour ce titre : la CAF l'a retiré au Sénégal en mars pour l'attribuer au Maroc, avant que le **Tribunal arbitral du sport** ne le rende aux Lions en novembre, selon Goal. Mais sur le terrain, la photo est restée la même : Mané, brassard au bras, trophée dans les mains."
+    ],
+    [
+     "p",
+     "En club, le compte est bon aussi. Toujours selon Goal, Mané a été sacré **champion d'Arabie saoudite 2025-26** avec Al-Nassr (10 buts et 6 passes décisives en 25 matches de championnat), puis désigné **meilleur joueur de la Supercoupe saoudienne** disputée au Koweït en décembre, où il a marqué en demi-finale puis en finale (3-1 contre Al-Ahli). Ajoutez une place dans le **top 30 du Ballon d'Or** (29e ex aequo avec William Saliba, selon Le Soleil), le **Prix d'Excellence du président de la CAF** reçu à Lagos, et le titre de **personnalité de l'année 2026** décerné par Xalima et Kirinapost, relayé par Senego. Difficile de faire plus complet à 34 ans."
+    ],
+    [
+     "h2",
+     "Pourquoi si bas ?"
+    ],
+    [
+     "p",
+     "Soyons honnêtes : ce genre de classement récompense d'abord le niveau de jeu sur toute l'année, dans les championnats les plus scrutés. Hakimi a enchaîné les grands rendez-vous européens avec le PSG, quand Mané évolue en Saudi Pro League, beaucoup moins regardée par les jurés européens. L'âge joue aussi : les votants misent volontiers sur les profils en pleine ascension, comme Diomande ou Bouaddi. Mais peut-on vraiment mesurer une saison sans peser ce qu'elle a fait gagner ?"
+    ],
+    [
+     "h2",
+     "Notre avis"
+    ],
+    [
+     "p",
+     "**Notre avis : 77e, c'est trop sévère.** Personne ne demande de placer Mané devant Kane ou Yamal. Mais un classement qui met le vaincu de la finale continentale 62 rangs devant le vainqueur, élu meilleur joueur du tournoi, oublie quelque chose d'essentiel : le football se joue aussi pour des trophées et dans des moments qui comptent. Ce qu'a fait Mané à Rabat, aucune statistique ne le mesure. Cela dit, saluons l'essentiel : à 34 ans, loin des projecteurs européens, il est de retour dans ce top 100 et reste la locomotive du football sénégalais. Le vrai signal d'alarme est ailleurs : où sont les autres Lions ?"
+    ],
+    [
+     "h2",
+     "À vous de juger"
+    ],
+    [
+     "p",
+     "Sadio Mané méritait-il une place bien plus haute dans ce classement, ou le Guardian a-t-il raison de privilégier le niveau en club ? Et quel autre Sénégalais aurait dû y figurer selon vous ? Dites-nous tout en commentaire !"
+    ],
+    [
+     "h2",
+     "Sources"
+    ],
+    [
+     "ul",
+     [
+      "Wiwsport : The Guardian, Sadio Mané seul Sénégalais parmi les 100 meilleurs joueurs de l'année",
+      "Senego : Sadio Mané, seul Sénégalais du top 100 du Guardian en 2026, à la 77e place",
+      "Senego : Sadio Mané désigné personnalité de l'année 2026 par Xalima et Kirinapost",
+      "Xalima : Sadio Mané, le jour où un homme a préservé l'honneur du football africain",
+      "Africa Soccer : Hakimi leads nine African stars in The Guardian's top 100 players of 2026",
+      "Goal (via LiveScore) : From Morocco to Kuwait, Sadio Mané a predatory Lion who knew nothing but the summit in 2026",
+      "Ahram Online : Mane called his team back for Senegal's win over Morocco in chaotic Africa Cup final",
+      "Le Soleil (via AllAfrica) : Ballon d'Or 2026, Sadio Mané et William Saliba ex aequo à la 29e place",
+      "AllAfrica : CAF Awards 2026, Sadio Mané honoré par le Prix de l'Excellence du président de la CAF"
+     ]
+    ]
+   ]
+  },
+  {
    "slug": "ansou-diadhiou-mbour-casa-sports-retour-ziguinchor",
    "date": "2026-12-28T19:27:10+00:00",
    "cat": "Ligue 1 & foot local",
