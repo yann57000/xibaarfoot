@@ -1,5 +1,5 @@
 {
- "run": "2026-12-29T04:51:01+00:00",
+ "run": "2026-12-29T05:01:10+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -93,8 +93,9 @@
   },
   {
    "source": "LE QUOTIDIEN",
-   "ok": false,
-   "error": "HTTPError: HTTP Error 403: Forbidden"
+   "ok": true,
+   "items": 10,
+   "new": 0
   },
   {
    "source": "EMEDIA",
@@ -218,8 +219,9 @@
   },
   {
    "source": "OUEST-FRANCE",
-   "ok": false,
-   "error": "HTTPError: HTTP Error 403: Forbidden"
+   "ok": true,
+   "items": 10,
+   "new": 0
   },
   {
    "source": "LIVEFOOT",
