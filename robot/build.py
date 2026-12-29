@@ -1177,9 +1177,9 @@ figure{{margin:22px 0}}figure img{{display:block;width:100%;border-radius:14px}}
 </head><body><header><a href="../">Xibaar<span>Foot</span></a></header><main>
 <div class="k">{e(a.get('kicker', 'Article'))}</div><h1>{e(a['title'])}</h1>
 <p class="ch">{e(a.get('chapo', ''))}</p><div class="meta">Par la rédaction XibaarFoot · {fr_date(d)}</div>
-{f'<style>{VZ_CSS}.vz{{border-radius:18px;margin:14px 0}}</style>' + visuel(a, "../") if visuel(a) else f'<figure class="hero" style="margin:0{"" if st else ";border-radius:18px"}">{_pic(img, a.get("img_alt", a["title"]))}</figure>' if img else ''}
-{f'<div class="st">{st}</div>' if st else ''}
-{f'<p class="cap">{e(a.get("img_cap", ""))}{" · Photo : " + e(a["credit"]) if a.get("credit") else ""}</p>' if img and not visuel(a) else ''}
+{f'<style>{VZ_CSS}.vz{{border-radius:18px;margin:14px 0}}</style>' + visuel(a, "../") if visuel(a) else f'<figure class="hero" style="margin:0{"" if st else ";border-radius:18px"}">{_pic(img, a.get("img_alt", a["title"]))}</figure>' if img and not est_buzz(a) else ''}
+{f'<div class="st"{' style="border-radius:18px"' if est_buzz(a) and not visuel(a) else ""}>{st}</div>' if st else ''}
+{f'<p class="cap">{e(a.get("img_cap", ""))}{" · Photo : " + e(a["credit"]) if a.get("credit") else ""}</p>' if img and not est_buzz(a) else ''}
 {f'<p><a class="pl" href="../joueurs/{psl}.html">Voir sa fiche joueur (stats, buts, parcours) →</a></p>' if psl and psl in players else ''}
 {''.join(body)}
 <div class="sh"><a class="wa" href="https://wa.me/?text={urllib.parse.quote(a['title'] + ' ' + url)}" target="_blank" rel="noopener">Partager sur WhatsApp</a><a href="https://www.facebook.com/sharer/sharer.php?u={urllib.parse.quote(url)}" target="_blank" rel="noopener">Partager sur Facebook</a></div>
@@ -1212,10 +1212,14 @@ def accroche(t, n=95):
     return (t[:n].rsplit(" ", 1)[0].rstrip(" ,;:") + "…") if len(t or "") > n else (t or "")
 
 
+def est_buzz(a):
+    return norm(a.get("kicker", "")).strip().startswith("ca buzz")
+
+
 def visuel(a, up=""):
     """Affiche illustrée d'un article « buzz » : une scène de stade + le chiffre clé en grand (jamais un pavé de texte).
     Si une illustration du joueur existe (static/lion-<nom>.webp), c'est elle qui est affichée."""
-    if not norm(a.get("kicker", "")).strip().startswith("ca buzz"):
+    if not est_buzz(a):
         return ""
     t = norm(a["title"] + " " + a.get("chapo", ""))
     pic = next((f"lion-{pslug(p)}" for p in a.get("players", [])[:1] if os.path.exists(os.path.join(ROOT, "static", f"lion-{pslug(p)}.webp"))), "")
@@ -1223,6 +1227,8 @@ def visuel(a, up=""):
         sc = next((k for k, w in (("coach", r"\bcoach|entraineur|limoge|selectionneur|banc"), ("but", r"\bbuts?\b|buteur|double|triple|marque"), ("mercato", r"mercato|transfert|offre|signe|\bpret\b|recrue|millions"),
                                  ("joie", r"victoire|qualif|sacre|titre|champion|trophee|bat\b|renverse")) if re.search(w, norm(a["title"]))), None)
         pic = "scenes/" + (sc or ("but" if re.search(r"\bbuts?\b|buteur", t) else "match"))
+        if not os.path.exists(os.path.join(ROOT, "static", pic + ".webp")):   # scène retirée : carte sans image
+            return ""
     m = re.search(r"(\d+)\s+(buts?|passes|matchs|titres|victoires|points)\b", a["title"] + " " + a.get("chapo", ""), re.I) or re.search(r"(\d+(?:[.,]\d+)?)\s*(M€|M\s?€|millions?|milliards?)", a["title"])
     big = f'<span class="vz-n"><b>{e(m.group(1))}</b><i>{e(m.group(2))}</i></span>' if m else ""
     return (f'<div class="vz{" vz-p" if pic.startswith("lion-") else ""}"><picture><source srcset="{up}{pic}.webp?v=2" type="image/webp"><img src="{up}{pic}.jpg?v=2" alt="{e(a["title"])} (illustration)" width="1200" height="675"></picture>'
@@ -1250,12 +1256,15 @@ def portrait_block():
     img = a.get("img")
     lab = "Portrait de la semaine" if a.get("kicker", "").lower().startswith("portrait") else "À la une · XibaarFoot"
     pic = (f'<picture><source srcset="articles/{img}.webp" type="image/webp"><img src="articles/{img}.jpg" alt="{e(a.get("img_alt", a["title"]))}" loading="lazy"></picture>'
-           if img and not a.get("card_noimg") else "")
+           if img and not a.get("card_noimg") and not est_buzz(a) else "")
     st = " · ".join(f"{v} {k}" for v, k in a.get("stats", [])[:2])
     vz = visuel(a)
     if vz:
         return (f'<style>{VZ_CSS}.ptr-v{{grid-template-columns:1.25fr 1fr}}.ptr-v .ptr-t{{justify-content:center}}@media(max-width:640px){{.ptr-v{{grid-template-columns:1fr}}}}</style>'
                 f'<a class="ptr ptr-v" href="{u}">{vz}<div class="ptr-t"><b>{e(a["title"])}</b><span class="ptr-go">En savoir plus →</span></div></a>')
+    if est_buzz(a):                                       # pas d'illustration : titre seul, pleine largeur
+        return (f'<a class="ptr" style="grid-template-columns:1fr" href="{u}"><div class="ptr-t"><span class="ptr-k">🔥 Ça buzz</span><b>{e(a["title"])}</b>'
+                f'<span class="ptr-go">En savoir plus →</span></div></a>')
     wide = " ptr-w" if pic and img_wide(img) else ""       # visuel paysage (texte dans l'image) : affiché en entier, jamais recadré
     return (f'<a class="ptr{wide}" href="{u}">{pic}<div class="ptr-t"><span class="ptr-k">⭐ {lab}</span><b>{e(a["title"])}</b>'
             f'<span class="ptr-c">{e(accroche(a.get("chapo", "")))}</span>{f"<span class=ptr-s>{e(st)}</span>" if st else ""}<span class="ptr-go">En savoir plus →</span></div></a>')
