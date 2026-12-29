@@ -1,5 +1,23 @@
 [
 {
+"key": "mendy",
+"label": "Mendy",
+"sources": 3,
+"count": 3,
+"recent": 1,
+"score": 9.3,
+"titles": [
+"Mercato : Formose Mendy officiellement prêté à Angers, le Lion lance son opération relance",
+"Mamadou Sarr dit avoir cru à un accord entre Brahim Diaz et Édouard Mendy",
+"Formose Mendy, défenseur du FC Lorient, est prêté à Angers jusqu'à la fin de saison"
+],
+"urls": [
+"https://sunusport.com/formose-mendy-angers-pret-officiel-lorient/",
+"https://senego.com/mamadou-sarr-dit-avoir-cru-a-un-accord-entre-brahim-diaz-et-edouard-mendy_2039810.html",
+"https://www.lequipe.fr/Football/Actualites/Formose-mendy-defenseur-du-fc-lorient-est-prete-a-angers-jusqu-a-la-fin-de-saison/1753613#at_medium=RSS_feeds"
+]
+},
+{
 "key": "brahim diaz",
 "label": "Brahim Diaz",
 "sources": 3,
