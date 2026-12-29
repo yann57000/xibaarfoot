@@ -22,8 +22,8 @@
 ]
 },
 {
-"key": "angers",
-"label": "Angers",
+"key": "formose",
+"label": "Formose",
 "sources": 8,
 "count": 10,
 "recent": 0,
@@ -66,28 +66,6 @@
 ]
 },
 {
-"key": "casa sports",
-"label": "Casa Sports",
-"sources": 5,
-"count": 5,
-"recent": 0,
-"score": 14.1,
-"titles": [
-"Casa Sports : Ansou Diadhiou, un retour aux sources qui se précise",
-"Casa Sports signe à Mbour sa première victoire de la saison à l’extérieur",
-"LIGUE 1, 11E JOURNEE : Le Casa Sports ouvre son compteur, le Jaraaf garde la main",
-"Ligue 1 - Le Jaraaf conforte son fauteuil, le Casa Sports signe sa première victoire de la saison",
-"Ligue 1 : après la défaite 0-1 face au Casa Sports, le Stade de Mbour se sépare de son staff technique"
-],
-"urls": [
-"https://13football.com/casa-sports-ansou-diadhiou-un-retour-aux-sources-qui-se-precise/?utm_source=rss&utm_medium=rss&utm_campaign=casa-sports-ansou-diadhiou-un-retour-aux-sources-qui-se-precise",
-"https://senego.com/casa-sports-signe-a-mbour-sa-premiere-victoire-de-la-saison-a-lexterieur_2039640.html",
-"https://www.enqueteplus.com/content/ligue-1-11e-journee-le-casa-sports-ouvre-son-compteur-le-jaraaf-garde-la-main",
-"https://fr.allafrica.com/stories/202612280253.html",
-"https://wiwsport.com/2026/12/28/ligue-1-apres-la-defaite-0-1-face-au-casa-sports-le-stade-de-mbour-se-separe-de-son-staff-technique/"
-]
-},
-{
 "key": "lorient",
 "label": "Lorient",
 "sources": 5,
@@ -110,23 +88,41 @@
 ]
 },
 {
-"key": "mbour",
-"label": "Mbour",
-"sources": 3,
+"key": "casa sports",
+"label": "Casa Sports",
+"sources": 4,
 "count": 4,
 "recent": 0,
-"score": 8.8,
+"score": 11.6,
 "titles": [
+"Casa Sports : Ansou Diadhiou, un retour aux sources qui se précise",
 "Casa Sports signe à Mbour sa première victoire de la saison à l’extérieur",
-"Stade de Mbour : le coach Ansoumana Diadhiou limogé",
-"Stade de Mbour : Ansou Diadhiou et son staff se séparent d’un commun accord",
-"Ligue 1 : après la défaite 0-1 face au Casa Sports, le Stade de Mbour se sépare de son staff technique"
+"LIGUE 1, 11E JOURNEE : Le Casa Sports ouvre son compteur, le Jaraaf garde la main",
+"Ligue 1 - Le Jaraaf conforte son fauteuil, le Casa Sports signe sa première victoire de la saison"
 ],
 "urls": [
+"https://13football.com/casa-sports-ansou-diadhiou-un-retour-aux-sources-qui-se-precise/?utm_source=rss&utm_medium=rss&utm_campaign=casa-sports-ansou-diadhiou-un-retour-aux-sources-qui-se-precise",
 "https://senego.com/casa-sports-signe-a-mbour-sa-premiere-victoire-de-la-saison-a-lexterieur_2039640.html",
+"https://www.enqueteplus.com/content/ligue-1-11e-journee-le-casa-sports-ouvre-son-compteur-le-jaraaf-garde-la-main",
+"https://fr.allafrica.com/stories/202612280253.html"
+]
+},
+{
+"key": "diadhiou",
+"label": "Diadhiou",
+"sources": 3,
+"count": 3,
+"recent": 0,
+"score": 8.3,
+"titles": [
+"Casa Sports : Ansou Diadhiou, un retour aux sources qui se précise",
+"Stade de Mbour : le coach Ansoumana Diadhiou limogé",
+"Stade de Mbour : Ansou Diadhiou et son staff se séparent d’un commun accord"
+],
+"urls": [
+"https://13football.com/casa-sports-ansou-diadhiou-un-retour-aux-sources-qui-se-precise/?utm_source=rss&utm_medium=rss&utm_campaign=casa-sports-ansou-diadhiou-un-retour-aux-sources-qui-se-precise",
 "https://www.sport221.com/Stade-de-Mbour-le-coach-Ansoumana-Diadhiou-limoge_a19561.html",
-"https://senego.com/stade-de-mbour-ansou-diadhiou-et-son-staff-se-separent-dun-commun-accord_2039575.html",
-"https://wiwsport.com/2026/12/28/ligue-1-apres-la-defaite-0-1-face-au-casa-sports-le-stade-de-mbour-se-separe-de-son-staff-technique/"
+"https://senego.com/stade-de-mbour-ansou-diadhiou-et-son-staff-se-separent-dun-commun-accord_2039575.html"
 ]
 }
 ]
