@@ -1,5 +1,23 @@
 [
 {
+"key": "sadio mane",
+"label": "Sadio Mané",
+"sources": 3,
+"count": 3,
+"recent": 1,
+"score": 10.1,
+"titles": [
+"Sadio Mané seul Sénégalais du top 100 mondial 2026 du Guardian",
+"Sadio Mané, seul Sénégalais du top 100 du Guardian en 2026, à la 77e place",
+"The Guardian : Sadio Mané, seul Sénégalais parmi les 100 meilleurs joueurs de l’année"
+],
+"urls": [
+"https://sunusport.com/sadio-mane-guardian-top-100-2026-77e/",
+"https://senego.com/sadio-mane-seul-senegalais-du-top-100-du-guardian-en-2026-a-la-77e-place_2039954.html",
+"https://wiwsport.com/2026/12/29/the-guardian-sadio-mane-seul-senegalais-parmi-les-100-meilleurs-joueurs-de-lannee/"
+]
+},
+{
 "key": "mamadou sarr",
 "label": "Mamadou Sarr",
 "sources": 3,
