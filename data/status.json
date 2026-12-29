@@ -1,5 +1,5 @@
 {
- "run": "2026-12-29T04:28:31+00:00",
+ "run": "2026-12-29T04:31:30+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -117,13 +117,15 @@
   },
   {
    "source": "REWMI",
-   "ok": false,
-   "error": "URLError: <urlopen error timed out>"
+   "ok": true,
+   "items": 10,
+   "new": 0
   },
   {
    "source": "DAKARMATIN",
-   "ok": false,
-   "error": "URLError: <urlopen error timed out>"
+   "ok": true,
+   "items": 10,
+   "new": 0
   },
   {
    "source": "NDARINFO",
