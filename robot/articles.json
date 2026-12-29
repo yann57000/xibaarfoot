@@ -2,6 +2,108 @@
  "_aide": "Articles rédigés par XibaarFoot. Chaque article devient une page articles/<slug>.html, apparaît en tête du fil (rubrique cat) et entre dans le sitemap. Images dans static/articles/ (.jpg + .webp, même nom). Corps : liste de blocs [\"p\", texte], [\"h2\", titre], [\"ul\", [éléments]], [\"img\", nom, légende]. **gras** autorisé. seo_title : titre affiché dans Google (facultatif, sinon title).",
  "articles": [
   {
+   "slug": "mamadou-sarr-vieira-autre-chose-que-pape-thiaw-can-2027",
+   "date": "2026-12-29T19:27:11+00:00",
+   "cat": "Lions",
+   "kicker": "Ça buzz · Lions",
+   "title": "« Autre chose » que Pape Thiaw : Mamadou Sarr entrouvre la porte du vestiaire de Vieira… et vise la 3e étoile",
+   "seo_title": "Mamadou Sarr sur Patrick Vieira et Pape Thiaw : « autre chose » sur le terrain, CAN 2027 et 3e étoile pour le Sénégal",
+   "chapo": "Invité de l'émission Origins sur Canal+, Mamadou Sarr a parlé de Patrick Vieira, de Pape Thiaw, de la CAN 2027 et de la fameuse panenka de Brahim Diaz. À 21 ans, le défenseur des Lions assume déjà un discours de cadre, et il relance un débat qui agite tout le Sénégal : que change vraiment Vieira ?",
+   "img": "mamadou-sarr-vieira-autre-chose-que-pape-thiaw-can-2027",
+   "img_alt": "Visuel XibaarFoot : Mamadou Sarr compare Patrick Vieira et Pape Thiaw et vise la CAN 2027",
+   "img_cap": "Mamadou Sarr, défenseur des Lions, s'est confié à Canal+ dans l'émission Origins.",
+   "credit": "XibaarFoot",
+   "players": [
+    "Mamadou Sarr",
+    "Édouard Mendy",
+    "Pape Gueye",
+    "Brahim Diaz"
+   ],
+   "body": [
+    [
+     "p",
+     "Il a 21 ans, une médaille de champion d'Afrique autour du cou et visiblement aucune envie de faire de la langue de bois. Dans l'émission **Origins** de Canal+, reprise ces dernières heures par Wiwsport, Senego et Sunu Sport, **Mamadou Sarr** a balayé tous les sujets qui fâchent ou qui font rêver : le nouveau sélectionneur **Patrick Vieira**, l'héritage de **Pape Thiaw**, la CAN 2027… et la panenka de Brahim Diaz. De quoi alimenter les discussions de grand-place pendant toute la trêve."
+    ],
+    [
+     "h2",
+     "Vieira, ce n'est pas Thiaw (et c'est voulu)"
+    ],
+    [
+     "p",
+     "La phrase qui fait parler : sur le terrain, Vieira réclame **« autre chose »** que son prédécesseur, selon les propos rapportés par Senego. Sarr n'est pas entré dans le détail tactique, mais le message est clair : le style des Lions est en train de bouger. Sur le plan humain, en revanche, le défenseur rapproche les deux hommes et les décrit comme très respectueux envers le groupe."
+    ],
+    [
+     "p",
+     "Sarr parle de Vieira comme d'une légende d'Arsenal et de la Premier League, et dit attendre de lui qu'il emmène le Sénégal, comme Thiaw avant lui, au sommet de l'Afrique, puis plus loin en Coupe du monde. Un compliment ? Oui. Mais aussi une barre placée très haut."
+    ],
+    [
+     "h2",
+     "Rappel : l'année des montagnes russes"
+    ],
+    [
+     "p",
+     "Pour comprendre pourquoi chaque mot compte, il faut rembobiner 2026, retracée par Wiwsport dans sa rétrospective :"
+    ],
+    [
+     "ul",
+     [
+      "**18 janvier** : le Sénégal bat le Maroc 1-0 après prolongation en finale de la CAN à Rabat, but de **Pape Gueye**",
+      "**17 mars** : le Jury d'appel de la CAF déclare le Sénégal forfait et attribue la victoire au Maroc ; la FSF saisit le TAS",
+      "**Été** : élimination en seizièmes de finale de la Coupe du monde contre la Belgique (2-3 après prolongation), puis fin de l'aventure Thiaw",
+      "**18 août** : Patrick Vieira est nommé sélectionneur",
+      "**24 novembre** : le TAS rend son titre au Sénégal"
+     ]
+    ],
+    [
+     "p",
+     "Autrement dit, Vieira hérite d'un champion d'Afrique, d'une déception mondiale encore fraîche et d'une attente gigantesque. Sarr, lui, a déjà goûté à la méthode Vieira, notamment lors de l'amical Sénégal-Comores (1-1) en octobre, rappelle Senego."
+    ],
+    [
+     "h2",
+     "CAN 2027 : « L'objectif c'est de gagner »"
+    ],
+    [
+     "p",
+     "Le Sénégal est déjà qualifié pour la CAN 2027, qui se jouera à partir du 19 juin au Kenya, en Ouganda et en Tanzanie. Et Sarr ne se cache pas : il parle de **ramener la 3e étoile**. Il range le Sénégal parmi les grands favoris avec le Maroc et la Côte d'Ivoire, trois équipes qui auront, selon lui, toute la pression sur les épaules. Il insiste aussi sur le rôle des cadres pour la gérer, d'après Wiwsport. Tout le monde se souvient de la CAN 2023 : favori, le Sénégal était tombé en huitièmes face à la Côte d'Ivoire."
+    ],
+    [
+     "h2",
+     "La panenka de Diaz, l'anecdote qui fait le tour du web"
+    ],
+    [
+     "p",
+     "C'est le passage qui a le plus circulé, de L'Équipe à RMC Sport. Revenant sur le penalty tenté en panenka par **Brahim Diaz** et arrêté par **Édouard Mendy** en finale, Sarr a raconté avoir été sidéré au point d'imaginer, l'espace d'un instant, un arrangement entre les deux joueurs. Il a lui-même présenté cela comme une pensée furtive, née du choc. Mendy et Pape Thiaw ont, de leur côté, démenti toute entente, rappelle Afrique Sports."
+    ],
+    [
+     "p",
+     "**Notre avis :** cette anecdote raconte surtout la folie d'une finale, pas autre chose. Rien ne permet de parler d'arrangement, et l'arrêt de Mendy reste un geste de gardien de très haut niveau. Le vrai sujet, c'est la première partie de l'interview. Si un défenseur aussi jeune ose dire publiquement que Vieira demande « autre chose », c'est que le chantier est réel. Et pour nous, c'est une bonne nouvelle : un champion d'Afrique qui se contente de répéter la recette de la veille finit souvent comme lors de la CAN 2023. Changer, oui. Mais Vieira n'aura pas droit à une longue période d'essai : la CAN arrive dans moins de six mois."
+    ],
+    [
+     "h2",
+     "À vous de juger"
+    ],
+    [
+     "p",
+     "Le Sénégal doit-il garder l'ADN de Pape Thiaw qui a ramené la deuxième étoile, ou tout miser sur le « autre chose » de Patrick Vieira pour aller chercher la troisième ? Et Mamadou Sarr, 21 ans, a-t-il déjà l'étoffe d'un patron de la défense ? Dites-le nous en commentaire."
+    ],
+    [
+     "h2",
+     "Sources"
+    ],
+    [
+     "ul",
+     [
+      "Wiwsport : Mamadou Sarr sur Patrick Vieira : « Il est très respectueux envers le groupe… »",
+      "Wiwsport : Mamadou Sarr sur la CAN 2027 : « L'objectif sera de ramener la 3e étoile… »",
+      "Senego : Mamadou Sarr dit que Patrick Vieira demande autre chose que Pape Thiaw sur le terrain",
+      "Afrique Sports : Mamadou Sarr Thought Brahim Diaz and Edouard Mendy Had a Secret Agreement!",
+      "Wiwsport : Rétrospective 2026 : Top 10 des grands événements qui ont marqué le sport sénégalais",
+      "Senenews : Les Lions de Vieira déjà qualifiés pour la CAN 2027"
+     ]
+    ]
+   ]
+  },
+  {
    "slug": "sadio-mane-77e-guardian-top-100-2026",
    "date": "2026-12-29T12:26:58+00:00",
    "cat": "Lions",
