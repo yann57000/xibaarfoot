@@ -4,8 +4,8 @@
  "cat": "Jeunes",
  "kicker": "Guide · Carrière à l'étranger",
  "title": "Partir jouer à l'étranger : les 10 vérifications à faire avant de suivre un agent",
- "seo_title": "Footballeur sénégalais : comment éviter les faux agents et les faux essais à l'étranger (licence FIFA, contrat, essai)",
- "chapo": "Chaque mercato, des joueurs de Ligue 1, de Ligue 2 ou d'académie reçoivent un message qui promet un essai en Europe ou un contrat au Golfe. Certains mènent à une vraie carrière, d'autres à une dette et à un retour amer : voici les dix réflexes qui font la différence.",
+ "seo_title": "Footballeur sénégalais : éviter les faux agents et les faux essais en Europe, dans le Golfe ou en Afrique du Nord (licence FIFA, contrat, lettre d'invitation)",
+ "chapo": "Chaque mercato, des joueurs de Ligue 1, de Ligue 2 ou d'académie reçoivent un message qui promet un essai en Europe, un contrat dans le Golfe ou un club en Afrique du Nord. Certains mènent à une vraie carrière, d'autres à une dette et à un retour amer : voici les dix réflexes qui font la différence.",
  "img": "partir-jouer-a-l-etranger-10-verifications-avant-de-suivre-un-agent",
  "img_alt": "Visuel XibaarFoot : les 10 vérifications avant de suivre un agent pour partir jouer à l'étranger",
  "img_cap": "Licence, contrat, formulaire d'essai : les règles existent, encore faut-il les connaître.",
@@ -46,6 +46,26 @@
   [
    "p",
    "Le point commun de toutes ces histoires : de l'argent versé d'avance, des promesses de grands clubs, et aucun document officiel. Exactement ce que les dix vérifications ci-dessous permettent de repérer."
+  ],
+  [
+   "h2",
+   "Europe, Golfe, Afrique du Nord : les mêmes règles partout"
+  ],
+  [
+   "p",
+   "Que l'offre vienne d'Europe, du Golfe ou d'Afrique du Nord, les règles de la FIFA sur les agents et sur les essais s'appliquent dans tous les pays membres. Un club de Turquie, des Émirats, du Maroc ou de Tunisie n'a pas plus le droit qu'un club français de faire payer un essai. Les pièges, eux, changent un peu selon la destination :"
+  ],
+  [
+   "ul",
+   [
+    "**Europe** : le rêve le plus vendu, souvent avec le nom d'un grand club à la clé. Le visa est difficile à obtenir, ce qui pousse certains faux agents à proposer des détours par d'autres pays, comme dans l'affaire de 2011 où des jeunes se sont retrouvés bloqués à Dubaï puis aux Philippines.",
+    "**Golfe et Turquie** : des destinations où le visa est plus facile à obtenir, souligne un dirigeant d'agence dakarois interrogé par La Libre, ce qui en fait aussi des cibles pour les escrocs. Une promesse de gros salaire sans contrat écrit ni club identifié doit alerter.",
+    "**Afrique du Nord** : le Maroc et la Tunisie sont souvent présentés comme un tremplin vers l'Europe. La Libre raconte le cas d'un jeune Dakarois abandonné à Casablanca après avoir payé des tests, et l'Institut d'études de sécurité (ISS) évoque des familles qui versent entre 1 000 et 1 500 euros à de faux agents pour un départ vers la Tunisie."
+   ]
+  ],
+  [
+   "p",
+   "Partout, les dix vérifications qui suivent restent les mêmes."
   ],
   [
    "h2",
@@ -190,7 +210,8 @@
     "Notre Continent : Des jeunes footballeurs escroqués, arnaque à Mbour",
     "Wiwsport : Alerte faux agents, un tournoi « d'arnaque » au Sénégal",
     "Seneweb : Le faux agent de joueurs prend six mois",
-    "Leral : Faux, usage de faux et escroquerie, le faux agent de joueur encourt deux ans ferme"
+    "Leral : Faux, usage de faux et escroquerie, le faux agent de joueur encourt deux ans ferme",
+    "ISS Africa : Going for gold, Africa's young footballers exploited by smugglers"
    ]
   ]
  ]
