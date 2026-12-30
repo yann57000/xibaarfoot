@@ -1,5 +1,25 @@
 [
 {
+"key": "habib diarra",
+"label": "Habib Diarra",
+"sources": 4,
+"count": 4,
+"recent": 2,
+"score": 13.6,
+"titles": [
+"Premier League : Habib Diarra encore forfait, Sunderland battu à Old Trafford",
+"Habib Diarra : le retour s’arrête, l’inquiétude repart",
+"Habib Diarra forfait face à Manchester United, The Northern Echo évoque une rechute",
+"Sunderland : À peine de retour, Habib Diarra déjà de nouveau blessé"
+],
+"urls": [
+"https://sunusport.com/habib-diarra-sunderland-forfait-manchester-united/",
+"https://dsports.sn/habib-diarra-le-retour-sarrete-linquietude-repart/",
+"https://senego.com/habib-diarra-forfait-face-a-manchester-united-the-northern-echo-evoque-une-rechute_2040642.html",
+"https://wiwsport.com/2026/12/30/sunderland-a-peine-de-retour-habib-diarra-deja-de-nouveau-blesse/"
+]
+},
+{
 "key": "pikine",
 "label": "Pikine",
 "sources": 5,
@@ -19,24 +39,6 @@
 "https://www.pressafrik.com/Coupe-du-Senegal-AJEL-AS-Pikine-et-Sonacos-Jamono-Fatick-les-chocs-entre-clubs-de-Ligue-1-et-Ligue-2_a316930.html",
 "https://wiwsport.com/2026/12/30/coupe-du-senegal-ajel-as-pikine-guediawaye-fc-diambars-les-affiches-des-32es-de-finale-connues/",
 "https://13football.com/coupe-du-senegal-pikine-jaraaf-goree-et-ouakam-connaissent-leurs-adversaires-plusieurs-chocs-au-programme/?utm_source=rss&utm_medium=rss&utm_campaign=coupe-du-senegal-pikine-jaraaf-goree-et-ouakam-connaissent-leurs-adversaires-plusieurs-chocs-au-programme"
-]
-},
-{
-"key": "ndoye",
-"label": "Ndoye",
-"sources": 3,
-"count": 3,
-"recent": 1,
-"score": 9.3,
-"titles": [
-"Ligue 2 : Oslo FA limoge les frères Ndoye, Arbi Camara reprend l’équipe",
-"Oslo FA écarte Dame et Ousmane Ndoye après sa défaite 3-1 contre l’AS Kaffrine",
-"Coupe Amilcar Cabral , Sadio Mané dans le gratin mondial, Combat Moussa Ndoye – Thiatou Yoff annulé …"
-],
-"urls": [
-"https://sunusport.com/oslo-fa-freres-ndoye-limoges-ligue-2-arbi-camara/",
-"https://senego.com/oslo-fa-ecarte-dame-et-ousmane-ndoye-apres-sa-defaite-3-1-contre-las-kaffrine_2040496.html",
-"https://wiwsport.com/2026/12/30/coupe-amilcar-cabral-sadio-mane-dans-le-gratin-mondial-combat-moussa-ndoye-thiatou-yoff-annule/"
 ]
 }
 ]
