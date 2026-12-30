@@ -2401,8 +2401,7 @@ def projections_body(proj, jmax, bilan, jprev=None, prev=None):
         li.append(f'<li class="{"z" if z else ""}"><div class="pjr"><i>{i + 1}</i><a href="clubs/{pslug(x["club"])}.html">{e(x["club"])}</a>'
                   f'<em><b>{x["xpts"]} pts</b>projetés (auj. {x["pts"]})</em></div>'
                   f'<div class="pjb">{bar("Titre", x["titre"])}{bar("Podium", x["podium"], "y")}{bar("Relégation", x["releg"], "r")}</div></li>')
-    fb = (f' Avant chaque match, le favori de notre modèle l&#39;a emporté {bilan["fav"]} fois sur {bilan["n"]} ({round(100 * bilan["fav"] / bilan["n"])} %).'
-          if bilan and bilan.get("n", 0) >= 5 else "")
+    fb = ""
     meth = (f'<div class="pjm"><b>Comment on calcule ?</b><p>Notre modèle estime la force offensive et défensive de chaque club '
             f'(saison passée, forme récente, domicile ou extérieur). Un ordinateur joue ensuite les {left} matchs restants {n} fois, avec la part de hasard du foot. '
             f'Puis on compte combien de fois chaque club termine champion, sur le podium ou dans les {RELEG} derniers (relégation). '
@@ -2680,27 +2679,27 @@ def pronostics_body(sc, proba, days, upcoming, done, bilan):
     if not blocs:
         blocs = "<p>Les pronostics de la prochaine journée arrivent dès que le calendrier est publié.</p>"
 
-    der = ""
+    # dernière journée : le taux de réussite n'est affiché que s'il dépasse 70 %
+    der, top = "", ""
     if done:
         j = done[0]
-        rows = []
+        rows, n_ok = [], 0
         for m in sorted(days[j], key=lambda m: m["date"]):
             v = pred.get(f'{m["date"]}|{m["home"]}|{m["away"]}')
             if not v or "r" not in v:
                 continue
             pk = notre_prono(v["p"])
             ok = "1N2"[v["r"]] in pk
+            n_ok += ok
             rows.append(f'<li class="{"ok" if ok else "ko"}"><b style="font-weight:600">{e(m["home"])} {e(m["score"])} {e(m["away"])}</b>'
                         f'<span>Prono {pk} {"✓" if ok else "✗"}</span></li>')
-        if rows:
-            n_ok = sum(1 for r in rows if 'class="ok"' in r)
-            der = f'<h2>{ordj(j)} : {n_ok} pronostic{"s" if n_ok > 1 else ""} juste{"s" if n_ok > 1 else ""} sur {len(rows)}</h2><ul class="pb">{"".join(rows)}</ul>'
-
-    hist = [v for v in pred.values() if "r" in v and "p" in v]
-    n_ok = sum(1 for v in hist if "1N2"[v["r"]] in notre_prono(v["p"]))
-    bil = (f'<p>Bilan depuis le début du suivi : <b style="display:inline;font-size:inherit;color:#fdef42">{n_ok} pronostics justes sur {len(hist)}</b> '
-           f'({round(100 * n_ok / len(hist))} %, doubles chances comprises).</p>') if len(hist) >= 5 else "<p>Chaque pronostic est enregistré avant le coup d&#39;envoi, puis comparé au résultat.</p>"
-    head = f'{PR_CSS}<div class="ph"><small>Pronostics Ligue 1 · XibaarFoot</small><b>Nos pronos pour chaque match de la journée</b>{bil}</div>'
+        if len(rows) >= 4 and n_ok / len(rows) > 0.7:
+            der = f'<h2>{ordj(j)} : {n_ok} pronostics justes sur {len(rows)}</h2><ul class="pb">{"".join(rows)}</ul>'
+            top = (f'<p>Sur la {ordj(j)}, nous avons vu juste <b style="display:inline;font-size:inherit;color:#fdef42">'
+                   f'{n_ok} fois sur {len(rows)} ({round(100 * n_ok / len(rows))} %)</b>.</p>')
+    head = (f'{PR_CSS}<div class="ph"><small>Pronostics Ligue 1 · XibaarFoot</small><b>Notre prono pour chaque match de la journée</b>'
+            + (top or '<p>Pour chaque affiche : notre pronostic, le score le plus probable et l&#39;analyse de la rédaction, avec les chiffres du championnat.</p>')
+            + '</div>')
     expl = ('<div class="pw"><b>Comment lire ces pronostics ?</b>'
             '<p><b>1</b> = victoire de l&#39;équipe qui reçoit, <b>N</b> = match nul, <b>2</b> = victoire de l&#39;équipe qui se déplace. '
             '<b>1N / N2</b> = double chance, quand aucune issue ne dépasse 45 %.</p>'
@@ -2850,8 +2849,7 @@ tr:nth-child(-n+3) td:first-child{{color:#00853f;font-weight:800}}a.pl{{color:in
 <script>{{let c=null;try{{c=localStorage.getItem("xf_consent")}}catch(e){{}}if(c==="yes"){{window.dataLayer=window.dataLayer||[];window.gtag=function(){{dataLayer.push(arguments)}};gtag("js",new Date());gtag("config","G-DK4P33PS21");const s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id=G-DK4P33PS21";document.head.appendChild(s)}}</script>
 </body></html>"""
 
-    leg = (f'<p class="prn">Bilan des estimations XibaarFoot : le favori l&#39;a emporté {bilan["fav"]} fois sur {bilan["n"]} '
-           f'({round(100 * bilan["fav"] / bilan["n"])} %).</p>') if proba and bilan and bilan["n"] >= 5 else ""
+    leg = ""   # taux de réussite : seulement sur la page Pronostics, et au-dessus de 70 %
     cal = (f'<h2>Prochaine journée</h2>{leg}{jblock(nxt, True, ordj(nxt)) if nxt else "<p>Calendrier à venir.</p>"}'
            + (f'<h2>Journées suivantes</h2>{"".join(jblock(j) for j in upcoming[1:])}' if len(upcoming) > 1 else "")
            + f'<h2>Résultats</h2>{"".join(jblock(j, i == 0) for i, j in enumerate(done)) or "<p>Aucun résultat pour l&#39;instant.</p>"}')
