@@ -1556,7 +1556,11 @@ def render(store, sc=None, ldw=(None, None)):
     srcs = sorted({n["src"] for n in shown}, key=lambda s: -sum(1 for n in shown if n["src"] == s))
     cats = "".join(f'<button type="button" data-c="{e(c)}" aria-pressed="{"true" if c == "Tout" else "false"}">{e(c)}</button>'
                    for c in CATS)
-    cats = cats.replace("</button>", '</button><a href="pronostics.html" style="flex:none;height:40px;padding:0 16px;border-radius:20px;background:#fdef42;color:#13201a;font:800 15px/40px Inter,sans-serif;text-decoration:none;white-space:nowrap">🎯 Pronos</a>', 1)
+    fl = f'data-c="{e("Ligue 1 & foot local")}"'
+    i = cats.find(fl)
+    if i >= 0:                             # bouton « Pronos L1 » juste après la rubrique Ligue 1 & foot local
+        j = cats.find("</button>", i) + len("</button>")
+        cats = cats[:j] + '<a href="pronostics.html" style="flex:none;height:40px;padding:0 16px;border-radius:20px;background:#fdef42;color:#13201a;font:800 15px/40px Inter,sans-serif;text-decoration:none;white-space:nowrap">🎯 Pronos L1</a>' + cats[j:]
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "Organization", "@id": SITE + "#org", "name": "XibaarFoot", "url": SITE, "logo": SITE + "og.png",
          "description": "Média en ligne consacré au football sénégalais : Lions, Ligue 1 sénégalaise, joueurs sénégalais à l'étranger.",
@@ -1605,7 +1609,7 @@ def render(store, sc=None, ldw=(None, None)):
     sdir = os.path.join(ROOT, "static")
     banners = sorted(f[:-5] for f in os.listdir(sdir) if re.fullmatch(r"banner(-\d+)?\.webp", f)
                      and os.path.exists(os.path.join(sdir, f[:-5] + "-m.webp")))
-    rep = {**lds, "PORTRAIT": portrait_block(), "BUZZ": buzz_block(store, une, nsrc), "PRONO": prono_home(sc or {}), "BANNERS": json.dumps(banners or ["banner"]), "SITE": SITE, "JSONLD": js(ld), "CATS": cats, "SCORES": scores, "LIONS": lions, "FEED": feed,
+    rep = {**lds, "PORTRAIT": portrait_block(), "BUZZ": buzz_block(store, une, nsrc), "PRONO": "", "BANNERS": json.dumps(banners or ["banner"]), "SITE": SITE, "JSONLD": js(ld), "CATS": cats, "SCORES": scores, "LIONS": lions, "FEED": feed,
            "COUNT": e(f"{len(news)} articles · {upd}"), "AFFICHE": affiche, "CDAYS": cdays, "TABLE": table,
            "TABLE_TITLE": e(table_title), "SOURCES": e(", ".join(srcs)), "DATA": js(data),
            "HIDE_SCORES": "" if scores else "hidden", "HIDE_AFFICHE": "" if affiche else "hidden", "SPONSOR": sponsor_html()}
