@@ -123,4 +123,5 @@ def block(rows, e, lead=""):
     li = "".join(
         f'<li><a href="{e(r["url"])}" target="_blank" rel="noopener"><b>{e(r["label"])}</b>'
         f'<span>{e(r["title"])}</span><i>{r["sources"]} médias en parlent</i></a></li>' for r in rows)
-    return f'<section class="buzz"><h2>🔥 Ça buzz</h2>{lead}{f"<ol>{li}</ol>" if li else ""}</section>'
+    more = '<p style="margin:10px 0 0;font-weight:700"><a href="buzz.html">📡 Le Buzz-o-mètre de la semaine ›</a></p>'
+    return f'<section class="buzz"><h2>🔥 Ça buzz</h2>{lead}{f"<ol>{li}</ol>" if li else ""}{more}</section>'

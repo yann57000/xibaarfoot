@@ -14,6 +14,7 @@ PROCHAIN = "prochain-match-senegal.html"
 CSS = """<style>.jl li{background:#fff;border-radius:14px;margin-bottom:8px;box-shadow:0 1px 2px #0000000d}.jl a.m{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;padding:12px 14px 6px;color:#13201a;text-decoration:none;font-weight:700}
 .jl a.m b{background:#13201a;color:#fff;border-radius:8px;padding:5px 10px;font-variant-numeric:tabular-nums;white-space:nowrap}.jl a.m b.up{background:#fdef42;color:#00592a}.jl a.m span:last-child{text-align:right}
 .jl{list-style:none;padding:0}.jl p{margin:0;padding:0 14px 11px;font-size:13px;color:#4b5a52}.jn{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}.jn a{background:#fff;border-radius:99px;padding:7px 13px;font-weight:700;font-size:14px;text-decoration:none}.jn a.on{background:#00592a;color:#fff}
+.ex{background:#13201a;color:#fff;border-radius:16px;padding:14px 16px;margin:14px 0}.ex small{font:800 11px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#fdef42}.ex p{margin:6px 0;font-weight:700;font-size:16px;color:#fff;padding:0}.ex i{font-style:normal;font-size:12.5px;color:#cfe8d6}.ex a{color:#fdef42}
 .nx{background:#00592a;color:#fff;border-radius:18px;padding:20px 16px;text-align:center;margin-top:16px}.nx b{display:block;font:800 26px/1.2 'Inter Tight',Inter,sans-serif;margin:4px 0}.nx span{color:#fdef42;font-weight:700}</style>"""
 
 
@@ -84,7 +85,15 @@ def journee_pages(B, C, sc):
         nav = "".join(f'<a{" class=on" if k == j else ""} href="{os.path.basename(journee_file(k))}">J{k}</a>' for k in sorted(days))
         what = "résultats et buteurs" if full else ("résultats et programme" if done else "programme et horaires")
         title = f"Ligue 1 Sénégal, {o} : {what}"
-        body = (CSS + f'<p class="lead">{e(lead)}</p><ul class="jl">{lis}</ul>'
+        exb = ""
+        try:
+            ex = B.journee_exploits(sc, j) if done else []
+            if ex:
+                exb = (f'<div class="ex"><small>💥 L&#39;exploit de la journée</small><p>{e(B.exploit_txt(ex[0]))}</p>'
+                       f'<i>D&#39;après nos chances calculées avant le match. <a href="../ligue1-projections.html">Qui sera champion ? ›</a></i></div>')
+        except Exception:
+            pass
+        body = (CSS + f'<p class="lead">{e(lead)}</p>{exb}<ul class="jl">{lis}</ul>'
                 f'<p><a href="../ligue1-classement.html"><b>Voir le classement →</b></a> &nbsp; <a href="../ligue1-buteurs.html"><b>Les buteurs →</b></a></p>'
                 f'<h2>Toutes les journées</h2><div class="jn">{nav}</div><p class="meta">Données : Score.sn · mise à jour automatique.</p>')
         out[journee_file(j)] = C.shell(B, 1, "", title, f"{o.capitalize()} de Ligue 1 sénégalaise {per} : {what}, match par match.",

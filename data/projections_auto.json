@@ -1,1 +1,74 @@
-{"done": [11], "posts": []}
+{
+ "done": [
+  11
+ ],
+ "posts": [],
+ "hist": {
+  "11": {
+   "Jaraaf": [
+    55.2,
+    0.0
+   ],
+   "Génération Foot": [
+    17.0,
+    0.0
+   ],
+   "AS Pikine": [
+    12.0,
+    0.0
+   ],
+   "Diambars": [
+    4.2,
+    0.0
+   ],
+   "US Gorée": [
+    3.3,
+    0.1
+   ],
+   "Wallydaan": [
+    3.0,
+    0.1
+   ],
+   "AJEL Rufisque": [
+    2.4,
+    0.1
+   ],
+   "Guédiawaye FC": [
+    1.8,
+    0.1
+   ],
+   "HLM Dakar": [
+    0.6,
+    0.7
+   ],
+   "Dakar Sacré-Cœur": [
+    0.2,
+    1.2
+   ],
+   "Essamaye": [
+    0.1,
+    0.9
+   ],
+   "Teungueth FC": [
+    0.1,
+    3.0
+   ],
+   "US Ouakam": [
+    0.0,
+    25.1
+   ],
+   "Stade de Mbour": [
+    0.0,
+    38.5
+   ],
+   "Casa Sports": [
+    0.0,
+    56.5
+   ],
+   "Linguère": [
+    0.0,
+    73.6
+   ]
+  }
+ }
+}

@@ -54,7 +54,7 @@ def para(d, text, font, y, fill="white", width=W - 140, lh=None, x=70):
     return y
 
 
-def render(pj, jmax, out, pct_txt, releg=2, reel=True):
+def render(pj, jmax, out, pct_txt, releg=2, reel=True, prev=None, jprev=None, moves=None, exploit=None):
     """Écrit projections-j<N>-01..06.jpg, -story.jpg et -reel.mp4 dans out ; renvoie la liste des fichiers."""
     global PCT, RELEG
     PCT, RELEG = pct_txt, releg
@@ -68,9 +68,12 @@ def render(pj, jmax, out, pct_txt, releg=2, reel=True):
     OUT = out
     os.makedirs(OUT, exist_ok=True)
     files = []
+    for f_ in os.listdir(OUT):                 # anciennes diapos de cette journée (leur nombre peut changer)
+        if f_.startswith(slug + "-") and f_[len(slug) + 1:len(slug) + 3].isdigit():
+            os.remove(os.path.join(OUT, f_))
 
-    def save(im, i):
-        p = os.path.join(OUT, f"{slug}-{i:02d}.jpg")
+    def save(im, i=None):
+        p = os.path.join(OUT, f"{slug}-{len(files) + 1:02d}.jpg")
         im.save(p, quality=90)
         files.append(p)
 
@@ -83,19 +86,48 @@ def render(pj, jmax, out, pct_txt, releg=2, reel=True):
     d.text((110, 730), fav["club"], font=fbig, fill="white")
     para(d, f"champion {sur100(fav['titre'])}. Et les autres ?", _font("Bold", 44), 860, fill=PALE, width=W - 220, x=110)
     d.text((70, 1090), "Glisse pour tout voir  →", font=_font("ExtraBold", 44), fill=Y)
-    save(im, 1)
+    save(im)
+
+    if exploit:                                # l'exploit de la journée, d'après nos estimations d'avant-match
+        im, d = _frame("L'EXPLOIT DE LA J" + str(jmax), sub)
+        txt, pr = exploit if isinstance(exploit, tuple) else (exploit, None)
+        d.text((70, 370), "Personne n'y croyait…", font=_font("Black", 76, disp=True), fill=Y)
+        y = para(d, txt, _font("Bold", 54), 500)
+        if pr is not None:
+            d.rounded_rectangle((70, y + 50, W - 70, y + 330), 34, fill=DK)
+            big = _font("Black", 190, disp=True)
+            d.text((110, y + 70), f"{pr} %", font=big, fill=Y)
+            para(d, "de chances avant le coup d'envoi", _font("Bold", 40), y + 270, fill=PALE, x=110, width=W - 220)
+        d.text((70, 1150), "Chances calculées par XibaarFoot avant le match.", font=_font("SemiBold", 32), fill=PALE)
+        save(im)
 
     # 2. course au titre
     im, d = _frame("COURSE AU TITRE", sub)
     d.text((70, 350), "Sur 100 fins de saison : combien de titres ?", font=_font("SemiBold", 38), fill=PALE)
     bar_rows(d, [(r["club"], r["titre"]) for r in tit[:6]], "titre", (0, 133, 63), 420)
-    save(im, 2)
+    save(im)
 
     # 3. zone rouge
     im, d = _frame("LA ZONE ROUGE", sub)
     d.text((70, 350), f"Sur 100 fins de saison : combien de relégations ?", font=_font("SemiBold", 38), fill=PALE)
     bar_rows(d, [(r["club"], r["releg"]) for r in rel[:6]], "releg", R, 420)
-    save(im, 3)
+    save(im)
+
+    if moves:                                  # qui monte, qui descend depuis la journée précédente
+        im, d = _frame("ÇA BOUGE !", sub)
+        d.text((70, 350), f"Depuis la J{jprev}, sur 100 fins de saison", font=_font("SemiBold", 38), fill=PALE)
+        y, fn, fv = 420, _font("Bold", 38), _font("Black", 40, disp=True)
+        for club, k, a, b in moves[:6]:
+            good = (b > a) == (k == "titre")
+            col = (0, 133, 63) if good else R
+            d.rounded_rectangle((70, y, W - 70, y + 118), 22, fill="white")
+            d.text((100, y + 14), club, font=fn, fill=DK)
+            lab = ("Titre" if k == "titre" else "Relégation") + f" : {round(a)} → {round(b)}"
+            d.text((100, y + 66), lab, font=_font("SemiBold", 32), fill=(75, 90, 82))
+            t = ("▲ +" if b > a else "▼ −") + str(abs(round(b - a)))
+            d.text((W - 100 - d.textlength(t, font=fv), y + 36), t, font=fv, fill=col)
+            y += 134
+        save(im)
 
     # 4. notre avis
     im, d = _frame("NOTRE AVIS", sub)
@@ -105,7 +137,7 @@ def render(pj, jmax, out, pct_txt, releg=2, reel=True):
     y = para(d, f"Les vrais outsiders : {two['club']} ({PCT(two['titre'])}) et {three['club']} ({PCT(three['titre'])}).",
              fb, y + 40, fill=Y)
     para(d, f"En bas, {rel[0]['club']} et {rel[1]['club']} sont dans le dur. Mais il reste {left_j} journées : rien n'est joué.", fb, y + 40)
-    save(im, 4)
+    save(im)
 
     # 5. débat
     im, d = _frame("À TOI DE JUGER", sub)
@@ -113,7 +145,7 @@ def render(pj, jmax, out, pct_txt, releg=2, reel=True):
     d.text((70, 510), "commentaire", font=_font("Black", 100, disp=True), fill=Y)
     para(d, f"Qui sera champion ? {fav['club']}, {two['club']}, {three['club']}… ou une surprise que notre modèle n'a pas vue venir ?",
          _font("Bold", 48), 700)
-    save(im, 5)
+    save(im)
 
     # 6. lien
     im, d = _frame("TOUS LES CLUBS", sub)
@@ -122,7 +154,7 @@ def render(pj, jmax, out, pct_txt, releg=2, reel=True):
     t = "Tous les chiffres : lien en bio"
     f = _font("Black", 54, disp=True)
     d.text((W / 2 - d.textlength(t, font=f) / 2, 868), t, font=f, fill=G)
-    save(im, 6)
+    save(im)
 
     # story + reel
     from PIL import Image, ImageFilter
@@ -148,7 +180,7 @@ def render(pj, jmax, out, pct_txt, releg=2, reel=True):
     return files + [story] + ([reel_p] if reel else [])
 
 
-def captions(pj, jmax, url, pct_txt):
+def captions(pj, jmax, url, pct_txt, exploit=None):
     """Légendes Instagram / Facebook et premier commentaire, uniquement à partir des chiffres."""
     rows = pj["rows"]
     tit = sorted(rows, key=lambda x: -x["titre"])
@@ -169,6 +201,7 @@ def captions(pj, jmax, url, pct_txt):
             f"🧮 Les {pj['left']} matchs restants, rejoués 10 000 fois selon la forme de chaque club. On a compté qui finit champion, et qui descend.\n\n{l1}\n"
             f"⚡ {two['club']} ({p(two['titre'])}) et {three['club']} ({p(three['titre'])}) en embuscade\n"
             f"🚨 Zone rouge : {rel[0]['club']} ({p(rel[0]['releg'])}) et {rel[1]['club']} ({p(rel[1]['releg'])}) dans le dur\n"
+            + (f"💥 L'exploit de la J{jmax} : {exploit}\n" if exploit else "")
             + (f"⏳ {left_j} journées à jouer : rien n'est encore fait\n" if left_j > 1 else "")
             + f"\n{fav['club']} au bout, ou une surprise que notre modèle n'a pas vue venir ? Dis-nous en commentaire 👇\n\n")
     tag = lambda c: "#" + "".join(ch for ch in c.replace("-", " ").title() if ch.isalnum())

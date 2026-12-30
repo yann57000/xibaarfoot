@@ -2182,8 +2182,73 @@ def last_complete_journee(sc):
     return best
 
 
+def journee_exploits(sc, j, pred=None):
+    """Matchs de la journée j dont le résultat avait le moins de chances selon notre estimation d'avant-match (25 % ou moins)."""
+    pred = pred if pred is not None else load(os.path.join(DATA, "predictions.json"), {})
+    out = []
+    for m in sc.get("matches") or []:
+        jm = re.search(r"J(\d+)", m.get("comp", ""))
+        g = _goals_of(m)
+        v = pred.get(f'{m["date"]}|{m["home"]}|{m["away"]}') or {}
+        if not jm or int(jm.group(1)) != j or not g or len(v.get("p") or []) != 3:
+            continue
+        r = 0 if g[0] > g[1] else (1 if g[0] == g[1] else 2)
+        out.append({"m": m, "g": g, "r": r, "p": v["p"][r], "pp": v["p"]})
+    out.sort(key=lambda x: x["p"])
+    return [x for x in out if x["p"] <= 25]
+
+
+def exploit_txt(x, short=False):
+    m, g, r, p, pp = x["m"], x["g"], x["r"], x["p"], x["pp"]
+    h, a = m["home"], m["away"]
+    score = f"{h} {g[0]}-{g[1]} {a}"
+    if r == 1:
+        fav, oth = (h, a) if pp[0] >= pp[2] else (a, h)
+        if short:
+            return f"{oth} accroche {fav} ({g[0]}-{g[1]}), un nul qu'on ne voyait qu'à {p} %"
+        return f"{fav} était donné gagnant à {max(pp[0], pp[2])} %, mais {oth} a tenu bon : {score}. Ce nul, notre modèle ne le voyait qu'à {p} %."
+    w, l = (h, a) if r == 0 else (a, h)
+    if short:
+        return f"{w} bat {l} avec seulement {p} % de chances au départ"
+    return f"{w} n'avait que {p} % de chances de battre {l}… et l'a fait : {score}."
+
+
+def proj_snapshot(pj):
+    return {r["club"]: [r["titre"], r["releg"]] for r in pj["rows"]}
+
+
+def proj_baseline(sc, st=None):
+    """Dernière photo des projections prise AVANT la dernière journée terminée : (journée, {club: [titre, relégation]})."""
+    st = st if st is not None else load(os.path.join(DATA, "projections_auto.json"), {})
+    jc = last_complete_journee(sc) or 0
+    ks = [int(k) for k in (st.get("hist") or {}) if int(k) < jc]
+    return (max(ks), st["hist"][str(max(ks))]) if ks else (None, None)
+
+
+def proj_moves(pj, prev, mini=3):
+    """Plus gros changements depuis la photo précédente : [(club, "titre"|"releg", avant, après)]."""
+    out = []
+    for r in pj["rows"]:
+        b = (prev or {}).get(r["club"])
+        if not b:
+            continue
+        for k, i in (("titre", 0), ("releg", 1)):
+            if abs(r[k] - b[i]) >= mini:
+                out.append((r["club"], k, b[i], r[k]))
+    out.sort(key=lambda x: -abs(x[3] - x[2]))
+    seen, res = set(), []
+    for x in out:
+        if x[0] not in seen:
+            seen.add(x[0]); res.append(x)
+    return res
+
+
 PROJ_STATE = os.path.join(DATA, "projections_auto.json")   # journées déjà publiées + publications réseaux en attente
 PROJ_CARDS = os.path.join(DATA, "projcards")                # visuels générés (copiés dans _site/social_special/)
+
+
+def buzz_clubs(sc):
+    return [r[0] for r in (sc or {}).get("table") or []] + [c["n"] for c in CLUBS_DIR or []]
 
 
 def _daytime(t):
@@ -2210,9 +2275,15 @@ def auto_projections(sc):
                 mj = re.match(r"projections-j(\d+)-", f)
                 if mj and int(mj.group(1)) < j - 1:
                     os.remove(os.path.join(PROJ_CARDS, f))
-            files = pv.render(pj, j, PROJ_CARDS, pct_txt, RELEG)
+            ks = [int(k) for k in st.get("hist", {}) if int(k) < j]
+            jp = max(ks) if ks else None
+            prev = st["hist"][str(jp)] if jp else None
+            ex = (journee_exploits(sc, j) or [None])[0]
+            files = pv.render(pj, j, PROJ_CARDS, pct_txt, RELEG, prev=prev, jprev=jp, moves=proj_moves(pj, prev) if prev else None,
+                              exploit=(exploit_txt(ex), ex["p"]) if ex else None)
             url = SITE + "ligue1-projections.html"
-            ig, fb, com = pv.captions(pj, j, url, pct_txt)
+            ig, fb, com = pv.captions(pj, j, url, pct_txt, exploit=exploit_txt(ex, True) if ex else None)
+            st.setdefault("hist", {})[str(j)] = proj_snapshot(pj)
             slug = f"projections-j{j}"
             t1 = _daytime((NOW + dt.timedelta(minutes=20)).replace(second=0, microsecond=0))
             t2 = _daytime(t1 + dt.timedelta(hours=3))
@@ -2221,7 +2292,7 @@ def auto_projections(sc):
             st["posts"] = [p for p in st["posts"] if p["not_before"] >= (NOW - dt.timedelta(days=7)).isoformat()]
             st["posts"] += [
                 {"id": f"{slug}-carrousel", "not_before": t1.isoformat(), "wait_url": url,
-                 "carousel": [{"image": f"social_special/{slug}-{i:02d}.jpg"} for i in range(1, 7)],
+                 "carousel": [{"image": "social_special/" + os.path.basename(f)} for f in files if re.search(r"-\d\d\.jpg$", f)],
                  "story": f"social_special/{slug}-story.jpg", "ig": ig, "fb": fb, "first_comment": com},
                 {"id": f"{slug}-reel", "not_before": t2.isoformat(), "wait_url": url, "reel": f"social_special/{slug}-reel.mp4", "ig": ig}]
             st["done"] = sorted(set(st["done"]) | {j})
@@ -2283,6 +2354,7 @@ PJ_CSS = """<style>.pjt{display:block;background:#13201a;color:#fff;border-radiu
 .pjr{display:flex;align-items:center;gap:10px}.pjr i{flex:none;width:24px;font:800 15px Inter,sans-serif;font-style:normal;color:#7a867f;text-align:center}.pjr a{flex:1;min-width:0;font-weight:700;color:#13201a;text-decoration:none}.pjr a:hover{text-decoration:underline}
 .pjr em{flex:none;font-style:normal;font-size:12px;color:#4b5a52;text-align:right;line-height:1.2}.pjr em b{display:block;font:800 17px 'Inter Tight',Inter,sans-serif;color:#13201a}
 .pjb{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:4px 8px;margin:9px 0 0 34px;font-size:11.5px;color:#4b5a52}.pjb s{text-decoration:none;font-weight:700}.pjb u{display:block;height:8px;border-radius:4px;background:#eef0ec;overflow:hidden;text-decoration:none}.pjb u i{display:block;height:100%;border-radius:4px;background:#00853f}.pjb u i.y{background:#e3c400}.pjb u i.r{background:#e31b23}.pjb b{font-variant-numeric:tabular-nums;min-width:42px;text-align:right;color:#13201a}
+.pjv{list-style:none;margin:0;padding:0}.pjv li{background:#fff;border:0;border-radius:12px;padding:10px 12px;margin-top:6px;display:flex;justify-content:space-between;gap:10px;align-items:center;box-shadow:0 1px 2px #0000000d}.pjv span{font-size:13px;font-weight:700;text-align:right}.pjv .g span{color:#00853f}.pjv .b span{color:#e31b23}
 .pjm{background:#fff;border-radius:14px;padding:12px 14px;margin-top:16px;font-size:13.5px;color:#4b5a52}.pjm b{color:#13201a}.pjm p{margin:6px 0 0}</style>"""
 
 
@@ -2293,7 +2365,7 @@ def projections_desc(proj):
             .replace(",", " ") + ". Chances de titre, de podium et de relégation de chaque club, mises à jour après chaque match.")
 
 
-def projections_body(proj, jmax, bilan):
+def projections_body(proj, jmax, bilan, jprev=None, prev=None):
     r = proj["rows"]
     n = f"{proj['n']:,}".replace(",", " ")
     tit = sorted(r, key=lambda x: -x["titre"])
@@ -2312,6 +2384,15 @@ def projections_body(proj, jmax, bilan):
     keys = (f'<div class="pjk"><div><small>🏆 Favori</small><b>{pct_txt(fav["titre"])}</b><span>{e(fav["club"])}</span></div>'
             f'<div><small>🥉 Podium</small><b>{pct_txt(pod["podium"])}</b><span>{e(pod["club"])}</span></div>'
             f'<div class="rd"><small>⚠️ Plus menacé</small><b>{pct_txt(rel["releg"])}</b><span>{e(rel["club"])}</span></div></div>')
+    mv = ""
+    if prev:
+        ms = proj_moves(proj, prev)[:4]
+        if ms:
+            lab = {"titre": "titre", "releg": "relégation"}
+            good = lambda k, a, b: (b > a) == (k == "titre")
+            mv = (f'<h2>Qui monte, qui descend depuis la {ordj(jprev)}</h2><ul class="pjv">'
+                  + "".join(f'<li class="{"g" if good(k, a, b) else "b"}"><b>{e(c)}</b><span>{"▲" if b > a else "▼"} {lab[k]} : {round(a)} → {round(b)} fois sur 100</span></li>'
+                            for c, k, a, b in ms) + "</ul>")
     li = []
     for i, x in enumerate(r):
         z = i >= len(r) - RELEG
@@ -2326,7 +2407,7 @@ def projections_body(proj, jmax, bilan):
             f'Puis on compte combien de fois chaque club termine champion, sur le podium ou dans les {RELEG} derniers (relégation). '
             f'Exemple : {pct_txt(fav["titre"])} pour {e(fav["club"])}, ça veut dire champion {sur100(fav["titre"])}.{fb}</p>'
             f'<p>Ce sont des probabilités, pas des certitudes : le terrain a toujours le dernier mot. Mis à jour après chaque résultat.</p></div>')
-    return (PJ_CSS + hero + keys + '<h2>Le classement final projeté</h2><ul class="pjl">' + "".join(li) + "</ul>" + meth
+    return (PJ_CSS + hero + keys + mv + '<h2>Le classement final projeté</h2><ul class="pjl">' + "".join(li) + "</ul>" + meth
             + '<h2>Et toi, tu vois qui champion ?</h2><p>Dis-le nous sur <a href="https://www.instagram.com/xibaarfoot/">Instagram @xibaarfoot</a> '
               'et reviens après la prochaine journée : les chiffres bougent à chaque match.</p>')
 
@@ -2503,7 +2584,7 @@ tr:nth-child(-n+3) td:first-child{{color:#00853f;font-weight:800}}a.pl{{color:in
                                             f"Classement Ligue {lg} Sénégal 2026-2027 : points, victoires, buts marqués et encaissés, mis à jour automatiquement après chaque match.", f"{pre}-classement.html", cla)
     if proj:
         pages["ligue1-projections.html"] = shell("ligue1-projections.html", "Qui sera champion de Ligue 1 Sénégal 2026-2027 ? Nos projections",
-                                                 "Qui sera champion ?", projections_desc(proj), "ligue1-projections.html", projections_body(proj, jmax, bilan))
+                                                 "Qui sera champion ?", projections_desc(proj), "ligue1-projections.html", projections_body(proj, jmax, bilan, *proj_baseline(sc)))
     if scor:
         srows = "".join(f'<tr><td>{i + 1}</td><td class="tn">{f"""<a class="pl" href="joueurs/{pslug(r[0])}.html">{e(r[0])}</a>""" if l1 else e(r[0])}<small>{e(r[1])}</small></td><td><b>{r[2]}</b></td></tr>' for i, r in enumerate(scor))
         pages[f"{pre}-buteurs.html"] = shell(f"{pre}-buteurs.html", f"Meilleurs buteurs de la Ligue {lg} sénégalaise", "Buteurs",
@@ -3360,7 +3441,7 @@ def links_page(sc):
     arc = load(os.path.join(DATA, "lions_archive.json"), [])
     lion = next((a for a in arc if a["kind"] == "eu"), None) or (arc[0] if arc else None)
     btn = [("📅", "Calendrier & résultats", "ligue1.html"), ("🏆", "Classement Ligue 1", "ligue1-classement.html"),
-           ("⚽", "Meilleurs buteurs", "ligue1-buteurs.html"), ("🔮", "Qui sera champion ? Nos projections", "ligue1-projections.html"), ("🌍", "Nos Lions en Europe", "senegalais-europe.html")]
+           ("⚽", "Meilleurs buteurs", "ligue1-buteurs.html"), ("🔮", "Qui sera champion ? Nos projections", "ligue1-projections.html"), ("📡", "Buzz-o-mètre de la semaine", "buzz.html"), ("🌍", "Nos Lions en Europe", "senegalais-europe.html")]
     if lion:
         btn.append(("🦁", f"Lion de la semaine : {lion['l']['n']}", f"lions/{lion_slug(lion['week'], lion['l'])}.html"))
     btn += [("🦁", "Fiches des Lions", "lions-teranga.html"), ("🔁", "Mercato des Sénégalais", "mercato.html"),
@@ -3581,6 +3662,11 @@ def write_site(page, n, store=(), pnews=None, wa="", sc=None, mv=None, clubs=Non
                 f.write(h)
         except Exception as ex:
             print("   journées :", ex)
+        try:                            # Buzz-o-mètre : sujets les plus repris sur 7 jours
+            import buzz
+            gp[buzz.PAGE] = buzz.page(sys.modules[__name__], croissance, store, NOW, buzz_clubs(sc))[0]
+        except Exception as ex:
+            print("   buzz-o-mètre :", ex)
         for rel, html_ in gp.items():
             fp = os.path.join(OUT, rel)
             os.makedirs(os.path.dirname(fp), exist_ok=True)
@@ -3759,6 +3845,11 @@ def main():
             mv.setdefault((m["home"], m["away"], m["date"]), JVIDS[int(jm.group(1))])
     clubs = club_pages(scores, other, reg, club_wikidata(reg, offline), store, mv)
     write_site(page, n, store, player_news(offline), wa_page(store, scores), scores, mv, clubs)
+    try:                                # Buzz-o-mètre du lundi : visuels réseaux (avant la copie des visuels dans _site)
+        import buzz
+        buzz.auto(sys.modules[__name__], buzz.topics(store, NOW, buzz_clubs(scores)), NOW, PROJ_STATE, PROJ_CARDS)
+    except Exception as ex:
+        print("   buzz-o-mètre réseaux :", ex)
     try:                                # « Qui sera champion ? » : visuels réseaux après chaque journée
         auto_projections(scores or {})
     except Exception as ex:
