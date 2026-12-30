@@ -2883,7 +2883,7 @@ tr:nth-child(-n+3) td:first-child{{color:#00853f;font-weight:800}}a.pl{{color:in
     if proba:
         pages["pronostics.html"] = shell("pronostics.html", "Pronostics Ligue 1 Sénégal : nos chances et les cotes moyennes de chaque match",
                                          "Pronostics Ligue 1",
-                                         "Pronostics de la Ligue 1 sénégalaise : chances de victoire, cote juste, cotes moyennes des opérateurs au Sénégal et score le plus probable pour chaque match de la journée.",
+                                         "Pronostics de la Ligue 1 sénégalaise : notre prono, nos chances de victoire, le score le plus probable et l’analyse de chaque match de la journée.",
                                          "pronostics.html", pronostics_body(sc, proba, days, upcoming, done, bilan))
     if proj:
         pages["ligue1-projections.html"] = shell("ligue1-projections.html", "Qui sera champion de Ligue 1 Sénégal 2026-2027 ? Nos projections",
