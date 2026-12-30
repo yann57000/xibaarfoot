@@ -611,6 +611,10 @@ def publish_special():
         posts = json.load(open(os.path.join(ROOT, "robot", "social_special.json"), encoding="utf-8")).get("posts", [])
     except Exception:
         return
+    try:                       # « Qui sera champion ? » programmé automatiquement après chaque journée (robot/build.py)
+        posts += json.load(open(os.path.join(ROOT, "data", "projections_auto.json"), encoding="utf-8")).get("posts", [])
+    except Exception:
+        pass
     st = load(STATE, {})
     done = st.setdefault("special", {})
     now = dt.datetime.now(dt.timezone.utc)

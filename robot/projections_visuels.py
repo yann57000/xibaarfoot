@@ -5,16 +5,17 @@ import os
 import subprocess
 import sys
 
-sys.argv = [sys.argv[0], "--offline"]
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-import build  # noqa: E402
-import social  # noqa: E402
-from social import _font, _frame, _wrap, G, Y, R, DK, PALE  # noqa: E402
+from social import _font, _frame, G, Y, R, DK, PALE  # noqa: E402
 
 ROOT = os.path.dirname(HERE)
 OUT = os.path.join(ROOT, "static", "social_special")
 W, H = 1080, 1350
+
+
+PCT = None    # fonction de mise en forme des pourcentages (PCT), fournie par render()
+RELEG = 2
 
 
 def bar_rows(d, rows, key, col, y, label=None):
@@ -22,7 +23,7 @@ def bar_rows(d, rows, key, col, y, label=None):
     for club, v in rows:
         d.rounded_rectangle((70, y, W - 70, y + 118), 22, fill="white")
         d.text((100, y + 16), club, font=fn, fill=DK)
-        t = build.pct_txt(v)
+        t = PCT(v)
         d.text((W - 100 - d.textlength(t, font=fv), y + 12), t, font=fv, fill=col if col != Y else G)
         d.rounded_rectangle((100, y + 76, W - 100, y + 96), 10, fill=(232, 236, 230))
         if v > 0:
@@ -48,17 +49,18 @@ def para(d, text, font, y, fill="white", width=W - 140, lh=None, x=70):
     return y
 
 
-def main():
-    sc = json.load(open(os.path.join(ROOT, "data", "scores.json"), encoding="utf-8"))
-    pj = build.l1_projections(sc)
+def render(pj, jmax, out, pct_txt, releg=2, reel=True):
+    """Écrit projections-j<N>-01..06.jpg, -story.jpg et -reel.mp4 dans out ; renvoie la liste des fichiers."""
+    global PCT, RELEG
+    PCT, RELEG = pct_txt, releg
     rows = pj["rows"]
-    jmax = max(r[1] for r in sc["table"])
     tit = sorted(rows, key=lambda x: -x["titre"])
     rel = sorted(rows, key=lambda x: -x["releg"])
     fav, two, three = tit[0], tit[1], tit[2]
     left_j = pj["left"] // (len(rows) // 2)
     sub = f"Ligue 1 · après la J{jmax}"
     slug = f"projections-j{jmax}"
+    OUT = out
     os.makedirs(OUT, exist_ok=True)
     files = []
 
@@ -75,7 +77,7 @@ def main():
     d.text((110, 680), "FAVORI", font=_font("ExtraBold", 32), fill=Y)
     fbig = _font("Black", 96, disp=True)
     d.text((110, 730), fav["club"], font=fbig, fill="white")
-    para(d, f"sacré dans {build.pct_txt(fav['titre'])} des scénarios. Et les autres ?", _font("Bold", 44), 860, fill=PALE, width=W - 220, x=110)
+    para(d, f"sacré dans {PCT(fav['titre'])} des scénarios. Et les autres ?", _font("Bold", 44), 860, fill=PALE, width=W - 220, x=110)
     d.text((70, 1090), "Glisse pour tout voir  →", font=_font("ExtraBold", 44), fill=Y)
     save(im, 1)
 
@@ -87,16 +89,16 @@ def main():
 
     # 3. zone rouge
     im, d = _frame("LA ZONE ROUGE", sub)
-    d.text((70, 350), f"Risque de finir dans les {build.RELEG} derniers", font=_font("SemiBold", 38), fill=PALE)
+    d.text((70, 350), f"Risque de finir dans les {RELEG} derniers", font=_font("SemiBold", 38), fill=PALE)
     bar_rows(d, [(r["club"], r["releg"]) for r in rel[:6]], "releg", R, 420)
     save(im, 3)
 
     # 4. notre avis
     im, d = _frame("NOTRE AVIS", sub)
     fb = _font("Bold", 46)
-    y = para(d, f"{fav['club']} a une longueur d'avance, mais pas la couronne : dans {build.pct_txt(100 - fav['titre'])} "
+    y = para(d, f"{fav['club']} a une longueur d'avance, mais pas la couronne : dans {PCT(100 - fav['titre'])} "
                 f"des scénarios, quelqu'un d'autre est sacré.", fb, 380)
-    y = para(d, f"Les vrais outsiders : {two['club']} ({build.pct_txt(two['titre'])}) et {three['club']} ({build.pct_txt(three['titre'])}).",
+    y = para(d, f"Les vrais outsiders : {two['club']} ({PCT(two['titre'])}) et {three['club']} ({PCT(three['titre'])}).",
              fb, y + 40, fill=Y)
     para(d, f"En bas, {rel[0]['club']} et {rel[1]['club']} sont dans le dur. Mais il reste {left_j} journées : rien n'est joué.", fb, y + 40)
     save(im, 4)
@@ -132,14 +134,50 @@ def main():
         b = im.resize((1920 * W // H, 1920)).crop(((1920 * W // H - 1080) // 2, 0, (1920 * W // H - 1080) // 2 + 1080, 1920)).filter(ImageFilter.GaussianBlur(40))
         b.paste(im, (0, (1920 - H) // 2))
         b.save(os.path.join(tmp, f"{i:02d}.png"))
-    reel = os.path.join(OUT, f"{slug}-reel.mp4")
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", "1/3", "-i", os.path.join(tmp, "%02d.png"), "-c:v", "libx264",
-                    "-preset", "veryfast", "-crf", "20", "-r", "30", "-pix_fmt", "yuv420p", "-an", reel], check=True)
+    reel_p = os.path.join(OUT, f"{slug}-reel.mp4")
+    if reel:
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", "1/3", "-i", os.path.join(tmp, "%02d.png"), "-c:v", "libx264",
+                        "-preset", "veryfast", "-crf", "20", "-r", "30", "-pix_fmt", "yuv420p", "-an", reel_p], check=True)
     for f_ in os.listdir(tmp):
         os.remove(os.path.join(tmp, f_))
     os.rmdir(tmp)
-    print(slug, len(files), "diapos", story, reel)
+    return files + [story] + ([reel_p] if reel else [])
 
 
-if __name__ == "__main__":
-    main()
+def captions(pj, jmax, url, pct_txt):
+    """Légendes Instagram / Facebook et premier commentaire, uniquement à partir des chiffres."""
+    rows = pj["rows"]
+    tit = sorted(rows, key=lambda x: -x["titre"])
+    rel = sorted(rows, key=lambda x: -x["releg"])
+    fav, two, three = tit[0], tit[1], tit[2]
+    left_j = pj["left"] // (len(rows) // 2)
+    p = lambda v: pct_txt(v)
+    if fav["titre"] >= 70:
+        l1 = f"🏆 {fav['club']} sacré dans {p(fav['titre'])} des scénarios : le titre lui tend les bras"
+        avis = f"Pour nous, {fav['club']} a fait le plus dur, mais il reste {left_j} journées : qui peut encore le faire trembler ?"
+    elif fav["titre"] >= 40:
+        l1 = f"🏆 {fav['club']} sacré dans {p(fav['titre'])} des scénarios… donc battu dans {p(100 - fav['titre'])}"
+        avis = (f"Pour nous, {fav['club']} est favori mais pas intouchable : {two['club']} et {three['club']} ont une vraie carte à jouer 🔥")
+    else:
+        l1 = f"🏆 Personne ne se détache : {fav['club']} en tête avec seulement {p(fav['titre'])} de chances"
+        avis = "Pour nous, c'est la course au titre la plus ouverte qui soit : tout peut basculer à chaque journée 🔥"
+    body = (f"🔮 QUI SERA CHAMPION ? ON A SIMULÉ 10 000 FINS DE SAISON (APRÈS LA J{jmax}) 🇸🇳\n\n{l1}\n"
+            f"⚡ {two['club']} ({p(two['titre'])}) et {three['club']} ({p(three['titre'])}) en embuscade\n"
+            f"🚨 Zone rouge : {rel[0]['club']} ({p(rel[0]['releg'])}) et {rel[1]['club']} ({p(rel[1]['releg'])}) dans le dur\n"
+            + (f"⏳ {left_j} journées à jouer : rien n'est encore fait\n" if left_j > 1 else "")
+            + f"\n{fav['club']} au bout, ou une surprise que notre modèle n'a pas vue venir ? Dis-nous en commentaire 👇\n\n")
+    tag = lambda c: "#" + "".join(ch for ch in c.replace("-", " ").title() if ch.isalnum())
+    tags = "\n\n" + " ".join(["#Ligue1Sénégal", "#FootSénégal"] + [tag(x["club"]) for x in (fav, two, three)] + ["#Sénégal", "#XibaarFoot"])
+    ig = body + "Tout le dossier sur xibaarfoot.live (lien en bio) 👆" + tags
+    fb = body + "👉 Les chances des 16 clubs : " + url + tags
+    return ig, fb, avis + " Et toi, tu vois qui champion ? 👇"
+
+
+def main():
+    sys.argv = [sys.argv[0], "--offline"]
+    import build
+    sc = json.load(open(os.path.join(ROOT, "data", "scores.json"), encoding="utf-8"))
+    pj = build.l1_projections(sc)
+    jmax = build.last_complete_journee(sc) or max(r[1] for r in sc["table"])
+    for f_ in render(pj, jmax, OUT, build.pct_txt, build.RELEG):
+        print(f_)

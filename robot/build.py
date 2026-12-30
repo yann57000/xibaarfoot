@@ -2166,6 +2166,74 @@ def l1_projections(sc, n=10000):
     return {"rows": rows, "n": n, "left": len(rest), "total": nt * (nt - 1)}
 
 
+def last_complete_journee(sc):
+    """Dernière journée de Ligue 1 terminée : tous ses matchs joués, ou presque tous et le dernier date de plus de 24 h (match reporté)."""
+    days = {}
+    for m in sc.get("matches") or []:
+        jm = re.search(r"J(\d+)", m.get("comp", ""))
+        if jm:
+            days.setdefault(int(jm.group(1)), []).append(m)
+    best = None
+    for j, ms in days.items():
+        done = [m for m in ms if _goals_of(m)]
+        last = max(dt.datetime.fromisoformat(m["date"]).replace(tzinfo=dt.timezone.utc) for m in ms)
+        if len(done) == len(ms) or (len(done) >= 0.75 * len(ms) and NOW - last > dt.timedelta(hours=24)):
+            best = max(best or 0, j)
+    return best
+
+
+PROJ_STATE = os.path.join(DATA, "projections_auto.json")   # journées déjà publiées + publications réseaux en attente
+PROJ_CARDS = os.path.join(DATA, "projcards")                # visuels générés (copiés dans _site/social_special/)
+
+
+def _daytime(t):
+    """Publication entre 8 h et 22 h (heure de Dakar = UTC)."""
+    if t.hour < 8:
+        return t.replace(hour=8, minute=30)
+    if t.hour >= 22:
+        return (t + dt.timedelta(days=1)).replace(hour=8, minute=30)
+    return t
+
+
+def auto_projections(sc):
+    """Après chaque journée terminée : carrousel, story et reel « Qui sera champion ? », programmés pour Facebook / Instagram."""
+    import shutil as sh
+    st = load(PROJ_STATE, {"done": [], "posts": []})
+    j = last_complete_journee(sc)
+    if j and j > max(st["done"] or [0]) and sh.which("ffmpeg"):
+        pj = l1_projections(sc)
+        if pj:
+            sys.path.insert(0, ROBOT)
+            import projections_visuels as pv
+            os.makedirs(PROJ_CARDS, exist_ok=True)
+            for f in os.listdir(PROJ_CARDS):       # on ne garde que les deux dernières journées
+                mj = re.match(r"projections-j(\d+)-", f)
+                if mj and int(mj.group(1)) < j - 1:
+                    os.remove(os.path.join(PROJ_CARDS, f))
+            files = pv.render(pj, j, PROJ_CARDS, pct_txt, RELEG)
+            url = SITE + "ligue1-projections.html"
+            ig, fb, com = pv.captions(pj, j, url, pct_txt)
+            slug = f"projections-j{j}"
+            t1 = _daytime((NOW + dt.timedelta(minutes=20)).replace(second=0, microsecond=0))
+            t2 = _daytime(t1 + dt.timedelta(hours=3))
+            if t2.date() > t1.date():
+                t2 = t2.replace(hour=12, minute=30)
+            st["posts"] = [p for p in st["posts"] if p["not_before"] >= (NOW - dt.timedelta(days=7)).isoformat()]
+            st["posts"] += [
+                {"id": f"{slug}-carrousel", "not_before": t1.isoformat(), "wait_url": url,
+                 "carousel": [{"image": f"social_special/{slug}-{i:02d}.jpg"} for i in range(1, 7)],
+                 "story": f"social_special/{slug}-story.jpg", "ig": ig, "fb": fb, "first_comment": com},
+                {"id": f"{slug}-reel", "not_before": t2.isoformat(), "wait_url": url, "reel": f"social_special/{slug}-reel.mp4", "ig": ig}]
+            st["done"] = sorted(set(st["done"]) | {j})
+            with open(PROJ_STATE, "w", encoding="utf-8") as f:
+                json.dump(st, f, ensure_ascii=False, indent=1)
+            print(f"   projections : visuels de la J{j} prêts ({len(files)} fichiers), réseaux à partir de {t1:%d/%m %H:%M}")
+    if os.path.isdir(PROJ_CARDS):
+        os.makedirs(os.path.join(OUT, "social_special"), exist_ok=True)
+        for f in os.listdir(PROJ_CARDS):
+            sh.copy(os.path.join(PROJ_CARDS, f), os.path.join(OUT, "social_special", f))
+
+
 def pct_txt(v):
     if v >= 99.95:
         return "100 %"
@@ -3685,6 +3753,10 @@ def main():
             mv.setdefault((m["home"], m["away"], m["date"]), JVIDS[int(jm.group(1))])
     clubs = club_pages(scores, other, reg, club_wikidata(reg, offline), store, mv)
     write_site(page, n, store, player_news(offline), wa_page(store, scores), scores, mv, clubs)
+    try:                                # « Qui sera champion ? » : visuels réseaux après chaque journée
+        auto_projections(scores or {})
+    except Exception as ex:
+        print("   projections réseaux :", ex)
     try:                                # phrases-réponses, flux RSS et plan de site « actualités » (articles de la rédaction)
         import answers
         answers.build(sys.modules[__name__], OUT, scores)
