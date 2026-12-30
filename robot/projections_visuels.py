@@ -18,6 +18,11 @@ PCT = None    # fonction de mise en forme des pourcentages (PCT), fournie par re
 RELEG = 2
 
 
+def sur100(v):
+    r = round(v)
+    return "moins d'1 fois sur 100" if v > 0 and r == 0 else f"{r} fois sur 100"
+
+
 def bar_rows(d, rows, key, col, y, label=None):
     fn, fv = _font("Bold", 36), _font("Black", 40, disp=True)
     for club, v in rows:
@@ -34,7 +39,7 @@ def bar_rows(d, rows, key, col, y, label=None):
 
 def para(d, text, font, y, fill="white", width=W - 140, lh=None, x=70):
     lh = lh or int(font.size * 1.25)
-    words, lines, cur = text.replace(" %", "\u00a0%").split(" "), [], ""
+    words, lines, cur = text.replace(" %", "\u00a0%").replace(" ?", "\u00a0?").split(" "), [], ""
     for w in words:
         t = (cur + " " + w).strip()
         if d.textlength(t, font=font) <= width or not cur:
@@ -71,33 +76,32 @@ def render(pj, jmax, out, pct_txt, releg=2, reel=True):
 
     # 1. couverture
     im, d = _frame("QUI SERA CHAMPION ?", sub)
-    d.text((70, 380), "10 000 saisons", font=_font("Black", 110, disp=True), fill=Y)
-    d.text((70, 500), "simulées par XibaarFoot", font=_font("ExtraBold", 54), fill="white")
+    para(d, f"On a fait jouer les {pj['left']} matchs restants 10 000 fois par ordinateur.", _font("ExtraBold", 62), 370, fill=Y)
     d.rounded_rectangle((70, 640, W - 70, 1010), 34, fill=DK)
     d.text((110, 680), "FAVORI", font=_font("ExtraBold", 32), fill=Y)
     fbig = _font("Black", 96, disp=True)
     d.text((110, 730), fav["club"], font=fbig, fill="white")
-    para(d, f"sacré dans {PCT(fav['titre'])} des scénarios. Et les autres ?", _font("Bold", 44), 860, fill=PALE, width=W - 220, x=110)
+    para(d, f"champion {sur100(fav['titre'])}. Et les autres ?", _font("Bold", 44), 860, fill=PALE, width=W - 220, x=110)
     d.text((70, 1090), "Glisse pour tout voir  →", font=_font("ExtraBold", 44), fill=Y)
     save(im, 1)
 
     # 2. course au titre
     im, d = _frame("COURSE AU TITRE", sub)
-    d.text((70, 350), "Chances d'être champion", font=_font("SemiBold", 38), fill=PALE)
+    d.text((70, 350), "Sur 100 fins de saison : combien de titres ?", font=_font("SemiBold", 38), fill=PALE)
     bar_rows(d, [(r["club"], r["titre"]) for r in tit[:6]], "titre", (0, 133, 63), 420)
     save(im, 2)
 
     # 3. zone rouge
     im, d = _frame("LA ZONE ROUGE", sub)
-    d.text((70, 350), f"Risque de finir dans les {RELEG} derniers", font=_font("SemiBold", 38), fill=PALE)
+    d.text((70, 350), f"Sur 100 fins de saison : combien de relégations ?", font=_font("SemiBold", 38), fill=PALE)
     bar_rows(d, [(r["club"], r["releg"]) for r in rel[:6]], "releg", R, 420)
     save(im, 3)
 
     # 4. notre avis
     im, d = _frame("NOTRE AVIS", sub)
     fb = _font("Bold", 46)
-    y = para(d, f"{fav['club']} a une longueur d'avance, mais pas la couronne : dans {PCT(100 - fav['titre'])} "
-                f"des scénarios, quelqu'un d'autre est sacré.", fb, 380)
+    y = para(d, f"{fav['club']} a une longueur d'avance, mais pas la couronne : {sur100(100 - fav['titre'])}, "
+                f"c'est quelqu'un d'autre qui est sacré.", fb, 380)
     y = para(d, f"Les vrais outsiders : {two['club']} ({PCT(two['titre'])}) et {three['club']} ({PCT(three['titre'])}).",
              fb, y + 40, fill=Y)
     para(d, f"En bas, {rel[0]['club']} et {rel[1]['club']} sont dans le dur. Mais il reste {left_j} journées : rien n'est joué.", fb, y + 40)
@@ -153,15 +157,16 @@ def captions(pj, jmax, url, pct_txt):
     left_j = pj["left"] // (len(rows) // 2)
     p = lambda v: pct_txt(v)
     if fav["titre"] >= 70:
-        l1 = f"🏆 {fav['club']} sacré dans {p(fav['titre'])} des scénarios : le titre lui tend les bras"
+        l1 = f"🏆 {fav['club']} champion {sur100(fav['titre'])} : le titre lui tend les bras"
         avis = f"Pour nous, {fav['club']} a fait le plus dur, mais il reste {left_j} journées : qui peut encore le faire trembler ?"
     elif fav["titre"] >= 40:
-        l1 = f"🏆 {fav['club']} sacré dans {p(fav['titre'])} des scénarios… donc battu dans {p(100 - fav['titre'])}"
+        l1 = f"🏆 {fav['club']} champion {sur100(fav['titre'])}… donc battu {sur100(100 - fav['titre'])}"
         avis = (f"Pour nous, {fav['club']} est favori mais pas intouchable : {two['club']} et {three['club']} ont une vraie carte à jouer 🔥")
     else:
         l1 = f"🏆 Personne ne se détache : {fav['club']} en tête avec seulement {p(fav['titre'])} de chances"
         avis = "Pour nous, c'est la course au titre la plus ouverte qui soit : tout peut basculer à chaque journée 🔥"
-    body = (f"🔮 QUI SERA CHAMPION ? ON A SIMULÉ 10 000 FINS DE SAISON (APRÈS LA J{jmax}) 🇸🇳\n\n{l1}\n"
+    body = (f"🔮 QUI SERA CHAMPION ? APRÈS LA J{jmax}, ON A FAIT JOUER LA FIN DU CHAMPIONNAT 10 000 FOIS PAR ORDINATEUR 🇸🇳\n\n"
+            f"🧮 Les {pj['left']} matchs restants, rejoués 10 000 fois selon la forme de chaque club. On a compté qui finit champion, et qui descend.\n\n{l1}\n"
             f"⚡ {two['club']} ({p(two['titre'])}) et {three['club']} ({p(three['titre'])}) en embuscade\n"
             f"🚨 Zone rouge : {rel[0]['club']} ({p(rel[0]['releg'])}) et {rel[1]['club']} ({p(rel[1]['releg'])}) dans le dur\n"
             + (f"⏳ {left_j} journées à jouer : rien n'est encore fait\n" if left_j > 1 else "")
@@ -181,3 +186,7 @@ def main():
     jmax = build.last_complete_journee(sc) or max(r[1] for r in sc["table"])
     for f_ in render(pj, jmax, OUT, build.pct_txt, build.RELEG):
         print(f_)
+
+
+if __name__ == "__main__":
+    main()

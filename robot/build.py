@@ -2234,6 +2234,11 @@ def auto_projections(sc):
             sh.copy(os.path.join(PROJ_CARDS, f), os.path.join(OUT, "social_special", f))
 
 
+def sur100(v):
+    r = round(v)
+    return "moins d'1 fois sur 100" if v > 0 and r == 0 else f"{r} fois sur 100"
+
+
 def pct_txt(v):
     if v >= 99.95:
         return "100 %"
@@ -2299,11 +2304,11 @@ def projections_body(proj, jmax, bilan):
     if fav["titre"] >= 70:
         mood = f"Le titre lui tend les bras, mais il reste {left} matchs à jouer : qui peut encore le faire trembler ?"
     elif fav["titre"] >= 40:
-        mood = f"Favori, oui. Intouchable, non : {dau['club']} est sacré dans {pct_txt(dau['titre'])} des scénarios."
+        mood = f"Favori, oui. Intouchable, non : {dau['club']} est sacré {sur100(dau['titre'])}."
     else:
         mood = "Personne ne se détache : c'est la course au titre la plus ouverte qui soit."
-    hero = (f'<div class="pjh"><small>🔮 {n} fins de saison simulées · après la {ordj(jmax) if jmax else "dernière journée"}</small>'
-            f'<b><span>{e(fav["club"])}</span> champion dans {pct_txt(fav["titre"])} des cas</b><p>{e(mood)}</p></div>')
+    hero = (f'<div class="pjh"><small>🔮 Après la {ordj(jmax) if jmax else "dernière journée"} : les {left} matchs restants joués {n} fois par ordinateur</small>'
+            f'<b><span>{e(fav["club"])}</span> champion {sur100(fav["titre"])}</b><p>{e(mood)}</p></div>')
     keys = (f'<div class="pjk"><div><small>🏆 Favori</small><b>{pct_txt(fav["titre"])}</b><span>{e(fav["club"])}</span></div>'
             f'<div><small>🥉 Podium</small><b>{pct_txt(pod["podium"])}</b><span>{e(pod["club"])}</span></div>'
             f'<div class="rd"><small>⚠️ Plus menacé</small><b>{pct_txt(rel["releg"])}</b><span>{e(rel["club"])}</span></div></div>')
@@ -2317,8 +2322,9 @@ def projections_body(proj, jmax, bilan):
     fb = (f' Avant chaque match, le favori de notre modèle l&#39;a emporté {bilan["fav"]} fois sur {bilan["n"]} ({round(100 * bilan["fav"] / bilan["n"])} %).'
           if bilan and bilan.get("n", 0) >= 5 else "")
     meth = (f'<div class="pjm"><b>Comment on calcule ?</b><p>Notre modèle estime la force offensive et défensive de chaque club '
-            f'(saison passée, forme récente, domicile ou extérieur). On rejoue ensuite les {left} matchs restants {n} fois, avec le hasard du foot. '
-            f'Les pourcentages disent combien de fois chaque club termine champion, sur le podium ou dans les {RELEG} derniers (relégation).{fb}</p>'
+            f'(saison passée, forme récente, domicile ou extérieur). Un ordinateur joue ensuite les {left} matchs restants {n} fois, avec la part de hasard du foot. '
+            f'Puis on compte combien de fois chaque club termine champion, sur le podium ou dans les {RELEG} derniers (relégation). '
+            f'Exemple : {pct_txt(fav["titre"])} pour {e(fav["club"])}, ça veut dire champion {sur100(fav["titre"])}.{fb}</p>'
             f'<p>Ce sont des probabilités, pas des certitudes : le terrain a toujours le dernier mot. Mis à jour après chaque résultat.</p></div>')
     return (PJ_CSS + hero + keys + '<h2>Le classement final projeté</h2><ul class="pjl">' + "".join(li) + "</ul>" + meth
             + '<h2>Et toi, tu vois qui champion ?</h2><p>Dis-le nous sur <a href="https://www.instagram.com/xibaarfoot/">Instagram @xibaarfoot</a> '
@@ -2476,8 +2482,8 @@ tr:nth-child(-n+3) td:first-child{{color:#00853f;font-weight:800}}a.pl{{color:in
            f'<table><thead><tr><th>#</th><th style="text-align:left">Équipe</th><th>J</th><th>Diff</th><th>Pts</th></tr></thead><tbody>{trows}</tbody></table>')
     if proj:
         fav = max(proj["rows"], key=lambda r: r["titre"])
-        cla = (f'<a class="pjt" href="ligue1-projections.html"><small>🔮 10 000 fins de saison simulées</small>'
-               f'<b>{e(fav["club"])} champion ? {pct_txt(fav["titre"])} de chances</b><em>Titre, podium, relégation : les chances de chaque club ›</em></a>'
+        cla = (f'<a class="pjt" href="ligue1-projections.html"><small>🔮 La fin du championnat jouée 10 000 fois par ordinateur</small>'
+               f'<b>{e(fav["club"])} champion ? {sur100(fav["titre"])}</b><em>Titre, podium, relégation : les chances de chaque club ›</em></a>'
                + cla) .replace('<a class="pjt"', PJ_CSS + '<a class="pjt"', 1)
     lloc_card = ""
     if lion_loc:
