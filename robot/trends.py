@@ -117,11 +117,13 @@ def distinct(trends, lead=None, une=None, une_src=0, top=4):
 
 
 def block(rows, e, lead=""):
-    """Bloc unique « Ça buzz » : l'article maison en tête, puis les autres sujets du moment."""
+    """Bloc unique « Ça buzz » : l'article maison en tête, puis les autres sujets du moment (numérotés seulement s'il y en a plusieurs)."""
     if not rows and not lead:
         return ""
+    num = len(rows) > 1
     li = "".join(
-        f'<li><a href="{e(r["url"])}" target="_blank" rel="noopener"><b>{e(r["label"])}</b>'
-        f'<span>{e(r["title"])}</span><i>{r["sources"]} médias en parlent</i></a></li>' for r in rows)
-    more = '<p style="margin:10px 0 0;font-weight:700"><a href="buzz.html">📡 Le Buzz-o-mètre de la semaine ›</a></p>'
-    return f'<section class="buzz"><h2>🔥 Ça buzz</h2>{lead}{f"<ol>{li}</ol>" if li else ""}{more}</section>'
+        f'<li><a href="{e(r["url"])}" target="_blank" rel="noopener">' + (f'<u>{k + 1}</u>' if num else "")
+        + f'<span class="bzt"><b>{e(r["label"])}</b><span>{e(r["title"])}</span></span><i>🔥 {r["sources"]} médias</i></a></li>'
+        for k, r in enumerate(rows))
+    head = '<div class="bzh"><h2>🔥 Ça buzz</h2><a href="buzz.html">📡 Buzz-o-mètre ›</a></div>'
+    return f'<section class="buzz">{head}{lead}{f"<ul class=bzl>{li}</ul>" if li else ""}</section>'

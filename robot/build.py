@@ -1248,8 +1248,8 @@ def buzz_block(store, une=None, une_src=0):
 
 def buzz_lead(a):
     vz = visuel(a).replace('<span class="vz-k">🔥 Ça buzz</span>', "")
-    return (f'<style>{VZ_CSS}</style>' if vz else "") + (f'<a class="bz-l" href="articles/{a["slug"]}.html">{vz}<strong>{e(a["title"])}</strong>'
-                                                         f'<em>Lire l\'article →</em></a>')
+    return (f'<style>{VZ_CSS}</style>' if vz else "") + (f'<a class="bz-l{"" if vz else " nv"}" href="articles/{a["slug"]}.html">{vz}<span class="bzk">L\'article XibaarFoot</span>'
+                                                         f'<strong>{e(a["title"])}</strong><em>Lire l\'article →</em></a>')
 
 
 def accroche(t, n=95):
