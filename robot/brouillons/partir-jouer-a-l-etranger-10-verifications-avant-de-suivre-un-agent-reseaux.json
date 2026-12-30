@@ -1,0 +1,39 @@
+{
+ "_aide": "Brouillon pas encore publié. Pour publier : mettre la date dans l'article, l'insérer en tête de robot/articles.json, copier les visuels (en-tête dans static/articles/, carrousel/story/reel dans static/social_special/), puis ajouter les posts à robot/social_special.json avec des not_before (+20 min et +3 h).",
+ "posts": [
+  {
+   "id": "partir-jouer-a-l-etranger-10-verifications-avant-de-suivre-un-agent-carrousel",
+   "wait_url": "https://xibaarfoot.live/articles/partir-jouer-a-l-etranger-10-verifications-avant-de-suivre-un-agent.html",
+   "carousel": [
+    {
+     "image": "social_special/partir-jouer-a-l-etranger-10-verifications-avant-de-suivre-un-agent-01.jpg"
+    },
+    {
+     "image": "social_special/partir-jouer-a-l-etranger-10-verifications-avant-de-suivre-un-agent-02.jpg"
+    },
+    {
+     "image": "social_special/partir-jouer-a-l-etranger-10-verifications-avant-de-suivre-un-agent-03.jpg"
+    },
+    {
+     "image": "social_special/partir-jouer-a-l-etranger-10-verifications-avant-de-suivre-un-agent-04.jpg"
+    },
+    {
+     "image": "social_special/partir-jouer-a-l-etranger-10-verifications-avant-de-suivre-un-agent-05.jpg"
+    },
+    {
+     "image": "social_special/partir-jouer-a-l-etranger-10-verifications-avant-de-suivre-un-agent-06.jpg"
+    }
+   ],
+   "story": "social_special/partir-jouer-a-l-etranger-10-verifications-avant-de-suivre-un-agent-story.jpg",
+   "ig": "⚠️ FAUX AGENTS, FAUX ESSAIS : LES 10 VÉRIFICATIONS AVANT DE PARTIR JOUER À L'ÉTRANGER 🇸🇳✈️\n\n💸 Un vrai essai ne coûte rien : personne ne peut te faire payer\n📝 Licence FIFA de l'agent + contrat écrit (2 ans maximum)\n📄 Formulaire d'essai FIFA enregistré avant ton départ\n🛂 Ton passeport ne quitte jamais tes mains\n\nTu as déjà reçu une offre louche ? Raconte en commentaire, ça peut éviter le piège à un autre joueur 👇\n\nTout le guide sur xibaarfoot.live (lien en bio) 👆\n\n#FootSénégal #Ligue1Sénégal #Footballeur #FauxAgents #CarrièreFoot #Sénégal #XibaarFoot",
+   "fb": "⚠️ FAUX AGENTS, FAUX ESSAIS : LES 10 VÉRIFICATIONS AVANT DE PARTIR JOUER À L'ÉTRANGER 🇸🇳✈️\n\n💸 Un vrai essai ne coûte rien : personne ne peut te faire payer\n📝 Licence FIFA de l'agent + contrat écrit (2 ans maximum)\n📄 Formulaire d'essai FIFA enregistré avant ton départ\n🛂 Ton passeport ne quitte jamais tes mains\n\nTu as déjà reçu une offre louche ? Raconte en commentaire, ça peut éviter le piège à un autre joueur 👇\n\n👉 Tout le guide : https://xibaarfoot.live/articles/partir-jouer-a-l-etranger-10-verifications-avant-de-suivre-un-agent.html\n\n#FootSénégal #Ligue1Sénégal #Footballeur #FauxAgents #CarrièreFoot #Sénégal #XibaarFoot",
+   "first_comment": "Pour nous, un bon agent est un atout : le but n'est pas de fuir les agents, mais de reconnaître ceux qui travaillent dans les règles 💪 Et toi, quel réflexe tu ajouterais à la liste ? 👇"
+  },
+  {
+   "id": "partir-jouer-a-l-etranger-10-verifications-avant-de-suivre-un-agent-reel",
+   "wait_url": "https://xibaarfoot.live/articles/partir-jouer-a-l-etranger-10-verifications-avant-de-suivre-un-agent.html",
+   "reel": "social_special/partir-jouer-a-l-etranger-10-verifications-avant-de-suivre-un-agent-reel.mp4",
+   "ig": "⚠️ FAUX AGENTS, FAUX ESSAIS : LES 10 VÉRIFICATIONS AVANT DE PARTIR JOUER À L'ÉTRANGER 🇸🇳✈️\n\n💸 Un vrai essai ne coûte rien : personne ne peut te faire payer\n📝 Licence FIFA de l'agent + contrat écrit (2 ans maximum)\n📄 Formulaire d'essai FIFA enregistré avant ton départ\n🛂 Ton passeport ne quitte jamais tes mains\n\nTu as déjà reçu une offre louche ? Raconte en commentaire, ça peut éviter le piège à un autre joueur 👇\n\nTout le guide sur xibaarfoot.live (lien en bio) 👆\n\n#FootSénégal #Ligue1Sénégal #Footballeur #FauxAgents #CarrièreFoot #Sénégal #XibaarFoot"
+  }
+ ]
+}
