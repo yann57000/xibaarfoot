@@ -2098,6 +2098,84 @@ def l1_proba(sc):
     return out
 
 
+RELEG = 2        # Ligue 1 sénégalaise : 16 clubs, les 2 derniers descendent
+
+
+def _lambdas(R, mh, ma, h, a):
+    rh, ra = R.get(h), R.get(a)
+    if not rh or not ra:
+        return None
+    cl = lambda x: min(max(x, 0.55), 1.8)
+    return mh * cl(rh["att_h"]) * cl(ra["def_a"]), ma * cl(ra["att_a"]) * cl(rh["def_h"])
+
+
+def l1_projections(sc, n=10000):
+    """Fin de saison simulée n fois (Monte-Carlo sur le modèle Poisson) : % titre, podium, relégation, points attendus.
+    Graine fixée par l'état du classement : les chiffres ne bougent que quand un résultat tombe."""
+    import math
+    import random
+    table = sc.get("table") or []
+    rt = _team_ratings(sc)
+    if len(table) < 6 or not rt:
+        return None
+    R, mh, ma = rt
+    teams = [r[0] for r in table]
+    pts0 = {r[0]: r[2] for r in table}
+    gd0 = {r[0]: (r[3] if isinstance(r[3], int) else 0) for r in table}
+    played = {(m["home"], m["away"]) for m in sc.get("matches") or [] if _goals_of(m)}
+    rest = [(h, a) for h in teams for a in teams if h != a and (h, a) not in played]
+    if not rest:
+        return None
+    lam = []
+    for h, a in rest:
+        l = _lambdas(R, mh, ma, h, a)
+        if l:
+            lam.append((h, a, math.exp(-l[0]), math.exp(-l[1])))
+    rnd = random.Random(json.dumps(table, ensure_ascii=False))
+
+    def pois(el):
+        k, p = 0, rnd.random()
+        while p > el:
+            k += 1
+            p *= rnd.random()
+        return k
+    nt = len(teams)
+    cnt = {t: {"t": 0, "p": 0, "r": 0, "pts": 0} for t in teams}
+    for _ in range(n):
+        P, G = dict(pts0), dict(gd0)
+        for h, a, eh, ea in lam:
+            x, y = pois(eh), pois(ea)
+            if x > y:
+                P[h] += 3
+            elif x < y:
+                P[a] += 3
+            else:
+                P[h] += 1; P[a] += 1
+            G[h] += x - y; G[a] += y - x
+        order = sorted(teams, key=lambda t: (-P[t], -G[t], rnd.random()))
+        for i, t in enumerate(order):
+            c = cnt[t]
+            c["pts"] += P[t]
+            if i == 0: c["t"] += 1
+            if i < 3: c["p"] += 1
+            if i >= nt - RELEG: c["r"] += 1
+    pc = lambda v: round(100 * v / n, 1)
+    rows = [{"club": t, "pts": pts0[t], "j": next(r[1] for r in table if r[0] == t), "xpts": round(cnt[t]["pts"] / n),
+             "titre": pc(cnt[t]["t"]), "podium": pc(cnt[t]["p"]), "releg": pc(cnt[t]["r"])} for t in teams]
+    rows.sort(key=lambda r: (-r["xpts"], -r["titre"], -r["podium"], r["releg"]))
+    return {"rows": rows, "n": n, "left": len(rest), "total": nt * (nt - 1)}
+
+
+def pct_txt(v):
+    if v >= 99.95:
+        return "100 %"
+    if v <= 0:
+        return "0 %"
+    if v < 1:
+        return "< 1 %"
+    return f"{round(v)} %"
+
+
 def track_predictions(sc, proba):
     """Garde la dernière estimation avant le coup d'envoi, puis compare au résultat : data/predictions.json."""
     path = os.path.join(DATA, "predictions.json")
@@ -2121,6 +2199,62 @@ def track_predictions(sc, proba):
         return None
     fav = sum(1 for v in done if max(range(3), key=lambda i: v["p"][i]) == v["r"])
     return {"n": len(done), "fav": fav}
+
+
+PJ_CSS = """<style>.pjt{display:block;background:#13201a;color:#fff;border-radius:16px;padding:14px 16px;margin:16px 0 0;text-decoration:none}
+.pjt small{display:block;font:800 10.5px/1.2 Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#fdef42}.pjt b{display:block;font:800 19px/1.25 'Inter Tight',Inter,sans-serif;margin:4px 0 2px}.pjt em{font-style:normal;font-size:13px;color:#cfe8d6}
+.pjh{background:#13201a;color:#fff;border-radius:18px;padding:18px 16px;margin-top:16px;position:relative;overflow:hidden}.pjh::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:linear-gradient(90deg,#00853f 33.3%,#fdef42 33.3% 66.6%,#e31b23 66.6%)}
+.pjh small{display:block;font:800 11px/1.2 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#fdef42;margin-top:4px}.pjh b{display:block;font:800 26px/1.15 'Inter Tight',Inter,sans-serif;margin:6px 0}.pjh b span{color:#fdef42}.pjh p{margin:0;color:#cfe8d6;font-size:14px}
+.pjk{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.pjk div{background:#fff;border-radius:14px;padding:10px;box-shadow:0 1px 2px #0000000d;min-width:0}.pjk small{display:block;font:800 10px/1.2 Inter,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:#7a867f}.pjk b{display:block;font:800 22px/1.1 'Inter Tight',Inter,sans-serif;color:#00592a;margin:4px 0 2px}.pjk div.rd b{color:#e31b23}.pjk span{display:block;font-size:12.5px;font-weight:700;line-height:1.25;overflow-wrap:anywhere}
+.pjl{list-style:none;margin:10px 0 0;padding:0}.pjl li{background:#fff;border:0;border-radius:14px;padding:11px 12px;margin-top:8px;box-shadow:0 1px 2px #0000000d}.pjl li.z{box-shadow:inset 4px 0 0 #e31b23,0 1px 2px #0000000d}
+.pjr{display:flex;align-items:center;gap:10px}.pjr i{flex:none;width:24px;font:800 15px Inter,sans-serif;font-style:normal;color:#7a867f;text-align:center}.pjr a{flex:1;min-width:0;font-weight:700;color:#13201a;text-decoration:none}.pjr a:hover{text-decoration:underline}
+.pjr em{flex:none;font-style:normal;font-size:12px;color:#4b5a52;text-align:right;line-height:1.2}.pjr em b{display:block;font:800 17px 'Inter Tight',Inter,sans-serif;color:#13201a}
+.pjb{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:4px 8px;margin:9px 0 0 34px;font-size:11.5px;color:#4b5a52}.pjb s{text-decoration:none;font-weight:700}.pjb u{display:block;height:8px;border-radius:4px;background:#eef0ec;overflow:hidden;text-decoration:none}.pjb u i{display:block;height:100%;border-radius:4px;background:#00853f}.pjb u i.y{background:#e3c400}.pjb u i.r{background:#e31b23}.pjb b{font-variant-numeric:tabular-nums;min-width:42px;text-align:right;color:#13201a}
+.pjm{background:#fff;border-radius:14px;padding:12px 14px;margin-top:16px;font-size:13.5px;color:#4b5a52}.pjm b{color:#13201a}.pjm p{margin:6px 0 0}</style>"""
+
+
+def projections_desc(proj):
+    r = proj["rows"]
+    fav = max(r, key=lambda x: x["titre"])
+    return (f"Qui sera champion de Ligue 1 sénégalaise ? {fav['club']} est titré dans {pct_txt(fav['titre'])} de nos {proj['n']:,} simulations"
+            .replace(",", " ") + ". Chances de titre, de podium et de relégation de chaque club, mises à jour après chaque match.")
+
+
+def projections_body(proj, jmax, bilan):
+    r = proj["rows"]
+    n = f"{proj['n']:,}".replace(",", " ")
+    tit = sorted(r, key=lambda x: -x["titre"])
+    fav, dau = tit[0], tit[1]
+    pod = sorted((x for x in r if x is not fav), key=lambda x: -x["podium"])[0]
+    rel = max(r, key=lambda x: x["releg"])
+    left = proj["left"]
+    if fav["titre"] >= 70:
+        mood = f"Le titre lui tend les bras, mais il reste {left} matchs à jouer : qui peut encore le faire trembler ?"
+    elif fav["titre"] >= 40:
+        mood = f"Favori, oui. Intouchable, non : {dau['club']} est sacré dans {pct_txt(dau['titre'])} des scénarios."
+    else:
+        mood = "Personne ne se détache : c'est la course au titre la plus ouverte qui soit."
+    hero = (f'<div class="pjh"><small>🔮 {n} fins de saison simulées · après la {ordj(jmax) if jmax else "dernière journée"}</small>'
+            f'<b><span>{e(fav["club"])}</span> champion dans {pct_txt(fav["titre"])} des cas</b><p>{e(mood)}</p></div>')
+    keys = (f'<div class="pjk"><div><small>🏆 Favori</small><b>{pct_txt(fav["titre"])}</b><span>{e(fav["club"])}</span></div>'
+            f'<div><small>🥉 Podium</small><b>{pct_txt(pod["podium"])}</b><span>{e(pod["club"])}</span></div>'
+            f'<div class="rd"><small>⚠️ Plus menacé</small><b>{pct_txt(rel["releg"])}</b><span>{e(rel["club"])}</span></div></div>')
+    li = []
+    for i, x in enumerate(r):
+        z = i >= len(r) - RELEG
+        bar = lambda lab, v, c="": f'<s>{lab}</s><u><i class="{c}" style="width:{min(v, 100):.1f}%"></i></u><b>{pct_txt(v)}</b>'
+        li.append(f'<li class="{"z" if z else ""}"><div class="pjr"><i>{i + 1}</i><a href="clubs/{pslug(x["club"])}.html">{e(x["club"])}</a>'
+                  f'<em><b>{x["xpts"]} pts</b>projetés (auj. {x["pts"]})</em></div>'
+                  f'<div class="pjb">{bar("Titre", x["titre"])}{bar("Podium", x["podium"], "y")}{bar("Relégation", x["releg"], "r")}</div></li>')
+    fb = (f' Avant chaque match, le favori de notre modèle l&#39;a emporté {bilan["fav"]} fois sur {bilan["n"]} ({round(100 * bilan["fav"] / bilan["n"])} %).'
+          if bilan and bilan.get("n", 0) >= 5 else "")
+    meth = (f'<div class="pjm"><b>Comment on calcule ?</b><p>Notre modèle estime la force offensive et défensive de chaque club '
+            f'(saison passée, forme récente, domicile ou extérieur). On rejoue ensuite les {left} matchs restants {n} fois, avec le hasard du foot. '
+            f'Les pourcentages disent combien de fois chaque club termine champion, sur le podium ou dans les {RELEG} derniers (relégation).{fb}</p>'
+            f'<p>Ce sont des probabilités, pas des certitudes : le terrain a toujours le dernier mot. Mis à jour après chaque résultat.</p></div>')
+    return (PJ_CSS + hero + keys + '<h2>Le classement final projeté</h2><ul class="pjl">' + "".join(li) + "</ul>" + meth
+            + '<h2>Et toi, tu vois qui champion ?</h2><p>Dis-le nous sur <a href="https://www.instagram.com/xibaarfoot/">Instagram @xibaarfoot</a> '
+              'et reviens après la prochaine journée : les chiffres bougent à chaque match.</p>')
 
 
 def ordj(j):
@@ -2149,6 +2283,11 @@ def ligue1_pages(sc, store=(), mv=None, lg=1, other=False):
 
     proba = l1_proba(sc) if l1 else {}
     bilan = track_predictions(sc, proba) if l1 else None
+    try:
+        proj = l1_projections(sc) if l1 else None
+    except Exception as ex:
+        print("   projections :", ex)
+        proj = None
     pls = l1_players(sc) if l1 else {}
     topsc = {}
     for pn, pp in pls.items():
@@ -2225,6 +2364,8 @@ def ligue1_pages(sc, store=(), mv=None, lg=1, other=False):
         tabs = ([("ligue1-actu.html", "Actu")] if l1 else []) + [(f"{pre}.html", "Calendrier & résultats"), (f"{pre}-classement.html", "Classement")]
         if scor:
             tabs.append((f"{pre}-buteurs.html", "Buteurs"))
+        if proj:
+            tabs.append(("ligue1-projections.html", "Qui sera champion ?"))
         suf = active[len(pre):] if active != "ligue1-actu.html" else ".html"
         sw = ('<div class="sw">' + "".join(f'<a href="ligue{k}{suf}"{" aria-current=\"page\"" if k == lg else ""}>Ligue {k}</a>' for k in (1, 2)) + "</div>") if other else ""
         nav = "".join(f'<a href="{u}"{" aria-current=\"page\"" if u == active else ""}>{t}</a>' for u, t in tabs)
@@ -2265,6 +2406,11 @@ tr:nth-child(-n+3) td:first-child{{color:#00853f;font-weight:800}}a.pl{{color:in
                     for i, r in enumerate(sc.get("table") or []))
     cla = (f'<h2>{"Après la " + ordj(jmax) if jmax else "Classement"}</h2>'
            f'<table><thead><tr><th>#</th><th style="text-align:left">Équipe</th><th>J</th><th>Diff</th><th>Pts</th></tr></thead><tbody>{trows}</tbody></table>')
+    if proj:
+        fav = max(proj["rows"], key=lambda r: r["titre"])
+        cla = (f'<a class="pjt" href="ligue1-projections.html"><small>🔮 10 000 fins de saison simulées</small>'
+               f'<b>{e(fav["club"])} champion ? {pct_txt(fav["titre"])} de chances</b><em>Titre, podium, relégation : les chances de chaque club ›</em></a>'
+               + cla) .replace('<a class="pjt"', PJ_CSS + '<a class="pjt"', 1)
     lloc_card = ""
     if lion_loc:
         im = lion_img(lion_loc["n"])
@@ -2281,6 +2427,9 @@ tr:nth-child(-n+3) td:first-child{{color:#00853f;font-weight:800}}a.pl{{color:in
                                  f"Programme de la prochaine journée et résultats de toutes les journées de la Ligue {lg} sénégalaise, avec les buteurs et les buts en vidéo.", f"{pre}.html", cal)
     pages[f"{pre}-classement.html"] = shell(f"{pre}-classement.html", f"Classement Ligue {lg} Sénégal 2026-2027 : le tableau à jour", "Classement",
                                             f"Classement Ligue {lg} Sénégal 2026-2027 : points, victoires, buts marqués et encaissés, mis à jour automatiquement après chaque match.", f"{pre}-classement.html", cla)
+    if proj:
+        pages["ligue1-projections.html"] = shell("ligue1-projections.html", "Qui sera champion de Ligue 1 Sénégal 2026-2027 ? Nos projections",
+                                                 "Qui sera champion ?", projections_desc(proj), "ligue1-projections.html", projections_body(proj, jmax, bilan))
     if scor:
         srows = "".join(f'<tr><td>{i + 1}</td><td class="tn">{f"""<a class="pl" href="joueurs/{pslug(r[0])}.html">{e(r[0])}</a>""" if l1 else e(r[0])}<small>{e(r[1])}</small></td><td><b>{r[2]}</b></td></tr>' for i, r in enumerate(scor))
         pages[f"{pre}-buteurs.html"] = shell(f"{pre}-buteurs.html", f"Meilleurs buteurs de la Ligue {lg} sénégalaise", "Buteurs",
@@ -3137,7 +3286,7 @@ def links_page(sc):
     arc = load(os.path.join(DATA, "lions_archive.json"), [])
     lion = next((a for a in arc if a["kind"] == "eu"), None) or (arc[0] if arc else None)
     btn = [("📅", "Calendrier & résultats", "ligue1.html"), ("🏆", "Classement Ligue 1", "ligue1-classement.html"),
-           ("⚽", "Meilleurs buteurs", "ligue1-buteurs.html"), ("🌍", "Nos Lions en Europe", "senegalais-europe.html")]
+           ("⚽", "Meilleurs buteurs", "ligue1-buteurs.html"), ("🔮", "Qui sera champion ? Nos projections", "ligue1-projections.html"), ("🌍", "Nos Lions en Europe", "senegalais-europe.html")]
     if lion:
         btn.append(("🦁", f"Lion de la semaine : {lion['l']['n']}", f"lions/{lion_slug(lion['week'], lion['l'])}.html"))
     btn += [("🦁", "Fiches des Lions", "lions-teranga.html"), ("🔁", "Mercato des Sénégalais", "mercato.html"),
