@@ -4,8 +4,8 @@
 "label": "Pikine",
 "sources": 5,
 "count": 5,
-"recent": 1,
-"score": 14.3,
+"recent": 0,
+"score": 13.3,
 "titles": [
 "Coupe du Sénégal : AJEL–Pikine et Diambars–Guédiawaye, les chocs des 32es de finale",
 "Coupe du Sénégal (Tirage 32es de finale) : AJEL – Pikine et Diambars –Guédiawaye FC, deux batailles d’entrée entre clubs de l’élite",
@@ -19,6 +19,24 @@
 "https://www.pressafrik.com/Coupe-du-Senegal-AJEL-AS-Pikine-et-Sonacos-Jamono-Fatick-les-chocs-entre-clubs-de-Ligue-1-et-Ligue-2_a316930.html",
 "https://wiwsport.com/2026/12/30/coupe-du-senegal-ajel-as-pikine-guediawaye-fc-diambars-les-affiches-des-32es-de-finale-connues/",
 "https://13football.com/coupe-du-senegal-pikine-jaraaf-goree-et-ouakam-connaissent-leurs-adversaires-plusieurs-chocs-au-programme/?utm_source=rss&utm_medium=rss&utm_campaign=coupe-du-senegal-pikine-jaraaf-goree-et-ouakam-connaissent-leurs-adversaires-plusieurs-chocs-au-programme"
+]
+},
+{
+"key": "ndoye",
+"label": "Ndoye",
+"sources": 3,
+"count": 3,
+"recent": 1,
+"score": 9.3,
+"titles": [
+"Ligue 2 : Oslo FA limoge les frères Ndoye, Arbi Camara reprend l’équipe",
+"Oslo FA écarte Dame et Ousmane Ndoye après sa défaite 3-1 contre l’AS Kaffrine",
+"Coupe Amilcar Cabral , Sadio Mané dans le gratin mondial, Combat Moussa Ndoye – Thiatou Yoff annulé …"
+],
+"urls": [
+"https://sunusport.com/oslo-fa-freres-ndoye-limoges-ligue-2-arbi-camara/",
+"https://senego.com/oslo-fa-ecarte-dame-et-ousmane-ndoye-apres-sa-defaite-3-1-contre-las-kaffrine_2040496.html",
+"https://wiwsport.com/2026/12/30/coupe-amilcar-cabral-sadio-mane-dans-le-gratin-mondial-combat-moussa-ndoye-thiatou-yoff-annule/"
 ]
 }
 ]
