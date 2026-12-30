@@ -2638,7 +2638,7 @@ def pronostics_body(sc, proba, days, upcoming, done, bilan):
     cot = cotes_load()
     pred = load(os.path.join(DATA, "predictions.json"), {})
     st = _pr_stats(sc)
-    jours = upcoming[:2]
+    jours = upcoming[:1]          # uniquement la prochaine journée
 
     def card(m):
         p = proba.get((m["home"], m["away"]))
