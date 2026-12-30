@@ -2433,15 +2433,55 @@ PR_CSS = """<style>.ph{background:#13201a;color:#fff;border-radius:18px;padding:
 .pw{background:#fff;border-radius:14px;padding:12px 14px;margin-top:18px;font-size:13px;color:#4b5a52}.pw b{color:#13201a}.pw p{margin:6px 0 0}.p18{display:inline-block;background:#e31b23;color:#fff;font:800 12px Inter,sans-serif;padding:3px 7px;border-radius:6px;margin-right:6px}</style>"""
 
 
+COTES_TXT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "cotes.txt")
+# Opérateurs autorisés par la LONASE (communiqué de juillet 2026) : seuls ceux-là entrent dans la moyenne.
+OPERATEURS_SN = {"1xbet": "1xBet", "melbet": "Melbet", "linebet": "Linebet", "22bet": "22Bet", "lonase 22bet": "22Bet", "lonase.bet": "Lonase Bet",
+                 "lonase bet": "Lonase Bet", "lonasebet": "Lonase Bet", "betclic": "Betclic", "sunubet": "Sunubet", "bwinners": "Bwinners",
+                 "mojabet": "Mojabet", "betsama": "Betsama", "lpbet": "LPbet", "premier bet": "Premier Bet", "lonase way": "Lonase Way"}
+
+
+def _operateur(nom):
+    return OPERATEURS_SN.get(re.sub(r"\s+", " ", str(nom).strip().lower()))
+
+
 def cotes_load():
-    """robot/cotes.json : cotes 1/N/2 relevées chez les opérateurs accessibles au Sénégal. Rien n'est inventé : sans relevé, la case reste vide."""
-    d = load(COTES_PATH, {})
-    return d.get("matchs") or {}
+    """Cotes 1/N/2 relevées chez les opérateurs agréés au Sénégal : robot/cotes.txt (format simple) + robot/cotes.json.
+    Rien n'est inventé : sans relevé, la case reste vide. Un opérateur non agréé est ignoré."""
+    out = {}
+    for k, v in (load(COTES_PATH, {}).get("matchs") or {}).items():
+        for op, c in (v.get("bookmakers") or {}).items():
+            if _operateur(op):
+                k = "|".join(norm(t) for t in k.split("|")[-2:])
+                out.setdefault(k, {"bookmakers": {}, "maj": v.get("maj", "")})["bookmakers"][_operateur(op)] = c
+    try:
+        lines = open(COTES_TXT, encoding="utf-8").read().splitlines()
+    except OSError:
+        lines = []
+    for ln in lines:                       # « Génération Foot - US Gorée ; 1xBet ; 2.10 3.05 3.60 ; 31/12 »
+        ln = ln.strip()
+        if not ln or ln.startswith("#"):
+            continue
+        parts = [x.strip() for x in ln.split(";")]
+        if len(parts) < 3 or not _operateur(parts[1]):
+            continue
+        teams = re.split(r"\s+[-–]\s+", parts[0], maxsplit=1)
+        try:
+            c = [float(x.replace(",", ".")) for x in parts[2].split()]
+        except ValueError:
+            continue
+        if len(teams) != 2 or len(c) != 3:
+            continue
+        k = f"{norm(teams[0])}|{norm(teams[1])}"
+        e_ = out.setdefault(k, {"bookmakers": {}, "maj": ""})
+        e_["bookmakers"][_operateur(parts[1])] = c
+        if len(parts) > 3 and parts[3]:
+            e_["maj"] = parts[3]
+    return out
 
 
 def cote_moyenne(cot, m):
     """Moyenne des cotes 1/N/2 des opérateurs relevés pour ce match (clé « date|domicile|extérieur » ou « domicile|extérieur »)."""
-    v = cot.get(f'{m["date"]}|{m["home"]}|{m["away"]}') or cot.get(f'{m["home"]}|{m["away"]}')
+    v = cot.get(f'{norm(m["home"])}|{norm(m["away"])}')   # noms normalisés : accents et majuscules tolérés
     if not v:
         return None
     bk = {k: x for k, x in (v.get("bookmakers") or {}).items() if isinstance(x, list) and len(x) == 3 and all(isinstance(c, (int, float)) and c > 1 for c in x)}
@@ -2545,7 +2585,7 @@ def pronostics_body(sc, proba, days, upcoming, done, bilan):
     expl = ('<div class="pw"><b>Comment lire ces pronostics ?</b>'
             '<p><b>Nos chances</b> : estimation du modèle XibaarFoot (loi de Poisson corrigée Dixon-Coles), nourrie par la saison passée, la forme récente et les résultats à domicile et à l&#39;extérieur. '
             '<b>Cote juste</b> : la cote qui correspondrait exactement à nos chances (100 ÷ pourcentage), sans marge. '
-            '<b>Cote moy. SN</b> : moyenne des cotes relevées chez les opérateurs de paris accessibles au Sénégal ; les cotes changent jusqu&#39;au coup d&#39;envoi. '
+            '<b>Cote moy. SN</b> : moyenne des cotes relevées chez les opérateurs agréés par la LONASE (1xBet, Melbet, 22Bet, Lonase Bet…) ; les cotes changent jusqu&#39;au coup d&#39;envoi. '
             '<b>Le marché</b> : les cotes moyennes converties en pourcentages, marge des opérateurs retirée.</p>'
             '<p><b>1N / N2</b> : double chance, quand aucune issue ne dépasse 45 %.</p>'
             '<p><span class="p18">18+</span>Ces pronostics sont une analyse statistique, pas un conseil de pari. Le football reste imprévisible. '
