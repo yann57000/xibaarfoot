@@ -1,27 +1,5 @@
 [
 {
-"key": "mamadou sarr",
-"label": "Mamadou Sarr",
-"sources": 3,
-"count": 5,
-"recent": 0,
-"score": 10.1,
-"titles": [
-"Mamadou Sarr et la panenka de Brahim Diaz : « Dans ma tête, ils s’étaient mis d’accord »",
-"Mamadou Sarr dit que Patrick Vieira demande autre chose que Pape Thiaw sur le terrain",
-"Mamadou Sarr sur Patrick Vieira : « Il est très respectueux envers le groupe et on espère que comme Pape Thiaw, il va nous emmener sur le toit de l’Afrique et bien plus en Coupe du monde »",
-"Pour Mamadou Sarr, la pression attend le Sénégal, le Maroc et la Côte-d’Ivoire",
-"Mamadou Sarr sur la CAN 2027 : « L’objectif sera de ramener la 3e étoile (…) Les favoris comme le Sénégal, le Maroc, la Côte-d’Ivoire auront de la pression … »"
-],
-"urls": [
-"https://sunusport.com/mamadou-sarr-panenka-brahim-diaz-mendy-can/",
-"https://senego.com/mamadou-sarr-dit-que-patrick-vieira-demande-autre-chose-que-pape-thiaw-sur-le-terrain_2040110.html",
-"https://wiwsport.com/2026/12/29/mamadou-sarr-sur-patrick-vieira-il-est-tres-respectueux-envers-le-groupe-et-on-espere-que-comme-pape-thiaw-il-va-nous-emmener-sur-le-toit-de-lafrique-et-bien-plus-en-coupe-du-monde/",
-"https://senego.com/pour-mamadou-sarr-la-pression-attend-le-senegal-le-maroc-et-la-cote-divoire_2040086.html",
-"https://wiwsport.com/2026/12/29/mamadou-sarr-sur-la-can-2027-lobjectif-sera-de-ramener-la-3e-etoile-les-favoris-comme-le-senegal-le-maroc-la-cote-divoire-auront-de-la-pression/"
-]
-},
-{
 "key": "iliman ndiaye",
 "label": "Iliman Ndiaye",
 "sources": 3,
@@ -39,6 +17,26 @@
 "https://wiwsport.com/2026/12/29/premier-league-manchester-city-frustre-par-everton-iliman-ndiaye-siffle-pour-son-retour/",
 "https://wiwsport.com/2026/12/29/premier-league-iliman-ndiaye-manchester-city-siffle-par-les-supporters-deverton-pour-son-retour-au-hill-dickinson-stadium/",
 "https://sunusport.com/everton-manchester-city-composition-officielle-iliman-ndiaye-remplacant/"
+]
+},
+{
+"key": "mamadou sarr",
+"label": "Mamadou Sarr",
+"sources": 3,
+"count": 4,
+"recent": 0,
+"score": 9.6,
+"titles": [
+"Mamadou Sarr et la panenka de Brahim Diaz : « Dans ma tête, ils s’étaient mis d’accord »",
+"Mamadou Sarr dit que Patrick Vieira demande autre chose que Pape Thiaw sur le terrain",
+"Mamadou Sarr sur Patrick Vieira : « Il est très respectueux envers le groupe et on espère que comme Pape Thiaw, il va nous emmener sur le toit de l’Afrique et bien plus en Coupe du monde »",
+"Pour Mamadou Sarr, la pression attend le Sénégal, le Maroc et la Côte-d’Ivoire"
+],
+"urls": [
+"https://sunusport.com/mamadou-sarr-panenka-brahim-diaz-mendy-can/",
+"https://senego.com/mamadou-sarr-dit-que-patrick-vieira-demande-autre-chose-que-pape-thiaw-sur-le-terrain_2040110.html",
+"https://wiwsport.com/2026/12/29/mamadou-sarr-sur-patrick-vieira-il-est-tres-respectueux-envers-le-groupe-et-on-espere-que-comme-pape-thiaw-il-va-nous-emmener-sur-le-toit-de-lafrique-et-bien-plus-en-coupe-du-monde/",
+"https://senego.com/pour-mamadou-sarr-la-pression-attend-le-senegal-le-maroc-et-la-cote-divoire_2040086.html"
 ]
 }
 ]
