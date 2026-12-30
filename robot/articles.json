@@ -2,6 +2,104 @@
  "_aide": "Articles rédigés par XibaarFoot. Chaque article devient une page articles/<slug>.html, apparaît en tête du fil (rubrique cat) et entre dans le sitemap. Images dans static/articles/ (.jpg + .webp, même nom). Corps : liste de blocs [\"p\", texte], [\"h2\", titre], [\"ul\", [éléments]], [\"img\", nom, légende]. **gras** autorisé. seo_title : titre affiché dans Google (facultatif, sinon title).",
  "articles": [
   {
+   "slug": "coupe-du-senegal-32es-ajel-pikine-diambars-guediawaye",
+   "date": "2026-12-30T19:26:38+00:00",
+   "cat": "Ligue 1 & foot local",
+   "kicker": "Ça buzz · Coupe du Sénégal",
+   "title": "Coupe du Sénégal : le tirage n'a eu aucune pitié, AJEL-Pikine et Diambars-Guédiawaye dès les 32es !",
+   "seo_title": "Tirage Coupe du Sénégal 2027 : AJEL-AS Pikine, Diambars-Guédiawaye FC, Casa Sports-US Rail, toutes les affiches des 32es de finale",
+   "chapo": "Le tirage des 32es de finale de la Coupe du Sénégal, effectué ce mercredi à la Fédération, a offert deux duels entre clubs de Ligue 1 qui vont faire tomber de gros noms dès la mi-janvier. AJEL contre AS Pikine, Diambars contre Guédiawaye FC : voici pourquoi tout le foot local en parle déjà.",
+   "img": "coupe-du-senegal-32es-ajel-pikine-diambars-guediawaye",
+   "img_alt": "Visuel XibaarFoot : tirage des 32es de finale de la Coupe du Sénégal, AJEL-AS Pikine et Diambars-Guédiawaye FC",
+   "img_cap": "Les 32es de finale de la Coupe du Sénégal se disputeront du 12 au 14 janvier 2027.",
+   "credit": "XibaarFoot",
+   "players": [
+    "Lamine Corréa",
+    "Moustapha Kane",
+    "Cheikh Cherif Gueye",
+    "Abdou Manga"
+   ],
+   "body": [
+    [
+     "p",
+     "Il y a des tirages qui ménagent les gros, et il y a celui-ci. Ce mercredi 30 décembre, au siège de la Fédération sénégalaise de football, les boules ont parlé et elles n'ont fait de cadeau à personne : **AJEL de Rufisque recevra l'AS Pikine** et **Diambars croisera Guédiawaye FC** dès les 32es de finale de la Coupe du Sénégal. Deux affiches 100 % Ligue 1, deux clubs du haut de tableau qui ne verront pas les 16es. Seneweb, SenePlus, Wiwsport, Sunu Sport, Pressafrik ou encore 13Football : toute la presse sportive a sauté sur ces deux chocs dans les heures qui ont suivi."
+    ],
+    [
+     "h2",
+     "AJEL-Pikine : la revanche, trois semaines après"
+    ],
+    [
+     "p",
+     "Le scénario est presque trop beau. Le 27 décembre, pour la 11e journée de Ligue 1, Pikine est allé gagner **2-0 à Rufisque**, avec un but de **Lamine Corréa** (36e) puis de **Moustapha Kane** (83e). Et voilà que le tirage renvoie les deux équipes face à face, toujours chez l'AJEL, selon Seneweb. Cette fois, pas de match nul possible : en cas d'égalité à la fin du temps réglementaire, on file directement aux tirs au but, les prolongations étant réservées aux demi-finales, rappelle SenePlus."
+    ],
+    [
+     "p",
+     "Au classement, les deux clubs se tiennent de près. Pikine est **2e avec 19 points**, l'AJEL pointe au **6e rang avec 17 points** après 11 journées. Corréa, revenu dans son club de cœur, compte déjà 4 buts en championnat. L'AJEL a-t-elle appris de sa défaite à domicile, ou Pikine a-t-il pris un ascendant psychologique ?"
+    ],
+    [
+     "h2",
+     "Diambars-Guédiawaye : le finaliste sort déjà les crocs"
+    ],
+    [
+     "p",
+     "L'autre duel sent la poudre aussi. **Diambars**, finaliste de la dernière édition selon Seneweb et SenePlus, tombe sur **Guédiawaye FC**. Les deux clubs se connaissent par cœur : ils se sont quittés sur un **0-0** le 20 décembre en championnat. Au classement, Diambars (4e, 18 points) et Guédiawaye (7e, 17 points) se suivent à un point. Côté attaquants, Diambars peut compter sur **Cheikh Cherif Gueye**, co-meilleur buteur de Ligue 1 avec 5 réalisations, quand Guédiawaye s'appuie sur **Abdou Manga** (4 buts). Un match à quitte ou double entre deux équipes qui ne marquent pas beaucoup l'une contre l'autre : les tirs au but nous tendent déjà les bras."
+    ],
+    [
+     "h2",
+     "Les autres affiches à surveiller"
+    ],
+    [
+     "p",
+     "Le reste du tableau, détaillé par Seneweb, réserve aussi quelques belles soirées :"
+    ],
+    [
+     "ul",
+     [
+      "**Casa Sports – US Rail** : le club de Ziguinchor, lanterne rouge de Ligue 1 (7 points), a besoin d'un bol d'air face à une équipe de National 1.",
+      "**JS Kassa – Teungueth FC** : le champion du Sénégal en titre, seulement 12e en championnat, part en Casamance.",
+      "**Génération Foot – Teranga SC** et **US Gorée – ASC Cambérène** : deux prétendants au podium qui n'ont pas le droit de trébucher.",
+      "**AS Douanes – Port** : un derby des institutions qui promet.",
+      "**Jaraaf** : le leader de Ligue 1 (22 points) attend le vainqueur de PENC–ACA Kébémer Sport.",
+      "Sept places restent à attribuer aux clubs dakarois (Dakar 1 à Dakar 7), qui sortiront des tours préliminaires."
+     ]
+    ],
+    [
+     "p",
+     "Et le tenant du trophée ? Selon Seneweb, l'université Gaston Berger de Saint-Louis (USGB) est déjà sortie dès les préliminaires, battue 1-0 à Matam par **Haayo des Agnam**, qui affrontera les Damels de Tivaouane. La Coupe aura donc un nouveau vainqueur, quoi qu'il arrive. Les 32es se joueront du **12 au 14 janvier 2027**."
+    ],
+    [
+     "h2",
+     "Notre avis"
+    ],
+    [
+     "p",
+     "**Notre avis : AJEL-Pikine est le vrai match de ce tour.** Pikine a montré à Rufisque qu'il savait gérer ce genre de rendez-vous, mais la Coupe est une autre compétition, et l'AJEL, piquée au vif, aura l'avantage du terrain. On voit un match fermé qui se jouera sur un détail. Pour Diambars-Guédiawaye, on penche légèrement pour Diambars, porté par son buteur et par l'envie de retrouver la finale perdue. Mais attention : ces chocs précoces sont aussi une chance pour un petit poucet de rêver plus loin. C'est toute la magie de cette Coupe, et c'est aussi la limite d'un tirage intégral sans têtes de série."
+    ],
+    [
+     "h2",
+     "À vous de juger"
+    ],
+    [
+     "p",
+     "Faut-il protéger les gros clubs avec des têtes de série au tirage de la Coupe du Sénégal, ou ces chocs dès les 32es font-ils justement le charme de la compétition ? Et surtout : AJEL ou Pikine, qui passe ? Dites-le-nous en commentaire sur nos réseaux."
+    ],
+    [
+     "h2",
+     "Sources"
+    ],
+    [
+     "ul",
+     [
+      "Seneweb : Tirage au sort 32ème de finale Coupe du Sénégal : deux affiches explosives",
+      "SenePlus : Coupe du Sénégal : AJEL-AS Pikine, Guédiawaye FC-Diambars, les chocs des 32es de finale",
+      "Ndarinfo : Coupe du Sénégal : la Linguère et Médina Marmiyal fixés pour les 32es de finale",
+      "Wiwsport : Coupe du Sénégal : AJEL-AS Pikine, Guédiawaye FC-Diambars… les affiches des 32es de finale connues",
+      "Données XibaarFoot : classement et buteurs de la Ligue 1 après la 11e journée"
+     ]
+    ]
+   ]
+  },
+  {
    "slug": "mamadou-sarr-vieira-autre-chose-que-pape-thiaw-can-2027",
    "date": "2026-12-29T19:27:11+00:00",
    "cat": "Lions",
