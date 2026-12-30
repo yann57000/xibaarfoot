@@ -1190,6 +1190,45 @@ figure{{margin:22px 0}}figure img{{display:block;width:100%;border-radius:14px}}
 
 
 
+def prono_home(sc):
+    """Encart « Pronos de la journée » en haut de l'accueil : 3 affiches en vitrine (le choc, le plus sûr, le plus indécis) et un gros bouton."""
+    try:
+        proba = l1_proba(sc)
+    except Exception:
+        return ""
+    up = [m for m in sc.get("matches") or [] if not m.get("score") and (m["home"], m["away"]) in proba]
+    if not up:
+        return ""
+    jn = lambda m: int(re.search(r"J(\d+)", m["comp"]).group(1)) if re.search(r"J(\d+)", m["comp"]) else 0
+    j = min(jn(m) for m in up)
+    ms = sorted((m for m in up if jn(m) == j), key=lambda m: m["date"])
+    st = _pr_stats(sc)
+    rk = lambda c: st["pos"].get(c, (99, 0))[0]
+    choc = min(ms, key=lambda m: rk(m["home"]) + rk(m["away"]))
+    sur = max((m for m in ms if m is not choc), key=lambda m: max(proba[(m["home"], m["away"])]), default=None)
+    piege = min((m for m in ms if m is not choc and m is not sur), key=lambda m: max(proba[(m["home"], m["away"])]), default=None)
+    rows = ""
+    for lab, m in (("Le choc", choc), ("Le plus sûr", sur), ("Le piège", piege)):
+        if not m:
+            continue
+        pk = notre_prono(proba[(m["home"], m["away"])])
+        rows += (f'<span class="hpr"><span class="hpm"><small>{lab}</small>{e(m["home"])} – {e(m["away"])}</span>'
+                 f'<b class="hpk p{pk.lower()}">{pk}</b></span>')
+    d = dt.datetime.fromisoformat(ms[0]["date"])
+    css = ("<style>.hp{display:block;background:#13201a;color:#fff;border-radius:18px;padding:16px;margin:14px 0 6px;text-decoration:none;position:relative;overflow:hidden}"
+           ".hp::before{content:'';position:absolute;left:0;right:0;top:0;height:5px;background:linear-gradient(90deg,#00853f 33.3%,#fdef42 33.3% 66.6%,#e31b23 66.6%)}"
+           ".hp .hpk0{display:block;font:800 11px/1.2 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#fdef42;margin-top:2px}"
+           ".hp .hpt{display:block;font:800 22px/1.15 'Inter Tight',Inter,sans-serif;margin:6px 0 10px}"
+           ".hpr{display:flex;align-items:center;gap:10px;background:#ffffff12;border-radius:12px;padding:8px 8px 8px 12px;margin-top:6px}"
+           ".hpm{flex:1;min-width:0;font-weight:700;font-size:14.5px;line-height:1.3}.hpm small{display:block;font:800 10px/1.2 Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#9fb5a8}"
+           ".hpk{flex:none;min-width:44px;height:40px;padding:0 6px;box-sizing:border-box;border-radius:10px;background:#fdef42;color:#13201a;display:flex;align-items:center;justify-content:center;font:800 20px 'Inter Tight',Inter,sans-serif}"
+           ".hp .hpb{display:block;text-align:center;background:#fdef42;color:#13201a;font:800 15px Inter,sans-serif;border-radius:12px;padding:12px;margin-top:12px}"
+           ".hp:hover .hpb{background:#fff4a3}</style>")
+    return (f'{css}<a class="hp" href="pronostics.html"><span class="hpk0">🎯 Pronostics Ligue 1 · {ordj(j)}</span>'
+            f'<span class="hpt">Nos {len(ms)} pronos de la journée sont en ligne</span>{rows}'
+            f'<span class="hpb">Voir tous nos pronos ›</span></a>')
+
+
 def buzz_block(store, une=None, une_src=0):
     """Bloc unique « Ça buzz » : article maison + sujets repris par plusieurs médias (12 dernières heures) + gros titre, sans doublon."""
     a = une_maison()
@@ -1483,6 +1522,8 @@ def render(store, sc=None, ldw=(None, None)):
                 f'<div class="r{" w" if win < 0 else ""}"><span>{e(m["away"])}</span><b>{e(sc_[1])}</b></div>'
                 + (f'<div class="pn">Nul {pr[1]} % · estimation XibaarFoot</div>' if pr else "") + '</div>')
     scores = "".join(tile(m, w) for _, _, m, w in rows)
+    if proba:
+        scores = '<a class="m mall" href="pronostics.html"><span>🎯 Pronostics</span><span>Notre prono pour chaque match</span><b>Voir nos pronos →</b></a>' + scores
     if sc.get("matches"):
         scores += '<a class="m mall" href="ligue1.html"><span>Programme complet</span><span>Résultats · Classement · Buteurs</span><b>Voir la Ligue 1 →</b></a>'
     affiche = (f'<p class="af">{e(aff[0]["comp"])} · {e(aff[1])}</p><div class="teams"><b>{e(aff[0]["home"])}</b>'
@@ -1515,6 +1556,7 @@ def render(store, sc=None, ldw=(None, None)):
     srcs = sorted({n["src"] for n in shown}, key=lambda s: -sum(1 for n in shown if n["src"] == s))
     cats = "".join(f'<button type="button" data-c="{e(c)}" aria-pressed="{"true" if c == "Tout" else "false"}">{e(c)}</button>'
                    for c in CATS)
+    cats = cats.replace("</button>", '</button><a href="pronostics.html" style="flex:none;height:40px;padding:0 16px;border-radius:20px;background:#fdef42;color:#13201a;font:800 15px/40px Inter,sans-serif;text-decoration:none;white-space:nowrap">🎯 Pronos</a>', 1)
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "Organization", "@id": SITE + "#org", "name": "XibaarFoot", "url": SITE, "logo": SITE + "og.png",
          "description": "Média en ligne consacré au football sénégalais : Lions, Ligue 1 sénégalaise, joueurs sénégalais à l'étranger.",
@@ -1563,7 +1605,7 @@ def render(store, sc=None, ldw=(None, None)):
     sdir = os.path.join(ROOT, "static")
     banners = sorted(f[:-5] for f in os.listdir(sdir) if re.fullmatch(r"banner(-\d+)?\.webp", f)
                      and os.path.exists(os.path.join(sdir, f[:-5] + "-m.webp")))
-    rep = {**lds, "PORTRAIT": portrait_block(), "BUZZ": buzz_block(store, une, nsrc), "BANNERS": json.dumps(banners or ["banner"]), "SITE": SITE, "JSONLD": js(ld), "CATS": cats, "SCORES": scores, "LIONS": lions, "FEED": feed,
+    rep = {**lds, "PORTRAIT": portrait_block(), "BUZZ": buzz_block(store, une, nsrc), "PRONO": prono_home(sc or {}), "BANNERS": json.dumps(banners or ["banner"]), "SITE": SITE, "JSONLD": js(ld), "CATS": cats, "SCORES": scores, "LIONS": lions, "FEED": feed,
            "COUNT": e(f"{len(news)} articles · {upd}"), "AFFICHE": affiche, "CDAYS": cdays, "TABLE": table,
            "TABLE_TITLE": e(table_title), "SOURCES": e(", ".join(srcs)), "DATA": js(data),
            "HIDE_SCORES": "" if scores else "hidden", "HIDE_AFFICHE": "" if affiche else "hidden", "SPONSOR": sponsor_html()}
