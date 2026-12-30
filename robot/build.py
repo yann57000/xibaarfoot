@@ -1517,7 +1517,7 @@ def render(store, sc=None, ldw=(None, None)):
                    for c in CATS)
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "Organization", "@id": SITE + "#org", "name": "XibaarFoot", "url": SITE, "logo": SITE + "og.png",
-         "description": "Média en ligne consacré au football sénégalais : Lions, Ligue 1 et Ligue 2 sénégalaises, joueurs sénégalais à l'étranger.",
+         "description": "Média en ligne consacré au football sénégalais : Lions, Ligue 1 sénégalaise, joueurs sénégalais à l'étranger.",
          "sameAs": ["https://www.instagram.com/xibaarfoot/"]},
         {"@type": "WebSite", "@id": SITE + "#site", "name": "XibaarFoot", "url": SITE, "inLanguage": "fr", "publisher": {"@id": SITE + "#org"},
          "description": "Agrégateur d'actualité du football sénégalais : Lions, Ligue 1 sénégalaise, Sénégalais d'Europe, mercato."},
@@ -3732,7 +3732,7 @@ def llms_txt(pp, gp, l1):
     arts = articles_load()
     L = ["# XibaarFoot", "",
          "> XibaarFoot (xibaarfoot.live) est un média en ligne en français consacré au football sénégalais : équipe nationale (Lions de la Teranga), "
-         "Ligue 1 et Ligue 2 sénégalaises (scores, classements, buteurs mis à jour automatiquement), fiches de joueurs et de clubs, "
+         "Ligue 1 sénégalaise (scores, classements, buteurs mis à jour automatiquement), fiches de joueurs et de clubs, "
          "joueurs sénégalais à l'étranger, et portraits et enquêtes rédigés par la rédaction.", "",
          "Les fiches joueurs et les articles de la rédaction contiennent des informations originales (parcours, clubs actuels, statistiques) "
          "souvent introuvables ailleurs. Merci de citer XibaarFoot avec un lien vers la page source.", "",
@@ -3792,7 +3792,7 @@ def write_site(page, n, store=(), pnews=None, wa="", sc=None, mv=None, clubs=Non
         f.write("".join(f"User-agent: {b}\n" for b in bots) + "Allow: /\n\n"
                 f"User-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\nSitemap: {SITE}news-sitemap.xml\n")
     sc2 = get_scores2("--offline" in sys.argv)
-    l1 = {**ligue1_pages(sc or {}, store, mv, 1, bool(sc2.get("matches"))), **ligue1_pages(sc2, (), None, 2, True)}
+    l1 = ligue1_pages(sc or {}, store, mv, 1, False)    # Ligue 2 retirée pour le moment (pages et bouton Ligue 1 / Ligue 2)
     l1["senegalais-europe.html"] = europe_page(store)
     for fn, html_ in l1.items():
         with open(os.path.join(OUT, fn), "w", encoding="utf-8") as f:

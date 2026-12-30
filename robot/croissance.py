@@ -401,9 +401,9 @@ def pub_page(B, store):
     aud = "".join(f"<li><b>{B.e(v)}</b> {lab}</li>" for k, lab in (("visites_mois", "visites par mois"), ("instagram", "abonnés Instagram"),
                   ("facebook", "abonnés Facebook"), ("whatsapp", "abonnés à la chaîne WhatsApp")) for v in [au.get(k)] if v)
     mail = m.get("contact", "xibaarfoot@gmail.com")
-    body = f"""<p class="lead">XibaarFoot est le fil d'actualité du football sénégalais : Lions, Ligue 1, Ligue 2, Sénégalais d'Europe, mercato. Le site se met à jour tout seul toutes les 10 minutes, et nos comptes publient chaque jour sur Facebook, Instagram et WhatsApp.</p>
+    body = f"""<p class="lead">XibaarFoot est le fil d'actualité du football sénégalais : Lions, Ligue 1, Sénégalais d'Europe, mercato. Le site se met à jour tout seul toutes les 10 minutes, et nos comptes publient chaque jour sur Facebook, Instagram et WhatsApp.</p>
 <h2>Le site en chiffres</h2>
-<ul><li><b>{len(week)}</b> infos publiées ces 7 derniers jours</li><li><b>{srcs}</b> médias suivis en continu</li><li>Scores, classements et buteurs de la Ligue 1 et de la Ligue 2</li><li>Une fiche pour chaque Lion et chaque club de l'élite</li>{aud}</ul>
+<ul><li><b>{len(week)}</b> infos publiées ces 7 derniers jours</li><li><b>{srcs}</b> médias suivis en continu</li><li>Scores, classements et buteurs de la Ligue 1</li><li>Une fiche pour chaque Lion et chaque club de l'élite</li>{aud}</ul>
 <h2>Nos formats</h2>
 <table><tr><th>Format</th><th>Ce que vous obtenez</th></tr>
 <tr><td><b>Bandeau des scores « présenté par »</b></td><td>Votre nom et votre lien sur le bandeau des matchs, en haut de toutes les pages, pendant un mois.</td></tr>
