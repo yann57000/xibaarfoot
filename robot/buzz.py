@@ -151,16 +151,11 @@ def render(tp, now, out, reel=True):
     story = os.path.join(out, f"{slug}-story.jpg")
     tall(files[0]).save(story, quality=90)
     res = files + [story]
-    if reel:
-        tmp = os.path.join(out, f"_{slug}-frames")
-        os.makedirs(tmp, exist_ok=True)
-        for i, p in enumerate(files):
-            tall(p).save(os.path.join(tmp, f"{i:02d}.png"))
+    if reel:                                   # reel à part : accroche, coupes rapides, barres animées (robot/reels.py)
+        import reels
         mp4 = os.path.join(out, f"{slug}-reel.mp4")
-        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", "1/3", "-i", os.path.join(tmp, "%02d.png"), "-c:v", "libx264",
-                        "-preset", "veryfast", "-crf", "20", "-r", "30", "-pix_fmt", "yuv420p", "-an", mp4], check=True)
-        shutil.rmtree(tmp)
-        res.append(mp4)
+        if reels.render(reels.buzz_frames(tp, period(now)), mp4):
+            res.append(mp4)
     return res
 
 
@@ -193,6 +188,7 @@ def auto(B, tp, now, state_path, cards):
         if m and (now.date() - dt.date.fromisoformat(m.group(1))).days > 15:
             os.remove(os.path.join(cards, f))
     files = render(tp, now, cards, reel=has_ff)
+    has_ff = any(f.endswith(".mp4") for f in files)
     url = B.SITE + PAGE
     ig, fb, com = captions(tp, now, url)
     slug = f"buzz-{wk}"

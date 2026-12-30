@@ -163,20 +163,17 @@ def render(pj, jmax, out, pct_txt, releg=2, reel=True, prev=None, jprev=None, mo
     bg = cover.resize((1920 * W // H, 1920)).crop(((1920 * W // H - 1080) // 2, 0, (1920 * W // H - 1080) // 2 + 1080, 1920)).filter(ImageFilter.GaussianBlur(40))
     bg.paste(cover, (0, (1920 - H) // 2))
     bg.save(story, quality=90)
-    tmp = os.path.join(OUT, f"_{slug}-frames")
-    os.makedirs(tmp, exist_ok=True)
-    for i, p in enumerate(files):
-        im = Image.open(p)
-        b = im.resize((1920 * W // H, 1920)).crop(((1920 * W // H - 1080) // 2, 0, (1920 * W // H - 1080) // 2 + 1080, 1920)).filter(ImageFilter.GaussianBlur(40))
-        b.paste(im, (0, (1920 - H) // 2))
-        b.save(os.path.join(tmp, f"{i:02d}.png"))
     reel_p = os.path.join(OUT, f"{slug}-reel.mp4")
-    if reel:
-        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", "1/3", "-i", os.path.join(tmp, "%02d.png"), "-c:v", "libx264",
-                        "-preset", "veryfast", "-crf", "20", "-r", "30", "-pix_fmt", "yuv420p", "-an", reel_p], check=True)
-    for f_ in os.listdir(tmp):
-        os.remove(os.path.join(tmp, f_))
-    os.rmdir(tmp)
+    if reel:                                   # reel à part : accroche, coupes rapides, barres animées (robot/reels.py)
+        import re as _re
+        import reels
+        ex = None
+        if exploit:
+            txt, pr = exploit if isinstance(exploit, tuple) else (exploit, None)
+            m = _re.search(r": ([^:]+? \d+-\d+ [^.]+)\.", txt)
+            if pr is not None and m:
+                ex = (m.group(1), pr)
+        reel = reels.render(reels.projections_frames(pj, jmax, ex), reel_p)
     return files + [story] + ([reel_p] if reel else [])
 
 

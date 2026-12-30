@@ -2294,7 +2294,8 @@ def auto_projections(sc):
                 {"id": f"{slug}-carrousel", "not_before": t1.isoformat(), "wait_url": url,
                  "carousel": [{"image": "social_special/" + os.path.basename(f)} for f in files if re.search(r"-\d\d\.jpg$", f)],
                  "story": f"social_special/{slug}-story.jpg", "ig": ig, "fb": fb, "first_comment": com},
-                {"id": f"{slug}-reel", "not_before": t2.isoformat(), "wait_url": url, "reel": f"social_special/{slug}-reel.mp4", "ig": ig}]
+                {"id": f"{slug}-reel", "not_before": t2.isoformat(), "wait_url": url, "reel": f"social_special/{slug}-reel.mp4", "ig": ig}][
+                :2 if any(f.endswith(".mp4") for f in files) else 1]
             st["done"] = sorted(set(st["done"]) | {j})
             with open(PROJ_STATE, "w", encoding="utf-8") as f:
                 json.dump(st, f, ensure_ascii=False, indent=1)
