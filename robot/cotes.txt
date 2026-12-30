@@ -1,7 +1,7 @@
 # Cotes 1/N/2 des matchs de Ligue 1 relevées chez les opérateurs agréés par la LONASE.
 # Une ligne par match et par opérateur :  Domicile - Extérieur ; Opérateur ; cote1 coteN cote2 ; date du relevé
 # Exemple :  Génération Foot - US Gorée ; 1xBet ; 2.10 3.05 3.60 ; 31/12
-# Opérateurs acceptés : 1xBet, Melbet, Linebet, 22Bet, Lonase Bet, Betclic, Sunubet, Bwinners, Mojabet, Betsama, LPbet, Premier Bet.
+# Opérateurs acceptés : 1xBet, Melbet, Linebet, 22Bet, Lonase Bet, Betclic, Sunubet, Bwinners, Mojabet, Betsama, LPbet.
 # Un opérateur non agréé est ignoré. Plusieurs opérateurs pour un match = la page affiche la moyenne.
 # Les lignes qui commencent par # sont ignorées : enlève le # et remplace les 0 par les vraies cotes.
 

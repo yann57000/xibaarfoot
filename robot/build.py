@@ -2482,7 +2482,7 @@ COTES_TXT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "cotes.txt"
 # Opérateurs autorisés par la LONASE (communiqué de juillet 2026) : seuls ceux-là entrent dans la moyenne.
 OPERATEURS_SN = {"1xbet": "1xBet", "melbet": "Melbet", "linebet": "Linebet", "22bet": "22Bet", "lonase 22bet": "22Bet", "lonase.bet": "Lonase Bet",
                  "lonase bet": "Lonase Bet", "lonasebet": "Lonase Bet", "betclic": "Betclic", "sunubet": "Sunubet", "bwinners": "Bwinners",
-                 "mojabet": "Mojabet", "betsama": "Betsama", "lpbet": "LPbet", "premier bet": "Premier Bet", "lonase way": "Lonase Way"}
+                 "mojabet": "Mojabet", "betsama": "Betsama", "lpbet": "LPbet", "lonase way": "Lonase Way"}
 
 
 def _operateur(nom):
