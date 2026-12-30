@@ -8,7 +8,7 @@
  "chapo": "Chaque mercato, des joueurs de Ligue 1, de Ligue 2 ou d'académie reçoivent un message qui promet un essai en Europe, un contrat dans le Golfe ou un club en Afrique du Nord. Certains mènent à une vraie carrière, d'autres à une dette et à un retour amer : voici les dix réflexes qui font la différence.",
  "img": "partir-jouer-a-l-etranger-10-verifications-avant-de-suivre-un-agent",
  "img_alt": "Visuel XibaarFoot : les 10 vérifications avant de suivre un agent pour partir jouer à l'étranger",
- "img_cap": "Licence, contrat, formulaire d'essai : les règles existent, encore faut-il les connaître.",
+ "img_cap": "Licence, contrat écrit, lettre d'invitation officielle : les bons réflexes existent, encore faut-il les connaître.",
  "credit": "XibaarFoot",
  "players": [],
  "body": [
@@ -77,11 +77,27 @@
   ],
   [
    "h2",
-   "2. Exiger le formulaire d'essai FIFA"
+   "2. Exiger une lettre d'invitation officielle du club"
   ],
   [
    "p",
-   "Selon les règles de la FIFA sur les essais (article 19ter du règlement du statut et du transfert des joueurs), le club qui invite un joueur doit enregistrer un **formulaire d'essai** dans le système de la FIFA avant son arrivée. Ce document précise qui paie le voyage, le logement, les repas et les frais du quotidien. Pas de formulaire ? Pas de départ."
+   "Avant tout départ, le club qui vous invite doit vous envoyer une **lettre d'invitation officielle**. C'est souvent ce document qui sert à demander le visa, et c'est aussi le meilleur moyen de démasquer un faux essai. Voici ce qu'il faut vérifier :"
+  ],
+  [
+   "ul",
+   [
+    "**Le papier à en-tête du club**, avec son adresse, son téléphone et son site internet officiels.",
+    "**Un signataire identifiable** : nom, fonction (président, directeur sportif, secrétaire général) et signature.",
+    "**Les dates précises de l'essai** et le lieu des entraînements.",
+    "**Qui paie quoi** : voyage, logement, repas. Un club sérieux prend ces frais en charge et l'écrit noir sur blanc.",
+    "**Une adresse e-mail au nom du club** : une invitation envoyée depuis une adresse Gmail ou Hotmail doit éveiller les soupçons.",
+    "**L'existence réelle du club** : vérifiez qu'il figure bien sur le site de son championnat ou de sa fédération.",
+    "**Une confirmation directe** : appelez ou écrivez au club avec les coordonnées trouvées sur son site officiel, jamais avec celles fournies par l'intermédiaire, et demandez-lui de confirmer l'invitation."
+   ]
+  ],
+  [
+   "p",
+   "Une lettre d'invitation ne s'achète pas : si quelqu'un vous demande de l'argent pour l'obtenir, c'est une arnaque."
   ],
   [
    "h2",
@@ -141,27 +157,11 @@
   ],
   [
    "h2",
-   "10. Exiger une lettre d'invitation officielle du club"
+   "10. Ne jamais partir seul et rester joignable"
   ],
   [
    "p",
-   "Avant tout départ, le club qui vous invite doit vous envoyer une **lettre d'invitation officielle**. C'est souvent ce document qui sert à demander le visa, et c'est aussi le meilleur moyen de démasquer un faux essai. Voici ce qu'il faut vérifier :"
-  ],
-  [
-   "ul",
-   [
-    "**Le papier à en-tête du club**, avec son adresse, son téléphone et son site internet officiels.",
-    "**Un signataire identifiable** : nom, fonction (président, directeur sportif, secrétaire général) et signature.",
-    "**Les dates précises de l'essai** et le lieu des entraînements.",
-    "**Qui paie quoi** : voyage, logement, repas. Ces informations doivent correspondre au formulaire d'essai FIFA (point 2).",
-    "**Une adresse e-mail au nom du club** : une invitation envoyée depuis une adresse Gmail ou Hotmail doit éveiller les soupçons.",
-    "**L'existence réelle du club** : vérifiez qu'il figure bien sur le site de son championnat ou de sa fédération.",
-    "**Une confirmation directe** : appelez ou écrivez au club avec les coordonnées trouvées sur son site officiel, jamais avec celles fournies par l'intermédiaire, et demandez-lui de confirmer l'invitation."
-   ]
-  ],
-  [
-   "p",
-   "Une lettre d'invitation ne s'achète pas : si quelqu'un vous demande de l'argent pour l'obtenir, c'est une arnaque."
+   "Avant le départ, laissez à votre famille et à votre club l'adresse où vous serez logé, le nom et le numéro de la personne qui vous accueille, et la copie de votre lettre d'invitation. Donnez des nouvelles chaque jour. Pour un jeune joueur, partir accompagné d'un adulte de confiance est la meilleure des protections. Un « agent » qui exige le secret, qui veut que vous voyagiez seul ou qui coupe le contact avec vos proches vous met en danger : on retrouve ce scénario dans plusieurs des histoires racontées plus haut."
   ],
   [
    "h2",
