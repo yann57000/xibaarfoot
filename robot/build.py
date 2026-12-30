@@ -2541,7 +2541,7 @@ def pronostics_body(sc, proba, days, upcoming, done, bilan):
             extra = (f'<span>Le marché : <b>{mk[0]} % · {mk[1]} % · {mk[2]} %</b></span>'
                      + (f'<span class="vl">Nous y croyons plus que les opérateurs (+{ecart} pts)</span>' if ecart >= 5 else
                         f'<span class="vr">Les opérateurs y croient plus que nous ({ecart} pts)</span>' if ecart <= -5 else "<span>Modèle et marché d&#39;accord</span>")
-                     + f'<span style="flex-basis:100%;font-size:11.5px">Moyenne de {len(cm["ops"])} opérateur{"s" if len(cm["ops"]) > 1 else ""} : {e(", ".join(cm["ops"]))}'
+                     + f'<span style="flex-basis:100%;font-size:11.5px">Moyenne de {len(cm["ops"])} opérateur{"s" if len(cm["ops"]) > 1 else ""} agréé{"s" if len(cm["ops"]) > 1 else ""} au Sénégal'
                      + (f' · relevé du {e(cm["maj"])}' if cm["maj"] else "") + '</span>')
         return (f'<div class="pc"><div class="tt"><div><span>{e(m["home"])}</span><span>{e(m["away"])}</span></div>'
                 f'<div class="hr"><b>{d:%H:%M}</b><span>{JCOURT[d.weekday()]} {d.day} {MOIS[d.month - 1]}</span></div></div>{g}'
@@ -2585,7 +2585,7 @@ def pronostics_body(sc, proba, days, upcoming, done, bilan):
     expl = ('<div class="pw"><b>Comment lire ces pronostics ?</b>'
             '<p><b>Nos chances</b> : estimation du modèle XibaarFoot (loi de Poisson corrigée Dixon-Coles), nourrie par la saison passée, la forme récente et les résultats à domicile et à l&#39;extérieur. '
             '<b>Cote juste</b> : la cote qui correspondrait exactement à nos chances (100 ÷ pourcentage), sans marge. '
-            '<b>Cote moy. SN</b> : moyenne des cotes relevées chez les opérateurs agréés par la LONASE (1xBet, Melbet, 22Bet, Lonase Bet…) ; les cotes changent jusqu&#39;au coup d&#39;envoi. '
+            '<b>Cote moy. SN</b> : moyenne des cotes relevées chez des opérateurs de paris agréés au Sénégal ; les cotes changent jusqu&#39;au coup d&#39;envoi. '
             '<b>Le marché</b> : les cotes moyennes converties en pourcentages, marge des opérateurs retirée.</p>'
             '<p><b>1N / N2</b> : double chance, quand aucune issue ne dépasse 45 %.</p>'
             '<p><span class="p18">18+</span>Ces pronostics sont une analyse statistique, pas un conseil de pari. Le football reste imprévisible. '
