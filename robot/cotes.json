@@ -1,0 +1,4 @@
+{
+ "_aide": "Cotes 1/N/2 des matchs de Ligue 1, relevées chez les opérateurs de paris accessibles au Sénégal. Clé : « date|domicile|extérieur » (comme data/scores.json, ex. « 2027-01-03T16:30|HLM Dakar|AJEL Rufisque ») ou simplement « domicile|extérieur ». Valeur : {\"bookmakers\": {\"Nom de l'opérateur\": [cote 1, cote N, cote 2], ...}, \"maj\": \"date du relevé\"}. La page pronostics.html affiche la moyenne des opérateurs. Sans relevé, la case reste vide : ne jamais inventer de cote.",
+ "matchs": {}
+}

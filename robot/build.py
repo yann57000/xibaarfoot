@@ -2417,6 +2417,142 @@ def ordj(j):
     return f"{j}{'re' if j == 1 else 'e'} journée"
 
 
+
+# ---------------------------------------------------------------- pronostics (rubrique : estimations XibaarFoot + cotes moyennes des opérateurs au Sénégal)
+COTES_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "cotes.json")
+
+PR_CSS = """<style>.ph{background:#13201a;color:#fff;border-radius:18px;padding:18px 16px;margin-top:16px;position:relative;overflow:hidden}.ph::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:linear-gradient(90deg,#00853f 33.3%,#fdef42 33.3% 66.6%,#e31b23 66.6%)}
+.ph small{display:block;font:800 11px/1.2 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#fdef42;margin-top:4px}.ph b{display:block;font:800 24px/1.15 'Inter Tight',Inter,sans-serif;margin:6px 0}.ph p{margin:0;color:#cfe8d6;font-size:14px}
+.pc{background:#fff;border-radius:16px;padding:14px;margin-top:10px;box-shadow:0 1px 2px #0000000d}.pc .tt{display:flex;justify-content:space-between;align-items:center;gap:10px}.pc .tt div{min-width:0;font-weight:700;font-size:15.5px;line-height:1.35}.pc .tt div span{display:block}
+.pc .hr{flex:none;text-align:center;background:#eef0ec;border-radius:10px;padding:6px 10px;min-width:64px}.pc .hr b{display:block;font:800 15px/1.2 Inter,sans-serif}.pc .hr span{font-size:11px;color:#4b5a52}
+.og{display:grid;grid-template-columns:auto repeat(3,1fr);gap:4px;margin-top:12px;font-variant-numeric:tabular-nums;align-items:stretch}.og>*{padding:7px 6px;border-radius:8px;text-align:center;font-size:13px}.og .h{background:none;font:800 10.5px/1.2 Inter,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#7a867f;text-align:left;padding-left:0;display:flex;align-items:center}
+.og .c{background:#f2f4f0;font-weight:700}.og .c.f{background:#00853f;color:#fff}.og .t{font:800 11px Inter,sans-serif;color:#4b5a52;background:none;padding:2px}.og .m{background:#fff8c4;font-weight:800}.og .x{background:#f6f7f4;color:#9aa59f;font-size:12px}
+.pv{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-top:12px;padding-top:10px;border-top:1px dashed #d5dad2;font-size:13px;color:#4b5a52}.pv b{color:#13201a}.pv .pk{background:#13201a;color:#fdef42;font:800 12px Inter,sans-serif;padding:5px 9px;border-radius:8px}.pv .vl{color:#00853f;font-weight:700}.pv .vr{color:#b07d00;font-weight:700}
+.pc a.mf{display:block;margin-top:8px;font:700 12.5px Inter,sans-serif;color:#00592a;text-decoration:none;text-align:right}
+.pb{list-style:none;margin:10px 0 0;padding:0}.pb li{background:#fff;border:0;border-radius:12px;padding:10px 12px;margin-top:6px;display:flex;justify-content:space-between;gap:10px;align-items:center;box-shadow:0 1px 2px #0000000d;font-size:14px}.pb li span{flex:none;font-size:12.5px;font-weight:700}.pb .ok span{color:#00853f}.pb .ko span{color:#e31b23}
+.pw{background:#fff;border-radius:14px;padding:12px 14px;margin-top:18px;font-size:13px;color:#4b5a52}.pw b{color:#13201a}.pw p{margin:6px 0 0}.p18{display:inline-block;background:#e31b23;color:#fff;font:800 12px Inter,sans-serif;padding:3px 7px;border-radius:6px;margin-right:6px}</style>"""
+
+
+def cotes_load():
+    """robot/cotes.json : cotes 1/N/2 relevées chez les opérateurs accessibles au Sénégal. Rien n'est inventé : sans relevé, la case reste vide."""
+    d = load(COTES_PATH, {})
+    return d.get("matchs") or {}
+
+
+def cote_moyenne(cot, m):
+    """Moyenne des cotes 1/N/2 des opérateurs relevés pour ce match (clé « date|domicile|extérieur » ou « domicile|extérieur »)."""
+    v = cot.get(f'{m["date"]}|{m["home"]}|{m["away"]}') or cot.get(f'{m["home"]}|{m["away"]}')
+    if not v:
+        return None
+    bk = {k: x for k, x in (v.get("bookmakers") or {}).items() if isinstance(x, list) and len(x) == 3 and all(isinstance(c, (int, float)) and c > 1 for c in x)}
+    if not bk:
+        return None
+    moy = [round(sum(x[i] for x in bk.values()) / len(bk), 2) for i in range(3)]
+    return {"moy": moy, "ops": sorted(bk), "maj": v.get("maj", "")}
+
+
+def score_probable(sc, h, a):
+    """Score le plus probable selon le même modèle (Poisson) que les pourcentages."""
+    import math
+    rt = _team_ratings(sc)
+    if not rt:
+        return None
+    lam = _lambdas(*rt, h, a)
+    if not lam:
+        return None
+    pois = lambda l, k: math.exp(-l) * l ** k / math.factorial(k)
+    return max(((i, j) for i in range(6) for j in range(6)), key=lambda s: pois(lam[0], s[0]) * pois(lam[1], s[1]))
+
+
+def notre_prono(p):
+    """Pronostic lisible : l'issue la plus probable, ou une double chance quand aucune ne dépasse 45 %."""
+    i = max(range(3), key=lambda k: p[k])
+    if p[i] >= 45:
+        return ["1", "N", "2"][i]
+    return "1N" if p[0] >= p[2] else "N2"
+
+
+def pronostics_body(sc, proba, days, upcoming, done, bilan):
+    cot = cotes_load()
+    pred = load(os.path.join(DATA, "predictions.json"), {})
+    jours = upcoming[:2]
+
+    def card(m):
+        p = proba.get((m["home"], m["away"]))
+        if not p:
+            return ""
+        d = dt.datetime.fromisoformat(m["date"])
+        juste = [f"{100 / x:.2f}" if x else "–" for x in p]
+        fav = max(range(3), key=lambda k: p[k])
+        cm = cote_moyenne(cot, m)
+        g = ('<div class="og"><span class="h"></span><span class="t">1</span><span class="t">N</span><span class="t">2</span>'
+             '<span class="h">Nos chances</span>' + "".join(f'<span class="c{" f" if k == fav else ""}">{p[k]} %</span>' for k in range(3))
+             + '<span class="h">Cote juste</span>' + "".join(f'<span class="c">{juste[k]}</span>' for k in range(3))
+             + '<span class="h">Cote moy. SN</span>'
+             + ("".join(f'<span class="m">{c:.2f}</span>' for c in cm["moy"]) if cm else '<span class="x" style="grid-column:span 3">Cotes pas encore relevées</span>')
+             + '</div>')
+        sp = score_probable(sc, m["home"], m["away"])
+        extra = ""
+        if cm:
+            imp = [1 / c for c in cm["moy"]]
+            tot = sum(imp)
+            mk = [round(100 * x / tot) for x in imp]
+            ecart = p[fav] - mk[fav]
+            extra = (f'<span>Le marché : <b>{mk[0]} % · {mk[1]} % · {mk[2]} %</b></span>'
+                     + (f'<span class="vl">Nous y croyons plus que les opérateurs (+{ecart} pts)</span>' if ecart >= 5 else
+                        f'<span class="vr">Les opérateurs y croient plus que nous ({ecart} pts)</span>' if ecart <= -5 else "<span>Modèle et marché d&#39;accord</span>")
+                     + f'<span style="flex-basis:100%;font-size:11.5px">Moyenne de {len(cm["ops"])} opérateur{"s" if len(cm["ops"]) > 1 else ""} : {e(", ".join(cm["ops"]))}'
+                     + (f' · relevé du {e(cm["maj"])}' if cm["maj"] else "") + '</span>')
+        return (f'<div class="pc"><div class="tt"><div><span>{e(m["home"])}</span><span>{e(m["away"])}</span></div>'
+                f'<div class="hr"><b>{d:%H:%M}</b><span>{JCOURT[d.weekday()]} {d.day} {MOIS[d.month - 1]}</span></div></div>{g}'
+                f'<div class="pv"><span class="pk">Notre prono : {notre_prono(p)}</span>'
+                + (f'<span>Score le plus probable : <b>{sp[0]}-{sp[1]}</b></span>' if sp else "") + extra + '</div>'
+                f'<a class="mf" href="matchs/{match_slug(m)}.html">Forme, stats et face-à-face ›</a></div>')
+
+    blocs = ""
+    for j in jours:
+        l = [card(m) for m in sorted(days[j], key=lambda m: m["date"]) if not m.get("score")]
+        l = [c for c in l if c]
+        if l:
+            blocs += f'<h2>Pronostics de la {ordj(j)}</h2>' + "".join(l)
+    if not blocs:
+        blocs = "<p>Les pronostics de la prochaine journée arrivent dès que le calendrier est publié.</p>"
+
+    # dernière journée jouée : nos pronostics face aux résultats
+    der = ""
+    if done:
+        j = done[0]
+        rows = []
+        for m in sorted(days[j], key=lambda m: m["date"]):
+            v = pred.get(f'{m["date"]}|{m["home"]}|{m["away"]}')
+            if not v or "r" not in v:
+                continue
+            pk = notre_prono(v["p"])
+            res = "1N2"[v["r"]]
+            ok = res in pk
+            rows.append(f'<li class="{"ok" if ok else "ko"}"><b style="font-weight:600">{e(m["home"])} {e(m["score"])} {e(m["away"])}</b>'
+                        f'<span>Prono {pk} {"✓" if ok else "✗"}</span></li>')
+        if rows:
+            n_ok = sum(1 for r in rows if 'class="ok"' in r)
+            der = f'<h2>{ordj(j)} : {n_ok} pronostic{"s" if n_ok > 1 else ""} juste{"s" if n_ok > 1 else ""} sur {len(rows)}</h2><ul class="pb">{"".join(rows)}</ul>'
+
+    hist = [v for v in pred.values() if "r" in v and "p" in v]
+    n_ok = sum(1 for v in hist if "1N2"[v["r"]] in notre_prono(v["p"]))
+    bil = (f'<p>Bilan depuis le début du suivi : <b style="display:inline;font-size:inherit;color:#fdef42">{n_ok} pronostics justes sur {len(hist)}</b> '
+           f'({round(100 * n_ok / len(hist))} %, doubles chances comprises)'
+           + (f' ; le favori sec du modèle l&#39;a emporté {bilan["fav"]} fois sur {bilan["n"]}' if bilan else "") + '.</p>') if len(hist) >= 5 else "<p>Chaque estimation est enregistrée avant le coup d&#39;envoi, puis comparée au résultat.</p>"
+    head = (f'{PR_CSS}<div class="ph"><small>Pronostics Ligue 1 · XibaarFoot</small><b>Nos chances pour chaque match, face aux cotes du marché</b>{bil}</div>')
+    expl = ('<div class="pw"><b>Comment lire ces pronostics ?</b>'
+            '<p><b>Nos chances</b> : estimation du modèle XibaarFoot (loi de Poisson corrigée Dixon-Coles), nourrie par la saison passée, la forme récente et les résultats à domicile et à l&#39;extérieur. '
+            '<b>Cote juste</b> : la cote qui correspondrait exactement à nos chances (100 ÷ pourcentage), sans marge. '
+            '<b>Cote moy. SN</b> : moyenne des cotes relevées chez les opérateurs de paris accessibles au Sénégal ; les cotes changent jusqu&#39;au coup d&#39;envoi. '
+            '<b>Le marché</b> : les cotes moyennes converties en pourcentages, marge des opérateurs retirée.</p>'
+            '<p><b>1N / N2</b> : double chance, quand aucune issue ne dépasse 45 %.</p>'
+            '<p><span class="p18">18+</span>Ces pronostics sont une analyse statistique, pas un conseil de pari. Le football reste imprévisible. '
+            'Les jeux d&#39;argent sont interdits aux mineurs et peuvent entraîner dépendance et endettement : ne misez jamais plus que ce que vous pouvez vous permettre de perdre.</p></div>')
+    return head + blocs + der + expl
+
+
 def ligue1_pages(sc, store=(), mv=None, lg=1, other=False):
     """Pages par division (ligue1*.html, ligue2*.html) : calendrier & résultats, classement, buteurs (+ actu en Ligue 1)."""
     pre = f"ligue{lg}"
@@ -2522,6 +2658,8 @@ def ligue1_pages(sc, store=(), mv=None, lg=1, other=False):
             tabs.append((f"{pre}-buteurs.html", "Buteurs"))
         if proj:
             tabs.append(("ligue1-projections.html", "Qui sera champion ?"))
+        if l1 and proba:
+            tabs.append(("pronostics.html", "Pronostics"))
         suf = active[len(pre):] if active != "ligue1-actu.html" else ".html"
         sw = ('<div class="sw">' + "".join(f'<a href="ligue{k}{suf}"{" aria-current=\"page\"" if k == lg else ""}>Ligue {k}</a>' for k in (1, 2)) + "</div>") if other else ""
         nav = "".join(f'<a href="{u}"{" aria-current=\"page\"" if u == active else ""}>{t}</a>' for u, t in tabs)
@@ -2583,6 +2721,11 @@ tr:nth-child(-n+3) td:first-child{{color:#00853f;font-weight:800}}a.pl{{color:in
                                  f"Programme de la prochaine journée et résultats de toutes les journées de la Ligue {lg} sénégalaise, avec les buteurs et les buts en vidéo.", f"{pre}.html", cal)
     pages[f"{pre}-classement.html"] = shell(f"{pre}-classement.html", f"Classement Ligue {lg} Sénégal 2026-2027 : le tableau à jour", "Classement",
                                             f"Classement Ligue {lg} Sénégal 2026-2027 : points, victoires, buts marqués et encaissés, mis à jour automatiquement après chaque match.", f"{pre}-classement.html", cla)
+    if proba:
+        pages["pronostics.html"] = shell("pronostics.html", "Pronostics Ligue 1 Sénégal : nos chances et les cotes moyennes de chaque match",
+                                         "Pronostics Ligue 1",
+                                         "Pronostics de la Ligue 1 sénégalaise : chances de victoire, cote juste, cotes moyennes des opérateurs au Sénégal et score le plus probable pour chaque match de la journée.",
+                                         "pronostics.html", pronostics_body(sc, proba, days, upcoming, done, bilan))
     if proj:
         pages["ligue1-projections.html"] = shell("ligue1-projections.html", "Qui sera champion de Ligue 1 Sénégal 2026-2027 ? Nos projections",
                                                  "Qui sera champion ?", projections_desc(proj), "ligue1-projections.html", projections_body(proj, jmax, bilan, *proj_baseline(sc)))
@@ -3442,7 +3585,7 @@ def links_page(sc):
     arc = load(os.path.join(DATA, "lions_archive.json"), [])
     lion = next((a for a in arc if a["kind"] == "eu"), None) or (arc[0] if arc else None)
     btn = [("📅", "Calendrier & résultats", "ligue1.html"), ("🏆", "Classement Ligue 1", "ligue1-classement.html"),
-           ("⚽", "Meilleurs buteurs", "ligue1-buteurs.html"), ("🔮", "Qui sera champion ? Nos projections", "ligue1-projections.html"), ("📡", "Buzz-o-mètre de la semaine", "buzz.html"), ("🌍", "Nos Lions en Europe", "senegalais-europe.html")]
+           ("⚽", "Meilleurs buteurs", "ligue1-buteurs.html"), ("🔮", "Qui sera champion ? Nos projections", "ligue1-projections.html"), ("🎯", "Pronostics Ligue 1 et cotes", "pronostics.html"), ("📡", "Buzz-o-mètre de la semaine", "buzz.html"), ("🌍", "Nos Lions en Europe", "senegalais-europe.html")]
     if lion:
         btn.append(("🦁", f"Lion de la semaine : {lion['l']['n']}", f"lions/{lion_slug(lion['week'], lion['l'])}.html"))
     btn += [("🦁", "Fiches des Lions", "lions-teranga.html"), ("🔁", "Mercato des Sénégalais", "mercato.html"),
