@@ -2430,7 +2430,7 @@ PR_CSS = """<style>.ph{background:#13201a;color:#fff;border-radius:18px;padding:
 .pv{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-top:12px;padding-top:10px;border-top:1px dashed #d5dad2;font-size:13px;color:#4b5a52}.pv b{color:#13201a}.pv .pk{background:#13201a;color:#fdef42;font:800 12px Inter,sans-serif;padding:5px 9px;border-radius:8px}.pv .vl{color:#00853f;font-weight:700}.pv .vr{color:#b07d00;font-weight:700}
 .pc a.mf{display:block;margin-top:8px;font:700 12.5px Inter,sans-serif;color:#00592a;text-decoration:none;text-align:right}
 .pb{list-style:none;margin:10px 0 0;padding:0}.pb li{background:#fff;border:0;border-radius:12px;padding:10px 12px;margin-top:6px;display:flex;justify-content:space-between;gap:10px;align-items:center;box-shadow:0 1px 2px #0000000d;font-size:14px}.pb li span{flex:none;font-size:12.5px;font-weight:700}.pb .ok span{color:#00853f}.pb .ko span{color:#e31b23}
-.pw{background:#fff;border-radius:14px;padding:12px 14px;margin-top:18px;font-size:13px;color:#4b5a52}.pw b{color:#13201a}.pw p{margin:6px 0 0}.p18{display:inline-block;background:#e31b23;color:#fff;font:800 12px Inter,sans-serif;padding:3px 7px;border-radius:6px;margin-right:6px}</style>"""
+.pw{background:#fff;border-radius:14px;padding:12px 14px;margin-top:18px;font-size:13px;color:#4b5a52}.pw b{color:#13201a}.pw p{margin:6px 0 0}.p18{display:inline-block;background:#e31b23;color:#fff;font:800 12px Inter,sans-serif;padding:3px 7px;border-radius:6px;margin-right:6px}.pp{display:flex;align-items:center;gap:12px;margin-top:12px;border-radius:14px;padding:10px 12px;color:#fff;background:#13201a}.pp.p1,.pp.p1n{background:#00853f}.pp.pn{background:#4b5a52}.pp .pl{flex:none;min-width:56px;height:56px;padding:0 8px;box-sizing:border-box;border-radius:12px;background:#fdef42;color:#13201a;display:flex;align-items:center;justify-content:center;font:800 30px/1 'Inter Tight',Inter,sans-serif}.pp .pt{min-width:0;display:flex;flex-direction:column}.pp small{font:800 10.5px/1.2 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#fdef42}.pp b{font:800 19px/1.2 'Inter Tight',Inter,sans-serif;margin:2px 0}.pp em{font-style:normal;font-size:12.5px;color:#e4eae6}.cf{font-style:normal;color:#fdef42;letter-spacing:1px}.cf s{text-decoration:none;color:#ffffff55}.ed{font-size:14px;line-height:1.55;color:#2c3b33;margin:12px 0 0}.ed b{color:#13201a}.mk{font-size:12.5px;color:#4b5a52;margin:8px 0 0}.je{background:#fff;border-radius:16px;padding:12px 14px;margin-top:10px;box-shadow:inset 4px 0 0 #fdef42,0 1px 2px #0000000d;font-size:14px}.je p{margin:4px 0}</style>"""
 
 
 COTES_TXT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "cotes.txt")
@@ -2512,9 +2512,133 @@ def notre_prono(p):
     return "1N" if p[0] >= p[2] else "N2"
 
 
+def _pr_stats(sc):
+    """Classement, forme et bilans domicile/extérieur tirés des matchs joués (data/scores.json)."""
+    table = sc.get("table") or []
+    pos = {r[0]: (i + 1, r[2]) for i, r in enumerate(table)}
+    form, home, away, h2h = {}, {}, {}, {}
+    for m in sorted(sc.get("matches") or [], key=lambda m: m["date"]):
+        g = _goals_of(m)
+        if not g:
+            continue
+        h, a = m["home"], m["away"]
+        rh = "V" if g[0] > g[1] else ("N" if g[0] == g[1] else "D")
+        ra = {"V": "D", "D": "V", "N": "N"}[rh]
+        form.setdefault(h, []).append(rh)
+        form.setdefault(a, []).append(ra)
+        home.setdefault(h, []).append(rh)
+        away.setdefault(a, []).append(ra)
+        h2h[frozenset((h, a))] = m
+    top = {}
+    for n, c, b in sc.get("scorers") or []:
+        if c not in top or b > top[c][1]:
+            top[c] = (n, b)
+    return {"pos": pos, "n": len(table), "form": form, "home": home, "away": away, "h2h": h2h, "top": top}
+
+
+def _serie(f):
+    """Série en cours, lisible : (« invaincu », 4) ou (« sans victoire », 3)."""
+    if not f:
+        return None
+    k = 0
+    if f[-1] in "VN":
+        for r in reversed(f):
+            if r == "D":
+                break
+            k += 1
+        allv = all(r == "V" for r in f[-k:])
+        return ("victoires", k) if allv and k >= 2 else (("invaincu", k) if k >= 3 else None)
+    for r in reversed(f):
+        if r == "V":
+            break
+        k += 1
+    return ("sans victoire", k) if k >= 3 else None
+
+
+def _rang(st, c):
+    p = st["pos"].get(c)
+    if not p:
+        return e(c)
+    i, pts = p
+    tag = " (leader)" if i == 1 else (" (lanterne rouge)" if i == st["n"] else "")
+    return f"{e(c)}, {i}{'er' if i == 1 else 'e'} avec {pts} pts{tag}"
+
+
+def _bilan(l):
+    if not l:
+        return ""
+    v, n, d = l.count("V"), l.count("N"), l.count("D")
+    return f"{v} victoire{'s' if v > 1 else ''}, {n} nul{'s' if n > 1 else ''}, {d} défaite{'s' if d > 1 else ''}"
+
+
+def prono_edito(st, m, p, sp):
+    """Petit édito automatique, construit uniquement à partir des données du site (classement, forme, bilans, buteurs)."""
+    h, a = m["home"], m["away"]
+    out = [f"<b>{_rang(st, h)}</b> reçoit <b>{_rang(st, a)}</b>."]
+    bits = []
+    for c in (h, a):
+        s = _serie(st["form"].get(c))
+        if s:
+            t, k = s
+            bits.append(f"{e(c)} enchaîne {k} victoires" if t == "victoires" else
+                        f"{e(c)} est invaincu depuis {k} matchs" if t == "invaincu" else f"{e(c)} reste sur {k} matchs sans victoire")
+    if bits:
+        out.append(" ; ".join(bits) + ".")
+    bh, ba = _bilan(st["home"].get(h)), _bilan(st["away"].get(a))
+    if bh and ba:
+        out.append(f"À domicile, {e(h)} compte {bh} ; à l&#39;extérieur, {e(a)} en est à {ba}.")
+    x = st["h2h"].get(frozenset((h, a)))
+    if x:
+        out.append(f"Dernier face-à-face cette saison : {e(x['home'])} {e(x['score'])} {e(x['away'])}.")
+    tp = [f"{e(st['top'][c][0])} ({st['top'][c][1]} but{'s' if st['top'][c][1] > 1 else ''})" for c in (h, a) if c in st["top"]]
+    if tp:
+        out.append("À surveiller : " + " et ".join(tp) + ".")
+    pk = notre_prono(p)
+    sc_ = f" {sp[0]}-{sp[1]}" if sp else ""
+    avis = {"1": f"on voit {e(h)} faire respecter son terrain{(', sur un score de' + sc_) if sp and sp[0] > sp[1] else ''}.",
+            "2": f"{e(a)} a les armes pour repartir avec les trois points{(', sur un score de' + sc_) if sp and sp[1] > sp[0] else ''}.",
+            "N": "un match fermé, on sent le partage des points.",
+            "1N": f"{e(h)} ne devrait pas perdre à domicile, mais la victoire est loin d&#39;être acquise.",
+            "N2": f"{e(a)} a de bonnes chances de ne pas perdre, mais la victoire est loin d&#39;être acquise."}[pk]
+    out.append(f"<b>Notre avis :</b> {avis}")
+    return " ".join(out)
+
+
+def prono_label(m, pk):
+    return {"1": f"Victoire {m['home']}", "2": f"Victoire {m['away']}", "N": "Match nul",
+            "1N": f"{m['home']} ou nul", "N2": f"{m['away']} ou nul"}[pk]
+
+
+def prono_conf(p, pk):
+    v = p[0] + p[1] if pk == "1N" else (p[1] + p[2] if pk == "N2" else p["1N2".index(pk)])
+    seuil = (75, 65) if len(pk) == 2 else (55, 47)
+    return v, (3 if v >= seuil[0] else 2 if v >= seuil[1] else 1)
+
+
+def journee_edito(st, ms, proba):
+    """Chapeau de la journée : le choc, notre coup de sûr, le match piège."""
+    ok = [m for m in ms if proba.get((m["home"], m["away"]))]
+    if not ok:
+        return ""
+    rk = lambda c: st["pos"].get(c, (99, 0))[0]
+    choc = min(ok, key=lambda m: rk(m["home"]) + rk(m["away"]))
+    sur = max(ok, key=lambda m: max(proba[(m["home"], m["away"])]))
+    piege = min((m for m in ok if m is not sur), key=lambda m: max(proba[(m["home"], m["away"])]), default=None)
+    ps = proba[(sur["home"], sur["away"])]
+    pk = notre_prono(ps)
+    t = (f"<p><b>Le choc :</b> {e(choc['home'])} – {e(choc['away'])}, entre le {rk(choc['home'])}e et le {rk(choc['away'])}e du classement.</p>"
+         f"<p><b>Notre prono le plus sûr :</b> {e(prono_label(sur, pk))} ({e(sur['home'])} – {e(sur['away'])}), {prono_conf(ps, pk)[0]} % de chances selon notre modèle.</p>")
+    if piege:
+        pp = proba[(piege["home"], piege["away"])]
+        t += (f"<p><b>Le match piège :</b> {e(piege['home'])} – {e(piege['away'])}, le plus indécis de la journée "
+              f"({pp[0]} % / {pp[1]} % / {pp[2]} %). Tout peut arriver.</p>")
+    return f'<div class="je">{t}</div>'
+
+
 def pronostics_body(sc, proba, days, upcoming, done, bilan):
     cot = cotes_load()
     pred = load(os.path.join(DATA, "predictions.json"), {})
+    st = _pr_stats(sc)
     jours = upcoming[:2]
 
     def card(m):
@@ -2522,43 +2646,40 @@ def pronostics_body(sc, proba, days, upcoming, done, bilan):
         if not p:
             return ""
         d = dt.datetime.fromisoformat(m["date"])
-        juste = [f"{100 / x:.2f}" if x else "–" for x in p]
-        fav = max(range(3), key=lambda k: p[k])
+        pk = notre_prono(p)
+        conf, nb = prono_conf(p, pk)
+        sp = score_probable(sc, m["home"], m["away"])
         cm = cote_moyenne(cot, m)
+        fav = max(range(3), key=lambda k: p[k])
+        band = (f'<div class="pp p{pk.lower()}"><span class="pl">{pk}</span><span class="pt"><small>Notre prono</small><b>{e(prono_label(m, pk))}</b>'
+                f'<em>Confiance <i class="cf">{"●" * nb}<s>{"●" * (3 - nb)}</s></i> {conf} %' + (f' · Score : {sp[0]}-{sp[1]}' if sp else "") + '</em></span></div>')
         g = ('<div class="og"><span class="h"></span><span class="t">1</span><span class="t">N</span><span class="t">2</span>'
              '<span class="h">Nos chances</span>' + "".join(f'<span class="c{" f" if k == fav else ""}">{p[k]} %</span>' for k in range(3))
-             + '<span class="h">Cote juste</span>' + "".join(f'<span class="c">{juste[k]}</span>' for k in range(3))
-             + '<span class="h">Cote moy. SN</span>'
-             + ("".join(f'<span class="m">{c:.2f}</span>' for c in cm["moy"]) if cm else '<span class="x" style="grid-column:span 3">Cotes pas encore relevées</span>')
-             + '</div>')
-        sp = score_probable(sc, m["home"], m["away"])
-        extra = ""
+             + (('<span class="h">Cote moy.</span>' + "".join(f'<span class="m">{c:.2f}</span>' for c in cm["moy"])) if cm else "") + '</div>')
+        mk = ""
         if cm:
             imp = [1 / c for c in cm["moy"]]
             tot = sum(imp)
-            mk = [round(100 * x / tot) for x in imp]
-            ecart = p[fav] - mk[fav]
-            extra = (f'<span>Le marché : <b>{mk[0]} % · {mk[1]} % · {mk[2]} %</b></span>'
-                     + (f'<span class="vl">Nous y croyons plus que les opérateurs (+{ecart} pts)</span>' if ecart >= 5 else
-                        f'<span class="vr">Les opérateurs y croient plus que nous ({ecart} pts)</span>' if ecart <= -5 else "<span>Modèle et marché d&#39;accord</span>")
-                     + f'<span style="flex-basis:100%;font-size:11.5px">Moyenne de {len(cm["ops"])} opérateur{"s" if len(cm["ops"]) > 1 else ""} agréé{"s" if len(cm["ops"]) > 1 else ""} au Sénégal'
-                     + (f' · relevé du {e(cm["maj"])}' if cm["maj"] else "") + '</span>')
+            mkp = [round(100 * x / tot) for x in imp]
+            ec = p[fav] - mkp[fav]
+            mk = (f'<p class="mk">Les opérateurs : {mkp[0]} % · {mkp[1]} % · {mkp[2]} % — '
+                  + ("nous y croyons plus qu&#39;eux" if ec >= 5 else "ils y croient plus que nous" if ec <= -5 else "même lecture que nous")
+                  + f' · moyenne de {len(cm["ops"])} opérateur{"s" if len(cm["ops"]) > 1 else ""} agréé{"s" if len(cm["ops"]) > 1 else ""} au Sénégal'
+                  + (f', relevé du {e(cm["maj"])}' if cm["maj"] else "") + '</p>')
         return (f'<div class="pc"><div class="tt"><div><span>{e(m["home"])}</span><span>{e(m["away"])}</span></div>'
-                f'<div class="hr"><b>{d:%H:%M}</b><span>{JCOURT[d.weekday()]} {d.day} {MOIS[d.month - 1]}</span></div></div>{g}'
-                f'<div class="pv"><span class="pk">Notre prono : {notre_prono(p)}</span>'
-                + (f'<span>Score le plus probable : <b>{sp[0]}-{sp[1]}</b></span>' if sp else "") + extra + '</div>'
+                f'<div class="hr"><b>{d:%H:%M}</b><span>{JCOURT[d.weekday()]} {d.day} {MOIS[d.month - 1]}</span></div></div>'
+                f'{band}<p class="ed">{prono_edito(st, m, p, sp)}</p>{g}{mk}'
                 f'<a class="mf" href="matchs/{match_slug(m)}.html">Forme, stats et face-à-face ›</a></div>')
 
     blocs = ""
     for j in jours:
-        l = [card(m) for m in sorted(days[j], key=lambda m: m["date"]) if not m.get("score")]
-        l = [c for c in l if c]
+        ms = [m for m in sorted(days[j], key=lambda m: m["date"]) if not m.get("score")]
+        l = [c for c in (card(m) for m in ms) if c]
         if l:
-            blocs += f'<h2>Pronostics de la {ordj(j)}</h2>' + "".join(l)
+            blocs += f'<h2>Pronostics de la {ordj(j)}</h2>' + (journee_edito(st, ms, proba) if j == jours[0] else "") + "".join(l)
     if not blocs:
         blocs = "<p>Les pronostics de la prochaine journée arrivent dès que le calendrier est publié.</p>"
 
-    # dernière journée jouée : nos pronostics face aux résultats
     der = ""
     if done:
         j = done[0]
@@ -2568,8 +2689,7 @@ def pronostics_body(sc, proba, days, upcoming, done, bilan):
             if not v or "r" not in v:
                 continue
             pk = notre_prono(v["p"])
-            res = "1N2"[v["r"]]
-            ok = res in pk
+            ok = "1N2"[v["r"]] in pk
             rows.append(f'<li class="{"ok" if ok else "ko"}"><b style="font-weight:600">{e(m["home"])} {e(m["score"])} {e(m["away"])}</b>'
                         f'<span>Prono {pk} {"✓" if ok else "✗"}</span></li>')
         if rows:
@@ -2579,15 +2699,14 @@ def pronostics_body(sc, proba, days, upcoming, done, bilan):
     hist = [v for v in pred.values() if "r" in v and "p" in v]
     n_ok = sum(1 for v in hist if "1N2"[v["r"]] in notre_prono(v["p"]))
     bil = (f'<p>Bilan depuis le début du suivi : <b style="display:inline;font-size:inherit;color:#fdef42">{n_ok} pronostics justes sur {len(hist)}</b> '
-           f'({round(100 * n_ok / len(hist))} %, doubles chances comprises)'
-           + (f' ; le favori sec du modèle l&#39;a emporté {bilan["fav"]} fois sur {bilan["n"]}' if bilan else "") + '.</p>') if len(hist) >= 5 else "<p>Chaque estimation est enregistrée avant le coup d&#39;envoi, puis comparée au résultat.</p>"
-    head = (f'{PR_CSS}<div class="ph"><small>Pronostics Ligue 1 · XibaarFoot</small><b>Nos chances pour chaque match, face aux cotes du marché</b>{bil}</div>')
+           f'({round(100 * n_ok / len(hist))} %, doubles chances comprises).</p>') if len(hist) >= 5 else "<p>Chaque pronostic est enregistré avant le coup d&#39;envoi, puis comparé au résultat.</p>"
+    head = f'{PR_CSS}<div class="ph"><small>Pronostics Ligue 1 · XibaarFoot</small><b>Nos pronos pour chaque match de la journée</b>{bil}</div>'
     expl = ('<div class="pw"><b>Comment lire ces pronostics ?</b>'
+            '<p><b>1</b> = victoire de l&#39;équipe qui reçoit, <b>N</b> = match nul, <b>2</b> = victoire de l&#39;équipe qui se déplace. '
+            '<b>1N / N2</b> = double chance, quand aucune issue ne dépasse 45 %.</p>'
             '<p><b>Nos chances</b> : estimation du modèle XibaarFoot (loi de Poisson corrigée Dixon-Coles), nourrie par la saison passée, la forme récente et les résultats à domicile et à l&#39;extérieur. '
-            '<b>Cote juste</b> : la cote qui correspondrait exactement à nos chances (100 ÷ pourcentage), sans marge. '
-            '<b>Cote moy. SN</b> : moyenne des cotes relevées chez des opérateurs de paris agréés au Sénégal ; les cotes changent jusqu&#39;au coup d&#39;envoi. '
-            '<b>Le marché</b> : les cotes moyennes converties en pourcentages, marge des opérateurs retirée.</p>'
-            '<p><b>1N / N2</b> : double chance, quand aucune issue ne dépasse 45 %.</p>'
+            '<b>Confiance</b> : ●●● forte, ●●○ moyenne, ●○○ faible. '
+            '<b>Cote moy.</b> : affichée seulement quand nous l&#39;avons relevée, moyenne des opérateurs de paris agréés au Sénégal ; les cotes changent jusqu&#39;au coup d&#39;envoi.</p>'
             '<p><span class="p18">18+</span>Ces pronostics sont une analyse statistique, pas un conseil de pari. Le football reste imprévisible. '
             'Les jeux d&#39;argent sont interdits aux mineurs et peuvent entraîner dépendance et endettement : ne misez jamais plus que ce que vous pouvez vous permettre de perdre.</p></div>')
     return head + blocs + der + expl
