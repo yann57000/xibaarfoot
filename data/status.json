@@ -1,5 +1,5 @@
 {
- "run": "2026-12-31T04:40:51+00:00",
+ "run": "2026-12-31T04:50:49+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -39,9 +39,8 @@
   },
   {
    "source": "SENENEWS",
-   "ok": true,
-   "items": 32,
-   "new": 0
+   "ok": false,
+   "error": "TimeoutError: The read operation timed out"
   },
   {
    "source": "DAKARACTU",
