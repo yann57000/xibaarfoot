@@ -2,6 +2,107 @@
  "_aide": "Articles rédigés par XibaarFoot. Chaque article devient une page articles/<slug>.html, apparaît en tête du fil (rubrique cat) et entre dans le sitemap. Images dans static/articles/ (.jpg + .webp, même nom). Corps : liste de blocs [\"p\", texte], [\"h2\", titre], [\"ul\", [éléments]], [\"img\", nom, légende]. **gras** autorisé. seo_title : titre affiché dans Google (facultatif, sinon title).",
  "articles": [
   {
+   "slug": "lamine-camara-liverpool-monaco-mercato-janvier-70-millions",
+   "date": "2026-12-31T19:27:42+00:00",
+   "cat": "Mercato",
+   "kicker": "Ça buzz · Mercato",
+   "title": "Lamine Camara à Liverpool dès janvier ? Monaco ferme la porte, mais la serrure tiendra-t-elle ?",
+   "seo_title": "Lamine Camara à Liverpool : Monaco réclame 70 M€, Filipe Luis et Denis Zakaria veulent garder le Lion sénégalais (mercato janvier 2027)",
+   "chapo": "À quelques heures de l'ouverture du mercato d'hiver, Liverpool tourne autour de Lamine Camara et Monaco répond par la voix de son entraîneur et de son vestiaire : le Lion reste. Mais avec un prix évoqué autour de 70 millions d'euros, le feuilleton ne fait que commencer.",
+   "img": "lamine-camara-liverpool-monaco-mercato-janvier-70-millions",
+   "img_alt": "Visuel XibaarFoot : Lamine Camara entre Monaco et Liverpool à l'ouverture du mercato d'hiver",
+   "img_cap": "Monaco veut garder Lamine Camara jusqu'à l'été, Liverpool pousse dès janvier.",
+   "credit": "XibaarFoot",
+   "players": [
+    "Lamine Camara",
+    "Denis Zakaria"
+   ],
+   "body": [
+    [
+     "p",
+     "Le 31 décembre, pendant que le Sénégal prépare les festivités du Nouvel An, un seul nom fait chauffer les téléphones des suiveurs du mercato : **Lamine Camara**. Le milieu de 22 ans de l'AS Monaco est annoncé dans le viseur de **Liverpool**, et la fenêtre de transferts s'ouvre ce vendredi 1er janvier 2027. Wiwsport, Senego, Sunusport, La Diagonale : tout le monde en parle. Alors, départ express ou fausse alerte ? On fait le point."
+    ],
+    [
+     "h2",
+     "Ce que l'on sait vraiment"
+    ],
+    [
+     "p",
+     "Le dossier a pris de l'épaisseur juste avant Noël. Le journaliste **Fabrizio Romano** a expliqué sur DAZN que Liverpool avait établi un premier contact pour le Sénégalais, en jugeant la piste plus réaliste que d'autres pour un renfort au milieu cet hiver. Selon cette même source, Monaco aurait fixé un prix de départ autour de **70 millions d'euros**. Le 31 décembre, Sunusport rapporte que Romano parle désormais d'un dossier « concret »."
+    ],
+    [
+     "p",
+     "D'autres informations circulent, toujours au conditionnel. Selon Wiwsport, les Reds prépareraient une offre d'environ **60 millions d'euros**. Selon DailyMercato, qui relaie le journaliste italien Nicolò Schira, Liverpool travaillerait sur une première offre au montant inconnu et proposerait au joueur un contrat jusqu'en **2032**. À ce stade, aucune offre officielle n'a été confirmée par les clubs."
+    ],
+    [
+     "ul",
+     [
+      "**Contrat à Monaco :** jusqu'en 2029, ce qui laisse toutes les cartes au club de la Principauté.",
+      "**Prix d'achat :** environ 15 millions d'euros versés à Metz en 2024, selon DailyMercato.",
+      "**L'été dernier :** un transfert vers Chelsea, autour de 55 millions d'euros selon L'Équipe repris par TOP Mercato, a capoté le dernier jour, Monaco ayant fait machine arrière.",
+      "**Sa saison :** 16 matchs de Ligue 1, tous comme titulaire, 2 buts, 1 passe décisive et plus de 90 % de passes réussies au 3 décembre, selon TOP Mercato."
+     ]
+    ],
+    [
+     "h2",
+     "Monaco serre les rangs"
+    ],
+    [
+     "p",
+     "Ce jeudi, en conférence de presse avant la réception de Nice samedi, l'entraîneur **Filipe Luís** n'a pas tourné autour du pot. Il a expliqué que le club comptait sur Camara et qu'il devait rester jusqu'à la fin de la saison. Le Brésilien garde toutefois une porte entrouverte, en rappelant qu'avec un mercato ouvert, tout peut arriver. Sa conviction, rapportée par Wiwsport : « je crois fortement qu'il va rester »."
+    ],
+    [
+     "p",
+     "Le vestiaire suit. Interrogé sur le sujet, son coéquipier **Denis Zakaria** a reconnu qu'un départ du Sénégalais ferait mal à tout le groupe, évoquant « une grande perte pour tout le monde ». Il faut dire que Monaco a des objectifs : selon Wiwsport, l'ASM est 5e de Ligue 1, à un point du podium, et reste en course pour la Ligue des champions. Se priver de son métronome en plein sprint, c'est un vrai pari."
+    ],
+    [
+     "h2",
+     "Et Liverpool, il a vraiment de la place ?"
+    ],
+    [
+     "p",
+     "C'est la vraie question. Début décembre, TOP Mercato rappelait que l'entrejeu des Reds était déjà bien garni, avec Ryan Gravenberch, Dominik Szoboszlai, Alexis Mac Allister et le jeune Trey Nyoni. Pour Camara, signer à Anfield, ce serait changer de statut : de titulaire indiscutable à Monaco à concurrent parmi d'autres dans l'un des milieux les plus disputés d'Europe. Le défi est immense, le salaire aussi sans doute, mais le temps de jeu ne serait pas garanti."
+    ],
+    [
+     "h2",
+     "Notre avis : Liverpool, oui… mais en juin"
+    ],
+    [
+     "p",
+     "**Notre avis :** la rédaction de XibaarFoot pense que le bon timing, c'est l'été. Lamine Camara joue tout, il apprend chaque semaine au plus haut niveau français et il a encore une demi-saison pour faire grimper sa cote avec un éventuel ticket pour la Ligue des champions. Partir en janvier, c'est débarquer en cours de route dans un vestiaire déjà lancé, sans préparation, avec la pression d'un transfert à plus de 60 millions. Monaco l'a bien compris en durcissant le ton dès la veille du mercato."
+    ],
+    [
+     "p",
+     "Mais on entend aussi l'autre camp : un club comme Liverpool ne frappe pas deux fois à la porte. L'été dernier, Chelsea est reparti les mains vides. Si les Reds mettent le prix maintenant, Monaco pourra-t-il vraiment dire non une deuxième fois à son joueur ? Et Camara, qui sait que ces occasions sont rares, a-t-il envie d'attendre encore six mois ?"
+    ],
+    [
+     "h2",
+     "À vous de juger"
+    ],
+    [
+     "p",
+     "Lamine Camara doit-il foncer à Liverpool dès janvier, ou finir la saison à Monaco et partir l'été prochain en position de force ? Et à 70 millions d'euros, est-ce le juste prix pour le milieu des Lions ? Dites-le-nous en commentaire."
+    ],
+    [
+     "h2",
+     "Sources"
+    ],
+    [
+     "ul",
+     [
+      "Wiwsport : Mercato, Felipe Luis concernant l'intérêt de Liverpool sur Lamine Camara",
+      "Wiwsport : Denis Zakaria sur un éventuel départ de Lamine Camara cet hiver",
+      "La Diagonale : Filipe Luis sur un possible départ de Camara en janvier",
+      "Sunusport : Lamine Camara–Liverpool, Romano confirme un dossier concret, Monaco veut le garder jusqu'à l'été",
+      "Wiwsport : Mercato, Liverpool prépare une offre de 60 millions d'euros pour Lamine Camara",
+      "DailyMercato : Liverpool prépare sa première offre pour Lamine Camara",
+      "TOP Mercato : 3 raisons laissent penser que Lamine Camara ne quittera pas Monaco cet hiver",
+      "All Football : Romano, Liverpool have contacted Lamine Camara as AS Monaco sets him €70m"
+     ]
+    ]
+   ]
+  },
+  {
    "slug": "lions-locaux-amilcar-cabral-liste-26-aly-male-teungueth-jaraaf",
    "date": "2026-12-31T18:13:27+00:00",
    "cat": "Ligue 1 & foot local",
