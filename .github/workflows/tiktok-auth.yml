@@ -31,7 +31,9 @@ jobs:
           CODE: ${{ github.event.inputs.code }}
         run: |
           if [ -z "$TIKTOK_CLIENT_KEY" ] || [ -z "$TIKTOK_CLIENT_SECRET" ]; then echo "::error::Secrets TIKTOK_CLIENT_KEY / TIKTOK_CLIENT_SECRET manquants"; exit 1; fi
-          if [ -z "$CODE" ]; then
+          if [ "$CODE" = "statut" ]; then
+            python robot/tiktok.py status
+          elif [ -z "$CODE" ]; then
             U=$(python robot/tiktok.py url)
             echo "## Étape 1 : ouvre ce lien (connecté à @xibaarfoot), autorise, puis relance ce workflow en collant le code" >> $GITHUB_STEP_SUMMARY
             echo "" >> $GITHUB_STEP_SUMMARY

@@ -168,10 +168,23 @@ def send():
     _save(STATE, st)
 
 
+def status():
+    """Affiche l'état de traitement TikTok des derniers brouillons envoyés."""
+    tok = token()
+    for k, v in list(_load(STATE, {}).get("done", {}).items())[-6:]:
+        try:
+            r = _post("post/publish/status/fetch/", {"publish_id": v["publish_id"]}, token=tok)
+            print("tiktok statut", k, json.dumps(r.get("data", {})), json.dumps(r.get("error", {})))
+        except Exception as ex:
+            print("tiktok statut", k, str(ex)[:300])
+
+
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "send"
     if cmd == "url":
         print(url())
+    elif cmd == "status":
+        status()
     elif cmd == "auth":
         auth(sys.argv[2])
     else:
