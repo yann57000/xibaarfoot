@@ -1,1 +1,20 @@
-[]
+[
+{
+"key": "sarr",
+"label": "Sarr",
+"sources": 3,
+"count": 3,
+"recent": 2,
+"score": 10.3,
+"titles": [
+"Turquie : Bigué Sarr explose les compteurs avec 194 points en neuf matchs",
+"Thomas Frank annonce la reprise individuelle de la course d’Ismaïla Sarr",
+"Sans Ismaïla Sarr, Crystal Palace chute encore face à Bournemouth"
+],
+"urls": [
+"https://wiwsport.com/2026/12/31/turquie-bigue-sarr-explose-les-compteurs-avec-194-points-en-neuf-matchs/",
+"https://senego.com/thomas-frank-annonce-la-reprise-individuelle-de-la-course-dismaila-sarr_2040790.html",
+"https://sunusport.com/ismaila-sarr-absent-crystal-palace-bournemouth-premier-league/"
+]
+}
+]
