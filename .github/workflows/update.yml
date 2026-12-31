@@ -96,11 +96,20 @@ jobs:
           sleep 45
           timeout 600 python robot/social.py || true
 
+      - name: Envoyer les reels en brouillon TikTok
+        env:
+          TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+        run: |
+          [ -f data/tiktok_auth.json ] || exit 0
+          pip install -q cryptography || exit 0
+          timeout 300 python robot/tiktok.py send || true
+
       - name: Garder la trace des publications
         run: |
           git config user.name "xibaarfoot-robot"
           git config user.email "robot@xibaarfoot.live"
-          for f in data/social.json data/clubs_ig.json; do [ -f "$f" ] && git add "$f"; done
+          for f in data/social.json data/clubs_ig.json data/tiktok.json data/tiktok_auth.json; do [ -f "$f" ] && git add "$f"; done
           git diff --cached --quiet && exit 0
           git commit -m "Publication réseaux $(date -u +'%d/%m %H:%M') [skip ci]"
           for i in 1 2 3; do

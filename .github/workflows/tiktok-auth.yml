@@ -1,0 +1,52 @@
+name: Connexion TikTok
+
+on:
+  workflow_dispatch:
+    inputs:
+      code:
+        description: "Laisser vide pour obtenir le lien d'autorisation ; coller ensuite ici le code reçu"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: xibaarfoot
+  cancel-in-progress: false
+
+jobs:
+  auth:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q cryptography
+      - name: Lien d'autorisation ou échange du code
+        env:
+          TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+          CODE: ${{ github.event.inputs.code }}
+        run: |
+          if [ -z "$TIKTOK_CLIENT_KEY" ] || [ -z "$TIKTOK_CLIENT_SECRET" ]; then echo "::error::Secrets TIKTOK_CLIENT_KEY / TIKTOK_CLIENT_SECRET manquants"; exit 1; fi
+          if [ -z "$CODE" ]; then
+            U=$(python robot/tiktok.py url)
+            echo "## Étape 1 : ouvre ce lien (connecté à @xibaarfoot), autorise, puis relance ce workflow en collant le code" >> $GITHUB_STEP_SUMMARY
+            echo "" >> $GITHUB_STEP_SUMMARY
+            echo "$U" >> $GITHUB_STEP_SUMMARY
+            echo "$U"
+          else
+            python robot/tiktok.py auth "$CODE"
+            echo "## TikTok connecté ✅" >> $GITHUB_STEP_SUMMARY
+          fi
+      - name: Enregistrer les jetons chiffrés
+        run: |
+          git config user.name "xibaarfoot-robot"
+          git config user.email "robot@xibaarfoot.live"
+          [ -f data/tiktok_auth.json ] || exit 0
+          git add data/tiktok_auth.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Connexion TikTok [skip ci]"
+          for i in 1 2 3; do git push && exit 0; git pull --rebase -X theirs origin main; sleep 3; done
