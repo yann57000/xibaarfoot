@@ -2,6 +2,122 @@
  "_aide": "Articles rédigés par XibaarFoot. Chaque article devient une page articles/<slug>.html, apparaît en tête du fil (rubrique cat) et entre dans le sitemap. Images dans static/articles/ (.jpg + .webp, même nom). Corps : liste de blocs [\"p\", texte], [\"h2\", titre], [\"ul\", [éléments]], [\"img\", nom, légende]. **gras** autorisé. seo_title : titre affiché dans Google (facultatif, sinon title).",
  "articles": [
   {
+   "slug": "lions-locaux-amilcar-cabral-liste-26-aly-male-teungueth-jaraaf",
+   "date": "2026-12-31T18:13:27+00:00",
+   "cat": "Ligue 1 & foot local",
+   "kicker": "Ça buzz · Lions locaux",
+   "title": "Coupe Amilcar Cabral : Teungueth, 12e de Ligue 1, place autant de joueurs que le leader Jaraaf",
+   "seo_title": "Coupe Amilcar Cabral 2027 : la liste des 26 Lions locaux d'Aly Male (Jaraaf, Teungueth, US Gorée, Goudiaby, Oualy) pour le stage de Toubab Dialaw",
+   "chapo": "La Fédération sénégalaise a convoqué 26 joueurs de Ligue 1 pour un stage du 4 au 7 janvier à Toubab Dialaw, avant la Coupe Amilcar Cabral au Cap-Vert. Jaraaf, US Gorée et Teungueth FC fournissent chacun quatre joueurs, et la répartition fait déjà débat.",
+   "img": "lions-locaux-amilcar-cabral-liste-26-aly-male-teungueth-jaraaf",
+   "img_alt": "Visuel XibaarFoot : la liste des 26 Lions locaux convoqués pour préparer la Coupe Amilcar Cabral 2027",
+   "img_cap": "26 joueurs, 10 clubs : la Ligue 1 sénégalaise se prépare pour le retour de la Coupe Amilcar Cabral.",
+   "credit": "XibaarFoot",
+   "players": [
+    "Mouhamadou Goudiaby",
+    "Pape Cheikh Ahmed Badiane",
+    "Abdoulaye Oualy",
+    "Cheikh Dieng",
+    "Ibrahima Dione",
+    "Samba Mballo",
+    "Papa Yoro Ndiaye",
+    "Djiby Ndoye",
+    "Pa Joe Clément Diouf",
+    "Raphaël Ndong",
+    "Sidya Étienne Diagne",
+    "Nouha Sané"
+   ],
+   "body": [
+    [
+     "p",
+     "Elle revient après presque vingt ans d'absence, et le Sénégal compte bien y défendre son rang. La **Coupe Amilcar Cabral**, le tournoi des sélections d'Afrique de l'Ouest réservé aux joueurs des championnats locaux, se jouera à **Praia, au Cap-Vert, du 20 janvier au 6 février 2027**. Pour s'y préparer, la Fédération sénégalaise de football a envoyé aux présidents de clubs une convocation datée du 28 décembre : **26 joueurs** de Ligue 1 sont attendus le lundi 4 janvier, avant un stage en internat jusqu'au 7 janvier au centre Jules-François Bocandé de Toubab Dialaw."
+    ],
+    [
+     "p",
+     "Aux commandes, on retrouve **Aly Male**, le sélectionneur de l'équipe nationale locale, selon Wiwsport et Dsports. Il s'agit encore d'une présélection : la liste définitive pour Praia reste à venir. Mais une liste, au Sénégal, c'est toujours un sujet de grin. Alors, on la décortique."
+    ],
+    [
+     "h2",
+     "Un trophée que le Sénégal connaît par cœur"
+    ],
+    [
+     "p",
+     "Créée en 1979 en hommage au leader indépendantiste bissau-guinéen, la compétition avait disparu après 2007, éclipsée par le CHAN. C'est le Mali qui avait remporté cette dernière édition, en Guinée-Bissau. Relancée par l'UFOA-A, elle devait se jouer en août 2026, avant d'être repoussée à la demande des autorités cap-verdiennes. Le Sénégal reste de loin le pays le plus titré, avec **huit sacres**, rappellent Senego et Sunugal24. Revenir sans viser le titre n'aurait donc aucun sens."
+    ],
+    [
+     "h2",
+     "La liste club par club"
+    ],
+    [
+     "ul",
+     [
+      "**Jaraaf (4)** : Papa Yoro Ndiaye, Alphousseyni Diambang, Ibrahima Diaw, Abdoulaye Oualy",
+      "**US Gorée (4)** : Samba Mballo, Joslain Émile Namatan, Pathé Seck, Pape Cheikh Ahmed Badiane",
+      "**Teungueth FC (4)** : Pa Joe Clément Diouf, Raphaël Ndong, Dame Diop, Alassane Guèye",
+      "**Génération Foot (3)** : Idrissa Ndiaye, El Hadji Abdoulaye Dieng, Mamoudou Coulibaly",
+      "**AJEL de Rufisque (3)** : Djiby Ndoye, Souleymane Cissé, Seckou Diédhiou",
+      "**Wally Daan de Thiès (3)** : El Hadji Omar Faty, Mouhamed Tamba, Mouhamadou Goudiaby",
+      "**HLM de Dakar (2)** : Fallou Galass Seye, Ibrahima Dione",
+      "**Diambars (1)** : Cheikh Dieng",
+      "**AS Pikine (1)** : Sidya Étienne Diagne",
+      "**Essamaye (1)** : Nouha Sané"
+     ]
+    ],
+    [
+     "h2",
+     "Les choix qui font parler"
+    ],
+    [
+     "p",
+     "Premier constat : **Teungueth FC pèse autant que le leader**. Les Rufisquois placent quatre joueurs, comme le Jaraaf, alors qu'ils pointent au **12e rang** après 11 journées, avec 10 points, contre 22 pour les Vert et Blanc. À l'inverse, l'**AS Pikine**, dauphine avec 19 points, n'a qu'un seul représentant. Un sélectionneur juge des profils, pas un classement, et c'est son droit. Mais le contraste saute aux yeux."
+    ],
+    [
+     "p",
+     "Deuxième constat : la forme du moment a été écoutée. **Mouhamadou Goudiaby** (Wally Daan), co-meilleur buteur du championnat avec 5 buts, est là. Tout comme **Pape Cheikh Ahmed Badiane** (US Gorée), auteur de 4 buts, et **Abdoulaye Oualy** (Jaraaf), présenté par Wiwsport comme le meilleur passeur de la Ligue 1 avec 7 offrandes. En revanche, l'autre co-meilleur buteur, **Cheikh Chérif Guèye** (Diambars, 5 buts), ne figure pas sur cette liste."
+    ],
+    [
+     "p",
+     "Troisième constat : la jeunesse a sa place. Wiwsport souligne la présence de **Cheikh Dieng** (Diambars) et **Ibrahima Dione** (HLM), deux joueurs passés par l'épopée des U17. Pour eux, un tournoi international à Praia serait un vrai accélérateur."
+    ],
+    [
+     "p",
+     "Petit retour en arrière : en juin, pour une première préparation finalement stoppée par le report, Seneweb comptait sept joueurs de Teungueth et cinq de Gorée parmi les 26. Le noyau a donc évolué, mais les deux clubs restent des piliers du groupe."
+    ],
+    [
+     "h2",
+     "Notre avis"
+    ],
+    [
+     "p",
+     "**Notre avis : c'est une liste cohérente, qui récompense ceux qui marquent et ceux qui font marquer.** Goudiaby, Badiane et Oualy, c'est le trio en forme du championnat. On aurait pourtant aimé voir Cheikh Chérif Guèye au moins tenter sa chance à Toubab Dialaw. Et le faible nombre de Pikinois interroge, vu leur début de saison. Quatre jours de stage, c'est court : les places pour Praia se joueront à chaque séance."
+    ],
+    [
+     "h2",
+     "À vous de juger"
+    ],
+    [
+     "p",
+     "Teungueth mérite-t-il autant de places que le Jaraaf ? Cheikh Chérif Guèye aurait-il dû être appelé ? Et quel joueur de Ligue 1 manque selon vous à cette liste ? Dites-le-nous en commentaire."
+    ],
+    [
+     "h2",
+     "Sources"
+    ],
+    [
+     "ul",
+     [
+      "Fédération sénégalaise de football : convocation aux présidents de clubs, 28 décembre 2026",
+      "Wiwsport : Coupe Amílcar Cabral 2027, une nouvelle liste de 26 joueurs pour poursuivre la préparation",
+      "Dsports : Coupe Amílcar-Cabral, Aly Male convoque 26 joueurs",
+      "Sunugal24 : Coupe Amílcar Cabral, le tournoi renaît à Praia du 20 janvier au 6 février, le Sénégal en roi du palmarès",
+      "Senego : Suspendue depuis 2007, la Coupe Amilcar Cabral renaît avec une restriction majeure",
+      "Seneweb : Équipe nationale locale, 26 joueurs convoqués pour préparer le tournoi Cabral",
+      "Classement et buteurs : données XibaarFoot (Ligue 1, après 11 journées)"
+     ]
+    ]
+   ]
+  },
+  {
    "slug": "partir-jouer-a-l-etranger-10-verifications-avant-de-suivre-un-agent",
    "date": "2027-01-03T21:00:00+00:00",
    "cat": "Jeunes",
