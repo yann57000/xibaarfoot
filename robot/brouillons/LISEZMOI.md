@@ -1,5 +1,5 @@
 # Brouillons
 
-Articles et visuels préparés mais **pas encore publiés** (ce dossier n'est ni lu par build.py ni mis en ligne).
+Articles et visuels préparés mais pas encore publiés (ce dossier n'est ni lu par build.py ni mis en ligne).
 
-- `partir-jouer-a-l-etranger-10-verifications-avant-de-suivre-un-agent` : guide anti-faux agents (article + visuels + légendes réseaux). Publication quand Yann le décide.
+Aucun brouillon en attente. Le guide anti-faux agents est programmé pour le 3 janvier 2027 à 21 h (UTC).
