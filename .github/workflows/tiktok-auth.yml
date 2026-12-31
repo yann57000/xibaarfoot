@@ -12,7 +12,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: xibaarfoot
+  group: tiktok-auth
   cancel-in-progress: false
 
 jobs:
