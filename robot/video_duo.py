@@ -7,7 +7,10 @@ la vidéo affiche toujours « Contenu généré par IA ». Activer aussi l'étiq
 
 script.json : {"episode": "FEUILLETON CAMARA · ÉP. 2" (facultatif),
                "scenes": [{"slide": 1, "who": "aida", "text": "…", "sec": 3.5}, {"slide": 4, "who": "ibou", "text": "Notre avis : …"}, …]}
-"slide" = numéro de la diapo static/social_special/<slug>-0N.jpg ; "who" = "aida" ou "ibou" ; "sec" facultatif (4 s par défaut).
+"slide" = numéro de la diapo static/social_special/<slug>-0N.jpg ; "who" = "aida" ou "ibou" ; "sec" facultatif (4 s par défaut) ;
+"mood" facultatif = expression de la bulle, fichier robot/personnages/bulles/<who>_<mood>.png
+(Aïda : joie, surprise, question, serieux, neutre ; Ibou : neutre, et d'autres quand les images existent).
+Sans mood ou si l'image manque : <who>_neutre.png.
 Sortie : static/social_special/<slug>-reel.mp4 (1080x1920, 30 i/s, H.264, sans son).
 """
 import json
@@ -53,6 +56,14 @@ def main(slug, script_path):
         p = os.path.join(ROOT, "robot", "personnages", fn)
         if os.path.exists(p):
             faces[k] = Image.open(p).convert("RGB").resize((941, 1672)).crop(box).resize((BS, BS), Image.LANCZOS)
+    bdir = os.path.join(ROOT, "robot", "personnages", "bulles")
+
+    def bubble(who, mood):
+        for m in (mood, "neutre"):
+            p = os.path.join(bdir, f"{who}_{m}.png")
+            if m and os.path.exists(p):
+                return Image.open(p).convert("RGB").resize((BS, BS), Image.LANCZOS)
+        return faces.get(who)
     tmp = tempfile.mkdtemp()
     n = 0
     for s in sc["scenes"]:
@@ -60,6 +71,7 @@ def main(slug, script_path):
         who = s.get("who", "aida")
         text = s["text"].replace(" :", "\u00a0:").replace(" ?", "\u00a0?").replace(" !", "\u00a0!").replace(" M€", "\u00a0M€")
         hl = who == "ibou"
+        face = bubble(who, s.get("mood"))
         sl = slide.resize((960, 1200), Image.LANCZOS)
         N = int(float(s.get("sec", 4)) * 30)
         for i in range(N):
@@ -77,8 +89,8 @@ def main(slug, script_path):
                 d.text((W0 - 30 - tw - 15, 40), sc["episode"], font=ft, fill=BG)
             bx, by = 50, 1395
             pulse = int(4 + 3 * abs(((p * 8) % 2) - 1))
-            if who in faces:
-                im.paste(faces[who], (bx, by), mask)
+            if face is not None:
+                im.paste(face, (bx, by), mask)
             d.ellipse([bx - pulse, by - pulse, bx + BS + pulse, by + BS + pulse], outline=Y, width=6)
             ft = font("x", 30)
             name = PEOPLE[who][2]
