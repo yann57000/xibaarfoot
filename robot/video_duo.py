@@ -82,9 +82,8 @@ def main(slug, script_path):
             im = Image.new("RGB", (W0, H0), BG)
             im.paste(sl, (60, 150))                      # diapo entière, jamais rognée
             d = ImageDraw.Draw(im)
-            ft = font("s", 26)
-            d.rounded_rectangle([30, 34, 30 + d.textlength("Contenu généré par IA", font=ft) + 30, 78], 10, fill=(0, 0, 0))
-            d.text((45, 40), "Contenu généré par IA", font=ft, fill=(220, 220, 220))
+            ft = font("s", 19)                           # mention IA : petite et discrète (demande de Yann), mais toujours présente
+            d.text((34, 40), "Contenu généré par IA", font=ft, fill=(120, 135, 127))
             if sc.get("episode"):
                 ft = font("b", 28)
                 tw = d.textlength(sc["episode"], font=ft)
