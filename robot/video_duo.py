@@ -5,7 +5,8 @@ la vidéo affiche toujours « Contenu généré par IA ». Activer aussi l'étiq
 
   python3 robot/video_duo.py <slug> <script.json>
 
-script.json : {"episode": "FEUILLETON CAMARA · ÉP. 2" (facultatif),
+script.json : {"moods": {"aida": "surprise", "ibou": "confiant"} (UNE expression par personnage pour toute la vidéo, demande de Yann),
+               "episode": "FEUILLETON CAMARA · ÉP. 2" (facultatif),
                "scenes": [{"slide": 1, "who": "aida", "text": "…", "sec": 3.5}, {"slide": 4, "who": "ibou", "text": "Notre avis : …"}, …]}
 "slide" = numéro de la diapo static/social_special/<slug>-0N.jpg ; "who" = "aida" ou "ibou" ; "sec" facultatif (4 s par défaut) ;
 "mood" facultatif = expression de la bulle, fichier robot/personnages/bulles/<who>_<mood>.png
@@ -73,7 +74,7 @@ def main(slug, script_path):
         who = s.get("who", "aida")
         text = s["text"].replace(" :", "\u00a0:").replace(" ?", "\u00a0?").replace(" !", "\u00a0!").replace(" M€", "\u00a0M€")
         hl = who == "ibou"
-        face = bubble(who, s.get("mood"))
+        face = bubble(who, sc.get("moods", {}).get(who) or s.get("mood"))   # une expression par personnage pour toute la vidéo
         sl = slide.resize((960, 1200), Image.LANCZOS)
         N = int(float(s.get("sec", 4)) * 30)
         for i in range(N):
