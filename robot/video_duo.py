@@ -9,9 +9,10 @@ script.json : {"episode": "FEUILLETON CAMARA · ÉP. 2" (facultatif),
                "scenes": [{"slide": 1, "who": "aida", "text": "…", "sec": 3.5}, {"slide": 4, "who": "ibou", "text": "Notre avis : …"}, …]}
 "slide" = numéro de la diapo static/social_special/<slug>-0N.jpg ; "who" = "aida" ou "ibou" ; "sec" facultatif (4 s par défaut) ;
 "mood" facultatif = expression de la bulle, fichier robot/personnages/bulles/<who>_<mood>.png
-(Aïda : joie, surprise, question, serieux, neutre, maillot, boubou ;
+(Aïda : joie, surprise, question, serieux, neutre, maillot, boubou, chic ;
  Ibou : confiant, sceptique, rire, choque, neutre, maillot, sweat).
 Sans mood ou si l'image manque : <who>_neutre.png.
+Tenue « chic » d'Aïda (robe verte à col montant) : pour les grosses annonces (transfert conclu, liste des Lions, titre).
 Sortie : static/social_special/<slug>-reel.mp4 (1080x1920, 30 i/s, H.264, sans son).
 """
 import json
