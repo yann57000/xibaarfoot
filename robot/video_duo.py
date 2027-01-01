@@ -77,19 +77,19 @@ def main(slug, script_path):
         text = s["text"].replace(" :", "\u00a0:").replace(" ?", "\u00a0?").replace(" !", "\u00a0!").replace(" M€", "\u00a0M€")
         hl = who == "ibou"
         face = bubble(who, sc.get("moods", {}).get(who) or s.get("mood"))   # une expression par personnage pour toute la vidéo
-        sl = slide.resize((880, 1100), Image.LANCZOS)
+        sl = slide.resize((960, 1200), Image.LANCZOS)
         N = int(float(s.get("sec", 4)) * 30)
-        ft = font("b", 46)
+        ft = font("b", 38)
         tmpd = ImageDraw.Draw(Image.new("RGB", (10, 10)))
-        lines = wrap(tmpd, text, ft, 610)
+        lines = wrap(tmpd, text, ft, 660)
         if len(lines) > 3:
-            ft = font("b", 38)
-            lines = wrap(tmpd, text, ft, 610)
+            ft = font("b", 32)
+            lines = wrap(tmpd, text, ft, 660)
         lh = int(ft.size * 1.28)
         for i in range(N):
             t_ = i / 30.0
             im = Image.new("RGB", (W0, H0), BG)
-            im.paste(sl, (100, 130))                     # diapo entière, jamais rognée
+            im.paste(sl, (60, 110))                     # diapo entière, jamais rognée
             d = ImageDraw.Draw(im)
             ft2 = font("s", 19)                          # mention IA : petite et discrète (demande de Yann), mais toujours présente
             d.text((34, 40), "Contenu généré par IA", font=ft2, fill=(120, 135, 127))
@@ -99,33 +99,33 @@ def main(slug, script_path):
                 d.rounded_rectangle([W0 - 30 - tw - 30, 34, W0 - 30, 78], 10, fill=Y)
                 d.text((W0 - 30 - tw - 15, 40), sc["episode"], font=ft2, fill=BG)
             # grand cercle du personnage, qui « pop » à l'entrée de la scène
-            D = 300
+            D = 176
             k = min(1.0, t_ / 0.35)
-            sc_ = 0.55 + 0.45 * k + 0.12 * math.sin(math.pi * k) if k < 1 else 1.0
+            sc_ = 0.7 + 0.3 * k + 0.08 * math.sin(math.pi * k) if k < 1 else 1.0
             dd = max(40, int(D * sc_))
-            cx, cy = 45 + D // 2, 1285 + D // 2
+            cx, cy = 60 + D // 2, 1345 + D // 2
             if face is not None:
                 fm = Image.new("L", (dd, dd), 0)
                 ImageDraw.Draw(fm).ellipse([0, 0, dd - 1, dd - 1], fill=255)
                 im.paste(face.resize((dd, dd), Image.LANCZOS), (cx - dd // 2, cy - dd // 2), fm)
-            d.ellipse([cx - dd // 2 - 4, cy - dd // 2 - 4, cx + dd // 2 + 4, cy + dd // 2 + 4], outline=Y, width=9)
-            ft2 = font("b", 32)
+            d.ellipse([cx - dd // 2 - 4, cy - dd // 2 - 4, cx + dd // 2 + 4, cy + dd // 2 + 4], outline=Y, width=6)
+            ft2 = font("b", 24)
             name = PEOPLE[who][2]
             tw = d.textlength(name, font=ft2)
-            d.rounded_rectangle([cx - tw / 2 - 18, cy + D // 2 - 10, cx + tw / 2 + 18, cy + D // 2 + 40], 14, fill=RD if who == "ibou" else G)
+            d.rounded_rectangle([cx - tw / 2 - 12, cy + D // 2 - 8, cx + tw / 2 + 12, cy + D // 2 + 28], 10, fill=RD if who == "ibou" else G)
             d.text((cx - tw / 2, cy + D // 2 - 5), name, font=ft2, fill=W)
             # bulle de dialogue façon BD, qui glisse depuis le personnage
             k2 = min(1.0, max(0.0, (t_ - 0.12) / 0.25))
-            off = int(60 * (1 - k2) ** 2)
-            h = len(lines) * lh + 56
-            x0, x1 = 385 + off, 1045
+            off = int(40 * (1 - k2) ** 2)
+            h = len(lines) * lh + 40
+            x0, x1 = 270 + off, 1020
             y0 = cy - h // 2
             fill = Y if hl else W
-            d.rounded_rectangle([x0, y0, x1, y0 + h], 34, fill=fill)
-            d.polygon([(x0 + 2, cy - 26), (x0 + 2, cy + 26), (x0 - 44, cy + 6)], fill=fill)
-            y = y0 + 28
+            d.rounded_rectangle([x0, y0, x1, y0 + h], 26, fill=fill)
+            d.polygon([(x0 + 2, cy - 18), (x0 + 2, cy + 18), (x0 - 28, cy + 4)], fill=fill)
+            y = y0 + 20
             for ln in lines:
-                d.text((x0 + 34, y), ln, font=ft, fill=BG)
+                d.text((x0 + 26, y), ln, font=ft, fill=BG)
                 y += lh
             im.save(f"{tmp}/f{n:04d}.jpg", quality=88)
             n += 1
