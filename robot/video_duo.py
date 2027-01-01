@@ -14,6 +14,7 @@ script.json : {"moods": {"aida": "surprise", "ibou": "confiant"} (UNE expression
  Ibou : confiant, sceptique, rire, choque, neutre, maillot, sweat).
 Sans mood ou si l'image manque : <who>_neutre.png.
 Tenue « chic » d'Aïda (robe verte à col montant) : pour les grosses annonces (transfert conclu, liste des Lions, titre).
+Texte des bulles : une phrase parlée qui COMPLÈTE la diapo (un détail, une mise en situation, un conseil), jamais la copie du texte de la diapo.
 Sortie : static/social_special/<slug>-reel.mp4 (1080x1920, 30 i/s, H.264, sans son).
 """
 import json
