@@ -17,6 +17,7 @@ Tenue « chic » d'Aïda (robe verte à col montant) : pour les grosses annonces
 Sortie : static/social_special/<slug>-reel.mp4 (1080x1920, 30 i/s, H.264, sans son).
 """
 import json
+import math
 import os
 import shutil
 import subprocess
@@ -28,6 +29,7 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FONTS = "/usr/share/fonts/opentype/inter/"
 Y, BG, W = (253, 239, 66), (19, 32, 26), (255, 255, 255)
+G, RD = (0, 133, 63), (227, 27, 35)
 W0, H0, BS = 1080, 1920, 200
 PEOPLE = {"aida": ("aida.png", (150, 250, 890, 990), "Aïda"),
           "ibou": ("ibou.png", (170, 180, 910, 920), "Ibou"),
@@ -65,7 +67,7 @@ def main(slug, script_path):
         for m in (mood, "neutre"):
             p = os.path.join(bdir, f"{who}_{m}.png")
             if m and os.path.exists(p):
-                return Image.open(p).convert("RGB").resize((BS, BS), Image.LANCZOS)
+                return Image.open(p).convert("RGB").resize((400, 400), Image.LANCZOS)
         return faces.get(who)
     tmp = tempfile.mkdtemp()
     n = 0
@@ -75,39 +77,56 @@ def main(slug, script_path):
         text = s["text"].replace(" :", "\u00a0:").replace(" ?", "\u00a0?").replace(" !", "\u00a0!").replace(" M€", "\u00a0M€")
         hl = who == "ibou"
         face = bubble(who, sc.get("moods", {}).get(who) or s.get("mood"))   # une expression par personnage pour toute la vidéo
-        sl = slide.resize((960, 1200), Image.LANCZOS)
+        sl = slide.resize((880, 1100), Image.LANCZOS)
         N = int(float(s.get("sec", 4)) * 30)
+        ft = font("b", 46)
+        tmpd = ImageDraw.Draw(Image.new("RGB", (10, 10)))
+        lines = wrap(tmpd, text, ft, 610)
+        if len(lines) > 3:
+            ft = font("b", 38)
+            lines = wrap(tmpd, text, ft, 610)
+        lh = int(ft.size * 1.28)
         for i in range(N):
-            p = i / N
+            t_ = i / 30.0
             im = Image.new("RGB", (W0, H0), BG)
-            im.paste(sl, (60, 150))                      # diapo entière, jamais rognée
+            im.paste(sl, (100, 130))                     # diapo entière, jamais rognée
             d = ImageDraw.Draw(im)
-            ft = font("s", 19)                           # mention IA : petite et discrète (demande de Yann), mais toujours présente
-            d.text((34, 40), "Contenu généré par IA", font=ft, fill=(120, 135, 127))
+            ft2 = font("s", 19)                          # mention IA : petite et discrète (demande de Yann), mais toujours présente
+            d.text((34, 40), "Contenu généré par IA", font=ft2, fill=(120, 135, 127))
             if sc.get("episode"):
-                ft = font("b", 28)
-                tw = d.textlength(sc["episode"], font=ft)
+                ft2 = font("b", 28)
+                tw = d.textlength(sc["episode"], font=ft2)
                 d.rounded_rectangle([W0 - 30 - tw - 30, 34, W0 - 30, 78], 10, fill=Y)
-                d.text((W0 - 30 - tw - 15, 40), sc["episode"], font=ft, fill=BG)
-            bx, by = 50, 1395
-            pulse = int(4 + 3 * abs(((p * 8) % 2) - 1))
+                d.text((W0 - 30 - tw - 15, 40), sc["episode"], font=ft2, fill=BG)
+            # grand cercle du personnage, qui « pop » à l'entrée de la scène
+            D = 300
+            k = min(1.0, t_ / 0.35)
+            sc_ = 0.55 + 0.45 * k + 0.12 * math.sin(math.pi * k) if k < 1 else 1.0
+            dd = max(40, int(D * sc_))
+            cx, cy = 45 + D // 2, 1285 + D // 2
             if face is not None:
-                im.paste(face, (bx, by), mask)
-            d.ellipse([bx - pulse, by - pulse, bx + BS + pulse, by + BS + pulse], outline=Y, width=6)
-            ft = font("x", 30)
+                fm = Image.new("L", (dd, dd), 0)
+                ImageDraw.Draw(fm).ellipse([0, 0, dd - 1, dd - 1], fill=255)
+                im.paste(face.resize((dd, dd), Image.LANCZOS), (cx - dd // 2, cy - dd // 2), fm)
+            d.ellipse([cx - dd // 2 - 4, cy - dd // 2 - 4, cx + dd // 2 + 4, cy + dd // 2 + 4], outline=Y, width=9)
+            ft2 = font("b", 32)
             name = PEOPLE[who][2]
-            tw = d.textlength(name, font=ft)
-            d.rounded_rectangle([bx + BS / 2 - tw / 2 - 14, by + BS + 14, bx + BS / 2 + tw / 2 + 14, by + BS + 58], 10, fill=Y)
-            d.text((bx + BS / 2 - tw / 2, by + BS + 18), name, font=ft, fill=BG)
-            ft = font("b", 50)
-            lines = wrap(d, text, ft, 760)
-            if len(lines) > 3:
-                ft = font("b", 42)
-                lines = wrap(d, text, ft, 760)
-            y = 1495 - len(lines) * 34
+            tw = d.textlength(name, font=ft2)
+            d.rounded_rectangle([cx - tw / 2 - 18, cy + D // 2 - 10, cx + tw / 2 + 18, cy + D // 2 + 40], 14, fill=RD if who == "ibou" else G)
+            d.text((cx - tw / 2, cy + D // 2 - 5), name, font=ft2, fill=W)
+            # bulle de dialogue façon BD, qui glisse depuis le personnage
+            k2 = min(1.0, max(0.0, (t_ - 0.12) / 0.25))
+            off = int(60 * (1 - k2) ** 2)
+            h = len(lines) * lh + 56
+            x0, x1 = 385 + off, 1045
+            y0 = cy - h // 2
+            fill = Y if hl else W
+            d.rounded_rectangle([x0, y0, x1, y0 + h], 34, fill=fill)
+            d.polygon([(x0 + 2, cy - 26), (x0 + 2, cy + 26), (x0 - 44, cy + 6)], fill=fill)
+            y = y0 + 28
             for ln in lines:
-                d.text((280, y), ln, font=ft, fill=Y if hl else W)
-                y += 68 if ft.size == 50 else 58
+                d.text((x0 + 34, y), ln, font=ft, fill=BG)
+                y += lh
             im.save(f"{tmp}/f{n:04d}.jpg", quality=88)
             n += 1
     out = os.path.join(ROOT, "static", "social_special", f"{slug}-reel.mp4")
