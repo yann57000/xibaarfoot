@@ -2,6 +2,209 @@
  "_aide": "Articles rédigés par XibaarFoot. Chaque article devient une page articles/<slug>.html, apparaît en tête du fil (rubrique cat) et entre dans le sitemap. Images dans static/articles/ (.jpg + .webp, même nom). Corps : liste de blocs [\"p\", texte], [\"h2\", titre], [\"ul\", [éléments]], [\"img\", nom, légende]. **gras** autorisé. seo_title : titre affiché dans Google (facultatif, sinon title).",
  "articles": [
   {
+   "slug": "partir-jouer-a-l-etranger-10-verifications-avant-de-suivre-un-agent",
+   "date": "2027-01-02T21:00:00+00:00",
+   "cat": "Jeunes",
+   "kicker": "Guide · Carrière à l'étranger",
+   "title": "Partir jouer à l'étranger : les 10 vérifications à faire avant de suivre un agent",
+   "seo_title": "Footballeur sénégalais : éviter les faux agents et les faux essais en Europe, dans le Golfe ou en Afrique du Nord (licence FIFA, contrat, lettre d'invitation)",
+   "chapo": "Chaque mercato, des joueurs de Ligue 1, de Ligue 2 ou d'académie reçoivent un message qui promet un essai en Europe, un contrat dans le Golfe ou un club en Afrique du Nord. Certains mènent à une vraie carrière, d'autres à une dette et à un retour amer : voici les dix réflexes qui font la différence.",
+   "img": "partir-jouer-a-l-etranger-10-verifications-avant-de-suivre-un-agent",
+   "img_alt": "Visuel XibaarFoot : les 10 vérifications avant de suivre un agent pour partir jouer à l'étranger",
+   "img_cap": "Licence, contrat écrit, lettre d'invitation officielle : les bons réflexes existent, encore faut-il les connaître.",
+   "credit": "XibaarFoot",
+   "players": [],
+   "body": [
+    [
+     "p",
+     "Le message arrive souvent sur WhatsApp ou Instagram, un soir après l'entraînement : « Un club européen te suit, il y a un essai dans trois semaines, il faut juste payer le billet et les frais de dossier. » Pour un joueur de Ligue 1 sénégalaise, d'une équipe de National ou d'une académie, c'est le rêve qui frappe à la porte. Et c'est précisément sur ce rêve que comptent les escrocs."
+    ],
+    [
+     "p",
+     "Le problème est connu de longue date. La FIFPRO, le syndicat mondial des joueurs, a lancé en 2023 une campagne en Afrique contre les faux agents, et la CAF mène depuis la même année son programme **Protect The Dream** pour protéger les carrières des jeunes footballeurs. Leur message tient en une formule : vérifier deux fois, puis une troisième, avant de signer quoi que ce soit."
+    ],
+    [
+     "p",
+     "La bonne nouvelle, c'est que les règles du football international donnent aux joueurs de vrais repères. Voici les dix vérifications que la rédaction de XibaarFoot conseille à tout joueur, et à sa famille, avant de faire confiance à un agent."
+    ],
+    [
+     "h2",
+     "Ils y ont cru : ce que racontent les archives"
+    ],
+    [
+     "p",
+     "Le phénomène est bien réel. En 2025, un jeune gardien de Yeumbeul, attiré par une fausse promesse de contrat au Maroc, est mort au Ghana (AllAfrica, Le Soleil). En 2024, un entraîneur de Mbour a été condamné à six mois ferme pour avoir encaissé une dizaine de millions de FCFA contre de fausses places dans des clubs étrangers (Notre Continent). Et en 2020, 400 à 500 jeunes auraient payé l'inscription à un faux tournoi international (Wiwsport). Toujours le même scénario : de l'argent versé d'avance, de grandes promesses et aucun document officiel."
+    ],
+    [
+     "h2",
+     "Europe, Golfe, Afrique du Nord : les mêmes règles partout"
+    ],
+    [
+     "p",
+     "Que l'offre vienne d'Europe, du Golfe ou d'Afrique du Nord, les règles de la FIFA sur les agents et sur les essais s'appliquent dans tous les pays membres. Un club de Turquie, des Émirats, du Maroc ou de Tunisie n'a pas plus le droit qu'un club français de faire payer un essai. Les pièges, eux, changent un peu selon la destination :"
+    ],
+    [
+     "ul",
+     [
+      "**Europe** : le rêve le plus vendu, souvent avec le nom d'un grand club à la clé. Le visa étant difficile à obtenir, certains faux agents proposent des détours par d'autres pays, où les joueurs se retrouvent bloqués.",
+      "**Golfe et Turquie** : des destinations où le visa est plus facile à obtenir, souligne un dirigeant d'agence dakarois interrogé par La Libre, ce qui en fait aussi des cibles pour les escrocs. Une promesse de gros salaire sans contrat écrit ni club identifié doit alerter.",
+      "**Afrique du Nord** : le Maroc et la Tunisie sont souvent présentés comme un tremplin vers l'Europe. Selon l'Institut d'études de sécurité (ISS), des familles versent entre 1 000 et 1 500 euros à de faux agents pour un départ vers la Tunisie."
+     ]
+    ],
+    [
+     "p",
+     "Partout, les dix vérifications qui suivent restent les mêmes."
+    ],
+    [
+     "h2",
+     "1. Ne jamais payer pour un essai"
+    ],
+    [
+     "p",
+     "C'est la règle d'or. Selon la FIFPRO, un club n'a pas le droit de demander de l'argent à un joueur pour un essai, et personne ne peut en réclamer pour l'organiser. Frais d'inscription, de dossier, de « placement » : si on vous demande de payer pour être testé, c'est un signal d'alarme. Un envoi par Western Union ou MoneyGram à un inconnu doit faire fuir."
+    ],
+    [
+     "h2",
+     "2. Exiger une lettre d'invitation officielle du club"
+    ],
+    [
+     "p",
+     "Avant tout départ, le club qui vous invite doit vous envoyer une **lettre d'invitation officielle**. C'est souvent ce document qui sert à demander le visa, et c'est aussi le meilleur moyen de démasquer un faux essai. Voici ce qu'il faut vérifier :"
+    ],
+    [
+     "ul",
+     [
+      "**Le papier à en-tête du club**, avec son adresse, son téléphone et son site internet officiels.",
+      "**Un signataire identifiable** : nom, fonction (président, directeur sportif, secrétaire général) et signature.",
+      "**Les dates précises de l'essai** et le lieu des entraînements.",
+      "**Qui paie quoi** : voyage, logement, repas. Un club sérieux prend ces frais en charge et l'écrit noir sur blanc.",
+      "**Une adresse e-mail au nom du club** : une invitation envoyée depuis une adresse Gmail ou Hotmail doit éveiller les soupçons.",
+      "**L'existence réelle du club** : vérifiez qu'il figure bien sur le site de son championnat ou de sa fédération.",
+      "**Une confirmation directe** : appelez ou écrivez au club avec les coordonnées trouvées sur son site officiel, jamais avec celles fournies par l'intermédiaire, et demandez-lui de confirmer l'invitation."
+     ]
+    ],
+    [
+     "p",
+     "Une lettre d'invitation ne s'achète pas : si quelqu'un vous demande de l'argent pour l'obtenir, c'est une arnaque."
+    ],
+    [
+     "h2",
+     "3. Un essai, c'est quelques semaines"
+    ],
+    [
+     "p",
+     "Un essai dure quelques semaines, pas plus. Le joueur participe aux entraînements et aux matchs amicaux, et s'il se blesse, le club doit prendre en charge les soins. Un « essai » qui s'éternise pendant des mois sans contrat cache souvent autre chose."
+    ],
+    [
+     "h2",
+     "4. Demander le numéro de licence FIFA de l'agent"
+    ],
+    [
+     "p",
+     "Depuis le 1er octobre 2023, toute personne qui représente un joueur dans un transfert ou une négociation de contrat doit détenir une **licence d'agent FIFA**, obtenue après un examen. Un vrai agent n'a aucune raison de cacher son numéro de licence. Demandez-le, notez son nom complet et celui de son agence, et vérifiez auprès de la Fédération sénégalaise de football ou de la FIFA en cas de doute. Autre réflexe rappelé par l'Association des agents de football du Sénégal : la licence d'un vrai agent FIFA porte un **QR code** qu'on peut scanner pour vérifier sa validité, et la FIFA tient un **registre mondial** des agents licenciés consultable sur son site."
+    ],
+    [
+     "h2",
+     "5. Tout mettre par écrit"
+    ],
+    [
+     "p",
+     "Le règlement FIFA impose un **contrat de représentation écrit**, signé par les deux parties, qui mentionne leurs noms, la durée, la nature des services et la rémunération de l'agent. Pour un joueur, ce contrat ne peut pas dépasser **deux ans**, et une clause de renouvellement automatique n'est pas valable. L'agent doit aussi conseiller par écrit au joueur de prendre l'avis d'un juriste indépendant. Un intermédiaire qui refuse l'écrit n'en est pas un."
+    ],
+    [
+     "h2",
+     "6. Se méfier des promesses trop belles"
+    ],
+    [
+     "p",
+     "Un grand club européen ne propose pas un contrat à un joueur qui n'a jamais joué en professionnel, rappelle la FIFPRO. Les vrais parcours de nos joueurs locaux passent le plus souvent par des étapes : un championnat de taille moyenne, une première saison réussie, puis un club plus huppé. Quand l'offre est trop belle, appelez directement le club cité, avec un numéro trouvé sur son site officiel, pas celui donné par l'intermédiaire."
+    ],
+    [
+     "h2",
+     "7. Ne pas se fier aux logos ni aux selfies"
+    ],
+    [
+     "p",
+     "Lettres à en-tête de la FIFA ou d'un grand club, photos avec des stars : rien de tout cela ne prouve quoi que ce soit. N'importe qui peut copier un logo ou demander un selfie à la sortie d'un stade. Les faux profils sur les réseaux sociaux, avec noms d'emprunt et photos volées, sont l'un des pièges les plus fréquents."
+    ],
+    [
+     "h2",
+     "8. Rencontrer l'agent et se renseigner"
+    ],
+    [
+     "p",
+     "Un agent sérieux prend le temps de rencontrer le joueur et sa famille, de parler de sa carrière et pas seulement d'un départ express. Avant de vous engager, demandez quels joueurs il a déjà placés et contactez-les. Si d'autres joueurs vous mettent en garde contre lui, écoutez-les."
+    ],
+    [
+     "h2",
+     "9. Protéger les mineurs"
+    ],
+    [
+     "p",
+     "Les règles sont encore plus strictes pour les moins de 18 ans. Un agent ne peut approcher un mineur ou ses parents que dans les **six mois** qui précèdent l'âge où il peut signer son premier contrat professionnel, et seulement avec l'accord écrit des parents. Le transfert international d'un mineur est en principe interdit par la FIFA, sauf exceptions encadrées. Un essai n'est possible qu'à partir de la saison des 16 ans, avec l'autorisation écrite des parents."
+    ],
+    [
+     "h2",
+     "10. Ne jamais partir seul et rester joignable"
+    ],
+    [
+     "p",
+     "Avant le départ, laissez à votre famille et à votre club l'adresse où vous serez logé, le nom et le numéro de la personne qui vous accueille, et la copie de votre lettre d'invitation. Donnez des nouvelles chaque jour. Pour un jeune joueur, partir accompagné d'un adulte de confiance est la meilleure des protections. Un « agent » qui exige le secret, qui veut que vous voyagiez seul ou qui coupe le contact avec vos proches vous met en danger : on retrouve ce scénario dans plusieurs des histoires racontées plus haut."
+    ],
+    [
+     "h2",
+     "Notre avis"
+    ],
+    [
+     "p",
+     "**Notre avis : un bon agent est un atout, pas un luxe.** Le Sénégal exporte chaque saison des joueurs de son championnat vers l'étranger, et derrière beaucoup de belles trajectoires, il y a un intermédiaire sérieux qui a ouvert la bonne porte au bon moment. Le but n'est pas de fuir tous les agents, mais de reconnaître ceux qui travaillent dans les règles. Un vrai professionnel ne vous en voudra jamais de vérifier : il sera même rassuré de voir un joueur qui prend sa carrière au sérieux."
+    ],
+    [
+     "h2",
+     "En cas de doute"
+    ],
+    [
+     "ul",
+     [
+      "Parlez-en à votre club, à votre entraîneur ou à vos dirigeants avant de signer.",
+      "Contactez la Fédération sénégalaise de football pour toute question sur un agent ou un transfert.",
+      "La FIFPRO et ses syndicats de joueurs membres accompagnent les joueurs victimes de faux agents.",
+      "Ne payez rien, ne signez rien et ne partez pas sans lettre d'invitation vérifiée."
+     ]
+    ],
+    [
+     "h2",
+     "À vous de juger"
+    ],
+    [
+     "p",
+     "Avez-vous déjà reçu une proposition d'essai ou de contrat qui vous a paru louche ? Qu'est-ce qui vous a mis la puce à l'oreille, ou au contraire, qu'est-ce qui vous a convaincu qu'un agent était sérieux ? Racontez-le en commentaire : votre expérience peut éviter à un autre joueur de tomber dans le piège."
+    ],
+    [
+     "h2",
+     "Sources"
+    ],
+    [
+     "ul",
+     [
+      "FIFPRO : Eight ways to spot a fake agent",
+      "FIFPRO : Fake agents – what players should know about trials",
+      "FIFA : FAQ sur le règlement des agents de football",
+      "AllAfrica / CAF : le programme « Protect The Dream » contre les faux agents",
+      "AgentPro Academy : état du règlement FIFA des agents en 2026",
+      "La Libre : Au Sénégal, beaucoup de jeunes joueurs sont sous la menace de faux recruteurs",
+      "Le Soleil : Mafia des faux agents, quand le rêve de jeunes footballeurs vire à l'escroquerie",
+      "AllAfrica : Un jeune footballeur sénégalais tué par de faux recruteurs au Ghana",
+      "Notre Continent : Des jeunes footballeurs escroqués, arnaque à Mbour",
+      "Wiwsport : Alerte faux agents, un tournoi « d'arnaque » au Sénégal",
+      "ISS Africa : Going for gold, Africa's young footballers exploited by smugglers",
+      "Le Soleil : Football, l'AFSEN dénonce les faux agents et appelle à la vigilance",
+      "Wiwsport : Transfert, agent de joueur, familles, les précisions de Moustapha Diop (agent de football FIFA)"
+     ]
+    ]
+   ]
+  },
+  {
    "slug": "lamine-camara-liverpool-monaco-mercato-janvier-70-millions",
    "date": "2026-12-31T19:27:42+00:00",
    "cat": "Mercato",
@@ -214,209 +417,6 @@
       "Senego : Suspendue depuis 2007, la Coupe Amilcar Cabral renaît avec une restriction majeure",
       "Seneweb : Équipe nationale locale, 26 joueurs convoqués pour préparer le tournoi Cabral",
       "Classement et buteurs : données XibaarFoot (Ligue 1, après 11 journées)"
-     ]
-    ]
-   ]
-  },
-  {
-   "slug": "partir-jouer-a-l-etranger-10-verifications-avant-de-suivre-un-agent",
-   "date": "2027-01-03T21:00:00+00:00",
-   "cat": "Jeunes",
-   "kicker": "Guide · Carrière à l'étranger",
-   "title": "Partir jouer à l'étranger : les 10 vérifications à faire avant de suivre un agent",
-   "seo_title": "Footballeur sénégalais : éviter les faux agents et les faux essais en Europe, dans le Golfe ou en Afrique du Nord (licence FIFA, contrat, lettre d'invitation)",
-   "chapo": "Chaque mercato, des joueurs de Ligue 1, de Ligue 2 ou d'académie reçoivent un message qui promet un essai en Europe, un contrat dans le Golfe ou un club en Afrique du Nord. Certains mènent à une vraie carrière, d'autres à une dette et à un retour amer : voici les dix réflexes qui font la différence.",
-   "img": "partir-jouer-a-l-etranger-10-verifications-avant-de-suivre-un-agent",
-   "img_alt": "Visuel XibaarFoot : les 10 vérifications avant de suivre un agent pour partir jouer à l'étranger",
-   "img_cap": "Licence, contrat écrit, lettre d'invitation officielle : les bons réflexes existent, encore faut-il les connaître.",
-   "credit": "XibaarFoot",
-   "players": [],
-   "body": [
-    [
-     "p",
-     "Le message arrive souvent sur WhatsApp ou Instagram, un soir après l'entraînement : « Un club européen te suit, il y a un essai dans trois semaines, il faut juste payer le billet et les frais de dossier. » Pour un joueur de Ligue 1 sénégalaise, d'une équipe de National ou d'une académie, c'est le rêve qui frappe à la porte. Et c'est précisément sur ce rêve que comptent les escrocs."
-    ],
-    [
-     "p",
-     "Le problème est connu de longue date. La FIFPRO, le syndicat mondial des joueurs, a lancé en 2023 une campagne en Afrique contre les faux agents, et la CAF mène depuis la même année son programme **Protect The Dream** pour protéger les carrières des jeunes footballeurs. Leur message tient en une formule : vérifier deux fois, puis une troisième, avant de signer quoi que ce soit."
-    ],
-    [
-     "p",
-     "La bonne nouvelle, c'est que les règles du football international donnent aux joueurs de vrais repères. Voici les dix vérifications que la rédaction de XibaarFoot conseille à tout joueur, et à sa famille, avant de faire confiance à un agent."
-    ],
-    [
-     "h2",
-     "Ils y ont cru : ce que racontent les archives"
-    ],
-    [
-     "p",
-     "Le phénomène est bien réel. En 2025, un jeune gardien de Yeumbeul, attiré par une fausse promesse de contrat au Maroc, est mort au Ghana (AllAfrica, Le Soleil). En 2024, un entraîneur de Mbour a été condamné à six mois ferme pour avoir encaissé une dizaine de millions de FCFA contre de fausses places dans des clubs étrangers (Notre Continent). Et en 2020, 400 à 500 jeunes auraient payé l'inscription à un faux tournoi international (Wiwsport). Toujours le même scénario : de l'argent versé d'avance, de grandes promesses et aucun document officiel."
-    ],
-    [
-     "h2",
-     "Europe, Golfe, Afrique du Nord : les mêmes règles partout"
-    ],
-    [
-     "p",
-     "Que l'offre vienne d'Europe, du Golfe ou d'Afrique du Nord, les règles de la FIFA sur les agents et sur les essais s'appliquent dans tous les pays membres. Un club de Turquie, des Émirats, du Maroc ou de Tunisie n'a pas plus le droit qu'un club français de faire payer un essai. Les pièges, eux, changent un peu selon la destination :"
-    ],
-    [
-     "ul",
-     [
-      "**Europe** : le rêve le plus vendu, souvent avec le nom d'un grand club à la clé. Le visa étant difficile à obtenir, certains faux agents proposent des détours par d'autres pays, où les joueurs se retrouvent bloqués.",
-      "**Golfe et Turquie** : des destinations où le visa est plus facile à obtenir, souligne un dirigeant d'agence dakarois interrogé par La Libre, ce qui en fait aussi des cibles pour les escrocs. Une promesse de gros salaire sans contrat écrit ni club identifié doit alerter.",
-      "**Afrique du Nord** : le Maroc et la Tunisie sont souvent présentés comme un tremplin vers l'Europe. Selon l'Institut d'études de sécurité (ISS), des familles versent entre 1 000 et 1 500 euros à de faux agents pour un départ vers la Tunisie."
-     ]
-    ],
-    [
-     "p",
-     "Partout, les dix vérifications qui suivent restent les mêmes."
-    ],
-    [
-     "h2",
-     "1. Ne jamais payer pour un essai"
-    ],
-    [
-     "p",
-     "C'est la règle d'or. Selon la FIFPRO, un club n'a pas le droit de demander de l'argent à un joueur pour un essai, et personne ne peut en réclamer pour l'organiser. Frais d'inscription, de dossier, de « placement » : si on vous demande de payer pour être testé, c'est un signal d'alarme. Un envoi par Western Union ou MoneyGram à un inconnu doit faire fuir."
-    ],
-    [
-     "h2",
-     "2. Exiger une lettre d'invitation officielle du club"
-    ],
-    [
-     "p",
-     "Avant tout départ, le club qui vous invite doit vous envoyer une **lettre d'invitation officielle**. C'est souvent ce document qui sert à demander le visa, et c'est aussi le meilleur moyen de démasquer un faux essai. Voici ce qu'il faut vérifier :"
-    ],
-    [
-     "ul",
-     [
-      "**Le papier à en-tête du club**, avec son adresse, son téléphone et son site internet officiels.",
-      "**Un signataire identifiable** : nom, fonction (président, directeur sportif, secrétaire général) et signature.",
-      "**Les dates précises de l'essai** et le lieu des entraînements.",
-      "**Qui paie quoi** : voyage, logement, repas. Un club sérieux prend ces frais en charge et l'écrit noir sur blanc.",
-      "**Une adresse e-mail au nom du club** : une invitation envoyée depuis une adresse Gmail ou Hotmail doit éveiller les soupçons.",
-      "**L'existence réelle du club** : vérifiez qu'il figure bien sur le site de son championnat ou de sa fédération.",
-      "**Une confirmation directe** : appelez ou écrivez au club avec les coordonnées trouvées sur son site officiel, jamais avec celles fournies par l'intermédiaire, et demandez-lui de confirmer l'invitation."
-     ]
-    ],
-    [
-     "p",
-     "Une lettre d'invitation ne s'achète pas : si quelqu'un vous demande de l'argent pour l'obtenir, c'est une arnaque."
-    ],
-    [
-     "h2",
-     "3. Un essai, c'est quelques semaines"
-    ],
-    [
-     "p",
-     "Un essai dure quelques semaines, pas plus. Le joueur participe aux entraînements et aux matchs amicaux, et s'il se blesse, le club doit prendre en charge les soins. Un « essai » qui s'éternise pendant des mois sans contrat cache souvent autre chose."
-    ],
-    [
-     "h2",
-     "4. Demander le numéro de licence FIFA de l'agent"
-    ],
-    [
-     "p",
-     "Depuis le 1er octobre 2023, toute personne qui représente un joueur dans un transfert ou une négociation de contrat doit détenir une **licence d'agent FIFA**, obtenue après un examen. Un vrai agent n'a aucune raison de cacher son numéro de licence. Demandez-le, notez son nom complet et celui de son agence, et vérifiez auprès de la Fédération sénégalaise de football ou de la FIFA en cas de doute. Autre réflexe rappelé par l'Association des agents de football du Sénégal : la licence d'un vrai agent FIFA porte un **QR code** qu'on peut scanner pour vérifier sa validité, et la FIFA tient un **registre mondial** des agents licenciés consultable sur son site."
-    ],
-    [
-     "h2",
-     "5. Tout mettre par écrit"
-    ],
-    [
-     "p",
-     "Le règlement FIFA impose un **contrat de représentation écrit**, signé par les deux parties, qui mentionne leurs noms, la durée, la nature des services et la rémunération de l'agent. Pour un joueur, ce contrat ne peut pas dépasser **deux ans**, et une clause de renouvellement automatique n'est pas valable. L'agent doit aussi conseiller par écrit au joueur de prendre l'avis d'un juriste indépendant. Un intermédiaire qui refuse l'écrit n'en est pas un."
-    ],
-    [
-     "h2",
-     "6. Se méfier des promesses trop belles"
-    ],
-    [
-     "p",
-     "Un grand club européen ne propose pas un contrat à un joueur qui n'a jamais joué en professionnel, rappelle la FIFPRO. Les vrais parcours de nos joueurs locaux passent le plus souvent par des étapes : un championnat de taille moyenne, une première saison réussie, puis un club plus huppé. Quand l'offre est trop belle, appelez directement le club cité, avec un numéro trouvé sur son site officiel, pas celui donné par l'intermédiaire."
-    ],
-    [
-     "h2",
-     "7. Ne pas se fier aux logos ni aux selfies"
-    ],
-    [
-     "p",
-     "Lettres à en-tête de la FIFA ou d'un grand club, photos avec des stars : rien de tout cela ne prouve quoi que ce soit. N'importe qui peut copier un logo ou demander un selfie à la sortie d'un stade. Les faux profils sur les réseaux sociaux, avec noms d'emprunt et photos volées, sont l'un des pièges les plus fréquents."
-    ],
-    [
-     "h2",
-     "8. Rencontrer l'agent et se renseigner"
-    ],
-    [
-     "p",
-     "Un agent sérieux prend le temps de rencontrer le joueur et sa famille, de parler de sa carrière et pas seulement d'un départ express. Avant de vous engager, demandez quels joueurs il a déjà placés et contactez-les. Si d'autres joueurs vous mettent en garde contre lui, écoutez-les."
-    ],
-    [
-     "h2",
-     "9. Protéger les mineurs"
-    ],
-    [
-     "p",
-     "Les règles sont encore plus strictes pour les moins de 18 ans. Un agent ne peut approcher un mineur ou ses parents que dans les **six mois** qui précèdent l'âge où il peut signer son premier contrat professionnel, et seulement avec l'accord écrit des parents. Le transfert international d'un mineur est en principe interdit par la FIFA, sauf exceptions encadrées. Un essai n'est possible qu'à partir de la saison des 16 ans, avec l'autorisation écrite des parents."
-    ],
-    [
-     "h2",
-     "10. Ne jamais partir seul et rester joignable"
-    ],
-    [
-     "p",
-     "Avant le départ, laissez à votre famille et à votre club l'adresse où vous serez logé, le nom et le numéro de la personne qui vous accueille, et la copie de votre lettre d'invitation. Donnez des nouvelles chaque jour. Pour un jeune joueur, partir accompagné d'un adulte de confiance est la meilleure des protections. Un « agent » qui exige le secret, qui veut que vous voyagiez seul ou qui coupe le contact avec vos proches vous met en danger : on retrouve ce scénario dans plusieurs des histoires racontées plus haut."
-    ],
-    [
-     "h2",
-     "Notre avis"
-    ],
-    [
-     "p",
-     "**Notre avis : un bon agent est un atout, pas un luxe.** Le Sénégal exporte chaque saison des joueurs de son championnat vers l'étranger, et derrière beaucoup de belles trajectoires, il y a un intermédiaire sérieux qui a ouvert la bonne porte au bon moment. Le but n'est pas de fuir tous les agents, mais de reconnaître ceux qui travaillent dans les règles. Un vrai professionnel ne vous en voudra jamais de vérifier : il sera même rassuré de voir un joueur qui prend sa carrière au sérieux."
-    ],
-    [
-     "h2",
-     "En cas de doute"
-    ],
-    [
-     "ul",
-     [
-      "Parlez-en à votre club, à votre entraîneur ou à vos dirigeants avant de signer.",
-      "Contactez la Fédération sénégalaise de football pour toute question sur un agent ou un transfert.",
-      "La FIFPRO et ses syndicats de joueurs membres accompagnent les joueurs victimes de faux agents.",
-      "Ne payez rien, ne signez rien et ne partez pas sans lettre d'invitation vérifiée."
-     ]
-    ],
-    [
-     "h2",
-     "À vous de juger"
-    ],
-    [
-     "p",
-     "Avez-vous déjà reçu une proposition d'essai ou de contrat qui vous a paru louche ? Qu'est-ce qui vous a mis la puce à l'oreille, ou au contraire, qu'est-ce qui vous a convaincu qu'un agent était sérieux ? Racontez-le en commentaire : votre expérience peut éviter à un autre joueur de tomber dans le piège."
-    ],
-    [
-     "h2",
-     "Sources"
-    ],
-    [
-     "ul",
-     [
-      "FIFPRO : Eight ways to spot a fake agent",
-      "FIFPRO : Fake agents – what players should know about trials",
-      "FIFA : FAQ sur le règlement des agents de football",
-      "AllAfrica / CAF : le programme « Protect The Dream » contre les faux agents",
-      "AgentPro Academy : état du règlement FIFA des agents en 2026",
-      "La Libre : Au Sénégal, beaucoup de jeunes joueurs sont sous la menace de faux recruteurs",
-      "Le Soleil : Mafia des faux agents, quand le rêve de jeunes footballeurs vire à l'escroquerie",
-      "AllAfrica : Un jeune footballeur sénégalais tué par de faux recruteurs au Ghana",
-      "Notre Continent : Des jeunes footballeurs escroqués, arnaque à Mbour",
-      "Wiwsport : Alerte faux agents, un tournoi « d'arnaque » au Sénégal",
-      "ISS Africa : Going for gold, Africa's young footballers exploited by smugglers",
-      "Le Soleil : Football, l'AFSEN dénonce les faux agents et appelle à la vigilance",
-      "Wiwsport : Transfert, agent de joueur, familles, les précisions de Moustapha Diop (agent de football FIFA)"
      ]
     ]
    ]
