@@ -8,7 +8,7 @@ la vidéo affiche toujours « Contenu généré par IA ». Activer aussi l'étiq
 script.json : {"moods": {"aida": "surprise", "ibou": "confiant"} (UNE expression par personnage pour toute la vidéo, demande de Yann),
                "episode": "FEUILLETON CAMARA · ÉP. 2" (facultatif),
                "scenes": [{"slide": 1, "who": "aida", "text": "…", "sec": 3.5}, {"slide": 4, "who": "ibou", "text": "Notre avis : …"}, …]}
-"slide" = numéro de la diapo static/social_special/<slug>-0N.jpg ; "who" = "aida" ou "ibou" ; "sec" facultatif (4 s par défaut) ;
+"slide" = numéro de la diapo static/social_special/<slug>-0N.jpg ; "who" = "aida" ou "ibou" ; "sec" facultatif (5 s par défaut, 4,5 s minimum) ; fondu enchaîné de 0,6 s entre les scènes ;
 "mood" facultatif = expression de la bulle, fichier robot/personnages/bulles/<who>_<mood>.png
 (Aïda : joie, surprise, question, serieux, neutre, maillot, boubou, chic ;
  Ibou : confiant, sceptique, rire, choque, neutre, maillot, sweat).
@@ -71,6 +71,7 @@ def main(slug, script_path):
         return faces.get(who)
     tmp = tempfile.mkdtemp()
     n = 0
+    prev, last, FADE = None, None, 18          # fondu de 0,6 s entre deux scènes
     for s in sc["scenes"]:
         slide = Image.open(os.path.join(ROOT, "static", "social_special", f"{slug}-{int(s['slide']):02d}.jpg")).convert("RGB")
         who = s.get("who", "aida")
@@ -78,7 +79,7 @@ def main(slug, script_path):
         hl = who == "ibou"
         face = bubble(who, sc.get("moods", {}).get(who) or s.get("mood"))   # une expression par personnage pour toute la vidéo
         sl = slide.resize((960, 1200), Image.LANCZOS)
-        N = int(float(s.get("sec", 4)) * 30)
+        N = int(max(float(s.get("sec", 5)), 4.5) * 30)          # au moins 4,5 s par scène (demande de Yann : pas trop rapide)
         ft = font("b", 38)
         tmpd = ImageDraw.Draw(Image.new("RGB", (10, 10)))
         lines = wrap(tmpd, text, ft, 660)
@@ -100,7 +101,7 @@ def main(slug, script_path):
                 d.text((W0 - 30 - tw - 15, 40), sc["episode"], font=ft2, fill=BG)
             # grand cercle du personnage, qui « pop » à l'entrée de la scène
             D = 176
-            k = min(1.0, t_ / 0.35)
+            k = min(1.0, t_ / 0.6)
             sc_ = 0.7 + 0.3 * k + 0.08 * math.sin(math.pi * k) if k < 1 else 1.0
             dd = max(40, int(D * sc_))
             cx, cy = 60 + D // 2, 1345 + D // 2
@@ -115,7 +116,7 @@ def main(slug, script_path):
             d.rounded_rectangle([cx - tw / 2 - 12, cy + D // 2 - 8, cx + tw / 2 + 12, cy + D // 2 + 28], 10, fill=RD if who == "ibou" else G)
             d.text((cx - tw / 2, cy + D // 2 - 5), name, font=ft2, fill=W)
             # bulle de dialogue façon BD, qui glisse depuis le personnage
-            k2 = min(1.0, max(0.0, (t_ - 0.12) / 0.25))
+            k2 = min(1.0, max(0.0, (t_ - 0.25) / 0.5))
             off = int(40 * (1 - k2) ** 2)
             h = len(lines) * lh + 40
             x0, x1 = 270 + off, 1020
@@ -127,8 +128,12 @@ def main(slug, script_path):
             for ln in lines:
                 d.text((x0 + 26, y), ln, font=ft, fill=BG)
                 y += lh
+            if prev is not None and i < FADE:            # fondu enchaîné doux avec la scène précédente
+                im = Image.blend(prev, im, (i + 1) / (FADE + 1))
             im.save(f"{tmp}/f{n:04d}.jpg", quality=88)
+            last = im
             n += 1
+        prev = last
     out = os.path.join(ROOT, "static", "social_special", f"{slug}-reel.mp4")
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", "30", "-i", f"{tmp}/f%04d.jpg", "-c:v", "libx264",
                     "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", "-an", out], check=True)
