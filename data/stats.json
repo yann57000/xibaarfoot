@@ -1,0 +1,253 @@
+{
+ "ts": "2027-01-01T22:51:48+00:00",
+ "site": {
+  "erreur": "GOATCOUNTER_TOKEN ou SITE_GC absent"
+ },
+ "meta": {
+  "instagram_abonnes": 5,
+  "instagram_posts": 107,
+  "instagram_posts_recents": [
+   {
+    "date": "2027-01-01T22:36:03+0000",
+    "type": "REELS",
+    "texte": "📺 LA LIGUE 1 SÉNÉGALAISE PASSE À LA TÉLÉ OFFICIELLE ! 🇸🇳\n\n🎥 Galaxy TV, Eric Favre TV, 13TV",
+    "likes": 0,
+    "commentaires": 0,
+    "lien": "https://www.instagram.com/reel/Dhq42h2uqTj/",
+    "insights_erreur": "{\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtr"
+   },
+   {
+    "date": "2027-01-01T19:49:34+0000",
+    "type": "FEED",
+    "texte": "📺 LA LIGUE 1 SÉNÉGALAISE PASSE À LA TÉLÉ OFFICIELLE ! 🇸🇳\n\n🎥 Galaxy TV, Eric Favre TV, 13TV",
+    "likes": 1,
+    "commentaires": 0,
+    "lien": "https://www.instagram.com/p/Dhql1oQAfjL/",
+    "insights_erreur": "{\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtr"
+   },
+   {
+    "date": "2027-01-01T15:35:10+0000",
+    "type": "REELS",
+    "texte": "🔴 ISMAÏLA SARR EST DE RETOUR AVEC LE GROUPE ! 🇸🇳\n\n🩹 Blessé à l'aine depuis le 22 octobre\n🏃",
+    "likes": 0,
+    "commentaires": 0,
+    "lien": "https://www.instagram.com/reel/DhqIr0rPp0I/",
+    "insights_erreur": "{\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtr"
+   },
+   {
+    "date": "2027-01-01T12:55:16+0000",
+    "type": "FEED",
+    "texte": "🔴 ISMAÏLA SARR EST DE RETOUR AVEC LE GROUPE ! 🇸🇳\n\n🩹 Blessé à l'aine depuis le 22 octobre\n🏃",
+    "likes": 0,
+    "commentaires": 0,
+    "lien": "https://www.instagram.com/p/Dhp2bsGj29W/",
+    "insights_erreur": "{\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtr"
+   },
+   {
+    "date": "2026-12-31T22:35:23+0000",
+    "type": "REELS",
+    "texte": "🔴 LAMINE CAMARA À LIVERPOOL DÈS JANVIER ? 🇸🇳\n\n📞 Selon Fabrizio Romano, Liverpool a pris co",
+    "likes": 0,
+    "commentaires": 0,
+    "lien": "https://www.instagram.com/reel/DhoT-4CqSn9/",
+    "insights_erreur": "{\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtr"
+   },
+   {
+    "date": "2026-12-31T21:27:32+0000",
+    "type": "REELS",
+    "texte": "📋 COUPE AMILCAR CABRAL : LA LISTE DES 26 LIONS LOCAUX EST TOMBÉE 🇸🇳🏆\n\n🏕️ Stage du 4 au 7 j",
+    "likes": 0,
+    "commentaires": 0,
+    "lien": "https://www.instagram.com/reel/DhoMN00uT_n/",
+    "insights_erreur": "{\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtr"
+   },
+   {
+    "date": "2026-12-31T19:54:33+0000",
+    "type": "FEED",
+    "texte": "🔴 LAMINE CAMARA À LIVERPOOL DÈS JANVIER ? 🇸🇳\n\n📞 Selon Fabrizio Romano, Liverpool a pris co",
+    "likes": 0,
+    "commentaires": 0,
+    "lien": "https://www.instagram.com/p/DhoBneTjdTL/",
+    "insights_erreur": "{\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtr"
+   },
+   {
+    "date": "2026-12-31T18:55:03+0000",
+    "type": "FEED",
+    "texte": "📋 COUPE AMILCAR CABRAL : LA LISTE DES 26 LIONS LOCAUX EST TOMBÉE 🇸🇳🏆\n\n🏕️ Stage du 4 au 7 j",
+    "likes": 0,
+    "commentaires": 0,
+    "lien": "https://www.instagram.com/p/Dhn6zi8jZ2K/",
+    "insights_erreur": "{\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtr"
+   },
+   {
+    "date": "2026-12-30T23:11:45+0000",
+    "type": "REELS",
+    "texte": "😱 LE TIRAGE N'A EU AUCUNE PITIÉ ! COUPE DU SÉNÉGAL, 32es DE FINALE 🇸🇳\n\n⚔️ AJEL – AS Pikine",
+    "likes": 0,
+    "commentaires": 0,
+    "lien": "https://www.instagram.com/reel/DhlzWr0p0D4/",
+    "insights_erreur": "{\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtr"
+   },
+   {
+    "date": "2026-12-30T19:51:29+0000",
+    "type": "FEED",
+    "texte": "😱 LE TIRAGE N'A EU AUCUNE PITIÉ ! COUPE DU SÉNÉGAL, 32es DE FINALE 🇸🇳\n\n⚔️ AJEL – AS Pikine",
+    "likes": 1,
+    "commentaires": 0,
+    "lien": "https://www.instagram.com/p/Dhlcd-egTdW/",
+    "insights_erreur": "{\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtr"
+   },
+   {
+    "date": "2026-12-30T17:34:57+0000",
+    "type": "REELS",
+    "texte": "🔮 QUI SERA CHAMPION ? APRÈS LA J11, ON A FAIT JOUER LA FIN DU CHAMPIONNAT 10 000 FOIS PAR ",
+    "likes": 0,
+    "commentaires": 0,
+    "lien": "https://www.instagram.com/reel/DhlM0NuPuL6/",
+    "insights_erreur": "{\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtr"
+   },
+   {
+    "date": "2026-12-30T14:56:46+0000",
+    "type": "REELS",
+    "texte": "🔥 À LA UNE\n\nCoupe du Sénégal : AJEL-AS Pikine et Sonacos-Jamono Fatick, les chocs entre cl",
+    "likes": 0,
+    "commentaires": 0,
+    "lien": "https://www.instagram.com/reel/Dhk6s-_geF-/",
+    "insights_erreur": "{\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtr"
+   },
+   {
+    "date": "2026-12-30T14:48:30+0000",
+    "type": "FEED",
+    "texte": "🔮 QUI SERA CHAMPION ? ON A SIMULÉ 10 000 FINS DE SAISON 🇸🇳\n\n🏆 Jaraaf sacré dans 55 % des s",
+    "likes": 0,
+    "commentaires": 0,
+    "lien": "https://www.instagram.com/p/Dhk5zSMnEmq/",
+    "insights_erreur": "{\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtr"
+   },
+   {
+    "date": "2026-12-29T22:35:40+0000",
+    "type": "REELS",
+    "texte": "🔥 VIEIRA DEMANDE « AUTRE CHOSE » QUE PAPE THIAW : MAMADOU SARR SE LÂCHE 🇸🇳\n\n🎙️ Sur Canal+,",
+    "likes": 0,
+    "commentaires": 0,
+    "lien": "https://www.instagram.com/reel/DhjKbMps_2b/",
+    "insights_erreur": "{\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtr"
+   },
+   {
+    "date": "2026-12-29T19:55:10+0000",
+    "type": "FEED",
+    "texte": "🔥 VIEIRA DEMANDE « AUTRE CHOSE » QUE PAPE THIAW : MAMADOU SARR SE LÂCHE 🇸🇳\n\n🎙️ Sur Canal+,",
+    "likes": 0,
+    "commentaires": 0,
+    "lien": "https://www.instagram.com/p/Dhi4GXGj8uY/",
+    "insights_erreur": "{\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtr"
+   },
+   {
+    "date": "2026-12-29T15:34:40+0000",
+    "type": "REELS",
+    "texte": "🔥 CHAMPION D'AFRIQUE… ET SEULEMENT 77e : LE GUARDIAN A-T-IL SNOBÉ SADIO MANÉ ? 🇸🇳\n\n📊 Top 1",
+    "likes": 0,
+    "commentaires": 0,
+    "lien": "https://www.instagram.com/reel/DhiaRD2MTBa/",
+    "insights_erreur": "{\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtr"
+   },
+   {
+    "date": "2026-12-29T12:54:22+0000",
+    "type": "FEED",
+    "texte": "🔥 CHAMPION D'AFRIQUE… ET SEULEMENT 77e : LE GUARDIAN A-T-IL SNOBÉ SADIO MANÉ ? 🇸🇳\n\n📊 Top 1",
+    "likes": 0,
+    "commentaires": 0,
+    "lien": "https://www.instagram.com/p/DhiH8b3kdaU/",
+    "insights_erreur": "{\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtr"
+   },
+   {
+    "date": "2026-12-29T12:33:38+0000",
+    "type": "REELS",
+    "texte": "🔥 À LA UNE\n\nSadio Mané, seul Sénégalais du top 100 du Guardian en 2026, à la 77e place\n\n📰 ",
+    "likes": 0,
+    "commentaires": 0,
+    "lien": "https://www.instagram.com/reel/DhiFhRcoaMg/",
+    "insights_erreur": "{\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtr"
+   },
+   {
+    "date": "2026-12-28T22:34:40+0000",
+    "type": "REELS",
+    "texte": "🔥 BATTU PAR LE CLUB QUI LE VOULAIT, ANSOU DIADHIOU QUITTE MBOUR 🇸🇳\n\n⚽ Le Casa Sports gagne",
+    "likes": 0,
+    "commentaires": 0,
+    "lien": "https://www.instagram.com/reel/Dhglg1dh4nh/",
+    "insights_erreur": "{\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtr"
+   },
+   {
+    "date": "2026-12-28T19:54:59+0000",
+    "type": "FEED",
+    "texte": "🔥 BATTU PAR LE CLUB QUI LE VOULAIT, ANSOU DIADHIOU QUITTE MBOUR 🇸🇳\n\n⚽ Le Casa Sports gagne",
+    "likes": 0,
+    "commentaires": 0,
+    "lien": "https://www.instagram.com/p/DhgTR1XGp1P/",
+    "insights_erreur": "{\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtr"
+   },
+   {
+    "date": "2026-12-28T15:34:57+0000",
+    "type": "REELS",
+    "texte": "🔥 NICOLAS JACKSON, 2E BUTEUR DE PREMIER LEAGUE DERRIÈRE HAALAND 🇸🇳\n\n⚽ 10 buts en Premier L",
+    "likes": 0,
+    "commentaires": 0,
+    "lien": "https://www.instagram.com/reel/Dhf1fA8TVUm/",
+    "insights_erreur": "{\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtr"
+   },
+   {
+    "date": "2026-12-28T12:54:16+0000",
+    "type": "FEED",
+    "texte": "🔥 NICOLAS JACKSON, 2E BUTEUR DE PREMIER LEAGUE DERRIÈRE HAALAND 🇸🇳\n\n⚽ 10 buts en Premier L",
+    "likes": 0,
+    "commentaires": 0,
+    "lien": "https://www.instagram.com/p/DhfjImLEm0q/",
+    "insights_erreur": "{\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtr"
+   },
+   {
+    "date": "2026-12-28T12:32:59+0000",
+    "type": "REELS",
+    "texte": "🔥 À LA UNE\n\nNicolas Jackson à dix buts, jusqu’où peut-il aller avec Aston Villa ?\n\n📰 5 méd",
+    "likes": 0,
+    "commentaires": 0,
+    "lien": "https://www.instagram.com/reel/DhfgqiLSJp_/",
+    "insights_erreur": "{\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtr"
+   },
+   {
+    "date": "2026-12-27T12:34:53+0000",
+    "type": "REELS",
+    "texte": "🔥 À LA UNE\n\nAston Villa : Le protocole fou d’Unai Emery pour débloquer Nicolas Jackson fac",
+    "likes": 0,
+    "commentaires": 0,
+    "lien": "https://www.instagram.com/reel/Dhc8FLrof4k/",
+    "insights_erreur": "{\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtr"
+   },
+   {
+    "date": "2026-12-26T20:34:40+0000",
+    "type": "REELS",
+    "texte": "🔥 SPÉCIAL MERCATO : LA FOLLE BATAILLE POUR LES LIONCEAUX DE BRONZE 🇸🇳🥉\n\n⚽ Sega Fall Mbodji",
+    "likes": 0,
+    "commentaires": 0,
+    "lien": "https://www.instagram.com/reel/DhbOMEfoVHy/",
+    "insights_erreur": "{\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtr"
+   }
+  ],
+  "facebook_abonnes": 1,
+  "facebook_erreur": "{\"error\":{\"message\":\"(#10) This endpoint requires the 'pages_read_user_content' permission or the 'Page Public Content Access' feature. Refer to https:\\/\\/developers.facebook.com\\/docs\\/apps\\/review\\/login-permissions#manage-pages and https:\\/\\/developers.facebook.com\\/docs\\/apps\\/review\\/feature#re"
+ },
+ "tiktok": {
+  "compte_erreur": "{\"data\":{},\"error\":{\"code\":\"scope_not_authorized\",\"message\":\"The user did not authorize the scope required for completing this request.\",\"log_id\":\"20270101225158E451D6665B47360A1839\"}} (autorisation user.info.stats nécessaire)",
+  "videos_erreur": "HTTP 401 video/list/?fields=id,title,create_time,view_count,like_count,comment_count,share_count,duration,share_url : {\"data\":{},\"error\":{\"code\":\"scope_not_authorized\",\"message\":\"The user did not authorize the scope required for completing this request.\",\"log_id\":\"202701012251589699BF73177588FAD945\" (autorisation video.list nécessaire)"
+ },
+ "history": [
+  {
+   "jour": "2027-01-01",
+   "visites_24h": null,
+   "instagram_abonnes": 5,
+   "facebook_abonnes": 1,
+   "tiktok_abonnes": null,
+   "tiktok_likes": null
+  }
+ ]
+}
