@@ -756,6 +756,18 @@
    "not_before": "2027-01-01T19:45:04+00:00",
    "wait_url": "https://xibaarfoot.live/articles/ligue-1-senegal-diffuseurs-tv-galaxy-eric-favre-13tv-dsports-12e-journee.html",
    "reel": "social_special/ligue-1-senegal-diffuseurs-tv-galaxy-eric-favre-13tv-dsports-12e-journee-reel.mp4"
+  },
+  {
+   "id": "ligue-1-senegal-diffuseurs-tv-galaxy-eric-favre-13tv-dsports-12e-journee-tiktok-v3",
+   "_note": "Version TikTok sans la mention « Contenu généré par IA » (étiquette activée à la publication), envoi immédiat en brouillon.",
+   "done": true,
+   "not_before": "2027-01-01T19:53:01+00:00",
+   "wait_url": "https://xibaarfoot.live/articles/ligue-1-senegal-diffuseurs-tv-galaxy-eric-favre-13tv-dsports-12e-journee.html",
+   "reel": "social_special/ligue-1-senegal-diffuseurs-tv-galaxy-eric-favre-13tv-dsports-12e-journee-reel.mp4",
+   "_moods": {
+    "aida": "boubou",
+    "ibou": "sceptique"
+   }
   }
  ]
 }

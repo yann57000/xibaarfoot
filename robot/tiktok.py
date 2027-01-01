@@ -156,6 +156,9 @@ def send():
         if p.get("wait_url") and not _live(p["wait_url"]):
             continue
         f = os.path.join(ROOT, "static", p["reel"])
+        ft = f[:-4] + "-tiktok.mp4" if f.endswith("-reel.mp4") else ""
+        if ft and os.path.exists(ft):           # version TikTok sans la mention « Contenu généré par IA » (étiquette activée sur TikTok)
+            f = ft
         if not os.path.exists(f):
             continue
         try:

@@ -1,7 +1,7 @@
 """Reel « duo » XibaarFoot : les diapos de l'article au centre, Aïda (l'info) et Ibou (notre avis) en petite bulle.
 
 Aïda et Ibou sont des présentateurs VIRTUELS (images générées par IA, personnages inventés) :
-la vidéo affiche toujours « Contenu généré par IA ». Activer aussi l'étiquette IA sur TikTok.
+la vidéo Instagram affiche toujours « Contenu généré par IA » ; la version TikTok (<slug>-reel-tiktok.mp4) ne l'affiche pas (demande de Yann) : activer l'étiquette IA sur TikTok à la publication.
 
   python3 robot/video_duo.py <slug> <script.json>
 
@@ -106,8 +106,6 @@ def main(slug, script_path):
             im = Image.new("RGB", (W0, H0), BG)
             im.paste(sl, (SX, SY))                      # diapo entière, jamais rognée, dans la zone sûre
             d = ImageDraw.Draw(im)
-            ft2 = font("s", 19)                          # mention IA : petite et discrète (demande de Yann), mais toujours présente
-            d.text((SX + 4, SY + SH + 8), "Contenu généré par IA", font=ft2, fill=(120, 135, 127))
             if sc.get("episode"):
                 ft2 = font("b", 28)
                 tw = d.textlength(sc["episode"], font=ft2)
@@ -148,9 +146,17 @@ def main(slug, script_path):
             last = im
             n += 1
         prev = last
-    out = os.path.join(ROOT, "static", "social_special", f"{slug}-reel.mp4")
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", "30", "-i", f"{tmp}/f%04d.jpg", "-c:v", "libx264",
-                    "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", "-an", out], check=True)
+    # deux versions (demande de Yann) : <slug>-reel.mp4 avec la mention « Contenu généré par IA » (Instagram/Facebook),
+    # <slug>-reel-tiktok.mp4 sans la mention (sur TikTok, l'étiquette IA est activée à la publication) ; tiktok.py prend la seconde.
+    base = os.path.join(ROOT, "static", "social_special", f"{slug}-reel")
+    enc = ["-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", "-an"]
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", "30", "-i", f"{tmp}/f%04d.jpg"] + enc + [base + "-tiktok.mp4"], check=True)
+    ov = Image.new("RGBA", (W0, H0), (0, 0, 0, 0))
+    ImageDraw.Draw(ov).text((SX + 4, SY + SH + 8), "Contenu généré par IA", font=font("s", 19), fill=(120, 135, 127))
+    ov.save(f"{tmp}/ia.png")
+    out = base + ".mp4"
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", "30", "-i", f"{tmp}/f%04d.jpg", "-i", f"{tmp}/ia.png",
+                    "-filter_complex", "[0][1]overlay=0:0"] + enc + [out], check=True)
     shutil.copy(f"{tmp}/f{n // 2:04d}.jpg", os.path.join(tmp, "..", f"{slug}-reel-apercu.jpg"))
     shutil.rmtree(tmp)
     print(out, n / 30, "s")
