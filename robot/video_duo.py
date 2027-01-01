@@ -60,14 +60,12 @@ def main(slug, script_path):
         who = s.get("who", "aida")
         text = s["text"].replace(" :", "\u00a0:").replace(" ?", "\u00a0?").replace(" !", "\u00a0!").replace(" M€", "\u00a0M€")
         hl = who == "ibou"
+        sl = slide.resize((960, 1200), Image.LANCZOS)
         N = int(float(s.get("sec", 4)) * 30)
         for i in range(N):
             p = i / N
             im = Image.new("RGB", (W0, H0), BG)
-            z = 1 + 0.03 * p
-            sl = slide.resize((int(960 * z), int(1200 * z)))
-            x = (sl.width - 960) // 2
-            im.paste(sl.crop((x, 0, x + 960, 1200)), (60, 110))
+            im.paste(sl, (60, 150))                      # diapo entière, jamais rognée
             d = ImageDraw.Draw(im)
             ft = font("s", 26)
             d.rounded_rectangle([30, 34, 30 + d.textlength("Contenu généré par IA", font=ft) + 30, 78], 10, fill=(0, 0, 0))
@@ -77,7 +75,7 @@ def main(slug, script_path):
                 tw = d.textlength(sc["episode"], font=ft)
                 d.rounded_rectangle([W0 - 30 - tw - 30, 34, W0 - 30, 78], 10, fill=Y)
                 d.text((W0 - 30 - tw - 15, 40), sc["episode"], font=ft, fill=BG)
-            bx, by = 50, 1350
+            bx, by = 50, 1395
             pulse = int(4 + 3 * abs(((p * 8) % 2) - 1))
             if who in faces:
                 im.paste(faces[who], (bx, by), mask)
@@ -92,7 +90,7 @@ def main(slug, script_path):
             if len(lines) > 3:
                 ft = font("b", 42)
                 lines = wrap(d, text, ft, 760)
-            y = 1450 - len(lines) * 34
+            y = 1495 - len(lines) * 34
             for ln in lines:
                 d.text((280, y), ln, font=ft, fill=Y if hl else W)
                 y += 68 if ft.size == 50 else 58
