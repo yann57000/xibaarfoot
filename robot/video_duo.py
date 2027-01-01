@@ -8,7 +8,8 @@ la vidéo affiche toujours « Contenu généré par IA ». Activer aussi l'étiq
 script.json : {"moods": {"aida": "surprise", "ibou": "confiant"} (UNE expression par personnage pour toute la vidéo, demande de Yann),
                "episode": "FEUILLETON CAMARA · ÉP. 2" (facultatif),
                "scenes": [{"slide": 1, "who": "aida", "text": "…", "sec": 3.5}, {"slide": 4, "who": "ibou", "text": "Notre avis : …"}, …]}
-"slide" = numéro de la diapo static/social_special/<slug>-0N.jpg ; "who" = "aida" ou "ibou" ; "sec" facultatif (5 s par défaut, 4,5 s minimum) ; fondu enchaîné de 0,6 s entre les scènes ;
+"slide" = numéro de la diapo static/social_special/<slug>-0N.jpg (ou, conseillé, <slug>-r0N.jpg avec "slide_prefix": "r" : diapos reel 1080x900,
+texte très gros, sans zone vide, affichées en 960x800 pleine largeur) ; "who" = "aida" ou "ibou" ; "sec" facultatif (5 s par défaut, 4,5 s minimum) ; fondu enchaîné de 0,6 s entre les scènes ;
 "mood" facultatif = expression de la bulle, fichier robot/personnages/bulles/<who>_<mood>.png
 (Aïda : joie, surprise, question, serieux, neutre, maillot, boubou, chic ;
  Ibou : confiant, sceptique, rire, choque, neutre, maillot, sweat).
@@ -61,7 +62,12 @@ def wrap(d, t, ft, mw):
 
 
 def main(slug, script_path):
+    global SX, SY, SW, SH, CY, BX0, BX1
     sc = json.load(open(script_path, encoding="utf-8"))
+    pre = sc.get("slide_prefix", "")
+    if pre == "r":      # format v3 : diapo reel 1080x900 en 960x800 pleine largeur, personnage + bulle juste dessous
+        SX, SY, SW, SH = 60, 220, 960, 800
+        CY, BX0, BX1 = 1175, 250, 880
     mask = Image.new("L", (BS, BS), 0)
     ImageDraw.Draw(mask).ellipse([0, 0, BS - 1, BS - 1], fill=255)
     faces = {}
@@ -81,18 +87,18 @@ def main(slug, script_path):
     n = 0
     prev, last, FADE = None, None, 18          # fondu de 0,6 s entre deux scènes
     for s in sc["scenes"]:
-        slide = Image.open(os.path.join(ROOT, "static", "social_special", f"{slug}-{int(s['slide']):02d}.jpg")).convert("RGB")
+        slide = Image.open(os.path.join(ROOT, "static", "social_special", f"{slug}-{pre}{int(s['slide']):02d}.jpg")).convert("RGB")
         who = s.get("who", "aida")
         text = s["text"].replace(" :", "\u00a0:").replace(" ?", "\u00a0?").replace(" !", "\u00a0!").replace(" M€", "\u00a0M€")
         hl = who == "ibou"
         face = bubble(who, sc.get("moods", {}).get(who) or s.get("mood"))   # une expression par personnage pour toute la vidéo
         sl = slide.resize((SW, SH), Image.LANCZOS)
         N = int(max(float(s.get("sec", 5)), 4.5) * 30)          # au moins 4,5 s par scène (demande de Yann : pas trop rapide)
-        ft = font("b", 34)
+        ft = font("b", 38 if pre == "r" else 34)
         tmpd = ImageDraw.Draw(Image.new("RGB", (10, 10)))
         lines = wrap(tmpd, text, ft, BX1 - BX0 - 52)
         if len(lines) > 3:
-            ft = font("b", 29)
+            ft = font("b", 32 if pre == "r" else 29)
             lines = wrap(tmpd, text, ft, BX1 - BX0 - 52)
         lh = int(ft.size * 1.28)
         for i in range(N):
