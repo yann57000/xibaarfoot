@@ -1,5 +1,5 @@
 {
- "run": "2027-01-01T18:10:57+00:00",
+ "run": "2027-01-01T18:20:53+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -15,8 +15,9 @@
   },
   {
    "source": "SUNUSPORT",
-   "ok": false,
-   "error": "HTTPError: HTTP Error 409: Conflict"
+   "ok": true,
+   "items": 10,
+   "new": 0
   },
   {
    "source": "GALSENFOOT",
@@ -157,8 +158,9 @@
   },
   {
    "source": "FOOT MERCATO",
-   "ok": false,
-   "error": "HTTPError: HTTP Error 429: Too Many Requests"
+   "ok": true,
+   "items": 46,
+   "new": 0
   },
   {
    "source": "RFI",
