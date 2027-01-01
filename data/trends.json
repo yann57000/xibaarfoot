@@ -1,11 +1,29 @@
 [
 {
-"key": "ismaila sarr",
-"label": "Ismaïla Sarr",
+"key": "edouard mendy",
+"label": "Édouard Mendy",
 "sources": 3,
 "count": 3,
 "recent": 1,
 "score": 10.1,
+"titles": [
+"Édouard Mendy forfait avec Al-Ahli contre Neom : le Lion ménagé pour éviter la rechute",
+"Edouard Mendy forfait contre Neom, toujours gêné aux ischio-jambiers",
+"Saudi Pro League : Al-Ahli privé d’Edouard Mendy contre Neom"
+],
+"urls": [
+"https://sunusport.com/edouard-mendy-al-ahli-neom-forfait-blessure/",
+"https://senego.com/edouard-mendy-forfait-contre-neom-toujours-gene-aux-ischio-jambiers_2041111.html",
+"https://wiwsport.com/2026/12/31/saudi-pro-league-al-ahli-prive-dedouard-mendy-contre-neom/"
+]
+},
+{
+"key": "ismaila sarr",
+"label": "Ismaïla Sarr",
+"sources": 3,
+"count": 3,
+"recent": 0,
+"score": 9.1,
 "titles": [
 "Ismaïla Sarr de retour à l’entraînement : Crystal Palace fixe le délai avant son retour en match",
 "Ismaïla Sarr reprend l’entraînement collectif, Thomas Frank évoque une ou deux semaines",
