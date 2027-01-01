@@ -18,12 +18,30 @@
 ]
 },
 {
+"key": "krepin diatta",
+"label": "Krépin Diatta",
+"sources": 3,
+"count": 3,
+"recent": 0,
+"score": 9.1,
+"titles": [
+"Krépin Diatta retrouve le onze de Watford, mais QPR gâche son retour (0-1)",
+"Watford : Krépin Diatta de retour dans le onze contre Queens Park Rangers",
+"Watford : Krépin Diatta retrouve le onze de départ"
+],
+"urls": [
+"https://sunusport.com/krepin-diatta-watford-qpr-retour-titulaire-championship/",
+"https://senego.com/watford-krepin-diatta-de-retour-dans-le-onze-contre-queens-park-rangers_2041281.html",
+"https://wiwsport.com/2027/01/01/watford-krepin-diatta-retrouve-le-onze-de-depart/"
+]
+},
+{
 "key": "al-nassr",
 "label": "Al-Nassr",
 "sources": 3,
 "count": 3,
-"recent": 1,
-"score": 9.3,
+"recent": 0,
+"score": 8.3,
 "titles": [
 "Saudi Pro League : Al-Hilal et Kalidou Koulibaly remportent le choc contre Al-Nassr de Sadio Mané et prennent le large en tête",
 "Al-Nassr de Sadio Mané battu par Al-Hilal, sa série record de 103 matchs s’arrête",
@@ -40,8 +58,8 @@
 "label": "Mané",
 "sources": 3,
 "count": 3,
-"recent": 1,
-"score": 9.3,
+"recent": 0,
+"score": 8.3,
 "titles": [
 "Saudi Pro League : Al-Hilal et Kalidou Koulibaly remportent le choc contre Al-Nassr de Sadio Mané et prennent le large en tête",
 "Al-Nassr de Sadio Mané battu par Al-Hilal, sa série record de 103 matchs s’arrête",
@@ -51,24 +69,6 @@
 "https://wiwsport.com/2027/01/01/saudi-pro-league-al-hilal-et-kalidou-koulibaly-remportent-le-choc-contre-al-nassr-de-sadio-mane-et-prennent-le-large-en-tete/",
 "https://senego.com/al-nassr-de-sadio-mane-battu-par-al-hilal-sa-serie-record-de-103-matchs-sarrete_2041386.html",
 "https://sunusport.com/sadio-mane-kalidou-koulibaly-al-nassr-al-hilal-derby-riyad/"
-]
-},
-{
-"key": "krepin diatta",
-"label": "Krépin Diatta",
-"sources": 3,
-"count": 3,
-"recent": 0,
-"score": 9.1,
-"titles": [
-"Krépin Diatta retrouve le onze de Watford, mais QPR gâche son retour (0-1)",
-"Watford : Krépin Diatta de retour dans le onze contre Queens Park Rangers",
-"Watford : Krépin Diatta retrouve le onze de départ"
-],
-"urls": [
-"https://sunusport.com/krepin-diatta-watford-qpr-retour-titulaire-championship/",
-"https://senego.com/watford-krepin-diatta-de-retour-dans-le-onze-contre-queens-park-rangers_2041281.html",
-"https://wiwsport.com/2027/01/01/watford-krepin-diatta-retrouve-le-onze-de-depart/"
 ]
 }
 ]
