@@ -1,42 +1,56 @@
 [
 {
+"key": "modou keba cisse",
+"label": "Modou Kéba Cissé",
+"sources": 3,
+"count": 3,
+"recent": 1,
+"score": 10.9,
+"titles": [
+"Modou Kéba Cissé courtisé par l’OL, Toulouse et Dortmund, Aston Villa ferme la porte",
+"Mercato : Modou Kéba Cissé intéresse plusieurs clubs",
+"Aston Villa : Modou Kéba Cissé suscite des convoitises"
+],
+"urls": [
+"https://sunusport.com/modou-keba-cisse-aston-villa-ol-toulouse-dortmund-mercato/",
+"https://www.pressafrik.com/Mercato-Modou-Keba-Cisse-interesse-plusieurs-clubs_a317045.html",
+"https://www.footmercato.net/a3400550754917999521-aston-villa-modou-keba-cisse-suscite-des-convoitises"
+]
+},
+{
 "key": "al-nassr",
 "label": "Al-Nassr",
 "sources": 3,
-"count": 4,
-"recent": 3,
-"score": 11.8,
+"count": 3,
+"recent": 2,
+"score": 10.3,
 "titles": [
 "Saudi Pro League : Al-Hilal et Kalidou Koulibaly remportent le choc contre Al-Nassr de Sadio Mané et prennent le large en tête",
 "Al-Nassr de Sadio Mané battu par Al-Hilal, sa série record de 103 matchs s’arrête",
-"Koulibaly gagne le duel des Lions : Al-Hilal bat Al-Nassr 1-0 et prend six points d’avance",
-"Sadio Mané entre dans les six derniers mois de son contrat à Al-Nassr : le Lion peut signer un précontrat dès ce 1er janvier"
+"Koulibaly gagne le duel des Lions : Al-Hilal bat Al-Nassr 1-0 et prend six points d’avance"
 ],
 "urls": [
 "https://wiwsport.com/2027/01/01/saudi-pro-league-al-hilal-et-kalidou-koulibaly-remportent-le-choc-contre-al-nassr-de-sadio-mane-et-prennent-le-large-en-tete/",
 "https://senego.com/al-nassr-de-sadio-mane-battu-par-al-hilal-sa-serie-record-de-103-matchs-sarrete_2041386.html",
-"https://sunusport.com/kalidou-koulibaly-al-hilal-al-nassr-1-0-derby-riyad/",
-"https://sunusport.com/sadio-mane-al-nassr-contrat-2027-precontrat-janvier/"
+"https://sunusport.com/kalidou-koulibaly-al-hilal-al-nassr-1-0-derby-riyad/"
 ]
 },
 {
 "key": "mane",
 "label": "Mané",
 "sources": 3,
-"count": 4,
+"count": 3,
 "recent": 2,
-"score": 10.8,
+"score": 10.3,
 "titles": [
 "Saudi Pro League : Al-Hilal et Kalidou Koulibaly remportent le choc contre Al-Nassr de Sadio Mané et prennent le large en tête",
 "Al-Nassr de Sadio Mané battu par Al-Hilal, sa série record de 103 matchs s’arrête",
-"Mané face à Koulibaly : le derby de Riyad peut relancer la course au titre",
-"Sadio Mané entre dans les six derniers mois de son contrat à Al-Nassr : le Lion peut signer un précontrat dès ce 1er janvier"
+"Mané face à Koulibaly : le derby de Riyad peut relancer la course au titre"
 ],
 "urls": [
 "https://wiwsport.com/2027/01/01/saudi-pro-league-al-hilal-et-kalidou-koulibaly-remportent-le-choc-contre-al-nassr-de-sadio-mane-et-prennent-le-large-en-tete/",
 "https://senego.com/al-nassr-de-sadio-mane-battu-par-al-hilal-sa-serie-record-de-103-matchs-sarrete_2041386.html",
-"https://sunusport.com/sadio-mane-kalidou-koulibaly-al-nassr-al-hilal-derby-riyad/",
-"https://sunusport.com/sadio-mane-al-nassr-contrat-2027-precontrat-janvier/"
+"https://sunusport.com/sadio-mane-kalidou-koulibaly-al-nassr-al-hilal-derby-riyad/"
 ]
 },
 {
