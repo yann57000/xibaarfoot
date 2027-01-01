@@ -2,6 +2,112 @@
  "_aide": "Articles rédigés par XibaarFoot. Chaque article devient une page articles/<slug>.html, apparaît en tête du fil (rubrique cat) et entre dans le sitemap. Images dans static/articles/ (.jpg + .webp, même nom). Corps : liste de blocs [\"p\", texte], [\"h2\", titre], [\"ul\", [éléments]], [\"img\", nom, légende]. **gras** autorisé. seo_title : titre affiché dans Google (facultatif, sinon title).",
  "articles": [
   {
+   "slug": "ismaila-sarr-retour-entrainement-crystal-palace-chelsea-leeds-liverpool",
+   "date": "2027-01-01T12:27:24+00:00",
+   "cat": "Sénégalais d'Europe",
+   "kicker": "Ça buzz · Sénégalais d'Europe",
+   "title": "Ismaïla Sarr de retour avec le groupe : Chelsea, Leeds ou Liverpool, quel match pour le grand retour du Lion ?",
+   "seo_title": "Ismaïla Sarr blessure : retour à l'entraînement collectif avec Crystal Palace, Thomas Frank annonce une à deux semaines (Chelsea, Leeds, Liverpool)",
+   "chapo": "Plus de deux mois après sa blessure à l'aine, Ismaïla Sarr a retrouvé l'entraînement collectif avec Crystal Palace. Thomas Frank parle d'une ou deux semaines avant de le relancer : janvier pourrait enfin sonner le retour du champion d'Afrique.",
+   "img": "ismaila-sarr-retour-entrainement-crystal-palace-chelsea-leeds-liverpool",
+   "img_alt": "Visuel XibaarFoot : Ismaïla Sarr de retour à l'entraînement collectif avec Crystal Palace",
+   "img_cap": "Ismaïla Sarr n'a plus joué depuis le 22 octobre. Son retour se rapproche.",
+   "credit": "XibaarFoot",
+   "players": [
+    "Ismaïla Sarr"
+   ],
+   "body": [
+    [
+     "p",
+     "Bonne nouvelle pour bien commencer 2027 : **Ismaïla Sarr** a retrouvé ses coéquipiers à l'entraînement. Absent depuis le 22 octobre, l'ailier sénégalais de **Crystal Palace** s'est entraîné avec le groupe plusieurs jours de suite, et son entraîneur **Thomas Frank** voit enfin le bout du tunnel. Wiwsport, Senego et Sunusport ont tous relayé l'info ce 31 décembre. Alors, le Lion est-il vraiment prêt à rugir de nouveau ? On fait le point."
+    ],
+    [
+     "h2",
+     "Ce que l'on sait"
+    ],
+    [
+     "p",
+     "Lors de sa conférence de presse de jeudi, Thomas Frank a expliqué que Sarr avait participé à la séance collective avant le match contre Bournemouth, puis à celle du jeudi, avec une nouvelle séance prévue le lendemain. Son verdict, rapporté par Wiwsport : « Le cas d'Ismaïla est encourageant ». Le technicien danois reste toutefois prudent : il faudra sans doute **encore une à deux semaines** avant de pouvoir l'aligner en match, parce que l'absence a été longue."
+    ],
+    [
+     "p",
+     "Conséquence directe, selon theScore (qui reprend Rotowire) : Sarr ne sera pas du déplacement à **Brentford** ce samedi. En revanche, le calendrier de janvier offre trois rendez-vous crédibles pour un retour."
+    ],
+    [
+     "ul",
+     [
+      "**6 janvier :** Crystal Palace reçoit **Chelsea** en Premier League.",
+      "**9 janvier :** déplacement à **Leeds United** en FA Cup.",
+      "**13 janvier :** demi-finale aller de League Cup contre **Liverpool**."
+     ]
+    ],
+    [
+     "h2",
+     "Deux mois et demi de patience"
+    ],
+    [
+     "p",
+     "Pour mesurer le chemin parcouru, il faut remonter au **22 octobre**. Ce soir-là, à Istanbul, Palace fait match nul (2-2) contre Beşiktaş en Ligue Europa et Sarr se blesse à l'**aine**. Depuis, pas une minute de jeu. L'entraîneur de l'époque, Pierre Sage, espérait le revoir après la trêve de novembre. Raté : Sage a quitté le club, et son successeur Thomas Frank a toujours refusé de donner une date."
+    ],
+    [
+     "p",
+     "Fin novembre, Frank décrivait encore une situation incertaine, tout en assurant que le problème n'avait rien de grave et qu'il fallait surtout du temps, selon SoccerNews. Le 18 décembre, Sarr reprend la course en solo. Le 24, son coach se réjouit de le voir courir et frapper dans le ballon deux jours d'affilée. Et le même jour, selon Senego, Frank affirme que l'international sénégalais restera au club cet hiver. Fin des spéculations sur un départ en janvier."
+    ],
+    [
+     "ul",
+     [
+      "**Cette saison :** 5 apparitions, 125 minutes, aucun but, selon Dakaractu.",
+      "**La saison dernière :** 21 buts en 45 matchs et une Ligue Conférence remportée, dont il a été le meilleur buteur.",
+      "**Avec les Lions :** absent des derniers rassemblements de Patrick Vieira."
+     ]
+    ],
+    [
+     "h2",
+     "Palace a besoin de lui, les Lions aussi"
+    ],
+    [
+     "p",
+     "Sans son ailier, Palace souffre : selon Sunusport, les Londoniens ont encore chuté face à Bournemouth. Dans l'intervalle, le jeune Dario Osorio a récupéré du temps de jeu sur le côté, note theScore. Le retour d'un joueur capable de planter 21 buts en une saison peut changer la fin d'hiver des Eagles."
+    ],
+    [
+     "p",
+     "Côté sénégalais, l'enjeu est tout aussi clair. Avec la **CAN 2027** en ligne de mire, Patrick Vieira a besoin de toutes ses armes offensives. Un Ismaïla Sarr en rythme, c'est de la vitesse, de la profondeur et un vrai poison pour les défenses. Un Sarr qui rechute, c'est un casse-tête de plus."
+    ],
+    [
+     "h2",
+     "Notre avis"
+    ],
+    [
+     "p",
+     "**Notre avis : pas de précipitation.** Chelsea le 6 janvier, c'est trop tôt pour un joueur qui n'a pas joué depuis plus de deux mois. Le bon scénario ? Quelques minutes à Leeds en FA Cup le 9, puis une vraie place dans le groupe pour la demi-finale contre Liverpool le 13. Une blessure à l'aine mal soignée peut revenir vite, et ni Palace ni le Sénégal ne peuvent se permettre un nouvel arrêt de deux mois. Mieux vaut perdre une semaine maintenant qu'une saison plus tard."
+    ],
+    [
+     "h2",
+     "À vous de juger"
+    ],
+    [
+     "p",
+     "Faut-il lancer Ismaïla Sarr dès le choc contre Chelsea pour relancer Palace, ou le ménager jusqu'à la demi-finale contre Liverpool ? Et Patrick Vieira doit-il le rappeler dès qu'il aura retrouvé du temps de jeu ? Dites-nous tout en commentaire."
+    ],
+    [
+     "h2",
+     "Sources"
+    ],
+    [
+     "ul",
+     [
+      "Wiwsport : Crystal Palace : Ismaïla Sarr espéré dans « une ou deux semaines »",
+      "Senego : Ismaïla Sarr reprend l'entraînement collectif, Thomas Frank évoque une ou deux semaines",
+      "Sunusport : Sans Ismaïla Sarr, Crystal Palace chute encore face à Bournemouth",
+      "Dakaractu : Ismaïla Sarr, plus de deux mois sans jouer : le mystère qui entoure la blessure de l'international sénégalais",
+      "theScore (Rotowire) : Crystal Palace's Ismaila Sarr: One to two weeks away",
+      "SoccerNews : Sarr injury still 'touch and go', reveals Palace boss Frank",
+      "Senego : Crystal Palace : Thomas Frank assure qu'Ismaïla Sarr restera cet hiver"
+     ]
+    ]
+   ]
+  },
+  {
    "slug": "partir-jouer-a-l-etranger-10-verifications-avant-de-suivre-un-agent",
    "date": "2027-01-02T21:00:00+00:00",
    "cat": "Jeunes",
