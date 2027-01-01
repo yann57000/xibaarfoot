@@ -16,6 +16,9 @@ Sans mood ou si l'image manque : <who>_neutre.png.
 Tenue « chic » d'Aïda (robe verte à col montant) : pour les grosses annonces (transfert conclu, liste des Lions, titre).
 Texte des bulles : une phrase parlée qui COMPLÈTE la diapo (un détail, une mise en situation, un conseil), jamais la copie du texte de la diapo.
 Sortie : static/social_special/<slug>-reel.mp4 (1080x1920, 30 i/s, H.264, sans son).
+Cadrage « zone sûre » TikTok/Reels (demande de Yann) : tout le contenu tient dans x 110-880 et y 130-1345,
+car les téléphones allongés rognent ~100 px de chaque côté, les boutons J'aime/Commentaires couvrent la droite
+à partir de la mi-hauteur et la légende/le lieu couvrent le bas de l'écran.
 """
 import json
 import math
@@ -32,6 +35,10 @@ FONTS = "/usr/share/fonts/opentype/inter/"
 Y, BG, W = (253, 239, 66), (19, 32, 26), (255, 255, 255)
 G, RD = (0, 133, 63), (227, 27, 35)
 W0, H0, BS = 1080, 1920, 200
+# zone sûre TikTok / Reels : diapo 750x937 en haut à gauche, personnage + bulle juste dessous, rien à droite de x=880 ni sous y=1345
+SX, SY, SW, SH = 120, 190, 750, 937
+CY = 1232                  # centre vertical du rang personnage + bulle
+BX0, BX1 = 300, 870        # bord gauche / droit de la bulle
 PEOPLE = {"aida": ("aida.png", (150, 250, 890, 990), "Aïda"),
           "ibou": ("ibou.png", (170, 180, 910, 920), "Ibou"),
           "moussa": ("moussa.png", (170, 150, 910, 890), "Moussa")}
@@ -79,33 +86,33 @@ def main(slug, script_path):
         text = s["text"].replace(" :", "\u00a0:").replace(" ?", "\u00a0?").replace(" !", "\u00a0!").replace(" M€", "\u00a0M€")
         hl = who == "ibou"
         face = bubble(who, sc.get("moods", {}).get(who) or s.get("mood"))   # une expression par personnage pour toute la vidéo
-        sl = slide.resize((960, 1200), Image.LANCZOS)
+        sl = slide.resize((SW, SH), Image.LANCZOS)
         N = int(max(float(s.get("sec", 5)), 4.5) * 30)          # au moins 4,5 s par scène (demande de Yann : pas trop rapide)
-        ft = font("b", 38)
+        ft = font("b", 34)
         tmpd = ImageDraw.Draw(Image.new("RGB", (10, 10)))
-        lines = wrap(tmpd, text, ft, 660)
+        lines = wrap(tmpd, text, ft, BX1 - BX0 - 52)
         if len(lines) > 3:
-            ft = font("b", 32)
-            lines = wrap(tmpd, text, ft, 660)
+            ft = font("b", 29)
+            lines = wrap(tmpd, text, ft, BX1 - BX0 - 52)
         lh = int(ft.size * 1.28)
         for i in range(N):
             t_ = i / 30.0
             im = Image.new("RGB", (W0, H0), BG)
-            im.paste(sl, (60, 110))                     # diapo entière, jamais rognée
+            im.paste(sl, (SX, SY))                      # diapo entière, jamais rognée, dans la zone sûre
             d = ImageDraw.Draw(im)
             ft2 = font("s", 19)                          # mention IA : petite et discrète (demande de Yann), mais toujours présente
-            d.text((34, 40), "Contenu généré par IA", font=ft2, fill=(120, 135, 127))
+            d.text((SX + 4, SY + SH + 8), "Contenu généré par IA", font=ft2, fill=(120, 135, 127))
             if sc.get("episode"):
                 ft2 = font("b", 28)
                 tw = d.textlength(sc["episode"], font=ft2)
-                d.rounded_rectangle([W0 - 30 - tw - 30, 34, W0 - 30, 78], 10, fill=Y)
-                d.text((W0 - 30 - tw - 15, 40), sc["episode"], font=ft2, fill=BG)
+                d.rounded_rectangle([SX + SW - tw - 30, SY - 52, SX + SW, SY - 8], 10, fill=Y)
+                d.text((SX + SW - tw - 15, SY - 46), sc["episode"], font=ft2, fill=BG)
             # grand cercle du personnage, qui « pop » à l'entrée de la scène
-            D = 176
+            D = 150
             k = min(1.0, t_ / 0.6)
             sc_ = 0.7 + 0.3 * k + 0.08 * math.sin(math.pi * k) if k < 1 else 1.0
             dd = max(40, int(D * sc_))
-            cx, cy = 60 + D // 2, 1345 + D // 2
+            cx, cy = SX + D // 2, CY
             if face is not None:
                 fm = Image.new("L", (dd, dd), 0)
                 ImageDraw.Draw(fm).ellipse([0, 0, dd - 1, dd - 1], fill=255)
@@ -120,7 +127,7 @@ def main(slug, script_path):
             k2 = min(1.0, max(0.0, (t_ - 0.25) / 0.5))
             off = int(40 * (1 - k2) ** 2)
             h = len(lines) * lh + 40
-            x0, x1 = 270 + off, 1020
+            x0, x1 = BX0 + off, BX1
             y0 = cy - h // 2
             fill = Y if hl else W
             d.rounded_rectangle([x0, y0, x1, y0 + h], 26, fill=fill)
