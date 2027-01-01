@@ -691,7 +691,11 @@
    "done": true,
    "not_before": "2027-01-01T12:28:51+00:00",
    "wait_url": "https://xibaarfoot.live/articles/ismaila-sarr-retour-entrainement-crystal-palace-chelsea-leeds-liverpool.html",
-   "reel": "social_special/ismaila-sarr-retour-entrainement-crystal-palace-chelsea-leeds-liverpool-reel.mp4"
+   "reel": "social_special/ismaila-sarr-retour-entrainement-crystal-palace-chelsea-leeds-liverpool-reel.mp4",
+   "_moods": {
+    "aida": "joie",
+    "ibou": "confiant"
+   }
   }
  ]
 }
