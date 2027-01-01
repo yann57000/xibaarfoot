@@ -2,6 +2,98 @@
  "_aide": "Articles rédigés par XibaarFoot. Chaque article devient une page articles/<slug>.html, apparaît en tête du fil (rubrique cat) et entre dans le sitemap. Images dans static/articles/ (.jpg + .webp, même nom). Corps : liste de blocs [\"p\", texte], [\"h2\", titre], [\"ul\", [éléments]], [\"img\", nom, légende]. **gras** autorisé. seo_title : titre affiché dans Google (facultatif, sinon title).",
  "articles": [
   {
+   "slug": "ligue-1-senegal-diffuseurs-tv-galaxy-eric-favre-13tv-dsports-12e-journee",
+   "date": "2027-01-01T19:27:14+00:00",
+   "cat": "Ligue 1 & foot local",
+   "kicker": "Ça buzz · Ligue 1",
+   "title": "Galaxy TV, Eric Favre TV, 13TV et Dsports : la Ligue 1 sénégalaise passe à la télé officielle, fin des lives sauvages ?",
+   "seo_title": "Ligue 1 Sénégal diffusion TV 2026-2027 : la LSFP choisit Galaxy TV, Eric Favre TV, 13TV et Dsports dès la 12e journée",
+   "chapo": "La Ligue sénégalaise de football professionnel a retenu quatre chaînes pour produire et diffuser le championnat dès la 12e journée, ce week-end. Une vraie avancée pour la visibilité des clubs, mais aussi la fin annoncée des diffusions non autorisées : le supporter y gagnera-t-il vraiment ?",
+   "img": "ligue-1-senegal-diffuseurs-tv-galaxy-eric-favre-13tv-dsports-12e-journee",
+   "img_alt": "Visuel XibaarFoot : la LSFP désigne quatre diffuseurs officiels pour la Ligue 1 sénégalaise 2026-2027",
+   "img_cap": "Galaxy TV, Eric Favre TV, 13TV et Dsports entrent en jeu dès la 12e journée de Ligue 1.",
+   "credit": "XibaarFoot",
+   "players": [],
+   "serie": "Ligue 1 à la télé",
+   "episode": 1,
+   "body": [
+    [
+     "p",
+     "On vous le dit franchement : c'est peut-être l'info la plus importante de ce début d'année pour notre championnat. La **LSFP** a désigné ses diffuseurs officiels pour la saison 2026-2027 : **Galaxy TV**, **Eric Favre TV**, **13TV** et **Dsports**. APS, PressAfrik, Senego, Sunusport et AllAfrica ont tous relayé le communiqué ce 1er janvier. Et ça commence tout de suite : dès la **12e journée**, ce samedi et ce dimanche. Alors, révolution ou simple changement de décor ? On décortique."
+    ],
+    [
+     "h2",
+     "Ce que dit la Ligue"
+    ],
+    [
+     "p",
+     "Selon le communiqué transmis à l'APS, les quatre chaînes ont été retenues au terme d'une **consultation lancée le 18 novembre 2026**. À partir de la 12e journée, elles **produiront et diffuseront** des matchs en suivant la programmation fixée par la Ligue. Elles viennent en complément des **chaînes officielles des clubs**, qui étaient déjà autorisées."
+    ],
+    [
+     "p",
+     "L'objectif affiché, d'après l'APS : donner plus de visibilité aux clubs et permettre aux supporters de suivre le championnat plus facilement, **au Sénégal comme dans la diaspora**. Aucun montant ni durée de contrat n'a été rendu public à ce stade."
+    ],
+    [
+     "h2",
+     "Le vrai tournant : la fin des diffusions non autorisées"
+    ],
+    [
+     "p",
+     "Cette annonce est la suite logique d'un premier communiqué, publié le 26 décembre. Selon Seneweb, la Ligue y rappelait que l'**article 37 de ses règlements** lui donne seule le droit d'autoriser la diffusion des matchs. À partir de la 12e journée, elle n'accepte plus que « seuls les diffuseurs partenaires officiels et les chaînes YouTube des clubs dûment autorisées »."
+    ],
+    [
+     "ul",
+     [
+      "**Compétitions concernées :** Ligue 1, Ligue 2 et Coupe de la Ligue U20.",
+      "**Interdit :** toute diffusion non autorisée, en direct comme en différé, sous peine des sanctions prévues par les textes.",
+      "**Pour la presse :** les journalistes restent les bienvenus au stade, avec accréditation, et des résumés de matchs leur seront fournis.",
+      "**Le but :** protéger la valeur commerciale du championnat, mieux filmer les matchs et aider les clubs à se développer."
+     ]
+    ],
+    [
+     "h2",
+     "Un premier test grandeur nature ce week-end"
+    ],
+    [
+     "p",
+     "Le calendrier offre un baptême du feu idéal. Samedi, le **Jaraaf**, leader avec 22 points, se déplace à **Essamaye** (10e, 14 points). Au même moment, **AS Pikine** (2e, 19 points) reçoit **Diambars** (4e, 18 points) dans le choc de la journée, avec le meilleur buteur du championnat, **Cheikh Cherif Gueye** (5 buts), côté Diambars. Dimanche, la **Linguère**, en grande difficulté, accueille **Wallydaan**. Quels matchs seront diffusés, et sur quelle chaîne ? La programmation détaillée n'apparaît pas dans les articles publiés ce vendredi : on attend la Ligue au tournant."
+    ],
+    [
+     "h2",
+     "Notre avis : oui, mais pas à n'importe quel prix"
+    ],
+    [
+     "p",
+     "**Notre avis :** c'est une excellente nouvelle. Un championnat qui veut attirer des sponsors et faire briller ses joueurs doit être bien filmé, par des pros, avec des images dignes de ce nom. Quatre chaînes, c'est aussi la promesse de voir plus de matchs qu'avant, et pas seulement ceux des grosses affiches."
+    ],
+    [
+     "p",
+     "Mais la Ligue prend un risque. Pour bien des supporters, de Ziguinchor à Paris, les lives sur les réseaux étaient jusqu'ici une solution pratique pour suivre leur club. Si l'offre officielle ne couvre que quelques matchs, ou si elle est difficile d'accès pour la diaspora, les fans se sentiront dépossédés. La réussite se jouera sur trois points : une programmation publiée tôt, des matchs faciles à trouver, y compris en ligne, et des chaînes de clubs qui continuent de vivre."
+    ],
+    [
+     "h2",
+     "À vous de juger"
+    ],
+    [
+     "p",
+     "Des matchs mieux filmés mais sur quatre chaînes officielles seulement, ou la liberté des lives de quartier, même de qualité moyenne ? Que choisissez-vous pour notre Ligue 1 ? Dites-le-nous en commentaire."
+    ],
+    [
+     "h2",
+     "Sources"
+    ],
+    [
+     "ul",
+     [
+      "APS : Championnat : la LSFP désigne quatre diffuseurs pour la saison 2026-2027",
+      "PressAfrik : Championnat de football du Sénégal : quatre diffuseurs officiels retenus pour la saison 2026-2027",
+      "Seneweb : Football sénégalais : la Ligue Pro verrouille la diffusion des matchs",
+      "Senegal24news : Championnat 2026-2027 : la LSFP retient Galaxy TV, Eric Favre TV, 13TV et Dsports comme diffuseurs dès la 12e journée"
+     ]
+    ]
+   ]
+  },
+  {
    "slug": "ismaila-sarr-retour-entrainement-crystal-palace-chelsea-leeds-liverpool",
    "date": "2027-01-01T12:27:24+00:00",
    "cat": "Sénégalais d'Europe",

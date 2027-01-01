@@ -696,6 +696,54 @@
     "aida": "joie",
     "ibou": "confiant"
    }
+  },
+  {
+   "id": "ligue-1-senegal-diffuseurs-tv-galaxy-eric-favre-13tv-dsports-12e-journee-carrousel",
+   "not_before": "2027-01-01T19:48:40+00:00",
+   "wait_url": "https://xibaarfoot.live/articles/ligue-1-senegal-diffuseurs-tv-galaxy-eric-favre-13tv-dsports-12e-journee.html",
+   "carousel": [
+    {
+     "image": "social_special/ligue-1-senegal-diffuseurs-tv-galaxy-eric-favre-13tv-dsports-12e-journee-01.jpg"
+    },
+    {
+     "image": "social_special/ligue-1-senegal-diffuseurs-tv-galaxy-eric-favre-13tv-dsports-12e-journee-02.jpg"
+    },
+    {
+     "image": "social_special/ligue-1-senegal-diffuseurs-tv-galaxy-eric-favre-13tv-dsports-12e-journee-03.jpg"
+    },
+    {
+     "image": "social_special/ligue-1-senegal-diffuseurs-tv-galaxy-eric-favre-13tv-dsports-12e-journee-04.jpg"
+    },
+    {
+     "image": "social_special/ligue-1-senegal-diffuseurs-tv-galaxy-eric-favre-13tv-dsports-12e-journee-05.jpg"
+    },
+    {
+     "image": "social_special/ligue-1-senegal-diffuseurs-tv-galaxy-eric-favre-13tv-dsports-12e-journee-06.jpg"
+    }
+   ],
+   "story": "social_special/ligue-1-senegal-diffuseurs-tv-galaxy-eric-favre-13tv-dsports-12e-journee-story.jpg",
+   "ig": "📺 LA LIGUE 1 SÉNÉGALAISE PASSE À LA TÉLÉ OFFICIELLE ! 🇸🇳\n\n🎥 Galaxy TV, Eric Favre TV, 13TV et Dsports retenus par la LSFP\n🗓️ Dès la 12e journée, ce week-end (Pikine-Diambars en tête d'affiche)\n🚫 Les lives non autorisés, c'est fini : seules les chaînes officielles et les YouTube de clubs autorisés\n🌍 Objectif : mieux suivre le championnat, au pays comme dans la diaspora\n\nMatchs mieux filmés sur 4 chaînes, ou liberté des lives de quartier ? Dis-le en commentaire 👇\n\nTout le dossier sur xibaarfoot.live (lien en bio) 👆\n\n#Ligue1Sénégal #LSFP #FootLocal #Sénégal #FootSénégal #XibaarFoot",
+   "fb": "📺 LA LIGUE 1 SÉNÉGALAISE PASSE À LA TÉLÉ OFFICIELLE ! 🇸🇳\n\n🎥 Galaxy TV, Eric Favre TV, 13TV et Dsports retenus par la LSFP\n🗓️ Dès la 12e journée, ce week-end (Pikine-Diambars en tête d'affiche)\n🚫 Les lives non autorisés, c'est fini : seules les chaînes officielles et les YouTube de clubs autorisés\n🌍 Objectif : mieux suivre le championnat, au pays comme dans la diaspora\n\nMatchs mieux filmés sur 4 chaînes, ou liberté des lives de quartier ? Dis-le en commentaire 👇\n\nTout le dossier ici 👉 https://xibaarfoot.live/articles/ligue-1-senegal-diffuseurs-tv-galaxy-eric-favre-13tv-dsports-12e-journee.html\n\n#Ligue1Sénégal #LSFP #FootLocal #Sénégal #FootSénégal #XibaarFoot",
+   "first_comment": "Notre avis : bonne nouvelle pour notre Ligue 1, à condition que la Ligue publie vite la liste des matchs diffusés et que la diaspora puisse suivre. Et toi, tu regarderas sur quelle chaîne ? 👇"
+  },
+  {
+   "id": "ligue-1-senegal-diffuseurs-tv-galaxy-eric-favre-13tv-dsports-12e-journee-reel",
+   "not_before": "2027-01-01T22:28:40+00:00",
+   "wait_url": "https://xibaarfoot.live/articles/ligue-1-senegal-diffuseurs-tv-galaxy-eric-favre-13tv-dsports-12e-journee.html",
+   "reel": "social_special/ligue-1-senegal-diffuseurs-tv-galaxy-eric-favre-13tv-dsports-12e-journee-reel.mp4",
+   "ig": "📺 LA LIGUE 1 SÉNÉGALAISE PASSE À LA TÉLÉ OFFICIELLE ! 🇸🇳\n\n🎥 Galaxy TV, Eric Favre TV, 13TV et Dsports retenus par la LSFP\n🗓️ Dès la 12e journée, ce week-end (Pikine-Diambars en tête d'affiche)\n🚫 Les lives non autorisés, c'est fini : seules les chaînes officielles et les YouTube de clubs autorisés\n🌍 Objectif : mieux suivre le championnat, au pays comme dans la diaspora\n\nMatchs mieux filmés sur 4 chaînes, ou liberté des lives de quartier ? Dis-le en commentaire 👇\n\nTout le dossier sur xibaarfoot.live (lien en bio) 👆\n\n#Ligue1Sénégal #LSFP #FootLocal #Sénégal #FootSénégal #XibaarFoot"
+  },
+  {
+   "id": "ligue-1-senegal-diffuseurs-tv-galaxy-eric-favre-13tv-dsports-12e-journee-tiktok",
+   "_note": "Envoi immédiat en brouillon TikTok uniquement (done = ignoré par Instagram/Facebook).",
+   "_moods": {
+    "aida": "boubou",
+    "ibou": "sceptique"
+   },
+   "done": true,
+   "not_before": "2027-01-01T19:28:40+00:00",
+   "wait_url": "https://xibaarfoot.live/articles/ligue-1-senegal-diffuseurs-tv-galaxy-eric-favre-13tv-dsports-12e-journee.html",
+   "reel": "social_special/ligue-1-senegal-diffuseurs-tv-galaxy-eric-favre-13tv-dsports-12e-journee-reel.mp4"
   }
  ]
 }
