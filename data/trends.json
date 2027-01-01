@@ -1,11 +1,29 @@
 [
 {
+"key": "ismaila sarr",
+"label": "Ismaïla Sarr",
+"sources": 3,
+"count": 3,
+"recent": 1,
+"score": 10.1,
+"titles": [
+"Ismaïla Sarr de retour à l’entraînement : Crystal Palace fixe le délai avant son retour en match",
+"Ismaïla Sarr reprend l’entraînement collectif, Thomas Frank évoque une ou deux semaines",
+"Crystal Palace : Ismaïla Sarr espéré dans « une ou deux semaines »"
+],
+"urls": [
+"https://sunusport.com/ismaila-sarr-crystal-palace-retour-entrainement/",
+"https://senego.com/ismaila-sarr-reprend-lentrainement-collectif-thomas-frank-evoque-une-ou-deux-semaines_2041056.html",
+"https://wiwsport.com/2026/12/31/crystal-palace-ismaila-sarr-espere-dans-une-ou-deux-semaines/"
+]
+},
+{
 "key": "lamine camara",
 "label": "Lamine Camara",
 "sources": 3,
-"count": 6,
-"recent": 1,
-"score": 11.6,
+"count": 5,
+"recent": 0,
+"score": 10.1,
 "titles": [
 "Monaco : Filipe Luís croit « fermement » que Lamine Camara restera, malgré Liverpool",
 "Denis Zakaria juge que le départ de Lamine Camara serait une grande perte pour Monaco",
