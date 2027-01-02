@@ -1,5 +1,5 @@
 {
- "ts": "2027-01-01T22:51:48+00:00",
+ "ts": "2027-01-02T01:54:47+00:00",
  "site": {
   "erreur": "GOATCOUNTER_TOKEN ou SITE_GC absent"
  },
@@ -237,12 +237,20 @@
   "facebook_erreur": "{\"error\":{\"message\":\"(#10) This endpoint requires the 'pages_read_user_content' permission or the 'Page Public Content Access' feature. Refer to https:\\/\\/developers.facebook.com\\/docs\\/apps\\/review\\/login-permissions#manage-pages and https:\\/\\/developers.facebook.com\\/docs\\/apps\\/review\\/feature#re"
  },
  "tiktok": {
-  "compte_erreur": "{\"data\":{},\"error\":{\"code\":\"scope_not_authorized\",\"message\":\"The user did not authorize the scope required for completing this request.\",\"log_id\":\"20270101225158E451D6665B47360A1839\"}} (autorisation user.info.stats nécessaire)",
-  "videos_erreur": "HTTP 401 video/list/?fields=id,title,create_time,view_count,like_count,comment_count,share_count,duration,share_url : {\"data\":{},\"error\":{\"code\":\"scope_not_authorized\",\"message\":\"The user did not authorize the scope required for completing this request.\",\"log_id\":\"202701012251589699BF73177588FAD945\" (autorisation video.list nécessaire)"
+  "compte_erreur": "{\"data\":{},\"error\":{\"code\":\"scope_not_authorized\",\"message\":\"The user did not authorize the scope required for completing this request.\",\"log_id\":\"20270102015459DADC4402BAB63E034FB8\"}} (autorisation user.info.stats nécessaire)",
+  "videos_erreur": "HTTP 401 video/list/?fields=id,title,create_time,view_count,like_count,comment_count,share_count,duration,share_url : {\"data\":{},\"error\":{\"code\":\"scope_not_authorized\",\"message\":\"The user did not authorize the scope required for completing this request.\",\"log_id\":\"20270102015500322BC834CFFAFF27A43D\" (autorisation video.list nécessaire)"
  },
  "history": [
   {
    "jour": "2027-01-01",
+   "visites_24h": null,
+   "instagram_abonnes": 5,
+   "facebook_abonnes": 1,
+   "tiktok_abonnes": null,
+   "tiktok_likes": null
+  },
+  {
+   "jour": "2027-01-02",
    "visites_24h": null,
    "instagram_abonnes": 5,
    "facebook_abonnes": 1,
