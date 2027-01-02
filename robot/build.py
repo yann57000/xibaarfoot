@@ -1182,7 +1182,7 @@ figure{{margin:22px 0}}figure img{{display:block;width:100%;border-radius:14px}}
 {f'<p class="cap">{e(a.get("img_cap", ""))}{" · Photo : " + e(a["credit"]) if a.get("credit") else ""}</p>' if img and not est_buzz(a) else ''}
 {f'<p><a class="pl" href="../joueurs/{psl}.html">Voir sa fiche joueur (stats, buts, parcours) →</a></p>' if psl and psl in players else ''}
 {''.join(body)}
-<div class="sh"><a class="wa" href="https://wa.me/?text={urllib.parse.quote(a['title'] + ' ' + url)}" target="_blank" rel="noopener">Partager sur WhatsApp</a><a href="https://www.facebook.com/sharer/sharer.php?u={urllib.parse.quote(url)}" target="_blank" rel="noopener">Partager sur Facebook</a></div>
+<div class="sh"><a class="wa" href="https://wa.me/?text={urllib.parse.quote(a['title'] + ' ' + url)}" target="_blank" rel="noopener">Partager sur WhatsApp</a><a href="https://www.facebook.com/sharer/sharer.php?u={urllib.parse.quote(url)}" target="_blank" rel="noopener">Partager sur Facebook</a><a href="https://www.tiktok.com/@xibaarfoot" target="_blank" rel="noopener" style="background:#010101">Nous suivre sur TikTok</a></div>
 <h2>À lire aussi</h2><ul class="more">{''.join(more)}</ul>
 <a class="back" href="../">← Toute l'actu du foot sénégalais</a></main>
 <script>{{let c=null;try{{c=localStorage.getItem("xf_consent")}}catch(e){{}}if(c==="yes"){{window.dataLayer=window.dataLayer||[];window.gtag=function(){{dataLayer.push(arguments)}};gtag("js",new Date());gtag("config","G-DK4P33PS21");const s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id=G-DK4P33PS21";document.head.appendChild(s)}}</script>
@@ -1564,7 +1564,7 @@ def render(store, sc=None, ldw=(None, None)):
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "Organization", "@id": SITE + "#org", "name": "XibaarFoot", "url": SITE, "logo": SITE + "og.png",
          "description": "Média en ligne consacré au football sénégalais : Lions, Ligue 1 sénégalaise, joueurs sénégalais à l'étranger.",
-         "sameAs": ["https://www.instagram.com/xibaarfoot/"]},
+         "sameAs": ["https://www.instagram.com/xibaarfoot/", "https://www.tiktok.com/@xibaarfoot"]},
         {"@type": "WebSite", "@id": SITE + "#site", "name": "XibaarFoot", "url": SITE, "inLanguage": "fr", "publisher": {"@id": SITE + "#org"},
          "description": "Agrégateur d'actualité du football sénégalais : Lions, Ligue 1 sénégalaise, Sénégalais d'Europe, mercato."},
         {"@type": "CollectionPage", "name": "Le fil du foot sénégalais", "url": SITE, "inLanguage": "fr",
@@ -3813,13 +3813,13 @@ h2{{color:#fdef42;font:800 12px Inter,sans-serif;letter-spacing:.1em;text-transf
 .b{{display:flex;align-items:center;gap:12px;background:#fdef42;color:#00592a;border-radius:14px;padding:15px 16px;margin-bottom:10px;text-decoration:none;font-weight:800;font-size:16px}}
 .pt{{display:flex;gap:12px;align-items:center;background:#13201a;color:#fff;border:3px solid #fdef42;border-radius:16px;padding:10px;text-decoration:none}}.pt img{{width:92px;height:110px;object-fit:cover;object-position:50% 15%;border-radius:10px;flex:0 0 auto}}.pt b{{display:block;font:800 18px/1.2 'Inter Tight',Inter,sans-serif}}.ptw{{flex-direction:column;align-items:stretch}}.pt.ptw img{{width:100%;height:auto;object-fit:contain}}.pt i{{display:block;margin-top:6px;font-style:normal;font-weight:800;color:#fdef42}}
 .b i{{font-style:normal;font-size:20px}}.b em{{margin-left:auto;font-style:normal;font-size:22px}}
-.f{{display:flex;gap:10px}}.f a{{flex:1;text-align:center;border-radius:14px;padding:13px;color:#fff;font-weight:800;text-decoration:none}}.wa{{background:#25d366}}.fb{{background:#1877f2}}.ig{{background:linear-gradient(45deg,#f09433,#dc2743 50%,#bc1888)}}</style></head>
+.f{{display:flex;flex-wrap:wrap;gap:10px}}.f a{{flex:1 1 40%;box-sizing:border-box;text-align:center;border-radius:14px;padding:13px;color:#fff;font-weight:800;text-decoration:none}}.wa{{background:#25d366}}.fb{{background:#1877f2}}.ig{{background:linear-gradient(45deg,#f09433,#dc2743 50%,#bc1888)}}.tt{{background:#010101}}</style></head>
 <body><main><div class="top"><img src="mark.svg" alt=""><h1>Xibaar<span>Foot</span></h1><p>Toute l’actu du foot sénégalais, au même endroit</p></div>
 {pt}
 {('<h2>Prochains matchs · Ligue 1</h2>' + "".join(mrow(m, False) for m in up)) if up else ''}
 {('<h2>Derniers résultats</h2>' + "".join(mrow(m, True) for m in done)) if done else ''}
 <h2>Accès rapide</h2>{bh}
-<h2>Suivre XibaarFoot</h2><div class="f"><a class="wa" href="https://whatsapp.com/channel/0029VbECsEC9MF8tq3mf8q0O" target="_blank" rel="noopener">WhatsApp</a><a class="fb" href="https://www.facebook.com/share/1MZT1Uhfus/" target="_blank" rel="noopener">Facebook</a><a class="ig" href="https://www.instagram.com/xibaarfoot/" target="_blank" rel="noopener">Instagram</a></div>
+<h2>Suivre XibaarFoot</h2><div class="f"><a class="wa" href="https://whatsapp.com/channel/0029VbECsEC9MF8tq3mf8q0O" target="_blank" rel="noopener">WhatsApp</a><a class="fb" href="https://www.facebook.com/share/1MZT1Uhfus/" target="_blank" rel="noopener">Facebook</a><a class="ig" href="https://www.instagram.com/xibaarfoot/" target="_blank" rel="noopener">Instagram</a><a class="tt" href="https://www.tiktok.com/@xibaarfoot" target="_blank" rel="noopener">TikTok</a></div>
 </main><script>{{let c=null;try{{c=localStorage.getItem("xf_consent")}}catch(e){{}}if(c==="yes"){{window.dataLayer=window.dataLayer||[];window.gtag=function(){{dataLayer.push(arguments)}};gtag("js",new Date());gtag("config","G-DK4P33PS21");const s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id=G-DK4P33PS21";document.head.appendChild(s)}}}}</script></body></html>"""
 
 
@@ -3926,7 +3926,7 @@ def llms_txt(pp, gp, l1):
     if gp:
         L += ["", "## Autres rubriques", ""]
         L += [f"- [{rel.replace('.html', '').replace('/', ' · ').replace('-', ' ')}]({SITE}{rel})" for rel in sorted(gp) if rel.endswith(".html")][:150]
-    L += ["", "## Contact", "", f"- Instagram : https://www.instagram.com/xibaarfoot/", f"- Plan du site : {SITE}sitemap.xml", ""]
+    L += ["", "## Contact", "", f"- Instagram : https://www.instagram.com/xibaarfoot/", "- TikTok : https://www.tiktok.com/@xibaarfoot", f"- Plan du site : {SITE}sitemap.xml", ""]
     with open(os.path.join(OUT, "llms.txt"), "w", encoding="utf-8") as f:
         f.write("\n".join(L))
 

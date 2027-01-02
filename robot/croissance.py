@@ -76,6 +76,7 @@ def follow_box():
     return (f'<div class="follow"><b>Ne rate plus aucune info des Lions</b><p>Reçois l\'essentiel sur WhatsApp, '
             f'ou ajoute XibaarFoot à tes sources Google pour le voir en premier dans « À la une ».</p><div class="bt">'
             f'<a class="wa" href="{WA}" target="_blank" rel="noopener">Chaîne WhatsApp</a>'
+            f'<a href="https://www.tiktok.com/@xibaarfoot" target="_blank" rel="noopener" style="background:#010101;color:#fff">TikTok</a>'
             f'<a class="gg" href="{PREF}" target="_blank" rel="noopener">★ Source préférée sur Google</a>'
             f'<button class="ins" type="button" data-xf-install hidden>Installer l\'appli</button></div></div>')
 
