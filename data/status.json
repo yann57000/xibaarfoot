@@ -1,5 +1,5 @@
 {
- "run": "2027-01-02T04:01:11+00:00",
+ "run": "2027-01-02T04:10:59+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -145,9 +145,8 @@
   },
   {
    "source": "ALLAFRICA",
-   "ok": true,
-   "items": 30,
-   "new": 0
+   "ok": false,
+   "error": "URLError: <urlopen error [Errno 111] Connection refused>"
   },
   {
    "source": "AFRIK-FOOT",
@@ -157,8 +156,9 @@
   },
   {
    "source": "FOOT MERCATO",
-   "ok": false,
-   "error": "HTTPError: HTTP Error 429: Too Many Requests"
+   "ok": true,
+   "items": 46,
+   "new": 0
   },
   {
    "source": "RFI",
@@ -211,7 +211,7 @@
   {
    "source": "BUT!",
    "ok": true,
-   "items": 20,
+   "items": 0,
    "new": 0
   },
   {
