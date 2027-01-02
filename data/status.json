@@ -1,5 +1,5 @@
 {
- "run": "2027-01-02T06:40:42+00:00",
+ "run": "2027-01-02T06:50:45+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -17,7 +17,7 @@
    "source": "SUNUSPORT",
    "ok": true,
    "items": 10,
-   "new": 1
+   "new": 0
   },
   {
    "source": "GALSENFOOT",
@@ -68,9 +68,8 @@
   },
   {
    "source": "AFRICA TOP SPORTS",
-   "ok": true,
-   "items": 10,
-   "new": 0
+   "ok": false,
+   "error": "TimeoutError: The read operation timed out"
   },
   {
    "source": "13FOOTBALL",
@@ -92,9 +91,8 @@
   },
   {
    "source": "LE QUOTIDIEN",
-   "ok": true,
-   "items": 10,
-   "new": 0
+   "ok": false,
+   "error": "HTTPError: HTTP Error 403: Forbidden"
   },
   {
    "source": "EMEDIA",
