@@ -1,5 +1,5 @@
 {
- "ts": "2027-01-02T01:54:47+00:00",
+ "ts": "2027-01-02T05:04:45+00:00",
  "site": {
   "erreur": "GOATCOUNTER_TOKEN ou SITE_GC absent"
  },
@@ -237,8 +237,8 @@
   "facebook_erreur": "{\"error\":{\"message\":\"(#10) This endpoint requires the 'pages_read_user_content' permission or the 'Page Public Content Access' feature. Refer to https:\\/\\/developers.facebook.com\\/docs\\/apps\\/review\\/login-permissions#manage-pages and https:\\/\\/developers.facebook.com\\/docs\\/apps\\/review\\/feature#re"
  },
  "tiktok": {
-  "compte_erreur": "{\"data\":{},\"error\":{\"code\":\"scope_not_authorized\",\"message\":\"The user did not authorize the scope required for completing this request.\",\"log_id\":\"20270102015459DADC4402BAB63E034FB8\"}} (autorisation user.info.stats nécessaire)",
-  "videos_erreur": "HTTP 401 video/list/?fields=id,title,create_time,view_count,like_count,comment_count,share_count,duration,share_url : {\"data\":{},\"error\":{\"code\":\"scope_not_authorized\",\"message\":\"The user did not authorize the scope required for completing this request.\",\"log_id\":\"20270102015500322BC834CFFAFF27A43D\" (autorisation video.list nécessaire)"
+  "compte_erreur": "{\"data\":{},\"error\":{\"code\":\"scope_not_authorized\",\"message\":\"The user did not authorize the scope required for completing this request.\",\"log_id\":\"202701020504557C352527D727153B9FC6\"}} (autorisation user.info.stats nécessaire)",
+  "videos_erreur": "HTTP 401 video/list/?fields=id,title,create_time,view_count,like_count,comment_count,share_count,duration,share_url : {\"data\":{},\"error\":{\"code\":\"scope_not_authorized\",\"message\":\"The user did not authorize the scope required for completing this request.\",\"log_id\":\"20270102050456C9ADFC112E270E1E133A\" (autorisation video.list nécessaire)"
  },
  "history": [
   {
