@@ -1,0 +1,45 @@
+{
+ "maj": "2027-01-02",
+ "source": "cellule croissance",
+ "note": "Version 1 (2 janvier 2027). Pas encore de données de trafic ni d'engagement fiables (GoatCounter, TikTok et Facebook non autorisés ; likes Instagram à 0-1) : priorités fondées sur l'intention de recherche et le calendrier, à réviser dès que data/stats.json aura des chiffres.",
+ "sujets_prioritaires": [
+  "Lions locaux et Coupe Amilcar Cabral (stage du 4 au 7 janvier)",
+  "Mercato de janvier des Sénégalais d'Europe (seulement avec une source citée)",
+  "Ligue 1 sénégalaise : résultats, classement, projections, diffuseurs TV",
+  "Coupe du Sénégal (32es de finale)",
+  "Prochain match des Lions et préparation de la CAN 2027",
+  "Retours de blessure et forme des Lions en club"
+ ],
+ "formats_a_privilegier": [
+  "Pages-réponses : « prochain match du Sénégal », « où regarder la Ligue 1 sénégalaise », « classement Ligue 1 Sénégal »",
+  "Projections et simulations (format propre au site)",
+  "Carrousels en 5-8 images, reel le même jour"
+ ],
+ "formats_a_eviter": [
+  "Rumeurs sans source nommée",
+  "Titres sans nom de club ou de joueur"
+ ],
+ "pays_a_cibler": [
+  "Sénégal",
+  "France (diaspora)",
+  "Gambie",
+  "Italie et Espagne (diaspora)"
+ ],
+ "series_a_lancer": [
+  "« Le Lion de la semaine » : le Sénégalais d'Europe le plus en forme",
+  "Avant-match de chaque journée de Ligue 1 avec la projection"
+ ],
+ "heures_publication_utc": {
+  "carrousel": [
+   "12:48",
+   "19:48"
+  ],
+  "reel": [
+   "15:28",
+   "22:28"
+  ],
+  "remarque": "Dakar = UTC, Paris = UTC+1 : les soirées 19-22 h UTC touchent Dakar et la diaspora. Heures actuelles conservées faute de données."
+ },
+ "maillage": "Chaque article doit lier la page du club concerné, ligue1-classement ou lions-teranga, et prochain-match-senegal quand il parle des Lions.",
+ "collab_canfoot": "Les sujets Sénégal à portée continentale (finale 2025, qualification CAN 2027) renvoient vers CanFoot, et inversement."
+}
