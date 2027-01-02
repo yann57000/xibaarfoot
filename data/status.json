@@ -1,5 +1,5 @@
 {
- "run": "2027-01-02T02:20:43+00:00",
+ "run": "2027-01-02T02:31:04+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -21,8 +21,9 @@
   },
   {
    "source": "GALSENFOOT",
-   "ok": false,
-   "error": "TimeoutError: The read operation timed out"
+   "ok": true,
+   "items": 10,
+   "new": 1
   },
   {
    "source": "SPORT221",
@@ -91,9 +92,8 @@
   },
   {
    "source": "LE QUOTIDIEN",
-   "ok": true,
-   "items": 10,
-   "new": 0
+   "ok": false,
+   "error": "HTTPError: HTTP Error 403: Forbidden"
   },
   {
    "source": "EMEDIA",
