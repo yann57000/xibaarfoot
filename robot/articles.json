@@ -2,6 +2,111 @@
  "_aide": "Articles rédigés par XibaarFoot. Chaque article devient une page articles/<slug>.html, apparaît en tête du fil (rubrique cat) et entre dans le sitemap. Images dans static/articles/ (.jpg + .webp, même nom). Corps : liste de blocs [\"p\", texte], [\"h2\", titre], [\"ul\", [éléments]], [\"img\", nom, légende]. **gras** autorisé. seo_title : titre affiché dans Google (facultatif, sinon title).",
  "articles": [
   {
+   "slug": "ligue-1-12e-journee-jaraaf-essamaye-pikine-diambars-course-au-titre",
+   "date": "2027-01-02T12:25:42+00:00",
+   "cat": "Ligue 1 & foot local",
+   "kicker": "Ça buzz · Ligue 1",
+   "title": "Le Jaraaf peut-il tomber à Ziguinchor ? Pikine–Diambars, le choc qui peut tout renverser en tête de la Ligue 1",
+   "seo_title": "Ligue 1 Sénégal 12e journée : Essamaye–Jaraaf, AS Pikine–Diambars, Génération Foot–Gorée, Teungueth–Casa Sports, enjeux et classement",
+   "chapo": "Le leader Jaraaf se déplace à Ziguinchor pendant que Pikine et Diambars, deux de ses poursuivants, s'affrontent à Alassane Djigo ce samedi. Trois points d'avance seulement : la 12e journée de Ligue 1 peut-elle redistribuer les cartes dès le premier week-end de 2027 ?",
+   "img": "ligue-1-12e-journee-jaraaf-essamaye-pikine-diambars-course-au-titre",
+   "img_alt": "Visuel XibaarFoot : enjeux de la 12e journée de Ligue 1 sénégalaise, Essamaye–Jaraaf et AS Pikine–Diambars",
+   "img_cap": "12e journée de Ligue 1 : le Jaraaf (22 pts) devant Pikine (19) et un quatuor à 18 points.",
+   "credit": "XibaarFoot",
+   "players": [
+    "Abdoulaye Oualy",
+    "Cheikh Chérif Guèye",
+    "Mouhamadou Goudiaby"
+   ],
+   "serie": "Course au titre",
+   "episode": 1,
+   "body": [
+    [
+     "p",
+     "Premier samedi de l'année, et déjà une journée qui sent la poudre. Cinq matchs de **Ligue 1** se jouent ce 2 janvier, dont deux qui pèsent lourd dans la course au titre : **Essamaye–Jaraaf** à Ziguinchor et **AS Pikine–Diambars** au stade Alassane Djigo, tous deux à 16 h 30. Dakaractu, Dsports, Galsenfoot et 13football ont tous fait leur menu du week-end autour de ces affiches. On vous explique pourquoi la tête du classement pourrait trembler dès ce soir."
+    ],
+    [
+     "h2",
+     "Un leader solide, mais trois points, c'est peu"
+    ],
+    [
+     "p",
+     "Le **Jaraaf** compte **22 points** après 11 journées, avec une différence de buts de +7. Derrière, **Pikine** suit à 19 points, puis un embouteillage spectaculaire : **Génération Foot, Diambars et l'US Gorée** sont tous à 18. Autrement dit, cinq équipes se tiennent en quatre points. Une seule défaite du leader, et tout se resserre."
+    ],
+    [
+     "p",
+     "Le club de la Médina retourne sur une pelouse qui lui réussit : c'est au stade Aline Sitoé Diatta qu'il a pris la première place le 20 décembre, en dominant le Casa Sports 2-0. Il a enchaîné avec un succès 1-0 face à Génération Foot, signé Seydina Mbaye sur un service d'**Abdoulaye Oualy**, déjà à sept passes décisives cette saison selon Dakaractu. En face, **Essamaye**, promu installé au 10e rang avec 14 points, reste sur un nul 1-1 contre les HLM, scellé dans le temps additionnel. Un promu à domicile, sans pression : le piège classique."
+    ],
+    [
+     "h2",
+     "Pikine–Diambars, le vrai choc du podium"
+    ],
+    [
+     "p",
+     "C'est le match que tout le monde a coché. **Pikine** reste sur trois victoires d'affilée (HLM, Gorée, Ajel) et vise une quatrième. Détail qui fait parler : Corréa a inscrit ses quatre buts… tous sur penalty, d'après Dakaractu. Face à l'Ajel, c'est l'adversaire qui a raté deux penalties."
+    ],
+    [
+     "p",
+     "**Diambars**, lui, arrive avec un bilan de coffre-fort : **une seule défaite en onze journées** et seulement **4 buts encaissés**. Devant, **Cheikh Chérif Guèye** partage la tête des buteurs avec 5 réalisations, à égalité avec **Mouhamadou Goudiaby** (Wallydaan). Une victoire des Académiciens leur ferait doubler Pikine. Et Dsports a déniché une statistique étonnante sur l'historique de ce duel : neuf victoires sur le score de 1-0 en 14 confrontations. Un match fermé, encore ?"
+    ],
+    [
+     "h2",
+     "Le reste de l'affiche"
+    ],
+    [
+     "ul",
+     [
+      "**Génération Foot – US Gorée** (16 h, stade Djibril Diagne) : deux équipes à 18 points qui veulent rebondir. Gorée a encaissé 7 buts lors de ses cinq dernières sorties et doit faire sans trois blessés, selon Dakaractu.",
+      "**Teungueth FC – Casa Sports** (stade Ngalandou Diouf, Rufisque) : le champion en titre, 12e avec 10 points, n'a plus gagné depuis la 2e journée. Le Casa, lanterne rouge (7 pts), vient de signer sa première victoire de la saison.",
+      "**Dakar Sacré-Cœur – Stade de Mbour** (16 h 30, Yoff) : Sacré-Cœur reste sur trois nuls, Mbour est 14e avec 8 points. Selon 13football, le club mbourois s'est séparé d'un commun accord de son entraîneur Ansou Diadhiou et de son staff.",
+      "**Dimanche** : HLM–Ajel et Linguère–Wallydaan. **Lundi** : Guédiawaye FC–US Ouakam."
+     ]
+    ],
+    [
+     "p",
+     "Bonne nouvelle pour ceux qui ne peuvent pas aller au stade : c'est la première journée avec les diffuseurs officiels de la LSFP (notre décryptage : https://xibaarfoot.live/articles/ligue-1-senegal-diffuseurs-tv-galaxy-eric-favre-13tv-dsports-12e-journee.html). Sacré-Cœur–Mbour est ainsi annoncé sur la chaîne YouTube de 13 TV."
+    ],
+    [
+     "h2",
+     "Les scénarios qui font rêver"
+    ],
+    [
+     "ul",
+     [
+      "**Défaite du Jaraaf + victoire de Pikine** : égalité parfaite en tête, 22 points chacun.",
+      "**Défaite du Jaraaf + victoire de Diambars** : Diambars revient à un point (21 contre 22).",
+      "**Victoire du Jaraaf** : le leader compte au moins trois points d'avance, quel que soit le résultat à Pikine."
+     ]
+    ],
+    [
+     "p",
+     "**Notre avis :** le Jaraaf a le vécu et la défense pour gérer un déplacement piège, mais c'est bien à Pikine que se joue la journée. Face à la défense la plus hermétique du pays, un attaquant qui ne marque que sur penalty aura du mal à se montrer. On voit Diambars repartir avec quelque chose, et le Jaraaf être le grand gagnant de ce duel."
+    ],
+    [
+     "h2",
+     "À vous de juger"
+    ],
+    [
+     "p",
+     "Pikine peut-il tenir tête à la muraille de Diambars ? Et le Jaraaf finira-t-il la saison en tête, ou ce début 2027 va-t-il relancer complètement la course au titre ? Donnez votre pronostic en commentaire."
+    ],
+    [
+     "h2",
+     "Sources"
+    ],
+    [
+     "ul",
+     [
+      "Dakaractu : Ligue 1 : le Jaraaf défend son fauteuil à Ziguinchor, Pikine défie Diambars et Teungueth FC joue gros face au Casa Sports",
+      "Galsenfoot : Ligue 1 (J12) : le Jaraaf à l'épreuve d'Essamaye, Pikine et Diambars se disputent le podium",
+      "Dsports : Les stats incroyables de Pikine contre Diambars : 9 victoires 1-0 en 14 rencontres",
+      "Dsports : Ligue 1 (12e j.) : Essamaye / Jaraaf et Teungueth / Casa, samedi de feu pour lancer 2027",
+      "13football : Ligue 1 : Dakar Sacré-Cœur – Stade de Mbour, un rendez-vous sous tension pour deux équipes en quête de relance"
+     ]
+    ]
+   ]
+  },
+  {
    "slug": "ligue-1-senegal-diffuseurs-tv-galaxy-eric-favre-13tv-dsports-12e-journee",
    "date": "2027-01-01T19:27:14+00:00",
    "cat": "Ligue 1 & foot local",
