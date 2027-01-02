@@ -1,5 +1,5 @@
 {
- "run": "2027-01-02T06:50:45+00:00",
+ "run": "2027-01-02T07:01:19+00:00",
  "sources": [
   {
    "source": "WIWSPORT",
@@ -68,8 +68,9 @@
   },
   {
    "source": "AFRICA TOP SPORTS",
-   "ok": false,
-   "error": "TimeoutError: The read operation timed out"
+   "ok": true,
+   "items": 10,
+   "new": 0
   },
   {
    "source": "13FOOTBALL",
@@ -91,8 +92,9 @@
   },
   {
    "source": "LE QUOTIDIEN",
-   "ok": false,
-   "error": "HTTPError: HTTP Error 403: Forbidden"
+   "ok": true,
+   "items": 10,
+   "new": 0
   },
   {
    "source": "EMEDIA",
