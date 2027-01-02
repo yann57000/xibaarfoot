@@ -162,6 +162,16 @@
 },
 {
 "comp": "Ligue 1 SN · J12",
+"date": "2027-01-04T16:30",
+"home": "Guédiawaye FC",
+"away": "US Ouakam",
+"status": "scheduled",
+"minute": "",
+"goals": [],
+"score": ""
+},
+{
+"comp": "Ligue 1 SN · J12",
 "date": "2027-01-03T16:30",
 "home": "Linguère",
 "away": "Wallydaan",
@@ -175,16 +185,6 @@
 "date": "2027-01-03T16:30",
 "home": "HLM Dakar",
 "away": "AJEL Rufisque",
-"status": "scheduled",
-"minute": "",
-"goals": [],
-"score": ""
-},
-{
-"comp": "Ligue 1 SN · J12",
-"date": "2027-01-03T16:30",
-"home": "Teungueth FC",
-"away": "Casa Sports",
 "status": "scheduled",
 "minute": "",
 "goals": [],
@@ -223,8 +223,8 @@
 {
 "comp": "Ligue 1 SN · J12",
 "date": "2027-01-02T16:30",
-"home": "Guédiawaye FC",
-"away": "US Ouakam",
+"home": "Teungueth FC",
+"away": "Casa Sports",
 "status": "scheduled",
 "minute": "",
 "goals": [],
@@ -2074,5 +2074,5 @@
 3
 ]
 ],
-"fetched": "2027-01-02T14:31:15+00:00"
+"fetched": "2027-01-02T14:40:53+00:00"
 }
