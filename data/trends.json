@@ -1,23 +1,5 @@
 [
 {
-"key": "pikine",
-"label": "Pikine",
-"sources": 3,
-"count": 3,
-"recent": 2,
-"score": 10.3,
-"titles": [
-"Ligue 1 : le Jaraaf défend son fauteuil à Ziguinchor, Pikine défie Diambars et Teungueth FC joue gros face au Casa Sports",
-"Les stats incroyables de Pikine contre Diambars : 9 victoires 1-0 en 14 rencontres",
-"Coupe de la Ligue de Dakar : 106 clubs, Pikine–Gorée et Génération Foot–Teungueth dès le premier tour"
-],
-"urls": [
-"https://www.dakaractu.com/Ligue-1-le-Jaraaf-defend-son-fauteuil-a-Ziguinchor-Pikine-defie-Diambars-et-Teungueth-FC-joue-gros-face-au-Casa-Sports_a280031.html",
-"https://dsports.sn/les-stats-incroyables-de-pikine-contre-diambars-9-victoires-1-0-en-14-rencontres/",
-"https://sunusport.com/coupe-ligue-dakar-106-clubs-pikine-goree-generation-foot-teungueth/"
-]
-},
-{
 "key": "teungueth",
 "label": "Teungueth",
 "sources": 3,
@@ -32,6 +14,24 @@
 "urls": [
 "https://www.dakaractu.com/Ligue-1-le-Jaraaf-defend-son-fauteuil-a-Ziguinchor-Pikine-defie-Diambars-et-Teungueth-FC-joue-gros-face-au-Casa-Sports_a280031.html",
 "https://dsports.sn/ligue-1-12e-j-essamaye-jaraaf-et-teungueth-casa-samedi-de-feu-pour-lancer-2027/",
+"https://sunusport.com/coupe-ligue-dakar-106-clubs-pikine-goree-generation-foot-teungueth/"
+]
+},
+{
+"key": "pikine",
+"label": "Pikine",
+"sources": 3,
+"count": 3,
+"recent": 2,
+"score": 10.3,
+"titles": [
+"Ligue 1 : le Jaraaf défend son fauteuil à Ziguinchor, Pikine défie Diambars et Teungueth FC joue gros face au Casa Sports",
+"Les stats incroyables de Pikine contre Diambars : 9 victoires 1-0 en 14 rencontres",
+"Coupe de la Ligue de Dakar : 106 clubs, Pikine–Gorée et Génération Foot–Teungueth dès le premier tour"
+],
+"urls": [
+"https://www.dakaractu.com/Ligue-1-le-Jaraaf-defend-son-fauteuil-a-Ziguinchor-Pikine-defie-Diambars-et-Teungueth-FC-joue-gros-face-au-Casa-Sports_a280031.html",
+"https://dsports.sn/les-stats-incroyables-de-pikine-contre-diambars-9-victoires-1-0-en-14-rencontres/",
 "https://sunusport.com/coupe-ligue-dakar-106-clubs-pikine-goree-generation-foot-teungueth/"
 ]
 }
