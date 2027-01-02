@@ -1,12 +1,30 @@
 {
- "ts": "2027-01-02T11:14:06+00:00",
+ "ts": "2027-01-02T14:15:15+00:00",
  "site": {
   "erreur": "GOATCOUNTER_TOKEN ou SITE_GC absent"
  },
  "meta": {
   "instagram_abonnes": 5,
-  "instagram_posts": 107,
+  "instagram_posts": 109,
   "instagram_posts_recents": [
+   {
+    "date": "2027-01-02T12:54:39+0000",
+    "type": "FEED",
+    "texte": "🔥 Le Jaraaf peut-il tomber ce samedi ? La 12e journée de Ligue 1 met le feu au sommet !\n\n⚽",
+    "likes": 1,
+    "commentaires": 0,
+    "lien": "https://www.instagram.com/p/DhsbJ0CjVI2/",
+    "insights_erreur": "{\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtr"
+   },
+   {
+    "date": "2027-01-02T12:35:42+0000",
+    "type": "REELS",
+    "texte": "🔥 À LA UNE\n\nLes stats incroyables de Pikine contre Diambars : 9 victoires 1-0 en 14 rencon",
+    "likes": 1,
+    "commentaires": 0,
+    "lien": "https://www.instagram.com/reel/DhsY8b4BLIw/",
+    "insights_erreur": "{\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtr"
+   },
    {
     "date": "2027-01-01T22:36:03+0000",
     "type": "REELS",
@@ -213,32 +231,14 @@
     "commentaires": 0,
     "lien": "https://www.instagram.com/reel/DhfgqiLSJp_/",
     "insights_erreur": "{\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtr"
-   },
-   {
-    "date": "2026-12-27T12:34:53+0000",
-    "type": "REELS",
-    "texte": "🔥 À LA UNE\n\nAston Villa : Le protocole fou d’Unai Emery pour débloquer Nicolas Jackson fac",
-    "likes": 0,
-    "commentaires": 0,
-    "lien": "https://www.instagram.com/reel/Dhc8FLrof4k/",
-    "insights_erreur": "{\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtr"
-   },
-   {
-    "date": "2026-12-26T20:34:40+0000",
-    "type": "REELS",
-    "texte": "🔥 SPÉCIAL MERCATO : LA FOLLE BATAILLE POUR LES LIONCEAUX DE BRONZE 🇸🇳🥉\n\n⚽ Sega Fall Mbodji",
-    "likes": 0,
-    "commentaires": 0,
-    "lien": "https://www.instagram.com/reel/DhbOMEfoVHy/",
-    "insights_erreur": "{\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtr"
    }
   ],
   "facebook_abonnes": 1,
   "facebook_erreur": "{\"error\":{\"message\":\"(#10) This endpoint requires the 'pages_read_user_content' permission or the 'Page Public Content Access' feature. Refer to https:\\/\\/developers.facebook.com\\/docs\\/apps\\/review\\/login-permissions#manage-pages and https:\\/\\/developers.facebook.com\\/docs\\/apps\\/review\\/feature#re"
  },
  "tiktok": {
-  "compte_erreur": "{\"data\":{},\"error\":{\"code\":\"scope_not_authorized\",\"message\":\"The user did not authorize the scope required for completing this request.\",\"log_id\":\"20270102111414F8DE5163E3BBEE425290\"}} (autorisation user.info.stats nécessaire)",
-  "videos_erreur": "HTTP 401 video/list/?fields=id,title,create_time,view_count,like_count,comment_count,share_count,duration,share_url : {\"data\":{},\"error\":{\"code\":\"scope_not_authorized\",\"message\":\"The user did not authorize the scope required for completing this request.\",\"log_id\":\"202701021114155ED3238DD3963054E1B9\" (autorisation video.list nécessaire)"
+  "compte_erreur": "{\"data\":{},\"error\":{\"code\":\"scope_not_authorized\",\"message\":\"The user did not authorize the scope required for completing this request.\",\"log_id\":\"202701021415235178D80F75EE736CBE27\"}} (autorisation user.info.stats nécessaire)",
+  "videos_erreur": "HTTP 401 video/list/?fields=id,title,create_time,view_count,like_count,comment_count,share_count,duration,share_url : {\"data\":{},\"error\":{\"code\":\"scope_not_authorized\",\"message\":\"The user did not authorize the scope required for completing this request.\",\"log_id\":\"20270102141523B10784C5B9C90772ACCF\" (autorisation video.list nécessaire)"
  },
  "history": [
   {
